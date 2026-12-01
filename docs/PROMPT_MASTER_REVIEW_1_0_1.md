@@ -20,7 +20,9 @@ Antworte auf Deutsch, kurz, Prüfstatus immer **PASS / FAIL / NOT RUN / BLOCKED*
    in den Chat, ins Repo oder in Logs schreiben.
 3. Git: nur Branch `claude/galeriq-localization-1-0-1-bgpw9u` im Repo `mrdevn4ever-sys/photomaid`. Kein Merge nach
    main, kein PR, keine Änderungen an anderen Branches (insbesondere nicht am 1.1.0-Arbeitsstand), kein Force-Push.
-4. **Store-Screenshots und Vorschauvideos nicht ändern** (laufendes Konzept A von Hermes). Nur prüfen und Funde melden.
+4. **Store-Screenshots und Vorschauvideos für 1.0.1 nicht ändern** (Nutzerentscheidung 01.12.2026, „A“: 1.0.1 mit den
+   bisherigen Bildern einreichen; neue Bilder nach Konzept A erst mit der nächsten Version, Abschnitt 11). Nur prüfen
+   und Funde melden.
 5. **Preise und den In-App-Kauf „GaleriQ Pro“ nicht ändern.** Er ist genehmigt; jede Text-Änderung würde ihn erneut
    in die Prüfung schicken (Verbesserungen sind für 1.1.0 vorgemerkt).
 6. Projektregeln in `CLAUDE.md` sind verbindlich (sichtbarer Name nur „GaleriQ“, interne Namen „PhotoMaid“ nie
@@ -224,10 +226,45 @@ Build-Nummer, Workflow-Run-IDs, Commit, alle Änderungen in App Store Connect/Ad
    > to the App Review Information. Thank you!
 3. Status „Warten auf Prüfung“ mit Uhrzeit und neuer Submission-ID melden.
 
-## 10. Danach
+## 10. Nach dem Einreichen
 
 - Nachrichten von Apple sachlich beantworten; Änderungen nur nach Rückfrage beim Nutzer.
-- Nach der Genehmigung veröffentlicht **der Nutzer** selbst.
+- Nach der Genehmigung („Zur Veröffentlichung bereit“) veröffentlicht **der Nutzer** 1.0.1 selbst. Danach den Entwurf
+  für die Antwort auf die Bewertung von Seidi2 vorlegen (Nutzer postet): „Danke dir! Genau das war das Ziel: Aufräumen,
+  das Spaß macht. Viel Freude weiterhin!“
 - Kurzen Bericht `docs/review/RESUBMIT_1_0_1.md` auf dem Branch ablegen (Ablauf, Tabelle, Run-IDs, keine Secrets).
-- Vorgemerkt für 1.1.0 (nicht jetzt): Texte des In-App-Kaufs ohne „frei/freely/libres“ und in allen 50 Sprachen,
-  eigene Support-/FAQ-Seite, Antwort auf die Bewertung von Seidi2, Barrierefreiheits-Angaben nach VoiceOver-Gerätetest.
+
+## 11. Phase B – neue Store-Bilder direkt nach der Freigabe (Nutzerentscheidung 01.12.2026)
+
+Screenshots lassen sich nur mit einer neuen, geprüften Version ändern. Deshalb: **1.0.2 = 1.0.1 + neue Store-Bilder**.
+
+**Schon jetzt parallel (ohne App Store Connect):** Hermes arbeitet an Konzept A weiter
+(`docs/PROMPT_SCREENSHOTS_EN_KONZEPT_A.md`, Branch `hermes/store-concept-a-en`): Englisch bis der Nutzer „perfekt“
+sagt, danach alle 50 Store-Locales mit echten App-Screens je Sprache. RTL (ar, he, ur) gespiegeltes Layout, Gestenpfeile
+**nicht** gespiegelt; keine abgeschnittenen Texte; keine Preis-/Gratis-Wörter in Bildtexten (außer dem bereits
+abgestimmten Satz „Free with ads. GaleriQ Pro: one purchase, no subscription.“ – den vor dem Upload mit dem Nutzer
+noch einmal bestätigen, weil Apple „free“ in Metadaten beanstandet hat; sicherer: „With ads. GaleriQ Pro: one purchase,
+no subscription.“).
+
+**Pflichtgröße:** App Store Connect verlangt für iPhone die **6,9-Zoll-Größe 1320 × 2868** (alternativ 1290 × 2796
+oder 1260 × 2736). 1206 × 2622 (6,3 Zoll) ist nur optional. Konzept A muss deshalb in **1320 × 2868** geliefert werden
+(PNG/JPEG, RGB, ohne Alpha), 1206 × 2622 zusätzlich nur, wenn gewünscht. Prüfung mit `scripts/store/assemble_refresh.py`
+bzw. `audit_assets.py`. Keine iPad-Bilder (App ist nur iPhone).
+
+**Nach der Freigabe von 1.0.1, in dieser Reihenfolge:**
+1. Branch `claude/galeriq-localization-1-0-1-bgpw9u`: `MARKETING_VERSION` in `project.yml` auf **1.0.2**; „Neuerungen“
+   für 1.0.2 in allen 50 Locales (`scripts/store/metadata_texts.py` + `texts_extra_*.py`, dann `--check`) –
+   **wahrheitsgemäß**, Text vorher mit dem Nutzer abstimmen (enthält der Build keine App-Änderung, nichts erfinden).
+   Den 1.1.0-Arbeitsstand nicht anfassen.
+2. Upload-Weg für Screenshots anlegen (gibt es noch nicht, die Lane `store_metadata` überspringt Bilder): Fastlane-Lane
+   `store_screenshots` (`deliver` mit `screenshots_path`, `overwrite_screenshots: true`, `skip_metadata: true`,
+   `skip_binary_upload: true`, `submit_for_review: false`, `app_version` = 1.0.2) und im Workflow `testflight.yml`
+   eine Option `task = store-screenshots` mit Bestätigung `BILDER`; danach Bilder je Locale zurücklesen
+   (Anzahl, Reihenfolge, Größe). Ordner: `app-store/screenshots/<locale>/01-…png` aus Hermes' freigegebenem Satz.
+3. CI grün → TestFlight-Build 1.0.2 (wie Abschnitt 5) → in App Store Connect Version **1.0.2** anlegen, Build wählen,
+   Store-Texte hochladen (Abschnitt 6.1), Screenshots hochladen (Schritt 2), alle 50 Locales sichtprüfen
+   (insbesondere ar/he/ur und lange Sprachen wie de, fi, hu, ta, ml).
+4. Wieder **Stopp wie Abschnitt 8**, Einreichen nur nach „einreichen“.
+5. Vorgemerkt, nur nach Rückfrage in 1.0.2 mitnehmen (sonst 1.1.0): Texte des In-App-Kaufs ohne „frei/freely/libres“
+   und in allen 50 Sprachen (löst eine Prüfung des In-App-Kaufs aus), eigene Support-/FAQ-Seite,
+   Barrierefreiheits-Angaben nach VoiceOver-Gerätetest.

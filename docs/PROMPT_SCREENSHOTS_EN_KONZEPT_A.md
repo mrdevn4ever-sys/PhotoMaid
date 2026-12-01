@@ -15,7 +15,7 @@ Auftrag: Erzeuge das **englische App-Store-Screenshot-Set von GaleriQ nach Konze
 - Keine erfundenen Zahlen oder Auszeichnungen („Nr. 1“, „X GB frei“, Sterne). Keine Funktionen versprechen, die es nicht gibt; die App löscht nie selbst. Keine fremden Marken/Logos, keine echten Personenfotos.
 
 ## Technische Anforderungen
-- 10 PNGs, **1206 × 2622 px**, RGB, **ohne Alpha**, sRGB.
+- 10 PNGs in **1320 × 2868 px** (iPhone 6,9 Zoll – von App Store Connect verlangte Pflichtgröße), RGB, **ohne Alpha**, sRGB. 1206 × 2622 (6,3 Zoll) nur zusätzlich, nie allein (Korrektur 01.12.2026).
 - App-Screens **echt** aus dem iOS-Simulator (iPhone mit Dynamic Island, englische App-Sprache, Statusleiste 9:41, voller Akku), keine nachgebaute UI.
 - Testbibliothek im Simulator mit **neutralen, lizenzfreien Beispielmotiven**, die nach Aufräumen aussehen: doppelte Fotos, Serien fast gleicher Aufnahmen, verwackelte/unscharfe Bilder, Bildschirmfotos (ohne private Daten), große Videos – plus einige schöne Motive für Collage/Editor/Tresor. Keine Personen.
 
@@ -29,7 +29,7 @@ Auftrag: Erzeuge das **englische App-Store-Screenshot-Set von GaleriQ nach Konze
 7. **Analyse** – „Blurry or similar? Take a closer look.“ Echte Ergebnisse: Serie im Vergleich oder Raster unscharfer Bilder. Keine verwaiste Zeile („Find. Review. Decide.“ weg oder in den Untertitel).
 8. **Collage** – „Make a collage. Keep the moment.“
 9. **Editor** – „A new look. Your own photo.“
-10. **Spiele** – „A small break. Your photos play.“ Darunter gut lesbar (nicht winzig): „Free with ads. GaleriQ Pro: one purchase, no subscription.“
+10. **Spiele** – „A small break. Your photos play.“ Darunter gut lesbar (nicht winzig): „With ads. GaleriQ Pro: one purchase, no subscription.“ (ohne „Free“ – Apple wertet „free“ in Metadaten als Preisbezug, Review 01.12.2026)
 
 ## Gestaltung (Konzept A beibehalten, aber verbessert)
 - Heller Hintergrund wie Konzept A, aber **ohne harten Übergang Hellblau/Weiß** mitten durchs Gerät: eine durchgehende Fläche oder weicher Verlauf.
