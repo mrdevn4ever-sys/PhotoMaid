@@ -182,9 +182,10 @@ struct TodayView: View {
                 } icon: {
                     Image(systemName: "photo.on.rectangle").foregroundStyle(AppColors.accent)
                 }
-                Text(key: access == .denied || access == .restricted ? "today_access_denied" : "today_access_default")
+                // App Review 5.1.1(iv): vor der Systemabfrage neutral erklären und „Fortfahren“, nicht zum Erlauben drängen.
+                Text(key: access == .denied || access == .restricted ? "today_access_denied" : "onb_access_text")
                     .font(AppTypography.subheadline).foregroundStyle(AppColors.textSecondary)
-                PrimaryButton(title: L(access == .notDetermined ? "privacy_allow" : "today_limited_action")) {
+                PrimaryButton(title: L(access == .notDetermined ? "vault2_continue" : "today_limited_action")) {
                     if access == .notDetermined {
                         Task { await app.library.requestAccess(); app.reloadLibraryIfNeeded(force: true) }
                     } else {

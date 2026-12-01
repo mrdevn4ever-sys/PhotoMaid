@@ -49,7 +49,8 @@ struct OnboardingFlow: View {
                             .frame(minHeight: AppSpacing.minTouch)
                     }
                     Spacer()
-                    Button(action: next) { Text(key: page == pages.count - 1 ? "privacy_allow" : "onb_next") }
+                    // App Review 5.1.1(iv): vor der Systemabfrage nur neutral „Weiter“, nie „Zugriff erlauben“.
+                    Button(action: next) { Text(key: "onb_next") }
                         .accessibilityIdentifier("onboarding.next")
                         .buttonStyle(.pmProminent)
                 }

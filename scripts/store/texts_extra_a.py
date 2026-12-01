@@ -34,13 +34,13 @@ S = {}
 
 # Englisch (UK, Australien, Kanada): gleiche Beschreibung (keine abweichenden Schreibweisen im Text),
 # eigene Untertitel und Keywords, damit die Länder-Stores zusätzliche Suchbegriffe abdecken.
-S["en-GB"] = dict(name="GaleriQ: Photo Cleaner & Vault", subtitle="Free up storage with a swipe",
+S["en-GB"] = dict(name="GaleriQ: Photo Cleaner & Vault", subtitle="Swipe away photo clutter",
                   keywords="cleanup,declutter,gallery,duplicate,memory,screenshots,videos,secret,lock,folder,organiser,tidy",
                   promo=_EN_PROMO, description=_EN_DESC, notes=_EN_NOTES, iap=_EN_IAP)
 S["en-AU"] = dict(name="GaleriQ: Photo Cleaner & Vault", subtitle="Declutter your camera roll",
                   keywords="cleanup,storage,space,duplicate,gallery,memory,screenshots,secret,lock,folder,organiser,tidy",
                   promo=_EN_PROMO, description=_EN_DESC, notes=_EN_NOTES, iap=_EN_IAP)
-S["en-CA"] = dict(name="GaleriQ: Photo Cleaner & Vault", subtitle="Swipe to free up storage",
+S["en-CA"] = dict(name="GaleriQ: Photo Cleaner & Vault", subtitle="Swipe to tidy your camera roll",
                   keywords="cleanup,declutter,gallery,duplicate,memory,screenshots,videos,secret,lock,folder,organizer",
                   promo=_EN_PROMO, description=_EN_DESC, notes=_EN_NOTES, iap=_EN_IAP)
 

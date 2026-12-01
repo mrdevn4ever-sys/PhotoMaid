@@ -233,7 +233,8 @@ struct PhotoBlocksView: View {
                     Text(key: "blocks_photo_privacy")
                         .accessibilityIdentifier("blocks.photoPrivacy")
                     if !app.library.access.canRead {
-                        Button(L("blocks_allow_photos")) {
+                        // App Review 5.1.1(iv): neutral „Fortfahren“ vor der Systemabfrage, sonst Einstellungen öffnen.
+                        Button(L(app.library.access == .notDetermined ? "vault2_continue" : "privacy_open_settings")) {
                             if app.library.access == .notDetermined {
                                 Task {
                                     await app.library.requestAccess(); app.reloadLibraryIfNeeded(force: true)
