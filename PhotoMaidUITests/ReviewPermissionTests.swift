@@ -5,6 +5,13 @@ import XCTest
 /// iOS-Fotodialog ablehnen, Tracking-Abfrage, Heute/Mediathek ohne Zugriff, Zugriff zurückgesetzt, erneut fragen.
 /// Läuft nur über `ci.yml` mit `review_check` (iPad Air 11" M3 im iPhone-Modus und iPhone 17).
 /// Kein Kauf, kein Löschen; Debug-Build mit Googles Test-Werbung.
+/// Antwort für XCTests Unterbrechungs-Handler (iOS 26 zeigt Systemdialoge nicht immer im Springboard-Baum).
+private final class PromptAnswer: @unchecked Sendable {
+    var labels: [String] = []
+    var answered = false
+    var shot: XCUIScreenshot?
+}
+
 @MainActor
 final class ReviewPermissionTests: XCTestCase {
     private var app: XCUIApplication!
@@ -13,6 +20,7 @@ final class ReviewPermissionTests: XCTestCase {
     private var step = 0
     private var findings: [String] = []
     private var googleMessageSeen = false
+    private let prompt = PromptAnswer()
     private var springboard: XCUIApplication { XCUIApplication(bundleIdentifier: "com.apple.springboard") }
 
     private let denyLabels = ["Don’t Allow", "Don't Allow", "Nicht erlauben"]
@@ -31,6 +39,17 @@ final class ReviewPermissionTests: XCTestCase {
                                   "Missing \(language).lproj in the UI test bundle")
         // Alle Prüfpunkte sammeln, auch wenn einer fehlschlägt – der Bericht soll vollständig sein.
         continueAfterFailure = true
+        let box = prompt
+        addUIInterruptionMonitor(withDescription: "Review: answer only the expected system prompt") { alert in
+            let predicate = NSPredicate(format: "label IN %@", box.labels as NSArray)
+            guard !box.labels.isEmpty,
+                  let button = alert.descendants(matching: .any).matching(predicate)
+                    .allElementsBoundByIndex.first(where: { $0.exists && $0.isHittable }) else { return false }
+            box.shot = XCUIScreen.main.screenshot()
+            button.tap()
+            box.answered = true
+            return true
+        }
         app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(\(language))",
                                "-AppleLocale", language == "de" ? "de_DE" : "en_US"]
@@ -89,6 +108,43 @@ final class ReviewPermissionTests: XCTestCase {
         return nil
     }
 
+    /// Systemdialog beantworten: direkt im Springboard-Baum oder – falls iOS ihn dort nicht zeigt – über den
+    /// Unterbrechungs-Handler, den ein Tipp in die Statusleiste auslöst. Nur die erwarteten Knöpfe werden gedrückt.
+    private func answerSystemPrompt(_ labels: [String], name: String, timeout: TimeInterval) -> Bool {
+        prompt.labels = labels
+        prompt.answered = false
+        prompt.shot = nil
+        defer { prompt.labels = [] }
+        let deadline = Date().addingTimeInterval(timeout)
+        repeat {
+            if let button = systemButton(labels, timeout: 1) {
+                snap(name, of: springboard)
+                button.tap()
+                pause(1.5)
+                return true
+            }
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.02)).tap()
+            if prompt.answered {
+                step += 1
+                let file = String(format: "review_%02d_%@", step, name)
+                if let shot = prompt.shot {
+                    let attachment = XCTAttachment(screenshot: shot)
+                    attachment.name = file
+                    attachment.lifetime = .keepAlways
+                    add(attachment)
+                    if let dir = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"], !dir.isEmpty {
+                        try? shot.pngRepresentation.write(to: URL(fileURLWithPath: dir).appendingPathComponent(file + ".png"))
+                    }
+                }
+                note("\(name): answered via interruption monitor")
+                pause(1.5)
+                return true
+            }
+            pause(0.5)
+        } while Date() < deadline
+        return false
+    }
+
     /// Kein Knopf darf zum Erlauben drängen (Guideline 5.1.1(iv)).
     private func assertNoAllowButton(_ context: String) {
         let words = language == "de" ? ["erlauben", "zulassen", "aktivieren"] : ["allow", "enable access", "grant"]
@@ -140,12 +196,7 @@ final class ReviewPermissionTests: XCTestCase {
         let deadline = Date().addingTimeInterval(timeout)
         while Date() < deadline {
             _ = handleGoogleMessage()
-            if let att = systemButton(trackingDenyLabels, timeout: 1) {
-                snap("system_tracking_prompt", of: springboard)
-                att.tap()
-                pause(1.5)
-                return true
-            }
+            if answerSystemPrompt(trackingDenyLabels, name: "system_tracking_prompt", timeout: 2) { return true }
         }
         return false
     }
@@ -172,14 +223,11 @@ final class ReviewPermissionTests: XCTestCase {
         }
 
         // 2. iOS-Fotodialog erscheint direkt danach – ablehnen wie ein vorsichtiger Nutzer.
-        guard let deny = systemButton(denyLabels, timeout: 25) else {
-            snap("photos_prompt_missing")
+        guard answerSystemPrompt(denyLabels, name: "system_photos_prompt", timeout: 30) else {
+            snap("photos_prompt_missing", of: springboard)
             XCTFail("The iOS Photos prompt must follow the last intro page")
             return
         }
-        snap("system_photos_prompt", of: springboard)
-        deny.tap()
-        pause()
 
         // 3. Free-Version: ggf. Googles Mitteilung, dann die iOS-Tracking-Abfrage ohne eigenen App-Hinweis davor.
         let trackingShown = resolveTracking(timeout: 45)
@@ -237,14 +285,12 @@ final class ReviewPermissionTests: XCTestCase {
         app.pmTab("Heute").tap()
         XCTAssertTrue(continueToday.waitForExistence(timeout: 10))
         continueToday.tap()
-        guard let full = systemButton(fullAccessLabels, timeout: 25) else {
-            snap("photos_prompt_again_missing")
+        guard answerSystemPrompt(fullAccessLabels, name: "system_photos_prompt_again", timeout: 30) else {
+            snap("photos_prompt_again_missing", of: springboard)
             XCTFail("'\(t("vault2_continue"))' must lead to the iOS Photos prompt")
             return
         }
-        snap("system_photos_prompt_again", of: springboard)
-        full.tap()
-        pause(2)
+        pause(1)
         XCTAssertFalse(button(t("vault2_continue")).exists, "Access card must disappear with full access")
         snap("today_full_access")
         note("flow completed")
