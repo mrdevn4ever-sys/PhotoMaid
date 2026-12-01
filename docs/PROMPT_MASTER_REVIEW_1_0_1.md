@@ -1,7 +1,8 @@
 # Master-Prompt: GaleriQ 1.0.1 – vom Stand 01.12.2026 bis „Warten auf Prüfung“
 
-Alles unterhalb der Linie in die Session auf dem eigenen PC einfügen (Zugriff auf Repo, GitHub Actions,
-App Store Connect, AdMob, Xcode/Simulator, iPhone).
+Alles unterhalb der Linie in die Session auf dem eigenen **Windows-PC** einfügen (Zugriff auf Repo, GitHub Actions,
+App Store Connect, AdMob im Browser). Kein Mac, kein Xcode, kein Simulator: iPad- und iPhone-Tests laufen in
+GitHub Actions (macOS-Runner), den Test auf dem echten iPhone macht der Nutzer selbst über TestFlight.
 
 ---
 
@@ -44,6 +45,8 @@ Antworte auf Deutsch, kurz, Prüfstatus immer **PASS / FAIL / NOT RUN / BLOCKED*
 | Beanstandung 2 | **2.3.7**: Untertitel mit Preisbezug („free“) |
 | Apple-Angebot | „Bug Fix Submissions“: Behebung wäre auch im nächsten Update erlaubt. **Nutzerentscheidung: jetzt alles beheben.** |
 | Korrektur | Commit `a695125` auf dem Branch, CI-Run **46667229039 grün** (iOS-Build + Tests, Core-Tests) |
+| Prüfer-Test | Commit `5980d7a`: UI-Test `PhotoMaidUITests/ReviewPermissionTests.swift`, startbar über `ci.yml` mit `review_check = true` (iPad Air 11" M3 en/de im iPhone-Modus, iPhone 17 en; Screenshots, Befunde, Video). Erster Lauf: Run **46672710770** |
+| Arbeitsplatz | Windows-PC: kein Xcode/Simulator. Alles, was macOS braucht, über GitHub Actions; echtes iPhone = Nutzer mit TestFlight |
 
 **Was `a695125` geändert hat:**
 - Knöpfe vor Systemabfragen neutral: letzte Einführungsseite „Weiter“ (`onb_next`); Heute-Karte, leere Mediathek,
@@ -58,6 +61,7 @@ Antworte auf Deutsch, kurz, Prüfstatus immer **PASS / FAIL / NOT RUN / BLOCKED*
   AdMob-Datenerhebung klar getrennt, neutrale Knöpfe erwähnt.
 - Bereits geprüft: Name, Untertitel, Schlüsselwörter und Werbetext aller 50 Locales enthalten keine Preis- oder
   Gratis-Wörter. In der Beschreibung sind Preisangaben laut Apple erlaubt.
+- Commit `5980d7a`: Prüfer-Test für iPad/iPhone in der CI (Abschnitt 4).
 
 ## 2. Bestandsaufnahme (nur lesen)
 
@@ -83,14 +87,10 @@ Antworte auf Deutsch, kurz, Prüfstatus immer **PASS / FAIL / NOT RUN / BLOCKED*
      Kennung in allen 45 Sprachen), committen, CI neu.
 2. **Zweckbeschreibungen** in `PhotoMaid/Resources/InfoPlist.xcstrings` (Fotos, Fotos hinzufügen, Kamera, Mikrofon,
    Face ID, Tracking): in allen 45 Sprachen vorhanden, erklären den Zweck, drängen nicht („Bitte erlauben …“ wäre falsch).
-3. Prüfungen ausführen (alle PASS):
-   ```sh
-   python3 scripts/store/metadata_texts.py --check
-   PM_ANDROID_RES=/nonexistent python3 scripts/android_strings_to_xcstrings.py --check
-   for f in scripts/i18n/new_langs/*.tsv; do l=$(basename "$f" .tsv); [ "$l" = source_en ] || python3 scripts/i18n/new_languages.py check "$l"; done
-   ruby -c fastlane/Fastfile
-   swift build && swift test
-   ```
+3. Prüfungen: Die normale CI (`ci.yml` ohne Optionen) führt alles aus – Texte aller 45 App-Sprachen und
+   50 Store-Locales, Fastfile-Syntax, iOS-Build mit Unit-Tests, Core-Tests unter Linux. Nach **jedem** neuen Commit
+   neu starten und grün abwarten. Unter Windows lokal nur, falls Python installiert ist:
+   `py scripts/store/metadata_texts.py --check` (kein Swift, kein Xcode nötig).
 4. **Preiswörter** erneut in allen 50 Locales prüfen: `name`, `subtitle`, `keywords`, `promotional_text`.
    Suche mindestens nach: free, gratis, kostenlos, gratuit, gratuito, grátis, бесплатно, безкоштовно, 無料, 免费, 免費,
    무료, مجاني, חינם, मुफ़्त, ücretsiz, darmowy, zdarma, zadarmo, ingyenes, ilmainen, besplatno, brezplačno, δωρεάν,
@@ -102,30 +102,26 @@ Antworte auf Deutsch, kurz, Prüfstatus immer **PASS / FAIL / NOT RUN / BLOCKED*
    „Gratis“, „Kostenlos“, ein Preis oder „-50 %“? Ist UI mit „Zugriff erlauben“ sichtbar? → als Fund melden, Nutzer
    entscheidet. Bereits bekannt und kein Prüfgrund: Der deutsche Eintrag zeigt teils englische App-Screens.
 
-## 4. Test im Simulator – genau wie Apple (vor dem Upload)
+## 4. Test wie bei Apple – in GitHub Actions (kein Mac nötig)
 
-Gerät: **iPad Air 11" (M3)**, iPadOS 26 (die App läuft dort im iPhone-Modus) **und** ein iPhone-17-Simulator.
-Vor jedem Durchlauf: App löschen und Datenschutzentscheidungen zurücksetzen
-(`xcrun simctl privacy <UDID> reset all com.mrdevn4ever.photomaid`). Debug-Builds nutzen Googles Test-Werbung – richtig so.
-Von jedem Schritt einen Screenshot als Beleg ablegen (lokal, nicht im Repo, nicht als Store-Asset).
-
-| # | Fall | Erwartung |
-|---|---|---|
-| a | Erststart, Einführung bis Seite 5 | Letzter Knopf „Weiter“ (de) / „Next“ (en), danach sofort der iOS-Fotodialog. Kein Knopf mit „erlauben/allow“ |
-| b | Fotos „Nicht erlauben“ | Heute: „Kein Zugriff …“ + „Zugriff ändern“ → Datenschutzseite. Mediathek und Foto Blocks: „iOS-Einstellungen öffnen“ öffnet die Einstellungen |
-| c | Fotos „Eingeschränkter Zugriff“ | App funktioniert, Auswahl lässt sich ändern |
-| d | Fotos „Vollzugriff“ | Feed: hoch = Behalten, links = Papierkorb, rechts = Später (Pille „In 2 Tagen wieder · Ändern“), runter = vorheriges |
-| e | Free: nach der Einführung | ggf. Googles Einwilligungsformular (EWR), dann direkt die iOS-Tracking-Abfrage **ohne eigenen Hinweis davor** |
-| f | Später-Liste mit Einträgen | Karte „Erinnern, wenn es wieder dran ist?“ + „Fortfahren“ → iOS-Mitteilungsdialog |
-| g | Tresor einrichten (Code 123456), Face ID, Dokument scannen, Sprachnotiz | Systemabfragen ohne „Erlauben“-Knopf davor; Tresor sperrt im Hintergrund |
-| h | Löschen | Papierkorb → Entfernen → **iOS-Systemdialog** → Medien in „Zuletzt gelöscht“; nichts wird automatisch gelöscht |
-| i | Kauf (StoreKit-Sandbox) | Preis aus dem App Store, Kauf klappt, Werbung verschwindet, „Käufe wiederherstellen“ (Einstellungen › GaleriQ Pro) klappt – **auch auf dem iPad** |
-| j | Belohnungsvideo | +100 Entfernungen bzw. Tresor-Ordner erst nach dem Callback des SDK |
-| k | Sprachen de, en, ar (RTL) | Knöpfe nicht abgeschnitten, Gestenpfeile nicht gespiegelt |
-| l | iPad-Besonderheiten | Drehen, Sheets, Tastatur, Werbekarte – kein Absturz, nichts abgeschnitten |
-| m | 4 Kaltstarts | Start-Werbung frühestens beim 4. Start |
-
-Ein FAIL → Ursache beheben, committen, CI neu, Tabelle erneut.
+1. **Prüfer-Ablauf:** GitHub › Actions › „CI“ › „Run workflow“ auf dem Branch, **`review_check = true`**,
+   `sim_runtime = latest`, sonst nichts ändern (oder `gh workflow run ci.yml --ref claude/galeriq-localization-1-0-1-bgpw9u -f review_check=true -f sim_runtime=latest`).
+   Drei Jobs: **iPad Air 11" (M3) Englisch**, iPhone 17 Englisch, iPad Air 11" (M3) Deutsch. Den ersten Lauf
+   (Run 46672710770) zuerst ansehen; nur bei Änderungen neu starten.
+2. Je Job prüfen (Zusammenfassung des Laufs + Artefakt `review-check-<gerät>` herunterladen):
+   - Ergebnis PASS, `screenshots/review-findings.txt` ohne „FAIL“.
+   - Screenshots in dieser Reihenfolge: Einführung 1–5 (letzter Knopf „Next“/„Weiter“) → iOS-Fotodialog →
+     ggf. Googles Mitteilung → iOS-Tracking-Abfrage → Heute „No access …/Kein Zugriff …“ mit „Change access/Zugriff ändern“
+     → Mediathek mit „Open iOS Settings/iOS-Einstellungen öffnen“ → iOS-Einstellungen offen → nach Zurücksetzen:
+     Heute und Mediathek mit „Continue/Fortfahren“ → iOS-Fotodialog → Heute mit vollem Zugriff.
+   - Auf keinem Screenshot ein Knopf mit „Allow/Erlauben“ in der App (die Knöpfe im iOS-Systemdialog selbst sind richtig).
+   - Zeile `INFO Google message before ATT`: Text von Googles Mitteilung vor der Tracking-Abfrage. Die Debug-Builds
+     zeigen Googles Beispielmitteilung (Test-IDs); die echte kommt aus deinem AdMob-Konto → Abschnitt 7.4.
+   - Video `review-flow-<gerät>.mp4` ansehen; das englische iPad-Video ist der Anhang für die Prüfer (Abschnitt 6.3).
+3. FAIL → Ursache im Code beheben (vorhandene Texte wiederverwenden, sonst neue Kennung in allen 45 Sprachen), committen,
+   normale CI + `review_check` neu, bis beides grün ist.
+4. Optional, wenn Zeit ist (ca. 1–2 h Runner-Zeit): `ci.yml` mit `ui_tests = true`, `ui_phase = start` (Einführung,
+   Einwilligung, Start-Werbung erst beim 4. Kaltstart) – Ergebnis wie oben auswerten.
 
 ## 5. Neuen Build hochladen (interner TestFlight)
 
@@ -138,8 +134,23 @@ Ein FAIL → Ursache beheben, committen, CI neu, Tabelle erneut.
 3. Im Log prüfen: Unit-Tests PASS, Texte-Prüfung PASS, keine Google-Test-ID (`ca-app-pub-3940256099942544…`) im
    Release-Build, Upload PASS. Werte von IDs nicht ausgeben.
 4. App Store Connect › TestFlight: Build „Bereit zum Testen“, Exportkonformität automatisch beantwortet. Nur interne Gruppe.
-5. **Auf einem echten iPhone** aus TestFlight installieren. Vorher das Gerät in AdMob als **Testgerät** eintragen
-   (Einstellungen › Testgeräte), damit keine echten Anzeigen geklickt werden. Fälle a, b, e, f, h, i auf dem Gerät wiederholen.
+5. **Test auf dem echten iPhone macht der Nutzer selbst** (du hast kein Gerät). Der Build hat echte AdMob-IDs:
+   **keine Anzeige anklicken** (AdMob-Richtlinie); wenn möglich das iPhone vorher in AdMob › Einstellungen ›
+   Testgeräte eintragen. Dem Nutzer diese Checkliste schicken und auf seine Antworten warten (je Punkt OK/nicht OK,
+   bei „nicht OK“ ein Screenshot):
+   1. GaleriQ löschen, aus TestFlight neu installieren und öffnen.
+   2. Einführung bis zur letzten Seite: Steht unten „Weiter“ (nicht „Zugriff erlauben“)? Antippen → kommt sofort der
+      iOS-Fotodialog? „Nicht erlauben“ wählen.
+   3. Kommt danach die iOS-Frage zum Tracking (ggf. vorher Googles Einwilligungsfenster)? Steht davor ein eigener
+      GaleriQ-Hinweis? (Soll: nein.) Beliebig antworten.
+   4. Heute: „Kein Zugriff auf deine Fotos und Videos“ + „Zugriff ändern“? Fotos-Tab: „iOS-Einstellungen öffnen“
+      öffnet die Einstellungen? Dort Fotos → „Voller Zugriff“, zurück zur App: Fotos sind da?
+   5. Aufräumen: hoch = Behalten, links = Papierkorb, rechts = Später (Pille „In 2 Tagen wieder · Ändern“), runter = zurück.
+   6. Später-Liste: Karte „Erinnern, wenn es wieder dran ist?“ mit „Fortfahren“ → iOS-Mitteilungsdialog?
+   7. Papierkorb → Entfernen → kommt der **iOS**-Löschdialog? Abbrechen ist ok.
+   8. Einstellungen › GaleriQ Pro: Preis sichtbar, Kauf (in TestFlight kostenlos, Sandbox) klappt, Werbung weg;
+      „Käufe wiederherstellen“ klappt.
+   9. App viermal ganz schließen und neu öffnen: Start-Werbung frühestens beim 4. Mal (nicht anklicken).
 
 ## 6. App Store Connect vollständig
 
@@ -155,8 +166,9 @@ Ein FAIL → Ursache beheben, committen, CI neu, Tabelle erneut.
    - Kontakt vollständig (Vorname, Nachname, Telefon mit Ländervorwahl, E-Mail), „Anmeldung erforderlich“ aus.
    - Notizen = Text zwischen den Linien in `docs/APP_REVIEW_NOTES.md` (wird mit den Store-Texten hochgeladen,
      sofern der Kontakt vollständig ist; sonst von Hand einfügen und vergleichen).
-   - Anhang: kurze **Bildschirmaufnahme vom iPad-Simulator** (Einführung → „Weiter“ → iOS-Fotodialog; Heute-Karte
-     mit „Fortfahren“), damit der Prüfer die Korrektur sofort sieht.
+   - Anhang: das Video **`review-flow-ipad-air-m3-en.mp4`** aus dem `review_check`-Lauf (iPad Air 11" M3, Englisch:
+     Einführung → „Next“ → iOS-Fotodialog; Heute/Mediathek mit „Continue“), damit der Prüfer die Korrektur sofort sieht.
+     Vorher ansehen; nur hochladen, wenn es ausschließlich Testinhalte zeigt.
 4. **Altersfreigabe:** Falls App Store Connect den neuen Fragebogen zeigt (Pflicht spätestens 15.01.2027), wahrheitsgemäß
    beantworten: keine nutzergenerierten Inhalte, kein Chat, kein offenes Web, kein Glücksspiel, keine medizinischen
    Inhalte; Werbung vorhanden (Free). Bei Unsicherheit Nutzer fragen. Ergebnis soll 4+ bleiben.
@@ -186,14 +198,19 @@ Ein FAIL → Ursache beheben, committen, CI neu, Tabelle erneut.
 3. Anzeigenblöcke App-Start, Nativ und Belohnung existieren und stimmen mit den GitHub-Secrets `PM_ADMOB_*` überein
    (vergleichen, Werte nicht ausgeben).
 4. **Datenschutz & Mitteilungen:** DSGVO-Mitteilung für EWR, UK und Schweiz veröffentlicht; US-Bundesstaaten-Mitteilung
-   veröffentlicht oder bewusst aus (melden). **IDFA-Erläuterung** (Hinweis vor ATT): am besten aus; falls aktiv, darf ihr
-   Knopf nur „Weiter/Continue“ heißen – sonst derselbe Ablehnungsgrund 5.1.1(iv).
+   veröffentlicht oder bewusst aus (melden).
+   **IDFA-Erläuterung (Hinweis vor der iOS-Tracking-Abfrage) – wichtigster AdMob-Punkt:** Ist sie veröffentlicht,
+   **zurückziehen/deaktivieren**. Die iOS-Abfrage mit unserem eigenen Zwecktext reicht. Ein vorgeschalteter Hinweis wie
+   „Our app wants to stay free for you“ / „damit die App kostenlos bleibt“ koppelt die Erlaubnis an einen Vorteil –
+   genau das beanstandet Apple (5.1.1(iv), dazu „Preis/Gratis“-Bezug). Falls der Nutzer sie behalten will: nur neutraler
+   Text ohne „free/kostenlos/gratis“, Knopf nur „Weiter/Continue“. Vorher/nachher mit Screenshot belegen.
 5. **Sperreinstellungen:** maximale Anzeigen-Einstufung passend zu 4+ (z. B. „G“), sensible Kategorien (Glücksspiel,
    Dating u. Ä.) gesperrt. App nicht als „an Kinder gerichtet“ markieren (ist sie nicht).
 
 ## 8. Abschluss vor dem Einreichen – STOPP
 
-Dem Nutzer eine Tabelle mit **jedem** Punkt aus 2–7 (PASS / FAIL / NOT RUN / BLOCKED) schicken, dazu:
+Dem Nutzer eine Tabelle mit **jedem** Punkt aus 2–7 (PASS / FAIL / NOT RUN / BLOCKED) schicken – inklusive der
+iPhone-Checkliste aus 5.5 mit seinen Antworten –, dazu:
 Build-Nummer, Workflow-Run-IDs, Commit, alle Änderungen in App Store Connect/AdMob (vorher → nachher), offene Fragen.
 **Dann warten.** Weiter nur nach ausdrücklichem „einreichen“.
 
