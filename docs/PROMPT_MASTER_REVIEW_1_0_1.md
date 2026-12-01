@@ -47,7 +47,7 @@ Antworte auf Deutsch, kurz, Prüfstatus immer **PASS / FAIL / NOT RUN / BLOCKED*
 | Beanstandung 2 | **2.3.7**: Untertitel mit Preisbezug („free“) |
 | Apple-Angebot | „Bug Fix Submissions“: Behebung wäre auch im nächsten Update erlaubt. **Nutzerentscheidung: jetzt alles beheben.** |
 | Korrektur | Commit `a695125` auf dem Branch, CI-Run **46667229039 grün** (iOS-Build + Tests, Core-Tests) |
-| Prüfer-Test | Commit `5980d7a`: UI-Test `PhotoMaidUITests/ReviewPermissionTests.swift`, startbar über `ci.yml` mit `review_check = true` (iPad Air 11" M3 en/de im iPhone-Modus, iPhone 17 en; Screenshots, Befunde, Video). Erster Lauf: Run **46672710770** |
+| Prüfer-Test | Commit `5980d7a`: UI-Test `PhotoMaidUITests/ReviewPermissionTests.swift`, startbar über `ci.yml` mit `review_check = true` (iPad Air 11" M3 en/de im iPhone-Modus, iPhone 17 en; Screenshots, Befunde, Video). Stand: Run 46672710770 rot wegen eines **Testfehlers** (Googles Hinweis vor ATT nicht geschlossen; App baute und startete auf dem iPad, Einführung „Next“ → Fotodialog PASS), behoben in `8b4678a`; Runs 46677629775 und 46680762622 bekamen von GitHub **keinen macOS-Runner** (Kapazität). **Noch kein grüner Lauf.** |
 | Arbeitsplatz | Windows-PC: kein Xcode/Simulator. Alles, was macOS braucht, über GitHub Actions; echtes iPhone = Nutzer mit TestFlight |
 
 **Was `a695125` geändert hat:**
@@ -108,8 +108,12 @@ Antworte auf Deutsch, kurz, Prüfstatus immer **PASS / FAIL / NOT RUN / BLOCKED*
 
 1. **Prüfer-Ablauf:** GitHub › Actions › „CI“ › „Run workflow“ auf dem Branch, **`review_check = true`**,
    `sim_runtime = latest`, sonst nichts ändern (oder `gh workflow run ci.yml --ref claude/galeriq-localization-1-0-1-bgpw9u -f review_check=true -f sim_runtime=latest`).
-   Drei Jobs: **iPad Air 11" (M3) Englisch**, iPhone 17 Englisch, iPad Air 11" (M3) Deutsch. Den ersten Lauf
-   (Run 46672710770) zuerst ansehen; nur bei Änderungen neu starten.
+   Drei Jobs: **iPad Air 11" (M3) Englisch**, iPhone 17 Englisch, iPad Air 11" (M3) Deutsch. Meldet GitHub „The job
+   was not acquired by Runner … even after multiple attempts“, ist das ein Kapazitätsengpass bei GitHub (kostet keine
+   Minuten) – später erneut starten. Der Test ist neu: Scheitert er an der Bedienung statt an der App (z. B. ein
+   Systemdialog mit anderem Text), Test in `PhotoMaidUITests/ReviewPermissionTests.swift` anpassen, nicht die App.
+   Befunde und Bildschirm-Strukturen stehen zusätzlich im Log des Schritts „Ablauf des Prüfers“ (Gruppen „Befunde“,
+   „review_NN_…“).
 2. Je Job prüfen (Zusammenfassung des Laufs + Artefakt `review-check-<gerät>` herunterladen):
    - Ergebnis PASS, `screenshots/review-findings.txt` ohne „FAIL“.
    - Screenshots in dieser Reihenfolge: Einführung 1–5 (letzter Knopf „Next“/„Weiter“) → iOS-Fotodialog →
