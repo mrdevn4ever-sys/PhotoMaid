@@ -47,7 +47,7 @@ Antworte auf Deutsch, kurz, Prüfstatus immer **PASS / FAIL / NOT RUN / BLOCKED*
 | Beanstandung 2 | **2.3.7**: Untertitel mit Preisbezug („free“) |
 | Apple-Angebot | „Bug Fix Submissions“: Behebung wäre auch im nächsten Update erlaubt. **Nutzerentscheidung: jetzt alles beheben.** |
 | Korrektur | Commit `a695125` auf dem Branch, CI-Run **46667229039 grün** (iOS-Build + Tests, Core-Tests) |
-| Prüfer-Test | Commit `5980d7a`: UI-Test `PhotoMaidUITests/ReviewPermissionTests.swift`, startbar über `ci.yml` mit `review_check = true` (iPad Air 11" M3 en/de im iPhone-Modus, iPhone 17 en; Screenshots, Befunde, Video). Stand: Run 46672710770 rot wegen eines **Testfehlers** (Googles Hinweis vor ATT nicht geschlossen; App baute und startete auf dem iPad, Einführung „Next“ → Fotodialog PASS), behoben in `8b4678a`; Runs 46677629775 und 46680762622 bekamen von GitHub **keinen macOS-Runner** (Kapazität). **Noch kein grüner Lauf.** |
+| Prüfer-Test | UI-Test `PhotoMaidUITests/ReviewPermissionTests.swift`, startbar über `ci.yml` mit `review_check = true` (iPad Air 11" M3 en/de im iPhone-Modus, iPhone 17 en; Screenshots, Befunde, Video, Befunde zusätzlich im Log). Stand: Run 46689428852 auf **iPad Air 11" M3 (en) vollständig durchgelaufen** (Einführung „Next“ → Fotodialog → Googles Hinweis → Tracking-Abfrage → Heute/Mediathek ohne Zugriff → Einstellungen öffnen → Zurücksetzen → „Continue“ → voller Zugriff); einziger Befund (Hinweissatz „Allow access in iOS Settings …“ im zusammengefassten VoiceOver-Knopf der leeren Mediathek) behoben in `24b0e3f`. Bestätigungslauf aller drei Geräte/Sprachen nach `24b0e3f` steht aus. GitHub stellt macOS-Runner derzeit nur zögerlich bereit. |
 | Arbeitsplatz | Windows-PC: kein Xcode/Simulator. Alles, was macOS braucht, über GitHub Actions; echtes iPhone = Nutzer mit TestFlight |
 
 **Was `a695125` geändert hat:**
@@ -63,7 +63,10 @@ Antworte auf Deutsch, kurz, Prüfstatus immer **PASS / FAIL / NOT RUN / BLOCKED*
   AdMob-Datenerhebung klar getrennt, neutrale Knöpfe erwähnt.
 - Bereits geprüft: Name, Untertitel, Schlüsselwörter und Werbetext aller 50 Locales enthalten keine Preis- oder
   Gratis-Wörter. In der Beschreibung sind Preisangaben laut Apple erlaubt.
-- Commit `5980d7a`: Prüfer-Test für iPad/iPhone in der CI (Abschnitt 4).
+- Commit `5980d7a` ff.: Prüfer-Test für iPad/iPhone in der CI (Abschnitt 4).
+- Commit `24b0e3f`: Mediathek ohne Zugriff zeigt nur Titel + „iOS-Einstellungen öffnen“ (der Satz „Erlaube den
+  Zugriff in den iOS-Einstellungen …“ wurde dort von VoiceOver als Teil eines Knopfs vorgelesen). Auf „Heute“ bleibt er
+  als normaler Hinweistext nach einer Ablehnung (von Apple empfohlen: informieren und zu den Einstellungen verlinken).
 
 ## 2. Bestandsaufnahme (nur lesen)
 
@@ -205,7 +208,10 @@ Antworte auf Deutsch, kurz, Prüfstatus immer **PASS / FAIL / NOT RUN / BLOCKED*
    (vergleichen, Werte nicht ausgeben).
 4. **Datenschutz & Mitteilungen:** DSGVO-Mitteilung für EWR, UK und Schweiz veröffentlicht; US-Bundesstaaten-Mitteilung
    veröffentlicht oder bewusst aus (melden).
-   **IDFA-Erläuterung (Hinweis vor der iOS-Tracking-Abfrage) – wichtigster AdMob-Punkt:** Ist sie veröffentlicht,
+   **IDFA-Erläuterung (Hinweis vor der iOS-Tracking-Abfrage) – wichtigster AdMob-Punkt.** Googles Beispieltext, den der
+   Prüftest mit Test-IDs gesehen hat, lautet: „Our app wants to stay free for you – Ads help support our business. Tap
+   “Allow” on the next screen …“. **„Tap Allow on the next screen“ ist wörtlich das, was Apple unter 5.1.1(iv) ablehnt.**
+   Ist eine IDFA-Erläuterung in deinem Konto veröffentlicht,
    **zurückziehen/deaktivieren**. Die iOS-Abfrage mit unserem eigenen Zwecktext reicht. Ein vorgeschalteter Hinweis wie
    „Our app wants to stay free for you“ / „damit die App kostenlos bleibt“ koppelt die Erlaubnis an einen Vorteil –
    genau das beanstandet Apple (5.1.1(iv), dazu „Preis/Gratis“-Bezug). Falls der Nutzer sie behalten will: nur neutraler
