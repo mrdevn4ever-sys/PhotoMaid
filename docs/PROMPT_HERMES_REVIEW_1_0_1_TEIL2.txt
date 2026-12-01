@@ -1,0 +1,112 @@
+Auftrag: GaleriQ 1.0.1 fertig machen bis kurz vor die erneute Einreichung bei Apple. Mach dort weiter, wo du aufgehört
+hast. Antworte auf Deutsch, kurz, Prüfstatus immer PASS / FAIL / NOT RUN / BLOCKED.
+
+HARTE REGELN
+1. Einreichen erst, wenn ich ausdrücklich „einreichen“ schreibe. Nichts veröffentlichen, keine Freigabe auslösen.
+2. Keine externe TestFlight-Verteilung. Keine Secrets, Schlüssel, AdMob-IDs oder Passwörter in Chat, Repo oder Logs.
+3. Repo `mrdevn4ever-sys/photomaid`, nur Branch `claude/galeriq-localization-1-0-1-bgpw9u`. Kein Merge, kein PR,
+   kein Force-Push, andere Branches (auch der 1.1.0-Stand) bleiben unberührt.
+4. Nicht ändern: Store-Screenshots/Vorschauvideos, Preise, In-App-Kauf „GaleriQ Pro“, In-App-Events, Produktseiten.
+5. In AdMob nur das, was unten steht. Den IDFA-Schalter nicht mehr anfassen.
+6. Jede Änderung in App Store Connect/AdMob mit vorher/nachher festhalten. Bei Unklarheit mich fragen statt raten.
+7. Werkzeuglimit sparen: Workflows und Status über `gh` im Terminal statt durch Klicken im Browser. Browser nur für
+   App Store Connect/AdMob. Nach jedem Schritt eine Zeile Status an mich, dann weiter. Wird das Limit knapp: sofort
+   Zwischenstand melden (was erledigt, was offen, nächster Schritt).
+
+STAND (01.12.2026)
+- App Store Connect: 1.0.1 steht auf „Abgelehnt“ (Build 32). Apple beanstandete 5.1.1(iv) („Allow access“-Knopf vor
+  der Fotoabfrage) und 2.3.7 („free“ im Untertitel en-GB/en-CA). Beides ist im Code und in den Store-Texten behoben.
+- Code-Stand: Branch-HEAD `62e56b1` oder neuer. App-Code getestet auf `11c2451`, danach nur Dokumente.
+  CI 46699511183 grün. Review-Prüfung 46699574231 grün auf iPad Air 11" M3 (en/de, App im iPhone-Modus wie bei Apple)
+  und iPhone 17 (en). Artefakte heruntergeladen (218 Dateien).
+- Berechtigungs-Audit: PASS (`docs/review/PERMISSION_AUDIT_1_0_1.md`) – nicht wiederholen.
+- AdMob:
+  - IDFA-Mitteilung („stay free“ / „Tap ‘Allow’ on the next screen“): Schalter umgelegt, Status zuletzt „Entwurf“
+    (= nicht veröffentlicht). Nur noch per Neuladen bestätigen.
+  - app-ads.txt „Datei gefunden und verifiziert“: PASS.
+  - Anzeigenblöcke App-Start, Feed-Karte, Belohnung vorhanden: PASS. Secret-Werte sind nicht lesbar – akzeptiert,
+    der Nachweis erfolgt über den Build (Schritt 4) und den iPhone-Test.
+  - DSGVO/US-Mitteilung: Zuordnung zu GaleriQ noch offen.
+- Vereinbarungen: NOT RUN.
+
+SCHRITTE
+
+1. AdMob abschließen (Browser):
+   a) admob.google.com › Datenschutz und Mitteilungen › IDFA: Seite neu laden (F5). Zeile „GaleriQ: Photo Cleaner &
+      Vault“ muss Status „Entwurf“ und Schalter „Veröffentlicht“ aus zeigen → PASS mit Screenshot. Zeigt sie
+      „Veröffentlicht“: STOPP und mir melden, nicht selbst umschalten.
+   b) Datenschutz und Mitteilungen › Europäische Vorschriften › Verwalten: steht GaleriQ (iOS) bei einer
+      veröffentlichten Mitteilung? Ebenso US-Bundesstaaten. Nur ablesen, nichts ändern. Ergebnis melden.
+   c) Blockierungseinstellungen: maximale Anzeigen-Einstufung (Inhaltsklassifizierung) passend zu 4+ (G oder PG),
+      sensible Kategorien wie Glücksspiel/Dating gesperrt. Nur ablesen und melden; Änderungen erst nach meinem OK.
+
+2. Vereinbarungen (Browser): App Store Connect › Business. „Kostenpflichtige Apps“ = Aktiv, Steuer- und Bankdaten ohne
+   Warnhinweis → PASS. Sonst BLOCKED mit genauer Angabe, was ich ausfüllen muss.
+
+3. Prüfer-Video freigeben: Im heruntergeladenen Artefakt `review-check-ipad-air-m3-en` das Video
+   `review-flow-ipad-air-m3-en.mp4` ansehen. Es muss nur Testinhalte zeigen und den Ablauf Einführung → „Next“ →
+   iOS-Fotodialog → … → „Continue“. Dazu stichprobenartig die Screenshots aller drei Artefakte: kein App-Knopf mit
+   „Allow/Erlauben“, nichts abgeschnitten. Ist das Video sehr lang, auf Einführung bis Heute/Mediathek kürzen. → PASS
+   und Datei für Schritt 6 bereitlegen.
+
+4. Build hochladen (Terminal, kein Browser):
+     gh workflow run testflight.yml --repo mrdevn4ever-sys/photomaid --ref claude/galeriq-localization-1-0-1-bgpw9u \
+       -f task=testflight -f run_tests=true -f allow_test_ads=false -f confirm_upload=UPLOAD \
+       -f changelog="1.0.1: neutrale Knöpfe vor Berechtigungsabfragen (App Review 5.1.1(iv))"
+   Mit `gh run list --workflow testflight.yml --branch claude/galeriq-localization-1-0-1-bgpw9u -L 1` und
+   `gh run watch <id>` verfolgen. Meldet GitHub „The job was not acquired by Runner …“, ist das ein Engpass bei GitHub:
+   später erneut starten. Im Log prüfen: Version 1.0.1, Build-Nummer > 32 (voraussichtlich 36), Unit-Tests PASS,
+   Upload PASS, kein Abbruch wegen fehlender AdMob-IDs (dann sind echte IDs drin). Danach in App Store Connect ›
+   TestFlight: Build „Bereit zum Testen“, nur interne Gruppe.
+
+5. Sobald der Build in TestFlight ist, schick mir diese Checkliste und warte auf meine Antworten (je OK/nicht OK). In
+   der Wartezeit mit Schritt 6 weitermachen.
+   1. GaleriQ löschen, aus TestFlight neu installieren, öffnen.
+   2. Letzte Einführungsseite: steht „Weiter“ (nicht „Zugriff erlauben“)? Antippen → sofort der iOS-Fotodialog?
+      „Nicht erlauben“ wählen.
+   3. Danach: kommt die iOS-Tracking-Frage? Kommt davor ein Google-Fenster mit „stay free“/„Tap Allow“? (Soll:
+      nein. Googles DSGVO-Einwilligung in der EU ist ok.)
+   4. Heute: „Kein Zugriff auf deine Fotos und Videos“ + „Zugriff ändern“? Fotos-Tab: „iOS-Einstellungen öffnen“
+      öffnet die Einstellungen? Dort „Voller Zugriff“, zurück: Fotos da?
+   5. Aufräumen: hoch = Behalten, links = Papierkorb, rechts = Später (Pille „In 2 Tagen wieder · Ändern“),
+      runter = zurück.
+   6. Später-Liste: Karte „Erinnern, wenn es wieder dran ist?“ mit „Fortfahren“ → iOS-Mitteilungsdialog?
+   7. Papierkorb → Entfernen → iOS-Löschdialog? Abbrechen ist ok.
+   8. Einstellungen › GaleriQ Pro: Preis sichtbar, Kauf (TestFlight = Sandbox, kostenlos) klappt, Werbung weg,
+      „Käufe wiederherstellen“ klappt.
+   9. App viermal ganz schließen und neu öffnen: Start-Werbung frühestens beim 4. Mal (nicht anklicken).
+
+6. App Store Connect vollständig:
+   a) Store-Texte (Terminal):
+        gh workflow run testflight.yml --repo mrdevn4ever-sys/photomaid --ref claude/galeriq-localization-1-0-1-bgpw9u \
+          -f task=store-texts -f confirm_upload=TEXTE
+      Im Log: „App-Store-Readback PASS: Version 1.0.1, 50 Locales, alle Felder identisch“. Im Browser prüfen:
+      Untertitel en-GB „Swipe away photo clutter“, en-CA „Swipe to tidy your camera roll“,
+      ru „Свайп — и в галерее порядок“, uk „Свайп — і в галереї порядок“.
+   b) Version 1.0.1: Build 32 entfernen, neuen Build aus Schritt 4 wählen; „Neuerungen“ in allen 50 Locales;
+      Copyright gesetzt; Veröffentlichung „Diese Version manuell veröffentlichen“.
+   c) App-Prüfungsinformationen: Kontakt vollständig (Vorname, Nachname, Telefon mit Ländervorwahl, E-Mail),
+      „Anmeldung erforderlich“ aus. Notizen = Text zwischen den Linien in `docs/APP_REVIEW_NOTES.md` (kommt mit 6a
+      hoch, wenn der Kontakt vollständig ist – sonst von Hand einfügen und vergleichen). Anhang = Video aus Schritt 3.
+   d) Altersfreigabe: falls der neue Fragebogen erscheint, wahrheitsgemäß (keine nutzergenerierten Inhalte, kein Chat,
+      kein offenes Web, kein Glücksspiel, nichts Medizinisches; Werbung in der Gratisversion). Ergebnis 4+.
+      Bei Unsicherheit mich fragen.
+   e) App-Datenschutz: Angaben ablesen und mit Googles AdMob-Offenlegung
+      (developers.google.com/admob/ios/privacy/data-disclosure) vergleichen. Tracking = ja, nie „Keine Daten erfasst“.
+      Nur bei eindeutigem Widerspruch melden, nichts ändern.
+   f) URLs: Datenschutz-URL lädt. Support-URL https://mrdevn4ever-sys.github.io/galeriq/ – gibt es dort eine
+      Kontaktmöglichkeit? Wenn nicht: mich fragen, welche Adresse öffentlich stehen soll.
+   g) Verfügbarkeit Apple-Silicon-Mac und Apple Vision Pro: aktuell an, aber ungetestet. Mich fragen (Empfehlung:
+      abschalten).
+
+7. STOPP – Abschlussbericht an mich: Tabelle mit jedem Punkt aus 1–6 (PASS / FAIL / NOT RUN / BLOCKED), meine
+   iPhone-Antworten, Build-Nummer, Workflow-Run-IDs, Commit, alle Änderungen in App Store Connect/AdMob
+   (vorher → nachher), offene Fragen. Dann warten.
+
+8. Nur nach meinem „einreichen“: Version 1.0.1 zur Prüfung hinzufügen und einreichen – nur die App-Version, kein
+   In-App-Kauf, keine Events. Dann in der Apple-Nachricht antworten (Build-Nummer einsetzen):
+   „Hello, thank you for the review. Both issues are resolved in build <N>: the screens shown before permission prompts
+   now use neutral "Continue"/"Next" buttons (onboarding, Today, Library, Photo Blocks, notification card), and the
+   subtitles no longer contain the word "free" or any price reference. A short screen recording is attached to the
+   App Review Information. Thank you!“
+   Danach Status „Warten auf Prüfung“ mit Uhrzeit und Submission-ID melden.
