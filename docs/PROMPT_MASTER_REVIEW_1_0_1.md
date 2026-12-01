@@ -70,7 +70,7 @@ Antworte auf Deutsch, kurz, Prüfstatus immer **PASS / FAIL / NOT RUN / BLOCKED*
 
 ## 2. Bestandsaufnahme (nur lesen)
 
-1. `git fetch` und Branch auschecken; `HEAD` muss `a695125` oder neuer sein. `git show a695125` lesen.
+1. `git fetch` und Branch auschecken; `HEAD` muss `82d88a0` oder neuer sein. `git show a695125` und `git show 24b0e3f` lesen.
    `CLAUDE.md`, `docs/APP_REVIEW_NOTES.md`, `docs/RELEASE_CHECKLIST.md`, `docs/RELEASE_BLOCKERS.md`, `docs/PRIVACY_DATA_MAP.md` lesen.
 2. App Store Connect › GaleriQ › iOS-App 1.0.1: **Status** notieren und die Nachricht im App-Review-Bereich ansehen.
    - „Abgelehnt“/„Rejected“ → weiter.
@@ -253,10 +253,8 @@ Screenshots lassen sich nur mit einer neuen, geprüften Version ändern. Deshalb
 **Schon jetzt parallel (ohne App Store Connect):** Hermes arbeitet an Konzept A weiter
 (`docs/PROMPT_SCREENSHOTS_EN_KONZEPT_A.md`, Branch `hermes/store-concept-a-en`): Englisch bis der Nutzer „perfekt“
 sagt, danach alle 50 Store-Locales mit echten App-Screens je Sprache. RTL (ar, he, ur) gespiegeltes Layout, Gestenpfeile
-**nicht** gespiegelt; keine abgeschnittenen Texte; keine Preis-/Gratis-Wörter in Bildtexten (außer dem bereits
-abgestimmten Satz „Free with ads. GaleriQ Pro: one purchase, no subscription.“ – den vor dem Upload mit dem Nutzer
-noch einmal bestätigen, weil Apple „free“ in Metadaten beanstandet hat; sicherer: „With ads. GaleriQ Pro: one purchase,
-no subscription.“).
+**nicht** gespiegelt; keine abgeschnittenen Texte; keine Preis-/Gratis-Wörter in Bildtexten. Bild 10 trägt
+„With ads. GaleriQ Pro: one purchase, no subscription.“ (ohne „Free“ – Apple wertet „free“ in Metadaten als Preisbezug).
 
 **Pflichtgröße:** App Store Connect verlangt für iPhone die **6,9-Zoll-Größe 1320 × 2868** (alternativ 1290 × 2796
 oder 1260 × 2736). 1206 × 2622 (6,3 Zoll) ist nur optional. Konzept A muss deshalb in **1320 × 2868** geliefert werden
