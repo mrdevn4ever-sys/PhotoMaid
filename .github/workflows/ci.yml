@@ -86,10 +86,14 @@ on:
         description: "Vorhandenes Belegartefakt für collect_run"
         type: string
         default: simulator-ui-evidence
+      review_check:
+        description: "Nur App-Review-Ablauf (Einführung, Foto-/Tracking-Abfrage, ohne Zugriff) auf iPad Air 11\" M3 und iPhone 17, mit Video"
+        type: boolean
+        default: false
 
 concurrency:
   # Keep evidence from the previous commit while validating a fix on the same branch.
-  group: ci-${{ github.ref }}-${{ github.sha }}-${{ inputs.store_locales }}-${{ inputs.store_devices }}-${{ inputs.native_capture && 'native' || inputs.collect_run || inputs.ui_phase || 'all' }}-${{ inputs.ui_case || 'all' }}-${{ inputs.sim_runtime || 'latest' }}-${{ inputs.qa_case || 'all' }}
+  group: ci-${{ github.ref }}-${{ github.sha }}-${{ inputs.store_locales }}-${{ inputs.store_devices }}-${{ inputs.review_check && 'review' || inputs.native_capture && 'native' || inputs.collect_run || inputs.ui_phase || 'all' }}-${{ inputs.ui_case || 'all' }}-${{ inputs.sim_runtime || 'latest' }}-${{ inputs.qa_case || 'all' }}
   cancel-in-progress: true
 
 permissions:
@@ -148,7 +152,7 @@ jobs:
     with:
       sim_runtime: ${{ inputs.sim_runtime }}
   core:
-    if: inputs.collect_run == '' && !inputs.native_capture && !inputs.duo_probe && inputs.store_locales == ''
+    if: inputs.collect_run == '' && !inputs.native_capture && !inputs.duo_probe && inputs.store_locales == '' && !inputs.review_check
     name: PhotoMaidCore (Linux, swift test)
     runs-on: ubuntu-24.04
     container: swift:6.4-noble
@@ -168,7 +172,7 @@ jobs:
           path: core-test.log
 
   ios:
-    if: inputs.collect_run == '' && !inputs.native_capture && !inputs.duo_probe && inputs.store_locales == ''
+    if: inputs.collect_run == '' && !inputs.native_capture && !inputs.duo_probe && inputs.store_locales == '' && !inputs.review_check
     name: iOS App (xcodebuild build + test)
     runs-on: macos-26
     timeout-minutes: 160   # 31.10.2026: volle UI-Prüfung brauchte auf langsamen Runnern über 120 min (Lauf 255)
@@ -423,6 +427,103 @@ jobs:
           name: simulator-ui-evidence
           path: ${{ runner.temp }}/simulator-ui
           if-no-files-found: warn
+
+  # App Review 01.12.2026 (5.1.1(iv)): Weg des Prüfers nachstellen – frische Installation, Einführung, iOS-Fotodialog,
+  # Tracking-Abfrage, Heute/Mediathek ohne Zugriff, erneute Abfrage. iPad Air 11" M3 (App im iPhone-Modus wie bei Apple)
+  # und iPhone 17. Kein Signieren, kein Upload, keine Käufe, nichts wird gelöscht; Debug-Build mit Googles Test-Werbung.
+  reviewer-flow:
+    name: App-Review-Ablauf ${{ matrix.slug }}
+    if: inputs.review_check
+    runs-on: macos-26
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { slug: ipad-air-m3-en, device: "iPad Air 11-inch (M3)", lang: en }
+          - { slug: iphone-17-en, device: "iPhone 17", lang: en }
+          - { slug: ipad-air-m3-de, device: "iPad Air 11-inch (M3)", lang: de }
+    env:
+      OUT: ${{ github.workspace }}/review-evidence/${{ matrix.slug }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode wählen (neuestes stabiles)
+        run: scripts/ci/select_xcode.sh
+      - name: XcodeGen
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Simulator wählen und frisch starten (ohne Fotofreigabe)
+        id: sim
+        env:
+          PM_SIM_RUNTIME: ${{ inputs.sim_runtime != 'latest' && inputs.sim_runtime || '' }}
+        run: |
+          mkdir -p "$OUT"
+          udid=$(python3 scripts/ci/review_simulator.py "${{ matrix.device }}" 2> "$OUT/simulator.txt")
+          cat "$OUT/simulator.txt"
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+          xcrun simctl shutdown "$udid" 2>/dev/null || true
+          xcrun simctl erase "$udid"
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl status_bar "$udid" override --time '9:41' --batteryState charged --batteryLevel 100
+          xcodebuild -version > "$OUT/xcode-version.txt"
+      - name: Bauen (App bleibt nur-iPhone, läuft auf dem iPad im iPhone-Modus wie bei Apple)
+        run: |
+          set -o pipefail
+          xcodebuild -project PhotoMaid.xcodeproj -scheme PhotoMaid \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath "$RUNNER_TEMP/ReviewDerived" \
+            -skipPackagePluginValidation -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=YES \
+            build-for-testing 2>&1 | tee "$OUT/build.log" | grep -E "error:|\*\* (BUILD|TEST)" || true
+          grep -Eq '\*\* TEST BUILD SUCCEEDED \*\*' "$OUT/build.log"
+      - name: Ablauf des Prüfers (mit Bildschirmvideo)
+        id: flow
+        run: |
+          udid="${{ steps.sim.outputs.udid }}"
+          xcrun simctl io "$udid" recordVideo --codec=h264 --force "$OUT/review-flow-${{ matrix.slug }}.mp4" &
+          recorder=$!
+          sleep 3
+          set +e
+          TEST_RUNNER_PM_REVIEW_CHECK=1 TEST_RUNNER_PM_REVIEW_LANG=${{ matrix.lang }} \
+          TEST_RUNNER_SCREENSHOT_DIR="$OUT/screenshots" \
+          xcodebuild -project PhotoMaid.xcodeproj -scheme PhotoMaid \
+            -destination "id=$udid" -derivedDataPath "$RUNNER_TEMP/ReviewDerived" \
+            -resultBundlePath "$RUNNER_TEMP/review.xcresult" \
+            -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 900 \
+            -only-testing:PhotoMaidUITests/ReviewPermissionTests \
+            -skipPackagePluginValidation -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=YES \
+            test-without-building 2>&1 | tee "$OUT/test.log" | grep -E "Test (Case|Suite)|error:|failed|passed|\*\* TEST"
+          status=${PIPESTATUS[0]}
+          set -e
+          kill -INT "$recorder" 2>/dev/null || true
+          wait "$recorder" 2>/dev/null || true
+          echo "$status" > "$OUT/test.exit"
+          xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/review.xcresult" > "$OUT/summary.json" || true
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/review.xcresult" --output-path "$OUT/attachments" || true
+          xcrun simctl spawn "$udid" log show --last 20m --style compact --predicate 'process == "PhotoMaid"' > "$OUT/app.log" 2>&1 || true
+          {
+            echo "## ${{ matrix.slug }} · ${{ matrix.device }} · ${{ matrix.lang }}"
+            echo
+            echo "Ergebnis: $([ "$status" = 0 ] && echo PASS || echo FAIL)"
+            echo
+            echo '```'
+            cat "$OUT/simulator.txt" 2>/dev/null
+            cat "$OUT/screenshots/review-findings.txt" 2>/dev/null
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Belege hochladen (Screenshots, Video, Befunde, Logs)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-check-${{ matrix.slug }}
+          path: review-evidence/${{ matrix.slug }}
+          if-no-files-found: warn
+      - name: Ergebnis
+        run: test "$(cat "$OUT/test.exit")" = 0
 
   evidence:
     name: Vorhandene Simulatorbelege aufteilen
