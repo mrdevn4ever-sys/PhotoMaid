@@ -50,9 +50,23 @@ final class ReviewPermissionTests: XCTestCase {
     private func t(_ key: String) -> String { localized.localizedString(forKey: key, value: key, table: nil) }
     private func pause(_ seconds: Double = 0.8) { Thread.sleep(forTimeInterval: seconds) }
 
-    private func snap(_ name: String) {
+    private func snap(_ name: String, of target: XCUIApplication? = nil) {
         step += 1
-        checkpoint(String(format: "review_%02d_%@", step, name), app: app)
+        let file = String(format: "review_%02d_%@", step, name)
+        let shown = target ?? app!
+        checkpoint(file, app: shown)
+        if let dir = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"], !dir.isEmpty {
+            let url = URL(fileURLWithPath: dir, isDirectory: true).appendingPathComponent(file + ".txt")
+            try? shown.debugDescription.write(to: url, atomically: true, encoding: .utf8)
+        }
+    }
+
+    /// Lange Texte (Sätze mit Satzzeichen) nicht als Kennung abfragen – XCTest lehnt solche Abfragen teils ab.
+    private func text(_ value: String) -> XCUIElement {
+        app.staticTexts.matching(NSPredicate(format: "label == %@", value)).firstMatch
+    }
+    private func button(_ value: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label == %@", value)).firstMatch
     }
 
     private func note(_ text: String) {
@@ -91,25 +105,49 @@ final class ReviewPermissionTests: XCTestCase {
         if skip.waitForExistence(timeout: 2), skip.isHittable { skip.tap(); pause() }
     }
 
-    /// Googles Mitteilung (Einwilligung oder IDFA-Erläuterung) vor der Tracking-Abfrage: Text als Beleg sichern,
-    /// dann mit „Continue/Weiter“ bzw. Zustimmung weiter. Ihr Inhalt wird in AdMob gepflegt, nicht in der App.
+    /// Googles Mitteilung (Einwilligung oder IDFA-Erläuterung) vor der Tracking-Abfrage. Web-Inhalt von UMP; im
+    /// AX-Baum hängen ihre Texte teils direkt an der App. Text als Beleg sichern, dann mit „Continue“ bzw. Zustimmung
+    /// weiter. Ihr Inhalt wird in AdMob gepflegt (Debug-Builds: Googles Beispielmitteilung), nicht in der App.
+    private func googleMessageFrame() -> CGRect? {
+        let known = app.staticTexts["Our app wants to stay free for you"]
+        if known.exists {
+            let web = app.webViews.allElementsBoundByIndex.first { $0.exists && $0.frame.contains(known.frame) }
+            return web?.frame ?? app.frame
+        }
+        return app.webViews.allElementsBoundByIndex
+            .first { $0.exists && $0.isHittable && $0.frame.height > app.frame.height * 0.3 }?.frame
+    }
+
     private func handleGoogleMessage() -> Bool {
-        let web = app.webViews.firstMatch
-        guard web.exists else { return false }
-        let texts = web.staticTexts.allElementsBoundByIndex.prefix(15).map(\.label).filter { !$0.isEmpty }
-        guard !texts.isEmpty else { return false }
+        guard let area = googleMessageFrame() else { return false }
         if !googleMessageSeen {
             googleMessageSeen = true
-            let buttons = web.buttons.allElementsBoundByIndex.map(\.label).filter { !$0.isEmpty }
-            note("INFO Google message before ATT (configured in AdMob): texts=\(texts) buttons=\(buttons)")
+            let texts = app.staticTexts.allElementsBoundByIndex
+                .filter { $0.exists && area.intersects($0.frame) }.map(\.label).filter { !$0.isEmpty }.prefix(20)
+            note("INFO Google message before ATT (configured in AdMob): \(Array(texts))")
             snap("google_message_before_tracking")
         }
         let labels = ["Continue", "Weiter", "Consent", "I consent", "Agree", "Zustimmen", "Einwilligen"]
-        let next = web.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", labels as NSArray))
-            .allElementsBoundByAccessibilityElement.first(where: \.isHittable)
+        let next = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", labels as NSArray))
+            .allElementsBoundByIndex.first { $0.exists && $0.isHittable && area.intersects($0.frame) }
         next?.tap()
-        pause()
+        pause(1.2)
         return next != nil
+    }
+
+    /// Bis zu `timeout` Sekunden: Google-Mitteilung weg, Tracking-Abfrage beantwortet. Gibt zurück, ob ATT kam.
+    private func resolveTracking(timeout: TimeInterval) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            _ = handleGoogleMessage()
+            if let att = systemButton(trackingDenyLabels, timeout: 1) {
+                snap("system_tracking_prompt", of: springboard)
+                att.tap()
+                pause(1.5)
+                return true
+            }
+        }
+        return false
     }
 
     // MARK: - Ablauf des Prüfers
@@ -139,36 +177,28 @@ final class ReviewPermissionTests: XCTestCase {
             XCTFail("The iOS Photos prompt must follow the last intro page")
             return
         }
-        snap("system_photos_prompt")
+        snap("system_photos_prompt", of: springboard)
         deny.tap()
         pause()
 
         // 3. Free-Version: ggf. Googles Mitteilung, dann die iOS-Tracking-Abfrage ohne eigenen App-Hinweis davor.
-        var trackingShown = false
-        let deadline = Date().addingTimeInterval(40)
-        while Date() < deadline && !trackingShown {
-            _ = handleGoogleMessage()
-            if let att = systemButton(trackingDenyLabels, timeout: 1) {
-                snap("system_tracking_prompt")
-                att.tap()
-                trackingShown = true
-            }
-        }
+        let trackingShown = resolveTracking(timeout: 45)
         note("tracking prompt shown: \(trackingShown)")
         XCTAssertTrue(trackingShown, "Free version must ask via App Tracking Transparency (tracking is declared)")
+        XCTAssertNil(googleMessageFrame(), "Google message must be closed before checking the app")
         pause(2)
         skipTourIfShown()
 
         // 4. Heute ohne Zugriff: Hinweis + „Zugriff ändern“, kein „Erlauben“-Knopf.
-        let deniedTitle = app.staticTexts[t("today_access_denied_title")]
+        let deniedTitle = text(t("today_access_denied_title"))
         XCTAssertTrue(deniedTitle.waitForExistence(timeout: 20), "Today must explain the missing access")
-        XCTAssertTrue(app.buttons[t("today_limited_action")].exists, "Today must offer '\(t("today_limited_action"))'")
+        XCTAssertTrue(button(t("today_limited_action")).exists, "Today must offer '\(t("today_limited_action"))'")
         assertNoAllowButton("today_denied")
         snap("today_denied")
 
         // 5. Mediathek ohne Zugriff: „iOS-Einstellungen öffnen“ öffnet tatsächlich die Einstellungen.
         app.pmTab("Fotos").tap()
-        let openSettings = app.buttons[t("privacy_open_settings")]
+        let openSettings = button(t("privacy_open_settings"))
         XCTAssertTrue(openSettings.waitForExistence(timeout: 10), "Library must offer '\(t("privacy_open_settings"))'")
         assertNoAllowButton("library_denied")
         snap("library_denied")
@@ -178,8 +208,7 @@ final class ReviewPermissionTests: XCTestCase {
             let opened = settings.wait(for: .runningForeground, timeout: 10)
             note("library 'open settings' opened iOS Settings: \(opened)")
             XCTAssertTrue(opened, "The Settings button must open iOS Settings")
-            step += 1
-            checkpoint(String(format: "review_%02d_ios_settings_opened", step), app: settings)
+            snap("ios_settings_opened", of: settings)
             app.activate()
             pause()
         }
@@ -190,15 +219,16 @@ final class ReviewPermissionTests: XCTestCase {
         app.resetAuthorizationStatus(for: .photos)
         app.launch()
         pause(2)
+        if resolveTracking(timeout: 8) { note("WARN tracking prompt appeared again after relaunch") }
         skipTourIfShown()
-        let continueToday = app.buttons[t("vault2_continue")].firstMatch
+        let continueToday = button(t("vault2_continue"))
         XCTAssertTrue(continueToday.waitForExistence(timeout: 20), "Today must offer '\(t("vault2_continue"))'")
-        XCTAssertTrue(app.staticTexts[t("onb_access_text")].exists, "Today must explain the access neutrally")
+        XCTAssertTrue(text(t("onb_access_text")).exists, "Today must explain the access neutrally")
         assertNoAllowButton("today_not_determined")
         snap("today_not_determined")
 
         app.pmTab("Fotos").tap()
-        XCTAssertTrue(app.buttons[t("vault2_continue")].firstMatch.waitForExistence(timeout: 10),
+        XCTAssertTrue(button(t("vault2_continue")).waitForExistence(timeout: 10),
                       "Library must offer '\(t("vault2_continue"))'")
         assertNoAllowButton("library_not_determined")
         snap("library_not_determined")
@@ -212,10 +242,10 @@ final class ReviewPermissionTests: XCTestCase {
             XCTFail("'\(t("vault2_continue"))' must lead to the iOS Photos prompt")
             return
         }
-        snap("system_photos_prompt_again")
+        snap("system_photos_prompt_again", of: springboard)
         full.tap()
         pause(2)
-        XCTAssertFalse(app.buttons[t("vault2_continue")].firstMatch.exists, "Access card must disappear with full access")
+        XCTAssertFalse(button(t("vault2_continue")).exists, "Access card must disappear with full access")
         snap("today_full_access")
         note("flow completed")
     }

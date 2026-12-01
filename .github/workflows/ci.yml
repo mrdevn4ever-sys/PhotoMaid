@@ -505,6 +505,12 @@ jobs:
           xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/review.xcresult" > "$OUT/summary.json" || true
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/review.xcresult" --output-path "$OUT/attachments" || true
           xcrun simctl spawn "$udid" log show --last 20m --style compact --predicate 'process == "PhotoMaid"' > "$OUT/app.log" 2>&1 || true
+          # Belege auch im Log (Artefakte sind nicht überall herunterladbar): Befunde und Bildschirm-Strukturen.
+          echo "::group::Befunde"; cat "$OUT/screenshots/review-findings.txt" 2>/dev/null; echo "::endgroup::"
+          for f in "$OUT"/screenshots/review_*.txt; do
+            [ -f "$f" ] || continue
+            echo "::group::$(basename "$f" .txt)"; head -c 6000 "$f"; echo; echo "::endgroup::"
+          done
           {
             echo "## ${{ matrix.slug }} · ${{ matrix.device }} · ${{ matrix.lang }}"
             echo
