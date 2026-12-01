@@ -46,8 +46,8 @@ Antworte auf Deutsch, kurz, Prüfstatus immer **PASS / FAIL / NOT RUN / BLOCKED*
 | Beanstandung 1 | **5.1.1(iv)**: Eigener Hinweis vor der Fotoabfrage mit Knopf „Allow access“, gewünscht „Continue“/„Next“ |
 | Beanstandung 2 | **2.3.7**: Untertitel mit Preisbezug („free“) |
 | Apple-Angebot | „Bug Fix Submissions“: Behebung wäre auch im nächsten Update erlaubt. **Nutzerentscheidung: jetzt alles beheben.** |
-| Korrektur | Commit `a695125` auf dem Branch, CI-Run **46667229039 grün** (iOS-Build + Tests, Core-Tests) |
-| Prüfer-Test | UI-Test `PhotoMaidUITests/ReviewPermissionTests.swift`, startbar über `ci.yml` mit `review_check = true` (iPad Air 11" M3 en/de im iPhone-Modus, iPhone 17 en; Screenshots, Befunde, Video, Befunde zusätzlich im Log). Stand: Run 46689428852 auf **iPad Air 11" M3 (en) vollständig durchgelaufen** (Einführung „Next“ → Fotodialog → Googles Hinweis → Tracking-Abfrage → Heute/Mediathek ohne Zugriff → Einstellungen öffnen → Zurücksetzen → „Continue“ → voller Zugriff); einziger Befund (Hinweissatz „Allow access in iOS Settings …“ im zusammengefassten VoiceOver-Knopf der leeren Mediathek) behoben in `24b0e3f`. Bestätigungslauf aller drei Geräte/Sprachen nach `24b0e3f` steht aus. GitHub stellt macOS-Runner derzeit nur zögerlich bereit. |
+| Korrektur | Commits `a695125` (Knöpfe, Untertitel, Prüfer-Hinweis) und `24b0e3f` (Mediathek ohne Zugriff). Aktueller Stand `11c2451`: **CI-Run 46699511183 grün** (iOS-Build + Unit-Tests, Core-Tests, Textprüfungen) |
+| Prüfer-Test | UI-Test `PhotoMaidUITests/ReviewPermissionTests.swift`, startbar über `ci.yml` mit `review_check = true`. **Run 46699574231 auf `11c2451`: alle drei grün** – iPad Air 11" M3 Englisch und Deutsch (App im iPhone-Modus wie bei Apple), iPhone 17 Englisch. Geprüft: Einführung „Next/Weiter“ → iOS-Fotodialog → Googles Hinweis → Tracking-Abfrage → Heute/Mediathek ohne Zugriff → „iOS-Einstellungen öffnen“ öffnet die Einstellungen → Zugriff zurückgesetzt → „Continue/Fortfahren“ → voller Zugriff; kein App-Knopf mit „Allow/Erlauben“. Artefakte `review-check-<gerät>` (Screenshots, Befunde, Video) |
 | Arbeitsplatz | Windows-PC: kein Xcode/Simulator. Alles, was macOS braucht, über GitHub Actions; echtes iPhone = Nutzer mit TestFlight |
 
 **Was `a695125` geändert hat:**
@@ -111,7 +111,9 @@ Antworte auf Deutsch, kurz, Prüfstatus immer **PASS / FAIL / NOT RUN / BLOCKED*
 
 1. **Prüfer-Ablauf:** GitHub › Actions › „CI“ › „Run workflow“ auf dem Branch, **`review_check = true`**,
    `sim_runtime = latest`, sonst nichts ändern (oder `gh workflow run ci.yml --ref claude/galeriq-localization-1-0-1-bgpw9u -f review_check=true -f sim_runtime=latest`).
-   Drei Jobs: **iPad Air 11" (M3) Englisch**, iPhone 17 Englisch, iPad Air 11" (M3) Deutsch. Meldet GitHub „The job
+   Drei Jobs: **iPad Air 11" (M3) Englisch**, iPhone 17 Englisch, iPad Air 11" (M3) Deutsch. **Ein grüner Lauf liegt
+   schon vor (Run 46699574231, Stand `11c2451`)** – zuerst dessen Artefakte auswerten; neu starten nur nach neuen
+   Commits an der App. Meldet GitHub „The job
    was not acquired by Runner … even after multiple attempts“, ist das ein Kapazitätsengpass bei GitHub (kostet keine
    Minuten) – später erneut starten. Der Test ist neu: Scheitert er an der Bedienung statt an der App (z. B. ein
    Systemdialog mit anderem Text), Test in `PhotoMaidUITests/ReviewPermissionTests.swift` anpassen, nicht die App.
