@@ -34,8 +34,10 @@ struct LibraryView: View {
                 }
             } else if !app.library.access.canRead {
                 // Abgelehnt: iOS fragt nicht erneut – direkt zu den Einstellungen statt eines wirkungslosen Knopfs.
+                // Ohne „Erlaube den Zugriff …“-Satz: EmptyState fasst Text und Knopf für VoiceOver zu einem Knopf
+                // zusammen, der dann „Allow …“ vorlesen würde (App Review 5.1.1(iv), Prüflauf 01.12.2026).
                 EmptyState(symbol: "photo.on.rectangle", title: L("today_access_denied_title"),
-                           message: L("today_access_denied"), actionTitle: L("privacy_open_settings")) {
+                           message: nil, actionTitle: L("privacy_open_settings")) {
                     if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                 }
             } else {
