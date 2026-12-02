@@ -1,1 +1,1 @@
-cleanup,storage,space,duplicate,gallery,memory,screenshots,secret,lock,folder,organiser,tidy
+cleanup,storage,space,duplicate,gallery,large files,screenshots,secret,lock,folder,organiser,tidy

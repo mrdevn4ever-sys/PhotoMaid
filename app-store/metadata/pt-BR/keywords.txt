@@ -1,1 +1,1 @@
-cofre,duplicadas,apagar,galeria,álbum,armazenamento,privado,ocultar,colagem,editor,memória
+cofre,duplicadas,apagar,galeria,álbum,armazenamento,privado,ocultar,colagem,editor,arquivos grandes

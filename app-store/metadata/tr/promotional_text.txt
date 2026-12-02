@@ -1,1 +1,1 @@
-Saklamak için yukarı, çöpe atmak için sola, sonra bakmak için sağa kaydır. Onayın olmadan hiçbir şey silinmez. GaleriQ fotoğraflarını hiçbir yere yüklemez.
+GaleriQ birçok dilde mevcut. Fotoğraflarını kaydırarak düzenle; silmek için iOS onayı gerekir. Hesap gerekmez, GaleriQ fotoğraflarını yüklemez.

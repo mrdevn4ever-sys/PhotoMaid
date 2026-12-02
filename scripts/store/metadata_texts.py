@@ -10,7 +10,9 @@ Begriffe wie in der App (Localizable.xcstrings): Tresor, Papierkorb, Später, Pa
 """
 import argparse
 import pathlib
+import re
 import sys
+import unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "app-store" / "metadata"
@@ -595,6 +597,23 @@ KEYWORD_BYTE_OVERRIDES = {
 for _loc, _keywords in KEYWORD_BYTE_OVERRIDES.items():
     T[_loc]["keywords"] = _keywords
 
+# 1.0.2: separat gehaltene, manuell formulierte Promo- und gezielte ASO-Felder.
+# Keine Änderungen an Namen, Beschreibungen, Neuerungen oder IAP-Texten.
+_path = pathlib.Path(__file__).with_name("texts_102.py")
+_spec = _ilu.spec_from_file_location(_path.stem, _path)
+_mod = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_mod)
+PROMO_102, SEO_102 = _mod.PROMO, _mod.SEO
+
+for _loc, _fields in SEO_102.items():
+    if _loc not in T or set(_fields) - {"subtitle", "keywords"}:
+        raise SystemExit(f"ungültige ASO-Felder für {_loc}")
+    T[_loc].update(_fields)
+for _loc, _promo in PROMO_102.items():
+    if _loc not in T:
+        raise SystemExit(f"unbekannte Promo-Sprache: {_loc}")
+    T[_loc]["promo"] = _promo
+
 # Alle 50 Sprachen, die App Store Connect anbietet (Apple, „locale shortcodes“, Stand 2026).
 APPLE_LOCALES = ["ar-SA", "bn-BD", "ca", "zh-Hans", "zh-Hant", "hr", "cs", "da", "nl-NL", "en-AU", "en-CA", "en-GB",
                  "en-US", "fi", "fr-FR", "fr-CA", "de-DE", "el", "gu-IN", "he", "hi", "hu", "id", "it", "ja", "kn-IN",
@@ -605,6 +624,19 @@ LIMITS = {"name": 30, "subtitle": 30, "keywords": 100, "promo": 170, "descriptio
 FILES = {"name": "name.txt", "subtitle": "subtitle.txt", "keywords": "keywords.txt",
          "promo": "promotional_text.txt", "description": "description.txt"}
 FORBIDDEN_NAMES = ("photomaid", "arrumo")
+
+def search_words(value: str) -> set[str]:
+    """Unicode-Wörter einschließlich kombinierender Zeichen (auch indische Schriften)."""
+    words, word = set(), []
+    for ch in value.casefold():
+        if unicodedata.category(ch)[0] in "LNM":
+            word.append(ch)
+        elif word:
+            words.add("".join(word))
+            word = []
+    if word:
+        words.add("".join(word))
+    return {w for w in words if len(w) > 1}
 
 
 def iap_markdown() -> str:
@@ -651,6 +683,8 @@ def check_deploy_tree() -> list[str]:
 
 def check() -> list[str]:
     errors = []
+    if set(PROMO_102) != set(APPLE_LOCALES):
+        errors.append(f"1.0.2 Promo-Sprachen fehlen/extra: {sorted(set(APPLE_LOCALES) ^ set(PROMO_102))}")
     unknown = set(T) - set(APPLE_LOCALES)
     missing_locales = set(APPLE_LOCALES) - set(T)
     if unknown:
@@ -671,10 +705,28 @@ def check() -> list[str]:
             errors.append(f"{loc} keywords: Leerzeichen um Kommas")
         if len(set(words)) != len(words):
             errors.append(f"{loc} keywords: doppelt")
-        title = (t["name"] + " " + t["subtitle"]).lower()
+        name_words = search_words(t["name"])
+        subtitle_words = search_words(t["subtitle"])
+        keyword_words = search_words(t["keywords"])
+        overlap = (name_words & subtitle_words) | (name_words & keyword_words) | (subtitle_words & keyword_words)
+        # CJK-Keywords sind ohne Leerzeichen segmentiert; vollständige Teilwörter
+        # im Titel trotzdem als Dublette erfassen (z. B. 写真 in 写真整理).
+        title = (t["name"] + " " + t["subtitle"]).casefold()
         for w in words:
-            if " " not in w and w.lower() in title.replace(",", " ").replace(":", " ").split():
-                errors.append(f"{loc} keywords: '{w}' steht schon in Name/Untertitel")
+            if len(w) > 1 and any("CJK" in unicodedata.name(ch, "") for ch in w):
+                if w.casefold() in title:
+                    overlap.add(w.casefold())
+        if overlap:
+            errors.append(f"{loc} Name/Untertitel/Keywords: Wortdopplung {sorted(overlap)}")
+        # Preisformulierungen und insbesondere 'free' in jeglichem Kontext sind
+        # in diesen vier Feldern ausgeschlossen; Preise stehen nur im Beschreibungstext.
+        for field in ("name", "subtitle", "keywords", "promo"):
+            value = t[field].casefold()
+            if ("free" in value or re.search(r"\b(gratis|kostenlos|kostenfrei|gratuit\w*|gratuitamente|gratuito\w*|libre|livre)\b", value)
+                    or any(symbol in value for symbol in ("€", "$", "£", "%"))):
+                errors.append(f"{loc} {field}: unzulässige Preis-/Free-Formulierung")
+        if "galeriq" not in t["promo"].casefold() or "ios" not in t["promo"].casefold():
+            errors.append(f"{loc} promo: Produktname/iOS-Bestätigung fehlt")
         if not t["name"].startswith("GaleriQ"):
             errors.append(f"{loc} name: beginnt nicht mit GaleriQ")
     if set(RELEASE_NOTES) != set(T):
@@ -708,22 +760,20 @@ def main() -> int:
         return 1
     if args.check:
         return 0
-    for loc, t in T.items():
-        folder = OUT / loc
-        folder.mkdir(parents=True, exist_ok=True)
-        for key, filename in FILES.items():
-            (folder / filename).write_text(t[key] + "\n", encoding="utf-8")
-        (folder / "release_notes.txt").write_text(RELEASE_NOTES[loc] + "\n", encoding="utf-8")
-        (folder / "privacy_url.txt").write_text(PRIVACY_URL + "\n", encoding="utf-8")
-        (folder / "support_url.txt").write_text(SUPPORT_URL + "\n", encoding="utf-8")
-        (folder / "marketing_url.txt").write_text(MARKETING_URL + "\n", encoding="utf-8")
-    (OUT / "copyright.txt").write_text(COPYRIGHT + "\n", encoding="utf-8")
-    (OUT / "iap-pro.md").write_text(iap_markdown(), encoding="utf-8")
+    # Unveränderte Dateien nicht einmal neu schreiben: insbesondere weder
+    # release_notes.txt noch iap-pro.md in diesem Auftrag anfassen.
+    changed = 0
+    for rel, value in expected_tree().items():
+        target = OUT / rel
+        if not target.exists() or target.read_text(encoding="utf-8") != value:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(value, encoding="utf-8")
+            changed += 1
     post_errors = check_deploy_tree()
     if post_errors:
         print("\n".join(post_errors), file=sys.stderr)
         return 1
-    print(f"OK: {len(T)} Sprachen nach {OUT.relative_to(ROOT)}")
+    print(f"OK: {len(T)} Sprachen nach {OUT.relative_to(ROOT)} ({changed} Dateien geschrieben)")
     return 0
 
 
