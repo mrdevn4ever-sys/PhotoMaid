@@ -1,6 +1,6 @@
 # GaleriQ 1.0.1 – erneute Einreichung nach App Review vom 01.12.2026
 
-**Status: eingereicht, „Warten auf Prüfung“** (bestätigt spätestens 02.12.2026, 12:42 MEZ). Veröffentlichung manuell.
+**Status: von Apple freigegeben und live** (Nutzer, 02.12.2026). Eingereicht spätestens 02.12.2026, 12:42 MEZ; manuell veröffentlicht.
 
 ## Apples Beanstandungen (Build 32, geprüft auf iPad Air 11" M3)
 1. **5.1.1(iv)** – eigener Hinweis vor der Fotoabfrage mit Knopf „Allow access“.
