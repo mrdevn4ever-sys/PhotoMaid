@@ -45,6 +45,7 @@ V4_SCENE_POLICY = 'v4-mixed-approved-originals-real-month-progress-published-edi
 NEW_SCREENS = (
     'concept-a-v4-months.png', 'concept-a-v4-editor-before.png', 'concept-a-v4-editor-after.png',
     'concept-a-v4-editor-undo.png', 'concept-a-v4-editor-redo.png', 'concept-a-v4-editor-copy-default.png',
+    'concept-a-v4-smart-review.png',
 )
 OPTIONAL_WARM = 'concept-a-v4-editor-filter-selected.png'
 # Exact two-member groups only; membership is never itself evidence of a capture.

@@ -1002,6 +1002,8 @@ final class AppStoreCaptureTests: XCTestCase {
             }?["state"] as? [String: Any], "Retain the actual initial 35-photo/two-video inventory from the complete base scenario")
             try captureConceptAV4Months(initial: initial)
             try captureConceptAV4Editor(initial: initial)
+            try captureConceptAV4SmartReview()
+            try conceptAAssertPNG(output.appendingPathComponent("screenshots/concept-a-v4-smart-review.png"))
             for name in ["months", "editor-before", "editor-filter-selected", "editor-after", "editor-undo",
                          "editor-redo", "editor-copy-default"] {
                 try conceptAAssertPNG(output.appendingPathComponent("screenshots/concept-a-v4-\(name).png"))
@@ -1014,6 +1016,48 @@ final class AppStoreCaptureTests: XCTestCase {
             try? conceptAV4Write(failure, to: "concept-a-v4-failure.json")
             throw error
         }
+    }
+
+    // A genuine on-device Smart Review result for the separate Analysis creative.
+    // This QA-only extension leaves production UI and the legacy capture test untouched.
+    private func captureConceptAV4SmartReview() throws {
+        for (page, titleKey) in [("similar", "ana_similar"), ("blurry", "ana_blurry")] {
+            launch(page)
+            XCTAssertTrue(app.navigationBars[t(titleKey)].waitForExistence(timeout: 20))
+            let start = button("ana2_start")
+            try conceptAV4Require(start.waitForExistence(timeout: 30) && start.isEnabled,
+                                 "Actual Smart Review start must be available: \(page)")
+            tap(start) // Real analysis through the published control; never inject results.
+            let deadline = Date().addingTimeInterval(360)
+            var finished = false
+            repeat {
+                let done = app.descendants(matching: .any)
+                    .matching(NSPredicate(format: "label == %@", t("ana2_stage_finished"))).firstMatch
+                let progress = e("analysis.progress")
+                let parts = (progress.value as? String ?? "").split(separator: "/").compactMap { Int($0) }
+                if done.exists || (parts.count == 2 && parts[1] > 0 && parts[0] == parts[1]) {
+                    finished = true
+                    break
+                }
+                pause(1)
+            } while Date() < deadline
+            try conceptAV4Require(finished, "Actual Smart Review must finish: \(page)")
+            let results = e("analysis.swipe") // Exists only with actual results, not an empty state.
+            if results.waitForExistence(timeout: 20) {
+                app.swipeUp(); pause(1)
+                try conceptAV4Require(results.exists && results.isHittable,
+                                     "Actual analysis results must be visible: \(page)")
+                snap("concept-a-v4-smart-review")
+                let proof: [String: Any] = ["schema": 1, "status": "PASS", "kind": page,
+                                            "source": "screenshots/concept-a-v4-smart-review.png",
+                                            "title": t(titleKey), "resultsButton": results.label,
+                                            "noSyntheticResults": true]
+                try conceptAV4Write(proof, to: "smart-review-proof.json")
+                return
+            }
+        }
+        throw NSError(domain: "GaleriQConceptAV4", code: 4,
+                      userInfo: [NSLocalizedDescriptionKey: "Neither actual Smart Review kind produced a visible result"])
     }
 
     // V4 forks only QA orchestration; all legacy method/helper bodies remain byte-for-byte equivalent.
