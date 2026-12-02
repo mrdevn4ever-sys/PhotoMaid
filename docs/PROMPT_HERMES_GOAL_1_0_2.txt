@@ -1,0 +1,61 @@
+/goal GaleriQ ist im App Store perfekt präsentiert: Seidi2 hat eine Antwort, und Version 1.0.2 ist mit neuen Store-Bildern (Konzept A, alle 50 Sprachen), überarbeiteten Store-Texten, vollständigen Pro-Texten in 50 Sprachen und einer Support-Seite mit Kontakt bei Apple eingereicht (Status „Warten auf Prüfung“). Du hast mir den Abschlussbericht geschickt.
+
+Antworte auf Deutsch, kurz, Status PASS / FAIL / NOT RUN / BLOCKED. Nach jedem Schritt eine Statuszeile, dann weiter. Wird das Werkzeuglimit knapp: Zwischenstand melden, im nächsten Durchlauf genau dort weitermachen.
+
+HALTEPUNKTE – nur hier auf mich warten, sonst selbstständig weiter:
+H1. Kontaktadresse für die Support-Seite (einmal fragen, gleich am Anfang).
+H2. Englische Store-Bilder: so lange verbessern und mir zeigen, bis ich „perfekt“ schreibe.
+H3. Text der „Neuerungen“ für 1.0.2 (Vorschlag machen, ich bestätige).
+Einreichen von 1.0.2 ist AUSDRÜCKLICH FREIGEGEBEN, sobald alle Pflichtprüfungen in Schritt 7 PASS sind.
+
+REGELN
+- Nie veröffentlichen (Veröffentlichung „manuell“, mache ich selbst). Keine externe TestFlight-Verteilung.
+- Keine Secrets, Passwörter, Codes, IDs in Chat, Repo oder Logs. Nie selbst einloggen: Anmeldeseite → stoppen, mich bitten, mich im sichtbaren Chrome anzumelden.
+- Repo mrdevn4ever-sys/photomaid, Arbeitsbranch claude/galeriq-localization-1-0-1-bgpw9u (App-Code = Live-Stand 1.0.1 (36)). Bilder-Arbeit auf hermes/store-concept-a-en, fertige Bilder per Commit in den Arbeitsbranch übernehmen. Kein Merge nach main, kein PR, kein Force-Push, den 1.1.0-Stand nicht anfassen.
+- Projektregeln in CLAUDE.md gelten: sichtbarer Name nur „GaleriQ“, interne Namen „PhotoMaid“ nie umbenennen, keine erfundenen Zahlen/Auszeichnungen, keine fremden Marken, keine echten Personenfotos, die App löscht nie selbst.
+- Apple-Regeln aus der Ablehnung vom 01.12.2026 gelten für ALLE Texte und Bilder: kein „free“ in jeder Form (free up, freely, ad-free), kein „gratis/kostenlos/frei“ im Sinn von Preis, keine Preise/Rabatte in Name, Untertitel, Suchbegriffen, Werbetext, Bildtexten, Pro-Texten. Preisangaben nur in der Beschreibung.
+- Nicht ändern: Preise, AdMob, App-Code (außer Versionsnummer), Datenschutzangaben.
+- Jede Änderung in App Store Connect mit Vorher-/Nachher-Nachweis. Workflows über `gh` im Terminal.
+
+STAND
+GaleriQ 1.0.1 (36) ist live (50 Store-Sprachen, 45 App-Sprachen). AdMob: IDFA-Mitteilung Entwurf, Altersfreigabe PG, sensible Kategorien gesperrt. Unbeantwortete Bewertung von Seidi2 (06.11.2026, „Geniale App! Endlich macht das Aufräumen Spass!“).
+
+SCHRITTE
+
+1. Seidi2 (sofort): App Store Connect › GaleriQ › Bewertungen › Bewertung von Seidi2 › Antworten:
+   „Danke dir! Genau das war das Ziel: Aufräumen, das Spaß macht. Viel Freude weiterhin!“
+   Senden, neu laden, Antwort sichtbar (ggf. „ausstehend“) → PASS.
+
+2. H1 fragen, dann Support-Seite: Die Seite hinter https://mrdevn4ever-sys.github.io/galeriq/ (Website-Repo finden; ist es nicht in deinem Zugriff → BLOCKED melden) um einen Abschnitt „Support & Kontakt“ ergänzen: Kontaktadresse aus H1, kurze FAQ (Wie lösche ich? – nur nach Bestätigung im iOS-Dialog, landet in „Zuletzt gelöscht“; Wie stelle ich Pro wieder her? – Einstellungen › GaleriQ Pro › Käufe wiederherstellen; Wo sind meine Tresor-Daten? – nur verschlüsselt auf dem Gerät, ohne Code/Face ID/Wiederherstellungsschlüssel nicht zu öffnen; Wie widerrufe ich die Werbe-Einwilligung? – Einstellungen). Deutsch und Englisch. Datenschutz/Impressum unverändert lassen. Veröffentlicht und erreichbar (HTTP 200, Kontakt sichtbar) → PASS.
+
+3. Store-Bilder Konzept A (docs/PROMPT_SCREENSHOTS_EN_KONZEPT_A.md gilt, mit diesen Ergänzungen):
+   - Pflichtgröße 1320 × 2868 px (iPhone 6,9 Zoll), PNG, RGB, ohne Alpha. Echte App-Screens aus dem Simulator über GitHub Actions (Minuten freigegeben), neutrale lizenzfreie Motive, keine Personen.
+   - Reihenfolge: 1 Wischen · 2 Duplikate & große Dateien · 3 „Nothing deletes without you“ (Papierkorb + iOS-Löschdialog) · 4 Tresor · 5 Später · 6 Monate · 7 Analyse · 8 Collage · 9 Editor · 10 Spiele mit „With ads. GaleriQ Pro: one purchase, no subscription.“ (ohne „Free“).
+   - Erste drei Bilder müssen verkleinert wie im Suchergebnis sofort verständlich sein (große Überschrift, entscheidende Stelle vergrößert).
+   - H2: Englisch als ZIP an mich, verbessern bis „perfekt“.
+   - Danach alle 50 Store-Locales mit echten App-Screens in der jeweiligen App-Sprache (Locales ohne eigene App-Sprache: passende Sprache, z. B. en-GB → en, es-MX → es, fr-CA → fr, pt-BR/pt-PT → pt-BR/pt-PT, zh-Hans/zh-Hant). Überschriften übersetzt, gleiche Begriffe wie in der App (PhotoMaid/Resources/Localizable.xcstrings, Glossar scripts/i18n/new_langs/KONTEXT.md). RTL (ar, he, ur): Layout gespiegelt, Gestenpfeile NICHT gespiegelt. Automatisches Verkleinern statt Abschneiden.
+   - Prüfung je Locale: Größe/Format (scripts/store/audit_assets.py o. ä.), kein abgeschnittener Text, keine Platzhalter, keine Preiswörter, kein „PhotoMaid“. Übersicht aller 50 als Kontaktbogen an mich (nur zur Info, kein Haltepunkt).
+   - Ablage: app-store/screenshots/<locale>/01-…png bis 10-…png im Arbeitsbranch.
+
+4. Store-Texte 1.0.2 (ASO) für alle 50 Locales, Quellen scripts/store/metadata_texts.py und scripts/store/texts_extra_*.py:
+   - Ziel: bessere Auffindbarkeit und Klarheit, ohne Unwahres. Stärken behalten: Wischen zum Aufräumen, nichts wird ohne Bestätigung gelöscht, kein Konto, kein Upload, verschlüsselter Tresor, Duplikate/große Dateien, Studio, Spiele.
+   - Name „GaleriQ: Photo Cleaner & Vault“ (bzw. die bestehende Übersetzung) beibehalten. Untertitel und Suchbegriffe je Markt optimieren (keine Wörter doppelt in Name/Untertitel/Suchbegriffen, keine fremden Marken, keine Preiswörter). Werbetext neu: Hinweis, dass GaleriQ jetzt in vielen Sprachen verfügbar ist, plus Kernnutzen.
+   - Limits: Name/Untertitel ≤ 30 Zeichen, Suchbegriffe ≤ 100 Bytes, Werbetext ≤ 170, Beschreibung ≤ 4000.
+   - `python3 scripts/store/metadata_texts.py` erzeugen, dann `--check` → PASS. Commit.
+
+5. Pro-Texte (In-App-Kauf com.mrdevn4ever.photomaid.pro) für alle 50 Locales:
+   - Anzeigename „GaleriQ Pro“, Beschreibung ≤ 55 Zeichen ohne „free/freely/frei/libre/livre/gratis/kostenlos“, z. B. EN „No ads, unlimited deletes, vault folders without videos“. Quelle IAP-Felder in den Store-Text-Skripten; app-store/metadata/iap-pro.md neu erzeugen.
+   - Upload: Fastlane-Lane `iap_texts` (Spaceship/App Store Connect API: Lokalisierungen des In-App-Kaufs anlegen/aktualisieren, danach zurücklesen) plus Option `task = iap-texts` mit Bestätigung `IAP` in .github/workflows/testflight.yml. Ausführen, Readback 50/50 → PASS. Der In-App-Kauf geht damit mit 1.0.2 in die Prüfung.
+
+6. Version 1.0.2:
+   - project.yml MARKETING_VERSION 1.0.2. H3: Vorschlag für „Neuerungen“ in allen 50 Locales – wahrheitsgemäß (der App-Code entspricht 1.0.1; nichts erfinden). Nach meiner Bestätigung eintragen, --check PASS.
+   - CI (`gh workflow run ci.yml --ref claude/galeriq-localization-1-0-1-bgpw9u`) grün.
+   - Build: `gh workflow run testflight.yml … -f task=testflight -f run_tests=true -f allow_test_ads=false -f confirm_upload=UPLOAD -f changelog="1.0.2: Store-Präsentation, Texte"` → Version 1.0.2, Upload PASS, „Bereit zum Testen“, nur intern.
+   - App Store Connect: Version 1.0.2 anlegen, neuen Build wählen, Veröffentlichung „manuell“.
+   - Store-Texte hochladen: `… -f task=store-texts -f confirm_upload=TEXTE` → „App-Store-Readback PASS: Version 1.0.2, 50 Locales, alle Felder identisch“.
+   - Screenshot-Upload: Lane `store_screenshots` (deliver: screenshots_path, overwrite_screenshots: true, skip_metadata, skip_binary_upload, submit_for_review: false, app_version 1.0.2) plus Option `task = store-screenshots` mit Bestätigung `BILDER` in testflight.yml. Ausführen, danach je Locale zurücklesen: 10 Bilder, richtige Reihenfolge, 1320 × 2868.
+   - Prüfer-Infos aus 1.0.1 übernehmen (Kontakt, Notizen aus docs/APP_REVIEW_NOTES.md), In-App-Kauf „GaleriQ Pro“ der Einreichung hinzufügen.
+
+7. Pflichtprüfung vor dem Einreichen (alle PASS, sonst stoppen und melden): Seidi2-Antwort sichtbar · Support-Seite mit Kontakt erreichbar und als Support-URL eingetragen · Bilder 50/50 hochgeladen und zurückgelesen · Texte-Readback 1.0.2 PASS · Pro-Texte 50/50 · Build 1.0.2 ausgewählt · Veröffentlichung manuell · Altersfreigabe 4+ · keine Pflichtfeld-/Fehlermeldung · ich habe H2 mit „perfekt“ und H3 bestätigt.
+
+8. Einreichen: Version 1.0.2 + In-App-Kauf zur Prüfung einreichen. Status „Warten auf Prüfung“ → ZIEL ERREICHT. Abschlussbericht: Tabelle aller Schritte, Build-Nummer, Run-IDs, Commits, alle Änderungen in App Store Connect vorher → nachher, Uhrzeit, offene Punkte.
