@@ -1,0 +1,44 @@
+/goal GaleriQ 1.0.1 (App-ID 6821165617) mit Build 36 steht in App Store Connect vollständig vorbereitet zur erneuten Einreichung bereit – Store-Texte, Prüfer-Infos und AdMob regelkonform – und ich habe deinen Abschlussbericht. Eingereicht wird erst nach meinem ausdrücklichen „einreichen“.
+
+Antworte auf Deutsch, kurz, Status immer PASS / FAIL / NOT RUN / BLOCKED. Nach jedem Schritt eine Statuszeile, dann direkt weiter. Wird das Werkzeuglimit knapp: Zwischenstand melden und im nächsten Durchlauf genau dort weitermachen.
+
+REGELN
+- Nicht einreichen, nicht veröffentlichen, keine externe TestFlight-Verteilung – bis ich „einreichen“ schreibe.
+- Keine Secrets, Passwörter, Codes, AdMob-IDs in Chat, Repo oder Logs. Niemals selbst einloggen: Erscheint eine Anmeldeseite (AdMob oder App Store Connect), sofort stoppen und mich bitten, mich im sichtbaren Chrome anzumelden.
+- Nur in den bereits angemeldeten Tabs im sichtbaren Chrome arbeiten, keine neuen Fenster/Profile öffnen.
+- Repo mrdevn4ever-sys/photomaid, nur Branch claude/galeriq-localization-1-0-1-bgpw9u. Kein Merge, kein PR, kein Force-Push, 1.1.0-Stand nicht anfassen.
+- Nicht ändern: Store-Screenshots/Vorschauvideos, Preise, In-App-Kauf „GaleriQ Pro“, In-App-Events, Produktseiten, IDFA-Schalter in AdMob.
+- Jede Änderung in App Store Connect/AdMob mit Vorher-/Nachher-Screenshot. Workflows über `gh` im Terminal.
+
+ERLEDIGT (nicht wiederholen)
+- Code-Korrekturen für Apples Beanstandungen 5.1.1(iv) und 2.3.7; CI 46699511183 grün; Review-Prüfung 46699574231 grün (iPad Air 11" M3 en/de, iPhone 17 en); Berechtigungs-Audit PASS.
+- Build: Run 46759101374 grün (Commit edcd0e0), 33/33 Unit-Tests, GaleriQ 1.0.1 (36) hochgeladen und von Apple verarbeitet, nur intern.
+- iPhone-Test mit Build 36: alle 9 Punkte OK (von mir bestätigt, 02.12.2026) – inklusive: kein Google-Fenster „stay free/Tap Allow“ mehr vor der Tracking-Abfrage.
+- AdMob: IDFA-Mitteilung = Entwurf (PASS), app-ads.txt verifiziert (PASS), Anzeigenblöcke vorhanden (PASS), EU-/US-Mitteilung GaleriQ zugeordnet (PASS).
+- App Store Connect › Business: Verträge, Bank, Steuern aktiv (PASS). Version 1.0.1 steht auf „Abgelehnt“ mit Build 32.
+
+FREIGABEN (mit diesem Prompt erteilt)
+F1. AdMob-Blockierungen passend zur Altersfreigabe 4+: maximale Anzeigen-Inhaltsklassifizierung „G“; sensible Kategorien sperren: Glücksspiel und Wetten, Casinospiele ohne Gewinn, Partnersuche/Dating, Bezüge zu Sexualität, sexuelle und reproduktive Gesundheit, Drogen und Nahrungsergänzungsmittel, Gewichtsabnahme, Schönheitseingriffe, Schnell-reich-werden, Esoterik/Astrologie. Bevorzugt nur für GaleriQ; geht es nur für alle Apps, dann dort. Sonst nichts in AdMob ändern.
+F2. Prüferanhang: kein Video. Die drei bereitliegenden PNGs (Endungen „_intro_page_5.png“, „_today_not_determined.png“, „_library_not_determined.png“ aus Run 46699574231, iPad Air M3 Englisch) ansehen: zeigen sie „Next“ bzw. „Continue“ und keine Google-Mitteilung, nichts Privates? Dann verwenden.
+F3. Verfügbarkeit „iPhone- und iPad-Apps auf Apple-Silicon-Macs“ und „Apple Vision Pro“ für GaleriQ abschalten.
+
+SCHRITTE
+1. AdMob: F1 umsetzen, nach dem Speichern neu laden und Nachher-Status ablesen → PASS.
+2. F2 prüfen → PASS.
+3. Store-Texte hochladen:
+   gh workflow run testflight.yml --repo mrdevn4ever-sys/photomaid --ref claude/galeriq-localization-1-0-1-bgpw9u -f task=store-texts -f confirm_upload=TEXTE
+   Verfolgen mit `gh run list --workflow testflight.yml -L 1` und `gh run watch <id>`. Im Log: „App-Store-Readback PASS: Version 1.0.1, 50 Locales, alle Felder identisch“. „The job was not acquired by Runner …“ = Engpass bei GitHub, später erneut starten.
+4. App Store Connect, Version 1.0.1:
+   a) Untertitel sichtprüfen: en-GB „Swipe away photo clutter“, en-CA „Swipe to tidy your camera roll“, ru „Свайп — и в галерее порядок“, uk „Свайп — і в галереї порядок“.
+   b) Build 32 entfernen, **Build 36** auswählen (Exportkonformität ist automatisch beantwortet).
+   c) „Neuerungen“ in allen 50 Locales vorhanden; Copyright gesetzt; Veröffentlichung „Diese Version manuell veröffentlichen“.
+   d) App-Prüfungsinformationen: Kontakt vollständig, „Anmeldung erforderlich“ aus, Notizen = Text zwischen den Linien in docs/APP_REVIEW_NOTES.md (vergleichen), Anhang = die drei PNGs aus F2.
+   e) Altersfreigabe-Fragebogen, falls angezeigt: wahrheitsgemäß (keine nutzergenerierten Inhalte, kein Chat, kein offenes Web, kein Glücksspiel, nichts Medizinisches; Werbung in der Gratisversion) → 4+. Bei Unsicherheit mich fragen.
+   f) App-Datenschutz ablesen, mit developers.google.com/admob/ios/privacy/data-disclosure vergleichen (Tracking ja, nie „Keine Daten erfasst“). Nur melden, nicht ändern.
+   g) Datenschutz-URL lädt; Support-URL https://mrdevn4ever-sys.github.io/galeriq/ – Kontaktmöglichkeit vorhanden? Nur melden.
+   h) F3 umsetzen (Preise und Verfügbarkeit).
+   i) Alles speichern; Seite neu laden und prüfen, dass Build 36 ausgewählt ist und keine Pflichtfeld-Warnung mehr angezeigt wird.
+5. ZIEL ERREICHT, wenn Schritte 1–4 PASS sind. Dann Abschlussbericht: Tabelle aller Punkte, Build-Nummer, Run-IDs, Commit, alle Änderungen vorher → nachher, offene Fragen. Dann warten.
+6. Erst nach meinem „einreichen“: Version 1.0.1 einreichen (nur die App-Version, kein In-App-Kauf, keine Events) und in der Apple-Nachricht antworten:
+   „Hello, thank you for the review. Both issues are resolved in build 36: the screens shown before permission prompts now use neutral "Continue"/"Next" buttons (onboarding, Today, Library, Photo Blocks, notification card), and the subtitles no longer contain the word "free" or any price reference. Screenshots of the updated screens are attached to the App Review Information. Thank you!“
+   Dann Status „Warten auf Prüfung“, Uhrzeit und Submission-ID melden.
