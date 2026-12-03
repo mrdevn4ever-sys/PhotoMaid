@@ -1,0 +1,57 @@
+Mach mit GaleriQ 1.0.1 dort weiter, wo du aufgehört hast. Grundlage bleibt `docs/PROMPT_MASTER_REVIEW_1_0_1.txt`
+im Repo `mrdevn4ever-sys/photomaid`, Branch `claude/galeriq-localization-1-0-1-bgpw9u` – alle harten Regeln daraus
+gelten weiter (vor allem: **eingereicht wird erst nach meinem ausdrücklichen „einreichen“**, nichts veröffentlichen,
+keine Secrets im Chat, keine Screenshots/Preise/In-App-Kauf ändern). Antworte auf Deutsch, kurz, Prüfstatus immer
+PASS / FAIL / NOT RUN / BLOCKED.
+
+Zuerst `git pull`. Neu im Repo:
+- `docs/review/PERMISSION_AUDIT_1_0_1.md`: **Audit der Berechtigungspfade und Lokalisierungen ist erledigt – PASS.**
+  Alle Stellen, die eine iOS-Berechtigung anfragen (Fotos, Mitteilungen, Kamera, Mikrofon, Face ID, Tracking), mit dem
+  Knopf davor in allen 45 Sprachen geprüft, dazu die Zweckbeschreibungen in `InfoPlist.xcstrings`. Nur lesen, nicht
+  wiederholen. Einziger offener Punkt daraus: der Text von Googles Mitteilung vor der Tracking-Abfrage (AdMob, Schritt 1).
+- Seit dem grünen Review-Lauf 46699574231 (`11c2451`) kamen nur Dokumente hinzu; der App-Code ist unverändert.
+  Kein neuer CI-Lauf nötig, solange du keinen App-Code änderst.
+
+Bisheriger Stand (von dir gemeldet): ASC 1.0.1 = „Abgelehnt“ PASS · Review-CI und Artefakte PASS · visuelle Prüfung
+NOT RUN · AdMob-Hinweis BLOCKED · übrige Release-Gates NOT RUN.
+
+Reihenfolge ab jetzt (jeweils mit Status melden, dann direkt weiter):
+
+1. **AdMob – zuerst, größtes Risiko.** AdMob › Datenschutz & Mitteilungen: Ist eine IDFA-Erläuterung (Hinweis vor der
+   iOS-Tracking-Abfrage) veröffentlicht? Screenshot des echten Texts. Enthält sie „free/kostenlos/gratis“, „Allow“ oder
+   eine Aufforderung zum Erlauben („Tap Allow on the next screen“) → **zurückziehen/deaktivieren**, vorher/nachher
+   belegen. Ist keine veröffentlicht → PASS. Danach die übrigen AdMob-Punkte aus Abschnitt 7 des Master-Prompts:
+   Verknüpfung mit Store-ID 6821165617, app-ads.txt verifiziert, Anzeigenblöcke = Secrets `PM_ADMOB_*` (Werte nicht
+   ausgeben), DSGVO-Mitteilung EWR/UK/CH, Sperreinstellungen passend zu 4+.
+2. **Vereinbarungen:** App Store Connect › Business: Vereinbarung für kostenpflichtige Apps aktiv, Steuer- und
+   Bankdaten vollständig. Fehlt etwas → BLOCKED und mir sagen, was ich ausfüllen muss.
+3. **Visuelle Prüfung der Artefakte aus Run 46699574231** (iPad Air M3 en/de, iPhone 17 en): Screenshots in der
+   Reihenfolge aus Abschnitt 4.2 des Master-Prompts ansehen. Kein App-Knopf mit „Allow/Erlauben“, nichts abgeschnitten,
+   keine privaten Inhalte. Das Video `review-flow-ipad-air-m3-en.mp4` komplett ansehen: zeigt es nur Testinhalte und
+   den Ablauf Einführung → „Next“ → Fotodialog → … → „Continue“? Dann als Prüferanhang freigegeben (PASS), sonst
+   melden. Ist es sehr lang oder groß, auf den Teil Einführung bis Heute/Mediathek kürzen.
+4. **Build hochladen:** Workflow „TestFlight“ auf dem Branch mit `task = testflight`, `run_tests = true`,
+   `allow_test_ads = false`, `confirm_upload = UPLOAD`,
+   `changelog = "1.0.1: neutrale Knöpfe vor Berechtigungsabfragen (App Review 5.1.1(iv))"`. Log prüfen (Version 1.0.1,
+   Build-Nummer > 32, Tests PASS, keine Google-Test-ID im Release-Build), dann „Bereit zum Testen“ in TestFlight, nur
+   interne Gruppe. Bekommt GitHub keinen macOS-Runner („not acquired by Runner“), später erneut starten.
+5. **Mein iPhone-Test:** Sobald der Build in TestFlight ist, schick mir die Checkliste aus Abschnitt 5.5 des
+   Master-Prompts (9 Punkte, je OK/nicht OK) und warte auf meine Antworten. In der Wartezeit mit Schritt 6 weitermachen.
+6. **App Store Connect vollständig** (Abschnitt 6 des Master-Prompts):
+   - Store-Texte: Workflow „TestFlight“ mit `task = store-texts`, `confirm_upload = TEXTE`; im Log
+     „App-Store-Readback PASS: Version 1.0.1, 50 Locales, alle Felder identisch“; Untertitel en-GB, en-CA, ru, uk sichtprüfen.
+   - Version 1.0.1: Build 32 entfernen, neuen Build wählen; „Neuerungen“ in allen 50 Locales; Copyright;
+     „Diese Version manuell veröffentlichen“.
+   - App-Prüfungsinformationen: Kontakt vollständig, Notizen = `docs/APP_REVIEW_NOTES.md` (zwischen den Linien),
+     Anhang = freigegebenes iPad-Video aus Schritt 3.
+   - Altersfreigabe-Fragebogen (falls angezeigt) wahrheitsgemäß, Ergebnis 4+.
+   - Datenschutzangaben mit Googles AdMob-Offenlegung und den Manifesten abgleichen; ändern nur bei belegtem
+     Widerspruch und nach Rückfrage.
+   - Datenschutz-URL HTTP 200; Support-URL mit Kontaktmöglichkeit – fehlt sie, frag mich, welche Adresse öffentlich
+     stehen soll.
+   - Mac/Vision-Pro-Verfügbarkeit: frag mich (Empfehlung: abschalten, solange ungetestet).
+   - Nicht anfassen: Preis, In-App-Kauf, Screenshots, Events, Produktseiten.
+7. **STOPP:** Tabelle mit jedem Punkt (PASS / FAIL / NOT RUN / BLOCKED) inklusive meiner iPhone-Antworten,
+   Build-Nummer, Run-IDs, Commit, allen Änderungen in App Store Connect/AdMob (vorher → nachher) und offenen Fragen.
+   Dann warten. Einreichen nur nach meinem „einreichen“ – dann wie Abschnitt 9 des Master-Prompts (nur die App-Version,
+   Antwort an Apple mit der echten Build-Nummer).

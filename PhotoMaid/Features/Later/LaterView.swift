@@ -87,7 +87,8 @@ struct LaterView: View {
                         app.updateSettings { $0.notificationsOptIn = app.reminders.access == .allowed }
                     }
                 } label: {
-                    Text(key: "privacy_notifications_allow")
+                    // App Review 5.1.1(iv): vor der Mitteilungsabfrage neutral „Fortfahren“.
+                    Text(key: "vault2_continue")
                         .font(PMFont.text(.bold, 13, relativeTo: .footnote)).foregroundStyle(AppColors.onLater)
                         .padding(.horizontal, 14).frame(minHeight: 36)
                         .background(AppColors.later, in: .capsule)

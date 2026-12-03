@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "testflight = Build hochladen; store-texts = nur Store-Texte aus app-store/metadata (Bestätigung TEXTE)"
+        description: "testflight = Build (UPLOAD); store-texts = Store-Texte (TEXTE); iap-texts = nur GaleriQ Pro IAP-Texte (IAP)"
         type: choice
-        options: [testflight, store-texts]
+        options: [testflight, store-texts, iap-texts]
         default: testflight
       changelog:
         description: "Was testen? (erscheint in TestFlight unter „Was ist zu testen“)"
@@ -23,7 +23,7 @@ on:
         type: boolean
         default: false
       confirm_upload:
-        description: "Sicherheitsbestätigung: exakt UPLOAD eingeben"
+        description: "Bestätigung: testflight=UPLOAD, store-texts=TEXTE, iap-texts=IAP"
         type: string
         required: true
         default: ""
@@ -37,7 +37,7 @@ permissions:
 
 jobs:
   beta:
-    if: inputs.task != 'store-texts'
+    if: inputs.task == 'testflight'
     name: Archivieren, signieren, hochladen
     runs-on: macos-26
     timeout-minutes: 90
@@ -238,3 +238,49 @@ jobs:
         run: gem install fastlane --no-document
       - name: Hochladen
         run: fastlane ios store_metadata
+
+  # Nur Produkt-ID com.mrdevn4ever.photomaid.pro und dessen IAP-Lokalisierungen.
+  # Kein Build, keine Preise, kein App-Store-Listing, keine Einreichung.
+  iap-texts:
+    if: inputs.task == 'iap-texts'
+    name: GaleriQ Pro IAP-Texte nach App Store Connect
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: testflight
+    env:
+      APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
+      PM_BUNDLE_ID: ${{ vars.PM_BUNDLE_ID || 'com.mrdevn4ever.photomaid' }}
+      PM_CONFIRM_IAP_UPLOAD: ${{ inputs.confirm_upload }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            app-store/metadata
+            scripts/store
+            fastlane
+      - name: IAP-Bestätigung prüfen
+        env:
+          CONFIRM_UPLOAD: ${{ inputs.confirm_upload }}
+        run: |
+          set -euo pipefail
+          if [ "$CONFIRM_UPLOAD" != "IAP" ]; then
+            echo "::error::Abgebrochen: confirm_upload muss exakt IAP sein."; exit 1
+          fi
+          for v in APP_STORE_CONNECT_KEY_ID APP_STORE_CONNECT_ISSUER_ID APP_STORE_CONNECT_API_KEY_BASE64; do
+            [ -n "${!v}" ] || { echo "::error::Secret $v fehlt"; exit 1; }
+          done
+      - name: IAP-Texte offline prüfen
+        run: |
+          python3 -m unittest discover -s scripts/store -p 'test_iap_texts.py' -v
+          python3 scripts/store/metadata_texts.py --check
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: IAP-API-Ablauf offline testen
+        run: ruby fastlane/test_iap_texts.rb
+      - name: fastlane installieren
+        run: gem install fastlane --no-document
+      - name: IAP-Texte abgleichen und Readback prüfen
+        run: fastlane ios iap_texts

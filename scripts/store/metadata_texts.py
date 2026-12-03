@@ -10,7 +10,9 @@ Begriffe wie in der App (Localizable.xcstrings): Tresor, Papierkorb, Später, Pa
 """
 import argparse
 import pathlib
+import re
 import sys
+import unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "app-store" / "metadata"
@@ -342,7 +344,7 @@ Poți folosi toate funcțiile gratuit. Versiunea gratuită are reclame și îți
 
 T["ru"] = dict(
     name="GaleriQ: очистка фото и сейф",
-    subtitle="Свайп — и память свободна",
+    subtitle="Свайп — и в галерее порядок",
     keywords="удаление,дубликаты,галерея,альбом,хранилище,скрыть,приватный,коллаж,редактор,сжатие,видео,уборка",
     promo="Вверх — оставить, влево — в корзину, вправо — на потом. Ничего не удаляется без вашего подтверждения, а фото никогда не покидают iPhone.",
     description="""Слишком много фото и мало места? С GaleriQ вы наведёте порядок в медиатеке спокойно, одним движением за раз.
@@ -400,7 +402,7 @@ Tüm özellikleri ücretsiz kullanabilirsin. Ücretsiz sürümde reklam gösteri
 
 T["uk"] = dict(
     name="GaleriQ: очищення фото і сейф",
-    subtitle="Свайп — і пам’ять вільна",
+    subtitle="Свайп — і в галереї порядок",
     keywords="видалення,дублікати,галерея,альбом,сховище,приховати,приватний,колаж,редактор,стиснення,відео",
     promo="Угору — залишити, ліворуч — у кошик, праворуч — на потім. Нічого не видаляється без вашого підтвердження, а фото ніколи не залишають iPhone.",
     description="""Забагато фото й мало місця? З GaleriQ ви спокійно впорядкуєте медіатеку — по одному руху за раз.
@@ -485,25 +487,26 @@ T["ar-SA"] = dict(
 يمكنك استخدام كل الميزات مجانًا. تعرض النسخة المجانية إعلانات وتتيح حذف ما يصل إلى 100 عنصر يوميًا. بمشاهدة فيديو اختياري، تفتح 100 عنصر إضافي مرة في اليوم. GaleriQ Pro عملية شراء واحدة، لا اشتراك: بلا إعلانات، وحذف غير محدود، ومجلدات خزنة جديدة دون فيديوهات.""",
 )
 
-# In-App-Kauf (Nicht-verbrauchbar, Produkt-ID com.mrdevn4ever.photomaid.pro): Anzeigename ≤ 35, Beschreibung ≤ 55.
+# In-App-Kauf (Nicht-verbrauchbar): Anzeigename ≤ 35, Beschreibung ≤ 55 Unicode-Zeichen.
 IAP_ID = "com.mrdevn4ever.photomaid.pro"
+IAP_NAME = "GaleriQ Pro"
 IAP = {
-    "en-US": "No ads, unlimited deletes, create vault folders freely",
-    "de-DE": "Ohne Werbung, unbegrenzt löschen, Tresor-Ordner frei",
-    "es-ES": "Sin anuncios, borrado ilimitado, carpetas libres",
-    "fr-FR": "Sans pub, suppressions illimitées, dossiers libres",
-    "it": "Senza pubblicità, eliminazioni illimitate, cartelle",
-    "ja": "広告なし・削除無制限・保管庫フォルダ自由",
-    "ko": "광고 없음, 무제한 삭제, 금고 폴더 자유",
-    "nl-NL": "Geen advertenties, onbeperkt verwijderen, kluismappen",
-    "pl": "Bez reklam, usuwanie bez limitu, foldery w sejfie",
-    "pt-PT": "Sem anúncios, apagar sem limites, pastas livres",
-    "ro": "Fără reclame, ștergere nelimitată, dosare în seif",
-    "ru": "Без рекламы, удаление без лимита, папки в сейфе",
-    "tr": "Reklamsız, sınırsız silme, serbest kasa klasörleri",
-    "uk": "Без реклами, видалення без ліміту, папки в сейфі",
-    "zh-Hans": "无广告、无限删除、自由新建保险箱文件夹",
-    "ar-SA": "بلا إعلانات، حذف غير محدود، مجلدات خزنة بحرية",
+    "en-US": "No ads, unlimited deletes, vault folders without videos",
+    "de-DE": "Ohne Werbung, kein Löschlimit, Tresorordner ohne Video",
+    "es-ES": "Sin anuncios, borra sin tope y crea carpetas sin vídeo",
+    "fr-FR": "Sans pub, suppressions illimitées, dossiers sans vidéo",
+    "it": "Senza annunci, elimina a volontà, cartelle senza video",
+    "ja": "広告なし・削除無制限・動画なしで保管庫フォルダを作成",
+    "ko": "광고 없음·무제한 삭제·영상 없이 금고 폴더 생성",
+    "nl-NL": "Geen reclame, wis onbeperkt, kluismappen zonder video",
+    "pl": "Bez reklam, kasuj bez limitu, foldery sejfu bez wideo",
+    "pt-PT": "Sem anúncios, apague sem fim, pastas do cofre sem vídeo",
+    "ro": "Fără reclame, șterge nelimitat, dosare seif fără video",
+    "ru": "Без рекламы, удаляйте без лимита, папки сейфа без видео",
+    "tr": "Reklam yok, sınırsız silme, videosuz kasa klasörleri",
+    "uk": "Без реклами, видаляйте без ліміту, теки сейфа без відео",
+    "zh-Hans": "无广告、无限删除、免看视频新建保险箱文件夹",
+    "ar-SA": "بلا إعلانات، حذف بلا حدود، مجلدات الخزنة دون فيديو",
 }
 
 
@@ -595,6 +598,23 @@ KEYWORD_BYTE_OVERRIDES = {
 for _loc, _keywords in KEYWORD_BYTE_OVERRIDES.items():
     T[_loc]["keywords"] = _keywords
 
+# 1.0.2: separat gehaltene, manuell formulierte Promo- und gezielte ASO-Felder.
+# Keine Änderungen an Namen, Beschreibungen, Neuerungen oder IAP-Texten.
+_path = pathlib.Path(__file__).with_name("texts_102.py")
+_spec = _ilu.spec_from_file_location(_path.stem, _path)
+_mod = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_mod)
+PROMO_102, SEO_102 = _mod.PROMO, _mod.SEO
+
+for _loc, _fields in SEO_102.items():
+    if _loc not in T or set(_fields) - {"subtitle", "keywords"}:
+        raise SystemExit(f"ungültige ASO-Felder für {_loc}")
+    T[_loc].update(_fields)
+for _loc, _promo in PROMO_102.items():
+    if _loc not in T:
+        raise SystemExit(f"unbekannte Promo-Sprache: {_loc}")
+    T[_loc]["promo"] = _promo
+
 # Alle 50 Sprachen, die App Store Connect anbietet (Apple, „locale shortcodes“, Stand 2026).
 APPLE_LOCALES = ["ar-SA", "bn-BD", "ca", "zh-Hans", "zh-Hant", "hr", "cs", "da", "nl-NL", "en-AU", "en-CA", "en-GB",
                  "en-US", "fi", "fr-FR", "fr-CA", "de-DE", "el", "gu-IN", "he", "hi", "hu", "id", "it", "ja", "kn-IN",
@@ -606,11 +626,24 @@ FILES = {"name": "name.txt", "subtitle": "subtitle.txt", "keywords": "keywords.t
          "promo": "promotional_text.txt", "description": "description.txt"}
 FORBIDDEN_NAMES = ("photomaid", "arrumo")
 
+def search_words(value: str) -> set[str]:
+    """Unicode-Wörter einschließlich kombinierender Zeichen (auch indische Schriften)."""
+    words, word = set(), []
+    for ch in value.casefold():
+        if unicodedata.category(ch)[0] in "LNM":
+            word.append(ch)
+        elif word:
+            words.add("".join(word))
+            word = []
+    if word:
+        words.add("".join(word))
+    return {w for w in words if len(w) > 1}
+
 
 def iap_markdown() -> str:
-    rows = [f"| {loc} | GaleriQ Pro | {text} |" for loc, text in IAP.items()]
-    return ("# In-App-Kauf „GaleriQ Pro“\n\n"
-            f"Produkt-ID `{IAP_ID}` · Typ: Nicht-verbrauchbar · Referenzname: GaleriQ Pro\n\n"
+    rows = [f"| {loc} | {IAP_NAME} | {IAP[loc]} |" for loc in APPLE_LOCALES]
+    return (f"# In-App-Kauf „{IAP_NAME}“\n\n"
+            f"Produkt-ID `{IAP_ID}` · Typ: Nicht-verbrauchbar · Referenzname: {IAP_NAME}\n\n"
             "| Sprache | Anzeigename | Beschreibung |\n|---|---|---|\n" + "\n".join(rows) + "\n")
 
 
@@ -651,6 +684,8 @@ def check_deploy_tree() -> list[str]:
 
 def check() -> list[str]:
     errors = []
+    if set(PROMO_102) != set(APPLE_LOCALES):
+        errors.append(f"1.0.2 Promo-Sprachen fehlen/extra: {sorted(set(APPLE_LOCALES) ^ set(PROMO_102))}")
     unknown = set(T) - set(APPLE_LOCALES)
     missing_locales = set(APPLE_LOCALES) - set(T)
     if unknown:
@@ -671,10 +706,28 @@ def check() -> list[str]:
             errors.append(f"{loc} keywords: Leerzeichen um Kommas")
         if len(set(words)) != len(words):
             errors.append(f"{loc} keywords: doppelt")
-        title = (t["name"] + " " + t["subtitle"]).lower()
+        name_words = search_words(t["name"])
+        subtitle_words = search_words(t["subtitle"])
+        keyword_words = search_words(t["keywords"])
+        overlap = (name_words & subtitle_words) | (name_words & keyword_words) | (subtitle_words & keyword_words)
+        # CJK-Keywords sind ohne Leerzeichen segmentiert; vollständige Teilwörter
+        # im Titel trotzdem als Dublette erfassen (z. B. 写真 in 写真整理).
+        title = (t["name"] + " " + t["subtitle"]).casefold()
         for w in words:
-            if " " not in w and w.lower() in title.replace(",", " ").replace(":", " ").split():
-                errors.append(f"{loc} keywords: '{w}' steht schon in Name/Untertitel")
+            if len(w) > 1 and any("CJK" in unicodedata.name(ch, "") for ch in w):
+                if w.casefold() in title:
+                    overlap.add(w.casefold())
+        if overlap:
+            errors.append(f"{loc} Name/Untertitel/Keywords: Wortdopplung {sorted(overlap)}")
+        # Preisformulierungen und insbesondere 'free' in jeglichem Kontext sind
+        # in diesen vier Feldern ausgeschlossen; Preise stehen nur im Beschreibungstext.
+        for field in ("name", "subtitle", "keywords", "promo"):
+            value = t[field].casefold()
+            if ("free" in value or re.search(r"\b(gratis|kostenlos|kostenfrei|gratuit\w*|gratuitamente|gratuito\w*|libre|livre)\b", value)
+                    or any(symbol in value for symbol in ("€", "$", "£", "%"))):
+                errors.append(f"{loc} {field}: unzulässige Preis-/Free-Formulierung")
+        if "galeriq" not in t["promo"].casefold() or "ios" not in t["promo"].casefold():
+            errors.append(f"{loc} promo: Produktname/iOS-Bestätigung fehlt")
         if not t["name"].startswith("GaleriQ"):
             errors.append(f"{loc} name: beginnt nicht mit GaleriQ")
     if set(RELEASE_NOTES) != set(T):
@@ -685,11 +738,17 @@ def check() -> list[str]:
             errors.append(f"Neuerungen {loc}: leer, zu lang oder alter Name")
     if set(IAP) != set(T):
         errors.append("IAP: Sprachen passen nicht")
+    if IAP_ID != "com.mrdevn4ever.photomaid.pro" or IAP_NAME != "GaleriQ Pro" or len(IAP_NAME) > 35:
+        errors.append("IAP: Produkt-ID oder Anzeigename ungültig")
     for loc, text in IAP.items():
-        if len(text) > 55:
-            errors.append(f"IAP {loc}: {len(text)} > 55")
+        if not text or text != text.strip() or "\n" in text or len(text) > 55:
+            errors.append(f"IAP {loc}: leer/Whitespace oder {len(text)} > 55")
         if any(name in text.casefold() for name in FORBIDDEN_NAMES):
             errors.append(f"IAP {loc}: alter Name")
+        # IAP-Metadaten enthalten weder Gratis-/Free-Vokabular noch Preise oder Rabatte.
+        if (re.search(r"free|gr[aá]tis|kostenlos|kostenfrei|frei|libre|livre|gratuit", text.casefold())
+                or re.search(r"\d|[€$£%]|rabatt|discount|descuento|desconto|réduction|sconto|korting", text.casefold())):
+            errors.append(f"IAP {loc}: unzulässige Preis-/Free-Formulierung")
     return errors
 
 
@@ -708,22 +767,19 @@ def main() -> int:
         return 1
     if args.check:
         return 0
-    for loc, t in T.items():
-        folder = OUT / loc
-        folder.mkdir(parents=True, exist_ok=True)
-        for key, filename in FILES.items():
-            (folder / filename).write_text(t[key] + "\n", encoding="utf-8")
-        (folder / "release_notes.txt").write_text(RELEASE_NOTES[loc] + "\n", encoding="utf-8")
-        (folder / "privacy_url.txt").write_text(PRIVACY_URL + "\n", encoding="utf-8")
-        (folder / "support_url.txt").write_text(SUPPORT_URL + "\n", encoding="utf-8")
-        (folder / "marketing_url.txt").write_text(MARKETING_URL + "\n", encoding="utf-8")
-    (OUT / "copyright.txt").write_text(COPYRIGHT + "\n", encoding="utf-8")
-    (OUT / "iap-pro.md").write_text(iap_markdown(), encoding="utf-8")
+    # Unveränderte Dateien nicht einmal neu schreiben: release_notes.txt bleiben unberührt.
+    changed = 0
+    for rel, value in expected_tree().items():
+        target = OUT / rel
+        if not target.exists() or target.read_text(encoding="utf-8") != value:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(value, encoding="utf-8")
+            changed += 1
     post_errors = check_deploy_tree()
     if post_errors:
         print("\n".join(post_errors), file=sys.stderr)
         return 1
-    print(f"OK: {len(T)} Sprachen nach {OUT.relative_to(ROOT)}")
+    print(f"OK: {len(T)} Sprachen nach {OUT.relative_to(ROOT)} ({changed} Dateien geschrieben)")
     return 0
 
 

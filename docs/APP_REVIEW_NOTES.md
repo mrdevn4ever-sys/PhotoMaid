@@ -1,10 +1,10 @@
 # App Review Notes (App Store Connect › App Review Information › Notes)
 
-Stand 31.10.2026, Produktname GaleriQ. Höchstens 4000 Zeichen; Text zwischen den Linien unverändert einfügen.
+Stand 01.12.2026 (nach App Review 5.1.1(iv)/2.3.7), Produktname GaleriQ. Höchstens 4000 Zeichen; Text zwischen den Linien unverändert einfügen.
 
 ---
 
-GaleriQ works entirely on the device. No account, no login, no own server, no cloud upload. Please allow Photos access (Full Access recommended; Limited Access also works). A few photos and videos in the library are enough to test.
+GaleriQ processes all photos and videos on the device. No account, no own server; photos and videos are never uploaded. The free version shows Google AdMob ads; App Privacy covers the data Google's SDK collects. Photos: Full or Limited Access both work. Before a system permission prompt the app shows a short explanation with a neutral "Continue"/"Next" button. A few photos and videos are enough to test.
 
 MAIN FEATURES
 1. Swipe to clean up (start tab "GaleriQ", the first tab > "Start cleaning up"), one item at a time: up = Keep, left = GaleriQ Trash (nothing deleted), right = Later (returns after 2 days), down = previous item. Undo, favorite, share, add to album and edit sit below each item. Directions can be changed in Settings > Swipes & buttons.

@@ -1,1 +1,1 @@
-storage,space,duplicates,delete,organize,album,camera roll,private,hide,collage,editor,compress
+storage,duplicates,delete,organize,album,camera roll,private,hide,collage,compress,screenshots

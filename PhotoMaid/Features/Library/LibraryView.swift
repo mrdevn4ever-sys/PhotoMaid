@@ -1,6 +1,7 @@
 import Photos
 import PhotoMaidCore
 import SwiftUI
+import UIKit
 
 /// Tab „Fotos“: Zeitachse Tag/Monat/Jahr (zwei Finger), Alben der Fotos-App, Favoriten, Suche, Auswahl.
 /// Filter wie in der Fotos-App (Alle · Favoriten · Bearbeitet · Fotos · Videos · Bildschirmfotos, dazu Medienarten),
@@ -25,10 +26,19 @@ struct LibraryView: View {
 
     var body: some View {
         Group {
-            if !app.library.access.canRead {
-                EmptyState(symbol: "photo.on.rectangle", title: L("today_access_title"), message: L("today_access_default"),
-                           actionTitle: L("privacy_allow")) {
+            if app.library.access == .notDetermined {
+                // App Review 5.1.1(iv): vor der Systemabfrage neutral erklären und „Fortfahren“.
+                EmptyState(symbol: "photo.on.rectangle", title: L("today_access_title"), message: L("onb_access_text"),
+                           actionTitle: L("vault2_continue")) {
                     Task { await app.library.requestAccess(); app.reloadLibraryIfNeeded(force: true) }
+                }
+            } else if !app.library.access.canRead {
+                // Abgelehnt: iOS fragt nicht erneut – direkt zu den Einstellungen statt eines wirkungslosen Knopfs.
+                // Ohne „Erlaube den Zugriff …“-Satz: EmptyState fasst Text und Knopf für VoiceOver zu einem Knopf
+                // zusammen, der dann „Allow …“ vorlesen würde (App Review 5.1.1(iv), Prüflauf 01.12.2026).
+                EmptyState(symbol: "photo.on.rectangle", title: L("today_access_denied_title"),
+                           message: nil, actionTitle: L("privacy_open_settings")) {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                 }
             } else {
                 switch mode {
