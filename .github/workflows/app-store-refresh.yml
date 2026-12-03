@@ -105,7 +105,7 @@ jobs:
           xcrun simctl boot "$udid"
           xcrun simctl bootstatus "$udid" -b
           xcrun simctl ui "$udid" appearance dark
-          xcrun simctl status_bar "$udid" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --batteryState charged --batteryLevel 100
+          xcrun simctl status_bar "$udid" override --time '9:41' --dataNetwork wifi --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
           UDID="$udid" "$RUNNER_TEMP/store-python/bin/python" - <<'PY'
           import json,os,subprocess
           from pathlib import Path

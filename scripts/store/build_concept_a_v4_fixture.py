@@ -273,14 +273,15 @@ def build_fixture(sources: Path, allowlist_path: Path, output: Path, *, skip_vid
             need(digest(source / row['file']) == row['sha256'], 'Video original changed after approval')
             name = f'CA_40_large_{index + 1:02d}.mp4'
             temporary = output / f'CA_40_large_{index + 1:02d}.encoding.mp4'
-            # Same genuinely encoded grain strategy as v1-v3; no append/padding.
+            # Longer real clip: measured bytes must match the actual 60-second
+            # decoded H.264 stream. Never pad a short clip or invent its size.
             # The dimension gate above prevents force_original_aspect_ratio from upscaling.
-            for seconds in (12, 24, 48):
+            for seconds in (60,):
                 command = [ffmpeg, '-hide_banner', '-loglevel', 'error', '-nostdin', '-y',
                            '-loop', '1', '-i', str(source / row['file']),
                            '-vf', f'scale=1920:1080:force_original_aspect_ratio=increase:out_range=tv,crop=1920:1080,noise=alls=18:allf=t+u:all_seed={20261115 + index}',
                            '-t', str(seconds), '-r', '24', '-c:v', 'libx264', '-preset', 'ultrafast',
-                           '-crf', '16', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-an', '-movflags', '+faststart', str(temporary)]
+                           '-crf', '25', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-an', '-movflags', '+faststart', str(temporary)]
                 subprocess.run(command, check=True, timeout=300, stdout=subprocess.DEVNULL)
                 if temporary.stat().st_size > 110_000_000:
                     break
