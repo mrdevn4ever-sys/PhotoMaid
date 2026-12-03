@@ -4,53 +4,53 @@ Produkt-ID `com.mrdevn4ever.photomaid.pro` · Typ: Nicht-verbrauchbar · Referen
 
 | Sprache | Anzeigename | Beschreibung |
 |---|---|---|
-| en-US | GaleriQ Pro | No ads, unlimited deletes, create vault folders freely |
-| de-DE | GaleriQ Pro | Ohne Werbung, unbegrenzt löschen, Tresor-Ordner frei |
-| es-ES | GaleriQ Pro | Sin anuncios, borrado ilimitado, carpetas libres |
-| fr-FR | GaleriQ Pro | Sans pub, suppressions illimitées, dossiers libres |
-| it | GaleriQ Pro | Senza pubblicità, eliminazioni illimitate, cartelle |
-| ja | GaleriQ Pro | 広告なし・削除無制限・保管庫フォルダ自由 |
-| ko | GaleriQ Pro | 광고 없음, 무제한 삭제, 금고 폴더 자유 |
-| nl-NL | GaleriQ Pro | Geen advertenties, onbeperkt verwijderen, kluismappen |
-| pl | GaleriQ Pro | Bez reklam, usuwanie bez limitu, foldery w sejfie |
-| pt-PT | GaleriQ Pro | Sem anúncios, apagar sem limites, pastas livres |
-| ro | GaleriQ Pro | Fără reclame, ștergere nelimitată, dosare în seif |
-| ru | GaleriQ Pro | Без рекламы, удаление без лимита, папки в сейфе |
-| tr | GaleriQ Pro | Reklamsız, sınırsız silme, serbest kasa klasörleri |
-| uk | GaleriQ Pro | Без реклами, видалення без ліміту, папки в сейфі |
-| zh-Hans | GaleriQ Pro | 无广告、无限删除、自由新建保险箱文件夹 |
-| ar-SA | GaleriQ Pro | بلا إعلانات، حذف غير محدود، مجلدات خزنة بحرية |
-| en-GB | GaleriQ Pro | No ads, unlimited deletes, create vault folders freely |
-| en-AU | GaleriQ Pro | No ads, unlimited deletes, create vault folders freely |
-| en-CA | GaleriQ Pro | No ads, unlimited deletes, create vault folders freely |
-| fr-CA | GaleriQ Pro | Sans pub : supprimez sans limite et créez des dossiers |
-| es-MX | GaleriQ Pro | Sin anuncios: borra sin límite y crea carpetas |
-| pt-BR | GaleriQ Pro | Sem anúncios: apague sem limite e crie pastas no cofre |
-| zh-Hant | GaleriQ Pro | 無廣告、無限刪除、自由新增保險箱檔案夾 |
-| ca | GaleriQ Pro | Sense anuncis: esborra sense límit i crea carpetes |
-| hr | GaleriQ Pro | Bez oglasa i limita brisanja; slobodno stvaraj mape |
-| cs | GaleriQ Pro | Bez reklam, neomezené mazání, volná tvorba složek |
-| da | GaleriQ Pro | Reklamefri, ubegrænset sletning, opret mapper frit |
-| fi | GaleriQ Pro | Ei mainoksia tai poistorajaa. Luo kansioita vapaasti. |
-| el | GaleriQ Pro | Χωρίς διαφημίσεις ή όριο διαγραφών· δημιουργία φακέλων |
-| hu | GaleriQ Pro | Reklámmentes, korlátlan törlés, szabad mappalétrehozás |
-| no | GaleriQ Pro | Reklamefri, ubegrenset sletting, fri mappeoppretting |
-| sk | GaleriQ Pro | Bez reklám a limitu mazania. Vytvárajte priečinky. |
-| sl-SI | GaleriQ Pro | Brez oglasov in omejitve brisanja. Ustvari mape. |
-| sv | GaleriQ Pro | Utan annonser, obegränsad radering, skapa mappar fritt |
-| he | GaleriQ Pro | בלי פרסומות, מחיקה ללא הגבלה, תיקיות בכספת |
-| id | GaleriQ Pro | Tanpa iklan, hapus tanpa batas, buat folder tanpa iklan |
-| ms | GaleriQ Pro | Tiada iklan, padam tanpa had, cipta folder tanpa iklan |
-| th | GaleriQ Pro | ไม่มีโฆษณา ลบไม่จำกัด สร้างโฟลเดอร์ได้อิสระ |
-| vi | GaleriQ Pro | Xóa không giới hạn, tạo thư mục và không còn quảng cáo |
-| hi | GaleriQ Pro | बिना विज्ञापन, असीमित डिलीट, बिना वीडियो देखे फ़ोल्डर |
-| bn-BD | GaleriQ Pro | ফোল্ডার তৈরিতেও বিজ্ঞাপন নেই; সীমাহীন মোছা |
-| gu-IN | GaleriQ Pro | ફોલ્ડર બનાવવામાં પણ જાહેરાતો નહીં; અમર્યાદિત ડિલીટ |
-| kn-IN | GaleriQ Pro | ಫೋಲ್ಡರ್ ರಚನೆಗೂ ಜಾಹೀರಾತಿಲ್ಲ; ಅನಿಯಮಿತ ಅಳಿಸುವಿಕೆ |
-| ml-IN | GaleriQ Pro | ഫോൾഡർ സൃഷ്ടിക്കാനും പരസ്യമില്ല; പരിധിയില്ലാത്ത നീക്കം |
-| mr-IN | GaleriQ Pro | फोल्डर बनवतानाही जाहिराती नाहीत; अमर्याद डिलीट |
-| or-IN | GaleriQ Pro | ଫୋଲ୍ଡର ତିଆରିରେ ମଧ୍ୟ ବିଜ୍ଞାପନ ନାହିଁ; ଅସୀମିତ ଡିଲିଟ |
-| pa-IN | GaleriQ Pro | ਫ਼ੋਲਡਰ ਬਣਾਉਣ ਵੇਲੇ ਵੀ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ; ਬੇਅੰਤ ਮਿਟਾਉਣਾ |
-| ta-IN | GaleriQ Pro | கோப்புறை உருவாக்கவும் விளம்பரமில்லை; வரம்பற்ற நீக்கம் |
-| te-IN | GaleriQ Pro | ఫోల్డర్‌ల సృష్టికీ ప్రకటనలు లేవు; అపరిమిత తొలగింపు |
-| ur-PK | GaleriQ Pro | فولڈر بنانے پر بھی کوئی اشتہار نہیں؛ لامحدود حذف |
+| ar-SA | GaleriQ Pro | بلا إعلانات، حذف بلا حدود، مجلدات الخزنة دون فيديو |
+| bn-BD | GaleriQ Pro | বিজ্ঞাপন নেই, সীমাহীন মোছা, ভিডিও ছাড়া ভল্ট ফোল্ডার |
+| ca | GaleriQ Pro | Sense anuncis, esborra sense límit, carpeta sense vídeo |
+| zh-Hans | GaleriQ Pro | 无广告、无限删除、免看视频新建保险箱文件夹 |
+| zh-Hant | GaleriQ Pro | 無廣告、無限刪除、免看影片新增保險箱資料夾 |
+| hr | GaleriQ Pro | Bez oglasa, briši bez granica, mape trezora bez videa |
+| cs | GaleriQ Pro | Bez reklam, mažte bez limitu, složky trezoru bez videa |
+| da | GaleriQ Pro | Ingen reklamer, slet uden grænse, boksmapper uden video |
+| nl-NL | GaleriQ Pro | Geen reclame, wis onbeperkt, kluismappen zonder video |
+| en-AU | GaleriQ Pro | No ads, unlimited deletes, vault folders without videos |
+| en-CA | GaleriQ Pro | No ads, unlimited deletes, vault folders without videos |
+| en-GB | GaleriQ Pro | No ads, unlimited deletes, vault folders without videos |
+| en-US | GaleriQ Pro | No ads, unlimited deletes, vault folders without videos |
+| fi | GaleriQ Pro | Ei mainoksia, poista rajatta, holvikansio ilman videota |
+| fr-FR | GaleriQ Pro | Sans pub, suppressions illimitées, dossiers sans vidéo |
+| fr-CA | GaleriQ Pro | Sans pubs, suppressions illimitées, dossiers sans vidéo |
+| de-DE | GaleriQ Pro | Ohne Werbung, kein Löschlimit, Tresorordner ohne Video |
+| el | GaleriQ Pro | Χωρίς διαφημίσεις, άπειρο σβήσιμο, φάκελοι δίχως βίντεο |
+| gu-IN | GaleriQ Pro | જાહેરાત નહીં, અમર્યાદિત ડિલીટ, વીડિયો વિના વૉલ્ટ ફોલ્ડર |
+| he | GaleriQ Pro | בלי פרסומות, מחיקה בלי הגבלה, תיקיות בכספת בלי סרטון |
+| hi | GaleriQ Pro | बिना विज्ञापन, असीमित डिलीट, बिना वीडियो वॉल्ट फ़ोल्डर |
+| hu | GaleriQ Pro | Nincs reklám, korlátlan törlés, széfmappák videó nélkül |
+| id | GaleriQ Pro | Tanpa iklan, hapus tanpa batas; folder tanpa video |
+| it | GaleriQ Pro | Senza annunci, elimina a volontà, cartelle senza video |
+| ja | GaleriQ Pro | 広告なし・削除無制限・動画なしで保管庫フォルダを作成 |
+| kn-IN | GaleriQ Pro | ಜಾಹೀರಾತಿಲ್ಲ, ಮಿತಿಯಿಲ್ಲದ ಅಳಿಕೆ, ವಿಡಿಯೋ ಬೇಡ ಫೋಲ್ಡರ್ |
+| ko | GaleriQ Pro | 광고 없음·무제한 삭제·영상 없이 금고 폴더 생성 |
+| ms | GaleriQ Pro | Tiada iklan, padam tanpa had, folder peti tanpa video |
+| ml-IN | GaleriQ Pro | പരസ്യമില്ല, പരിധിയില്ലാ നീക്കം, വീഡിയോ വേണ്ട സേഫ് ഫോൾഡർ |
+| mr-IN | GaleriQ Pro | जाहिराती नाहीत, अमर्याद डिलीट, व्हिडिओविना वॉल्ट फोल्डर |
+| no | GaleriQ Pro | Ingen reklame, slett ubegrenset, hvelvmapper uten video |
+| or-IN | GaleriQ Pro | ବିଜ୍ଞାପନ ନାହିଁ, ଅସୀମିତ ଡିଲିଟ, ଭିଡିଓ ବିନା ଭଲ୍ଟ ଫୋଲ୍ଡର |
+| pl | GaleriQ Pro | Bez reklam, kasuj bez limitu, foldery sejfu bez wideo |
+| pt-BR | GaleriQ Pro | Sem anúncios, apague sem fim, pastas do cofre sem vídeo |
+| pt-PT | GaleriQ Pro | Sem anúncios, apague sem fim, pastas do cofre sem vídeo |
+| pa-IN | GaleriQ Pro | ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ, ਬੇਅੰਤ ਮਿਟਾਓ, ਵੀਡੀਓ ਬਿਨਾਂ ਵਾਲਟ ਫੋਲਡਰ |
+| ro | GaleriQ Pro | Fără reclame, șterge nelimitat, dosare seif fără video |
+| ru | GaleriQ Pro | Без рекламы, удаляйте без лимита, папки сейфа без видео |
+| sk | GaleriQ Pro | Bez reklám, maž bez limitu, priečinky trezoru bez videa |
+| sl-SI | GaleriQ Pro | Brez oglasov, neomejeno briši, mape trezorja brez videa |
+| es-MX | GaleriQ Pro | Sin anuncios, borra sin tope y crea carpetas sin video |
+| es-ES | GaleriQ Pro | Sin anuncios, borra sin tope y crea carpetas sin vídeo |
+| sv | GaleriQ Pro | Inga annonser, radera obegränsat, valvmappar utan video |
+| ta-IN | GaleriQ Pro | விளம்பரமில்லை, வரம்பற்ற நீக்கம், வீடியோ இல்லா கோப்புறை |
+| te-IN | GaleriQ Pro | ప్రకటనల్లేవు, అపరిమిత తొలగింపు, వీడియో లేని ఫోల్డర్లు |
+| th | GaleriQ Pro | ไม่มีโฆษณา ลบไม่จำกัด โฟลเดอร์นิรภัยไม่ต้องดูวิดีโอ |
+| tr | GaleriQ Pro | Reklam yok, sınırsız silme, videosuz kasa klasörleri |
+| uk | GaleriQ Pro | Без реклами, видаляйте без ліміту, теки сейфа без відео |
+| ur-PK | GaleriQ Pro | اشتہار نہیں، لامحدود حذف، ویڈیو کے بغیر والٹ فولڈر |
+| vi | GaleriQ Pro | Không quảng cáo, xóa vô hạn, thư mục két khỏi xem video |

@@ -237,4 +237,30 @@ platform :ios do
     UI.user_error!("App-Store-Readback fehlgeschlagen:\n" + errors.join("\n")) unless errors.empty?
     UI.success("App-Store-Readback PASS: Version #{expected_version}, #{expected_locales.length} Locales, alle Felder identisch")
   end
+
+  desc "Nur GaleriQ Pro IAP-Texte: idempotent anlegen/ändern und 50/50 exakt aus Apple zurücklesen"
+  lane :iap_texts do
+    UI.user_error!("IAP-Upload blockiert: PM_CONFIRM_IAP_UPLOAD muss exakt IAP sein") unless ENV["PM_CONFIRM_IAP_UPLOAD"] == "IAP"
+    project_root = File.expand_path("..", __dir__)
+    sh("python3 #{File.join(project_root, 'scripts/store/metadata_texts.py').shellescape} --check")
+    app_store_connect_api_key(
+      key_id: ENV.fetch("APP_STORE_CONNECT_KEY_ID"),
+      issuer_id: ENV.fetch("APP_STORE_CONNECT_ISSUER_ID"),
+      key_content: ENV.fetch("APP_STORE_CONNECT_API_KEY_BASE64"),
+      is_key_content_base64: true,
+      set_spaceship_token: true,
+      in_house: false
+    )
+    require File.join(__dir__, "iap_texts")
+    bundle_id = ENV.fetch("PM_BUNDLE_ID")
+    UI.user_error!("IAP: unerwartete Bundle-ID") unless bundle_id == "com.mrdevn4ever.photomaid"
+    app = Spaceship::ConnectAPI::App.find(bundle_id)
+    UI.user_error!("IAP: App/Bündelkennung nicht eindeutig gefunden") unless app && app.bundle_id == bundle_id
+    message, product_created, version_created, locales_created, locales_updated = GaleriQIAPTexts.sync(
+      client: Spaceship::ConnectAPI.client.tunes_request_client, app: app,
+      metadata: File.join(project_root, "app-store/metadata")
+    )
+    UI.success("#{message}; Produkt angelegt=#{product_created}, Version angelegt=#{version_created}, " \
+               "Locales angelegt=#{locales_created}, geändert=#{locales_updated}")
+  end
 end

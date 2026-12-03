@@ -487,25 +487,26 @@ T["ar-SA"] = dict(
 يمكنك استخدام كل الميزات مجانًا. تعرض النسخة المجانية إعلانات وتتيح حذف ما يصل إلى 100 عنصر يوميًا. بمشاهدة فيديو اختياري، تفتح 100 عنصر إضافي مرة في اليوم. GaleriQ Pro عملية شراء واحدة، لا اشتراك: بلا إعلانات، وحذف غير محدود، ومجلدات خزنة جديدة دون فيديوهات.""",
 )
 
-# In-App-Kauf (Nicht-verbrauchbar, Produkt-ID com.mrdevn4ever.photomaid.pro): Anzeigename ≤ 35, Beschreibung ≤ 55.
+# In-App-Kauf (Nicht-verbrauchbar): Anzeigename ≤ 35, Beschreibung ≤ 55 Unicode-Zeichen.
 IAP_ID = "com.mrdevn4ever.photomaid.pro"
+IAP_NAME = "GaleriQ Pro"
 IAP = {
-    "en-US": "No ads, unlimited deletes, create vault folders freely",
-    "de-DE": "Ohne Werbung, unbegrenzt löschen, Tresor-Ordner frei",
-    "es-ES": "Sin anuncios, borrado ilimitado, carpetas libres",
-    "fr-FR": "Sans pub, suppressions illimitées, dossiers libres",
-    "it": "Senza pubblicità, eliminazioni illimitate, cartelle",
-    "ja": "広告なし・削除無制限・保管庫フォルダ自由",
-    "ko": "광고 없음, 무제한 삭제, 금고 폴더 자유",
-    "nl-NL": "Geen advertenties, onbeperkt verwijderen, kluismappen",
-    "pl": "Bez reklam, usuwanie bez limitu, foldery w sejfie",
-    "pt-PT": "Sem anúncios, apagar sem limites, pastas livres",
-    "ro": "Fără reclame, ștergere nelimitată, dosare în seif",
-    "ru": "Без рекламы, удаление без лимита, папки в сейфе",
-    "tr": "Reklamsız, sınırsız silme, serbest kasa klasörleri",
-    "uk": "Без реклами, видалення без ліміту, папки в сейфі",
-    "zh-Hans": "无广告、无限删除、自由新建保险箱文件夹",
-    "ar-SA": "بلا إعلانات، حذف غير محدود، مجلدات خزنة بحرية",
+    "en-US": "No ads, unlimited deletes, vault folders without videos",
+    "de-DE": "Ohne Werbung, kein Löschlimit, Tresorordner ohne Video",
+    "es-ES": "Sin anuncios, borra sin tope y crea carpetas sin vídeo",
+    "fr-FR": "Sans pub, suppressions illimitées, dossiers sans vidéo",
+    "it": "Senza annunci, elimina a volontà, cartelle senza video",
+    "ja": "広告なし・削除無制限・動画なしで保管庫フォルダを作成",
+    "ko": "광고 없음·무제한 삭제·영상 없이 금고 폴더 생성",
+    "nl-NL": "Geen reclame, wis onbeperkt, kluismappen zonder video",
+    "pl": "Bez reklam, kasuj bez limitu, foldery sejfu bez wideo",
+    "pt-PT": "Sem anúncios, apague sem fim, pastas do cofre sem vídeo",
+    "ro": "Fără reclame, șterge nelimitat, dosare seif fără video",
+    "ru": "Без рекламы, удаляйте без лимита, папки сейфа без видео",
+    "tr": "Reklam yok, sınırsız silme, videosuz kasa klasörleri",
+    "uk": "Без реклами, видаляйте без ліміту, теки сейфа без відео",
+    "zh-Hans": "无广告、无限删除、免看视频新建保险箱文件夹",
+    "ar-SA": "بلا إعلانات، حذف بلا حدود، مجلدات الخزنة دون فيديو",
 }
 
 
@@ -640,9 +641,9 @@ def search_words(value: str) -> set[str]:
 
 
 def iap_markdown() -> str:
-    rows = [f"| {loc} | GaleriQ Pro | {text} |" for loc, text in IAP.items()]
-    return ("# In-App-Kauf „GaleriQ Pro“\n\n"
-            f"Produkt-ID `{IAP_ID}` · Typ: Nicht-verbrauchbar · Referenzname: GaleriQ Pro\n\n"
+    rows = [f"| {loc} | {IAP_NAME} | {IAP[loc]} |" for loc in APPLE_LOCALES]
+    return (f"# In-App-Kauf „{IAP_NAME}“\n\n"
+            f"Produkt-ID `{IAP_ID}` · Typ: Nicht-verbrauchbar · Referenzname: {IAP_NAME}\n\n"
             "| Sprache | Anzeigename | Beschreibung |\n|---|---|---|\n" + "\n".join(rows) + "\n")
 
 
@@ -737,11 +738,17 @@ def check() -> list[str]:
             errors.append(f"Neuerungen {loc}: leer, zu lang oder alter Name")
     if set(IAP) != set(T):
         errors.append("IAP: Sprachen passen nicht")
+    if IAP_ID != "com.mrdevn4ever.photomaid.pro" or IAP_NAME != "GaleriQ Pro" or len(IAP_NAME) > 35:
+        errors.append("IAP: Produkt-ID oder Anzeigename ungültig")
     for loc, text in IAP.items():
-        if len(text) > 55:
-            errors.append(f"IAP {loc}: {len(text)} > 55")
+        if not text or text != text.strip() or "\n" in text or len(text) > 55:
+            errors.append(f"IAP {loc}: leer/Whitespace oder {len(text)} > 55")
         if any(name in text.casefold() for name in FORBIDDEN_NAMES):
             errors.append(f"IAP {loc}: alter Name")
+        # IAP-Metadaten enthalten weder Gratis-/Free-Vokabular noch Preise oder Rabatte.
+        if (re.search(r"free|gr[aá]tis|kostenlos|kostenfrei|frei|libre|livre|gratuit", text.casefold())
+                or re.search(r"\d|[€$£%]|rabatt|discount|descuento|desconto|réduction|sconto|korting", text.casefold())):
+            errors.append(f"IAP {loc}: unzulässige Preis-/Free-Formulierung")
     return errors
 
 
@@ -760,8 +767,7 @@ def main() -> int:
         return 1
     if args.check:
         return 0
-    # Unveränderte Dateien nicht einmal neu schreiben: insbesondere weder
-    # release_notes.txt noch iap-pro.md in diesem Auftrag anfassen.
+    # Unveränderte Dateien nicht einmal neu schreiben: release_notes.txt bleiben unberührt.
     changed = 0
     for rel, value in expected_tree().items():
         target = OUT / rel
