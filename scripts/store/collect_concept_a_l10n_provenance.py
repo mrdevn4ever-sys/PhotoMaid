@@ -132,6 +132,65 @@ def validate_fixture(root, sources, allowlist, fixture_root):
                      'full_video_decode': files['independent_video_full_decode']}
 
 
+def native_ax_quoted(line, field):
+    """Read a saved AX text field, never an identifier containing a label."""
+    match = re.search(r'\b' + re.escape(field) + r''':\s*(['"])((?:\\.|(?!\1).)*)\1''', line)
+    return re.sub(r'\\(.)', r'\1', match[2]) if match else None
+
+
+def validate_game_card_readback(root, game, prefix):
+    """Bind full native property values to unique Buttons in the saved tree.
+
+    XCTest debugDescription visibly truncates DE card values. The independent
+    property receipt retains them; a truncated tree alone cannot supply a value.
+    """
+    ids, values, cards = (game.get(key) for key in ('matchedCardIDs', 'matchedValues', 'matchedCardAX'))
+    need(type(ids) is list and 6 <= len(ids) <= 24 and len(ids) % 2 == 0
+         and all(type(i) is str and re.fullmatch(r'memory\.card\.[0-9]+', i) for i in ids)
+         and len(set(ids)) == len(ids) and ids == sorted(ids)
+         and type(values) is list and len(values) == len(ids)
+         and all(type(v) is str and v.startswith(prefix) for v in values)
+         and game.get('matchedPrefix') == prefix
+         and type(cards) is list and len(cards) == len(ids)
+         and game.get('matchedCardReadbackMethod') == 'full native XCUIElement properties; saved debugDescription may truncate value',
+         'Full actual matched-card property receipt required; an inferred or truncated value is not evidence')
+    screenshot = local_file(root, 'screenshots/concept-a-games.png')
+    ax_path = local_file(root, 'screenshots/concept-a-games.txt')
+    need(game.get('screenshotSHA256') == digest(screenshot) and game.get('sourceAXSHA256') == digest(ax_path),
+         'Full game readback must bind the exact native screenshot and saved AX bytes')
+    tree = ax_path.read_text(encoding='utf-8').splitlines()
+    for identifier, value, card in zip(ids, values, cards):
+        need(type(card) is dict and card.get('identifier') == identifier and card.get('value') == value
+             and card.get('exists') is True and card.get('enabled') is False and card.get('selected') is True
+             and type(card.get('elementType')) is int and card['elementType'] > 0
+             and type(card.get('label')) is str and card['label'].strip(),
+             'Actual selected disabled matched-card property identity differs')
+        lines = [line for line in tree if line.lstrip().startswith('Button,')
+                 and native_ax_quoted(line, 'identifier') == identifier]
+        need(len(lines) == 1, 'Each matched card must bind exactly one saved native Button: ' + identifier)
+        line = lines[0]
+        need(native_ax_quoted(line, 'label') == card['label'] and ', Selected' in line and ', Disabled' in line,
+             'Saved native matched-card role, label or selected/disabled state differs')
+        actual = re.search(r'\bvalue:\s*(.*?)(?:, Selected|, Disabled|$)', line)
+        need(actual is not None, 'Saved matched-card Button has no native value')
+        rendered = actual[1]
+        need(rendered == value or (rendered.endswith('...') and len(rendered[:-3]) > len(prefix)
+                                   and value.startswith(rendered[:-3])),
+             'Saved native value is neither the full property value nor its genuine truncated prefix')
+        match = re.search(r'\{\{\s*(-?[0-9.]+)\s*,\s*(-?[0-9.]+)\s*\},\s*\{\s*([0-9.]+)\s*,\s*([0-9.]+)\s*\}\}', line)
+        need(match is not None, 'Native matched-card Button frame absent')
+        frame = card.get('frame')
+        v4.rect(frame, 'full actual matched-card point frame')
+        observed = tuple(map(float, match.groups()))
+        expected = tuple(frame[k] for k in ('x', 'y', 'width', 'height'))
+        need(all(abs(a - b) <= 0.11 for a, b in zip(observed, expected))
+             and observed[0] >= 0 and observed[1] >= 0 and observed[2] > 0 and observed[3] > 0
+             and observed[0] + observed[2] <= 402.5 and observed[1] + observed[3] <= 874.5,
+             'Actual full matched-card frame must equal the saved on-screen native Button')
+    return {'status': 'PASS', 'full_property_cards': len(cards), 'source_ax_sha256': digest(ax_path),
+            'screenshot_sha256': digest(screenshot), 'visual_approval': 'NOT RUN'}
+
+
 def validate_settings(root, row):
     proof = load(root, 'concept-a-system-settings.json')
     need(proof.get('schema') == 1 and proof.get('status') == 'PASS' and
@@ -142,17 +201,29 @@ def validate_settings(root, row):
          proof.get('publicAppLocale') == row['apple_locale'] and
          proof.get('language') == row['language'] and proof.get('storeLocale') == row['store_locale'] and
          proof.get('appleLocale') == row['apple_locale'] and
-         proof.get('preferencesLaunchArguments') == ['-AppleLanguages', '(en)', '-AppleLocale', 'en_US'] and
+         proof.get('preferencesLaunchArguments') == ['-AppleLanguages', '(' + row['language'] + ')', '-AppleLocale', row['apple_locale']] and
+         proof.get('actualNavigationIdentifiers') == ['com.apple.settings.accessibility', 'DISPLAY_AND_TEXT'] and
+         proof.get('actualSwitchIdentifier') == 'REDUCE_TRANSPARENCY' and
          proof.get('path') == ['Accessibility', 'Display & Text Size', 'Reduce Transparency'] and
          proof.get('method') == 'real native Settings UI leaf control with bounded observed-OFF retries, not private defaults',
          'Actual per-language native accessibility Settings readback or locale pin missing')
     labels = proof.get('actualNavigationLabels')
-    need(type(labels) is list and len(labels) == 2 and
-         labels[0] in ('Accessibility', 'Bedienungshilfen') and
-         labels[1] in ('Display & Text Size', 'Anzeige & Textgröße') and
-         proof.get('actualSwitchLabel') and
-         ('Reduce Transparency' in proof['actualSwitchLabel'] or 'Transparenz reduzieren' in proof['actualSwitchLabel']),
-         'Settings route/switch must bind the actually observed native labels')
+    need(type(labels) is list and len(labels) == 2 and all(type(label) is str and label.strip() for label in labels)
+         and type(proof.get('actualSwitchLabel')) is str and proof['actualSwitchLabel'].strip(),
+         'Settings route/switch must bind actually observed labels, not translated guesses')
+    for index, identifier in enumerate(proof['actualNavigationIdentifiers']):
+        route = local_file(root, f'settings-route-{index}.txt').read_text(encoding='utf-8').splitlines()
+        matches = [line for line in route if line.lstrip().startswith('Button,')
+                   and native_ax_quoted(line, 'identifier') == identifier]
+        need(len(matches) == 1 and native_ax_quoted(matches[0], 'label') == labels[index],
+             'Actual Settings route label must bind one saved native Button with the observed identifier')
+    for suffix, value in (('before', proof.get('beforeSwitchValue')), ('after', '1')):
+        tree = local_file(root, 'settings-reduce-transparency-' + suffix + '.txt').read_text(encoding='utf-8').splitlines()
+        need(value in ('0', '1') and any(line.lstrip().startswith('Switch,')
+             and native_ax_quoted(line, 'identifier') == proof['actualSwitchIdentifier']
+             and native_ax_quoted(line, 'label') == proof['actualSwitchLabel']
+             and re.search(r'\bvalue:\s*' + value + r'(?:,|\s*$)', line) for line in tree),
+             'Actual Settings switch identity, label and value must bind its saved native tree')
     frame = proof.get('actualSwitchFrame')
     need(type(frame) is dict and all(type(frame.get(k)) in (int, float) for k in ('x', 'y', 'width', 'height')) and
          frame['width'] > 0 and frame['height'] > 0, 'Actual native Settings switch frame absent')
@@ -616,11 +687,7 @@ def validate_ui(root, row, screens):
                 need(a.get('nativeProofFile') == 'concept-a-games-round.json',
                      'Game anchor must bind actual matched photo-card proof rather than invented AX value')
                 game = load(root, a['nativeProofFile'])
-                tree = local_file(root, ax_file).read_text(encoding='utf-8')
-                need(type(game.get('matchedValues')) is list and len(game['matchedValues']) >= 6
-                     and all(any('Button' in line and value in line for line in tree.splitlines())
-                             for value in game['matchedValues']),
-                     'Each matched photo-card value must exist as an actual native game Button')
+                validate_game_card_readback(root, game, string)
                 if string != english:
                     changed += 1
                 continue

@@ -96,6 +96,14 @@ class SwiftSourceContracts(unittest.TestCase):
         before, extra = prefix.split(receipt_start, 1)
         _, after = extra.split('                }\n', 1)
         prefix = before + after
+        # Settings is intentionally localized now. Its exact new ID/locale/UI
+        # readbacks are checked by smoke3 regressions; preserve every other byte.
+        settings_start = '    /// Only test09 uses this'
+        settings_end = '    /// Twelve *native* r5 source states'
+        before, settings = prefix.split(settings_start, 1)
+        _, after = settings.split(settings_end, 1)
+        baseline_settings = old.split(settings_start, 1)[1].split(settings_end, 1)[0]
+        prefix = before + settings_start + baseline_settings + settings_end + after
         self.assertEqual(old.split(START, 1)[0], prefix)
         self.assertEqual(old.split(END, 1)[1], current.split(END, 1)[1])
         original_support = subprocess.check_output(['git', 'show', BASE + ':PhotoMaidUITests/UITestSupport.swift'],

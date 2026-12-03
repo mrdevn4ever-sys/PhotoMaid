@@ -1064,31 +1064,33 @@ final class AppStoreCaptureTests: XCTestCase {
         return String(format: format, locale: Locale(identifier: appleLocale), arguments: args.isEmpty ? [count] : args)
     }
 
-    /// Only test09 uses this native Settings route. Its en-US launch arguments
-    /// localize Preferences alone; the rebooted simulator and PhotoMaid keep the target locale.
+    /// Only test09 uses this route. Keep Settings in the target system language;
+    /// route IDs are independently observed in retained iOS 26.2 native AX trees.
     private func conceptALocalizedReduceTransparency() throws {
         let preferences = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
-        preferences.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        preferences.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", appleLocale]
         preferences.launch()
         defer { preferences.terminate() }
         var actualSettingsLabels: [String] = []
-        for labels in [["Accessibility", "Bedienungshilfen"], ["Display & Text Size", "Anzeige & Textgröße"]] {
-            let row = preferences.descendants(matching: .any)
-                .matching(NSPredicate(format: "label IN %@", labels as NSArray)).firstMatch
+        let routeIdentifiers = ["com.apple.settings.accessibility", "DISPLAY_AND_TEXT"]
+        for identifier in routeIdentifiers {
+            let rows = preferences.buttons.matching(identifier: identifier)
             for _ in 0..<8 {
-                if row.exists && row.isHittable { break }
+                if rows.count == 1 && rows.firstMatch.isHittable { break }
                 preferences.swipeUp(); pause(0.4)
             }
             let route = "settings-route-\(actualSettingsLabels.count)"
             try preferences.debugDescription.write(to: output.appendingPathComponent(route + ".txt"), atomically: true, encoding: .utf8)
             try preferences.screenshot().pngRepresentation.write(to: output.appendingPathComponent(route + ".png"), options: .atomic)
-            try conceptAV4Require(row.exists && row.isHittable, "Unknown native Settings route: \(labels); see \(route).txt/png")
+            try conceptAV4Require(rows.count == 1 && rows.firstMatch.isHittable,
+                                 "Exactly one real native Settings route Button required for \(identifier); see \(route).txt/png")
+            let row = rows.firstMatch
+            try conceptAV4Require(!row.label.isEmpty, "Actual localized Settings route label must be observed")
             actualSettingsLabels.append(row.label)
             row.tap(); pause(0.5)
         }
-        let transparency = preferences.switches.matching(NSPredicate(
-            format: "label CONTAINS[c] %@ OR label CONTAINS[c] %@", "Reduce Transparency", "Transparenz reduzieren"
-        )).firstMatch
+        let switchIdentifier = "REDUCE_TRANSPARENCY"
+        let transparency = preferences.switches.matching(identifier: switchIdentifier).firstMatch
         for _ in 0..<8 {
             if transparency.exists && transparency.isHittable { break }
             preferences.swipeUp(); pause(0.4)
@@ -1141,6 +1143,7 @@ final class AppStoreCaptureTests: XCTestCase {
                               "path": ["Accessibility", "Display & Text Size", "Reduce Transparency"],
                               "language": language, "storeLocale": storeLocale, "appleLocale": appleLocale,
                               "preferencesLaunchArguments": preferences.launchArguments,
+                              "actualNavigationIdentifiers": routeIdentifiers, "actualSwitchIdentifier": switchIdentifier,
                               "actualNavigationLabels": actualSettingsLabels, "actualSwitchLabel": transparency.label,
                               "beforeSwitchValue": beforeValue, "actualSwitchValue": actualValue,
                               "actualSwitchFrame": conceptAV4Rect(switchFrame),
@@ -1427,7 +1430,7 @@ final class AppStoreCaptureTests: XCTestCase {
             try captureConceptACreativeTools(initial: initial)
             try savedAnchor("concept-a-collage", "col_stage")
             try savedAnchor("concept-a-editor", "edit_filter_warm")
-            try captureConceptAGames()
+            try captureConceptALocalizedGames()
             let game = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
                 output.appendingPathComponent("concept-a-games-round.json"))) as? [String: Any])
             let matched = try XCTUnwrap(game["matchedValues"] as? [String])
@@ -1455,7 +1458,7 @@ final class AppStoreCaptureTests: XCTestCase {
             if tourDone.waitForExistence(timeout: 5) { tap(tourDone) }
             try conceptAV4Require(try conceptAObserve("l10n-months-tour-dismissed")["monthsTourSeen"] as? Bool == true,
                                  "Native Months tutorial must be dismissed before the three progress cells")
-            try captureConceptAV4Months(initial: initial)
+            try captureConceptALocalizedMonths(initial: initial)
             try savedAnchor("concept-a-v4-months", "months_title")
             let monthProof = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
                 output.appendingPathComponent("month-progress-proof.json"))) as? [String: Any])
@@ -1605,8 +1608,9 @@ final class AppStoreCaptureTests: XCTestCase {
         try conceptAV4Require(app.navigationBars[t("ana_similar")].waitForExistence(timeout: 20),
                              "Actual localized similar analysis route required")
         let start = button("ana2_start")
-        try conceptAV4Require(start.waitForExistence(timeout: 30) && start.isEnabled,
-                             "Actual similar analysis start must be available")
+        let startReady = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == true AND enabled == true AND hittable == true"), object: start)
+        try conceptAV4Require(XCTWaiter.wait(for: [startReady], timeout: 30) == .completed,
+                             "Actual similar analysis scope and enabled Start must be ready")
         tap(start)
         let deadline = Date().addingTimeInterval(360)
         var finished = false
@@ -1614,7 +1618,7 @@ final class AppStoreCaptureTests: XCTestCase {
             let done = app.descendants(matching: .any)
                 .matching(NSPredicate(format: "label == %@", t("ana2_stage_finished"))).firstMatch
             let parts = (e("analysis.progress").value as? String ?? "").split(separator: "/").compactMap { Int($0) }
-            if done.exists || (parts.count == 2 && parts[1] > 0 && parts[0] == parts[1]) {
+            if done.exists && parts.count == 2 && parts[1] > 0 && parts[0] == parts[1] {
                 finished = true
                 break
             }
@@ -1789,6 +1793,229 @@ final class AppStoreCaptureTests: XCTestCase {
         for digit in 0...9 { conceptARequireVisible(e("vault.key.\(digit)"), "Complete native PIN keypad") }
         snap("concept-a-vault-locked") // Additional QA evidence, not an r5 slot source.
         tap(button("vault_close"))
+    }
+
+    // The observed iOS 26 AX menu wraps Arabic titles in bidi isolates; do not
+    // synthesize its label with String(format:) or mistake a prefix-sharing JA menu
+    // for the month row. The exact title leaf and native ellipsis disambiguate them.
+    private func conceptALocalizedMonthControls(_ row: [String: Any]) throws ->
+        (cell: XCUIElement, rowButton: XCUIElement, titleText: XCUIElement, menu: XCUIElement) {
+        let cell = try conceptAV4MonthCell(row)
+        let title = try XCTUnwrap(row["title"] as? String)
+        let buttons = cell.buttons.allElementsBoundByIndex
+        let rows = buttons.filter { button in
+            button.label.hasPrefix(title) &&
+            button.staticTexts.matching(NSPredicate(format: "label == %@", title)).count == 1
+        }
+        let menus = buttons.filter { button in
+            button.label.contains(title) && button.images.matching(identifier: "ellipsis").count == 1
+        }
+        try conceptAV4Require(rows.count == 1 && menus.count == 1 && rows[0].frame != menus[0].frame,
+                             "One genuine title-bearing month row and a separate ellipsis menu required")
+        let text = rows[0].staticTexts.matching(NSPredicate(format: "label == %@", title)).firstMatch
+        try conceptAV4Require(rows[0].frame.insetBy(dx: -2, dy: -2).contains(text.frame)
+                             && cell.frame.contains(rows[0].frame) && cell.frame.contains(menus[0].frame),
+                             "Actual month title, row and menu must belong to the same visible native cell")
+        return (cell, rows[0], text, menus[0])
+    }
+
+    private func conceptALocalizedOpenMonth(_ row: [String: Any]) throws -> [String: Any] {
+        let controls = try conceptALocalizedMonthControls(row)
+        let text = controls.titleText
+        try conceptAV4Require(text.isHittable && controls.rowButton.isHittable && controls.rowButton.isEnabled
+                             && (language == "ar" ? text.frame.midX > controls.rowButton.frame.midX
+                                 : text.frame.midX < controls.rowButton.frame.midX),
+                             "Tap the observed month title on its real row, RTL on the right, never the menu")
+        // The title leaf's center is safely inside the row, away from either
+        // language's opposite-side ellipsis. Retain the genuine action receipt.
+        return try conceptAV4Tap(text)
+    }
+
+    private func conceptALocalizedMonthGeometry(_ keys: [String], roles: [String]) throws -> [String: Any] {
+        let screen = try XCTUnwrap(XCUIScreen.main.screenshot().image.cgImage)
+        try conceptAV4Require(screen.width == 1206 && screen.height == 2622, "Localized crop gate requires the actual medium iPhone source")
+        let scale = CGFloat(screen.width) / app.frame.width
+        let crop = CGRect(x: app.frame.minX, y: app.frame.minY, width: app.frame.width, height: 2263 / scale)
+        for attempt in 0..<8 {
+            let state = try conceptAObserve("v4-month-viewport-\(attempt)")
+            let box = try XCTUnwrap(state["nativeListViewport"] as? [String: Double])
+            var viewport = CGRect(x: try XCTUnwrap(box["x"]), y: try XCTUnwrap(box["y"]),
+                                  width: try XCTUnwrap(box["width"]), height: try XCTUnwrap(box["height"]))
+            let adjustedViewport = viewport
+            for header in app.staticTexts.matching(NSPredicate(format: "label MATCHES '^[0-9]{4}$'")).allElementsBoundByIndex {
+                let frame = header.frame
+                if frame.minY <= viewport.minY + 1 && frame.maxY > viewport.minY {
+                    let bottom = viewport.maxY
+                    viewport.origin.y = frame.maxY
+                    viewport.size.height = max(0, bottom - frame.maxY)
+                }
+            }
+            viewport = viewport.intersection(app.frame).intersection(crop)
+            try conceptAV4Require(!viewport.isEmpty && !viewport.isNull, "Real adjusted list viewport must intersect the common phone crop")
+            var rows: [[String: Any]] = []
+            var union = CGRect.null
+            for (index, key) in keys.enumerated() {
+                let row = try conceptAV4Month(key, in: state)
+                let controls = try conceptALocalizedMonthControls(row)
+                let cell = controls.cell
+                let menu = controls.menu
+                guard menu.exists, !cell.frame.isEmpty else { continue }
+                union = union.union(cell.frame).union(menu.frame)
+                let status = try conceptAV4MonthStatus(row)
+                let labels = ([cell.label] + cell.descendants(matching: .any).allElementsBoundByIndex.map(\.label)).joined(separator: "\n")
+                guard viewport.contains(cell.frame), viewport.contains(menu.frame), menu.isHittable, labels.contains(status) else { continue }
+                var record = row
+                record["role"] = roles[index]
+                record["visibleStatus"] = status
+                record["actualAXText"] = labels
+                record["cellAX"] = conceptAV4AX(cell)
+                record["menuAX"] = conceptAV4AX(menu)
+                record["cellNativeFrame"] = conceptAV4Rect(CGRect(x: (cell.frame.minX - app.frame.minX) * scale,
+                    y: (cell.frame.minY - app.frame.minY) * scale, width: cell.frame.width * scale, height: cell.frame.height * scale))
+                record["menuNativeFrame"] = conceptAV4Rect(CGRect(x: (menu.frame.minX - app.frame.minX) * scale,
+                    y: (menu.frame.minY - app.frame.minY) * scale, width: menu.frame.width * scale, height: menu.frame.height * scale))
+                rows.append(record)
+            }
+            if rows.count == keys.count {
+                return ["nativeListViewport": conceptAV4Rect(adjustedViewport), "unobscuredViewport": conceptAV4Rect(viewport),
+                        "screenAXFrame": conceptAV4Rect(app.frame), "screenPixels": [screen.width, screen.height],
+                        "commonPhoneNativeVisibleRect": [0, 0, screen.width, 2263], "nativeVisibleYMax": 2263,
+                        "completeCellsAndMenus": rows.count, "scrollAttempts": attempt, "rows": rows]
+            }
+            if !union.isNull { try conceptAV4Require(union.height <= viewport.height, "Three complete rows cannot fit; do not shrink or manufacture them") }
+            let shift: CGFloat = union.isNull ? -36 : (union.minY < viewport.minY ? viewport.minY + 6 - union.minY : viewport.maxY - 6 - union.maxY)
+            let list = app.collectionViews.firstMatch
+            try conceptAV4Require(list.exists && list.frame.contains(CGPoint(x: app.frame.midX, y: app.frame.midY)),
+                                 "Observed native Months collection must cover the real scroll region")
+            // CollectionView itself is AX-unhittable on iOS 26 despite visible
+            // cells. Drag in the actual on-screen list, not the AX container.
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: language == "ar" ? 0.92 : 0.08, dy: 0.55))
+            start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: max(-80, min(80, shift)))))
+            pause(0.3)
+        }
+        throw NSError(domain: "GaleriQConceptAV4", code: 2, userInfo: [NSLocalizedDescriptionKey: "Three complete native status cells and menus did not fit above native Y=2263 after eight real scrolls"])
+    }
+
+    private func captureConceptALocalizedMonths(initial: [String: Any]) throws {
+        launch("concept-a-months")
+        let before = try conceptAObserve("v4-months-before-additional-keeps")
+        let initialInventory = try XCTUnwrap(initial["inventory"] as? [[String: Any]])
+        let inventory = try XCTUnwrap(before["inventory"] as? [[String: Any]])
+        let removed = Set(try (1...5).map { try conceptAID(String(format: "CA_30_pretty_%02d.jpg", $0), in: initial) })
+        try conceptAV4Require(Set(inventory.compactMap { $0["id"] as? String }) ==
+                             Set(initialInventory.compactMap { $0["id"] as? String }).subtracting(removed), "Only the real five vault-original removals may precede Months")
+        try conceptAV4Require(try conceptAV4JSON(conceptAV4SortedRows(initial, "inventory", excluding: removed)) ==
+                             conceptAV4JSON(conceptAV4SortedRows(before, "inventory")), "All surviving initial filenames, dates, media types and dimensions must remain unchanged")
+        let rows = try XCTUnwrap(before["months"] as? [[String: Any]])
+        let keys = rows.compactMap { $0["month"] as? String }.sorted(by: >).prefix(3)
+        try conceptAV4Require(Array(keys) == ["2026-11", "2026-10", "2026-09"], "Preserve the actual top-three metadata month roles")
+        for (key, total) in [("2026-10", 2), ("2026-11", 3), ("2026-09", 8)] {
+            let row = try conceptAV4Month(key, in: before)
+            try conceptAV4Require(row["total"] as? Int == total && row["reviewed"] as? Int == 0 && row["later"] as? Int == 0, "Unexpected genuine post-vault baseline for \(key)")
+            _ = try conceptAV4MonthPublished(key, reviewed: 0, total: total)
+        }
+        var proof: [String: Any] = ["schema": 1, "kind": "concept-a-v4-month-progress", "status": "IN_PROGRESS",
+                                    "initialInventory": initialInventory, "before": before, "actions": [[String: Any]](),
+                                    "navigationActions": [[String: Any]](), "source": "screenshots/concept-a-v4-months.png"]
+        try conceptAV4Write(proof, to: "month-progress-proof.json")
+        var actions: [[String: Any]] = []
+        var navigation: [[String: Any]] = []
+        var keptIDs: Set<String> = []
+        navigation.append(try conceptALocalizedOpenMonth(conceptAV4Month("2026-10", in: before)))
+        for filename in ["CA_30_pretty_14.jpg", "CA_02_clutter_shake.jpg"] {
+            actions.append(try conceptAV4Keep(filename, initial: initial, baseline: before, keptIDs: &keptIDs, index: actions.count + 1))
+            proof["actions"] = actions; proof["navigationActions"] = navigation
+            try conceptAV4Write(proof, to: "month-progress-proof.json")
+        }
+        navigation.append(try conceptAV4Tap(e("feed.close")))
+        let complete = try conceptAV4MonthPublished("2026-10", reviewed: 2, total: 2)
+        proof["afterCompleteMonth"] = complete
+        navigation.append(try conceptALocalizedOpenMonth(conceptAV4Month("2026-11", in: complete)))
+        actions.append(try conceptAV4Keep("CA_40_large_02.mp4", initial: initial, baseline: before, keptIDs: &keptIDs, index: 3))
+        proof["actions"] = actions; proof["navigationActions"] = navigation
+        try conceptAV4Write(proof, to: "month-progress-proof.json")
+        navigation.append(try conceptAV4Tap(e("feed.close")))
+        let after = try conceptAV4MonthPublished("2026-11", reviewed: 1, total: 3)
+        _ = try conceptAV4MonthPublished("2026-10", reviewed: 2, total: 2)
+        _ = try conceptAV4MonthPublished("2026-09", reviewed: 0, total: 8)
+        try conceptAV4Preserved(before, after, keptIDs: keptIDs)
+        let oldMonths = rows.filter { !["2026-10", "2026-11"].contains($0["month"] as? String ?? "") }
+        let newMonths = try XCTUnwrap(after["months"] as? [[String: Any]]).filter { !["2026-10", "2026-11"].contains($0["month"] as? String ?? "") }
+        try conceptAV4Require(try conceptAV4JSON(oldMonths) == conceptAV4JSON(newMonths), "Every unrelated month, including untouched September, must remain identical")
+        let geometry = try conceptALocalizedMonthGeometry(["2026-11", "2026-10", "2026-09"], roles: ["partial", "complete", "untouched"])
+        let shot = XCUIScreen.main.screenshot()
+        snap("concept-a-v4-months", settle: 0, captured: shot)
+        proof["status"] = "PASS"; proof["after"] = after; proof["geometry"] = geometry
+        proof["navigationActions"] = navigation; proof["actionFiles"] = actions.compactMap { $0["filename"] as? String }
+        proof["actionAssetIDs"] = actions.compactMap { $0["assetID"] as? String }; proof["keptAssetIDs"] = keptIDs.sorted()
+        proof["screenshotSHA256"] = conceptAV4SHA(shot.pngRepresentation)
+        proof["preservation"] = ["inventoryUnchanged": true, "basketIDsUnchanged": true, "unrelatedDecisionsUnchanged": true,
+                                  "unrelatedMonthsUnchanged": true, "additionalLedgerEvents": keptIDs.count]
+        try conceptAV4Write(proof, to: "month-progress-proof.json")
+    }
+
+    private func captureConceptALocalizedGames() throws {
+        launch("today")
+        tap(e("today.games"))
+        let cards = [e("games.memory"), e("games.snake"), e("games.blocks")]
+        XCTAssertTrue(cards[2].waitForExistence(timeout: 20))
+        for _ in 0..<4 {
+            if cards.allSatisfy(conceptAFullyVisible) { break }
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.8)).press(forDuration: 0.05,
+                thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.68)))
+        }
+        for (index, card) in cards.enumerated() { conceptARequireVisible(card, "Complete native game card \(index + 1)") }
+        snap("concept-a-games-menu")
+        tap(e("games.memory"))
+        tap(e("memory.startPhotos"))
+        XCTAssertTrue(e("memory.card.0").waitForExistence(timeout: 45))
+        let board = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'memory.card.'"))
+        XCTAssertEqual(board.count, 24)
+        let unseen = board.allElementsBoundByIndex.map(\.identifier)
+        var known: [String: [String]] = [:]
+        var solved: Set<String> = []
+        for cardID in unseen {
+            if solved.count >= 6 { break }
+            if solved.contains(cardID) { continue }
+            let card = app.buttons[cardID]
+            if card.isEnabled { card.tap() }
+            var number = photoNumber(card)
+            if number.isEmpty { pause(1.4); card.tap(); number = photoNumber(card) }
+            XCTAssertFalse(number.isEmpty, "Never inspect a hidden card/deck or inject matches")
+            if known[number]?.contains(cardID) != true { known[number, default: []].append(cardID) }
+            if let pair = known[number], pair.count == 2 {
+                let first = app.buttons[pair[0]], second = app.buttons[pair[1]]
+                if first.isEnabled { first.tap() }
+                if second.isEnabled { second.tap() }
+                XCTAssertTrue((first.value as? String ?? "").hasPrefix(t("memory_matched")))
+                XCTAssertTrue((second.value as? String ?? "").hasPrefix(t("memory_matched")))
+                solved.formUnion(pair); known.removeValue(forKey: number)
+            } else { pause(1.4) }
+        }
+        XCTAssertGreaterThanOrEqual(solved.count, 6)
+        XCTAssertFalse(e("memory.finished").exists, "No fake victory or best result")
+        pause(2)
+        let values = solved.sorted().map { app.buttons[$0].value as? String ?? "" }
+        snap("concept-a-games")
+        let actualCards = try solved.sorted().map { identifier -> [String: Any] in
+            let card = app.buttons[identifier]
+            try conceptAV4Require(card.exists && card.elementType == .button && card.isSelected && !card.isEnabled,
+                                 "Matched photo must remain an actual selected, disabled native Button")
+            let record = conceptAV4AX(card)
+            try conceptAV4Require((record["value"] as? String ?? "").hasPrefix(t("memory_matched")),
+                                 "Full native matched-card value must retain its localized matched state")
+            return record
+        }
+        try conceptAV4Require(actualCards.compactMap { $0["value"] as? String } == values,
+                             "Matched values must remain unchanged across the genuine source capture")
+        let roundProof: [String: Any] = ["cardCount": board.count, "matchedCardIDs": solved.sorted(),
+            "matchedPrefix": t("memory_matched"), "matchedValues": values, "matchedCardAX": actualCards,
+            "matchedCardReadbackMethod": "full native XCUIElement properties; saved debugDescription may truncate value",
+            "finished": e("memory.finished").exists, "source": "actual library-photo round through native taps",
+            "screenshotSHA256": try conceptAV4SHA(Data(contentsOf: output.appendingPathComponent("screenshots/concept-a-games.png"))),
+            "sourceAXSHA256": try conceptAV4SHA(Data(contentsOf: output.appendingPathComponent("screenshots/concept-a-games.txt")))]
+        try conceptAV4Write(roundProof, to: "concept-a-games-round.json")
+        tap(e("memory.close"))
     }
 
     /// Select ONLY this test in the V4 workflow; retain all legacy scenarios and helpers unchanged.

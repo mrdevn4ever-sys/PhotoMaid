@@ -478,7 +478,15 @@ enum StoreCapture {
         }
         let nativeDirection = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
             .flatMap(\.windows).first(where: \.isKeyWindow)?.effectiveUserInterfaceLayoutDirection
+        let photosBundle = Bundle(for: PHPhotoLibrary.self)
         return ["locale": Locale.current.identifier,
+                "localizationDiagnostics": ["preferredLanguages": Locale.preferredLanguages,
+                    "launchAppleLanguages": UserDefaults.standard.array(forKey: "AppleLanguages") as? [String] ?? [],
+                    "appBundleLocalizations": Bundle.main.localizations,
+                    "appBundlePreferredLocalizations": Bundle.main.preferredLocalizations,
+                    "photosBundleIdentifier": photosBundle.bundleIdentifier ?? "",
+                    "photosBundleLocalizations": photosBundle.localizations,
+                    "photosBundlePreferredLocalizations": photosBundle.preferredLocalizations],
                 "layoutDirection": nativeDirection == .rightToLeft ? "rtl" : "ltr",
                 "appVersion": AppConfig.appVersion,
                 "fixtureMode": app.isQAFixtureMode, "readReady": app.readReady, "libraryLoaded": app.snapshot.loaded,

@@ -153,6 +153,22 @@ def capture(row, root, derived, fixture, udid, device_report):
     except Exception as error:
         issues.append('capture: ' + str(error))
     finally:
+        # Settings and the app must not silently leave a different primary OS
+        # language behind. This is independent of the dialog's actual pixel QA.
+        try:
+            after = {}
+            for key in ('AppleLanguages', 'AppleLocale'):
+                actual = subprocess.run(['xcrun', 'simctl', 'spawn', udid, 'defaults', 'read', '-g', key],
+                                        cwd=ROOT, capture_output=True, text=True, timeout=90)
+                after[key] = {'exit': actual.returncode, 'stdout': actual.stdout, 'stderr': actual.stderr}
+            save(folder / 'system-locale-after-test.json', {'schema': 1, 'language': row['language'],
+                'apple_locale': row['apple_locale'], 'readback': after, 'native_dialog_language_visual': 'NOT RUN'})
+            if (any(value['exit'] != 0 for value in after.values())
+                    or locales.primary_apple_language(after['AppleLanguages']['stdout']) != row['language']
+                    or after['AppleLocale']['stdout'].strip() != row['apple_locale']):
+                issues.append('post-test system locale changed or unreadable; inspect system-locale-after-test.json')
+        except Exception as error:
+            issues.append('post-test system locale readback: ' + str(error))
         try:
             run('xcrun', 'simctl', 'shutdown', udid, timeout=180)
         except Exception:
