@@ -16,7 +16,7 @@ import re
 from PIL import Image, ImageChops, ImageCms, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
-COPY = ROOT / "app-store/concepts/A/r4-copy-en.json"
+COPY = ROOT / "app-store/concepts/A/r5-copy-en.json"
 SIZE = (1320, 2868)
 INK = (28, 25, 22)
 FONT_HEAD = ROOT / "PhotoMaid/Resources/Fonts/PMDisplay-Bold.ttf"
@@ -118,11 +118,17 @@ def text(canvas: Image.Image, value: str, face: Path, box: tuple[int,int,int,int
     draw=ImageDraw.Draw(canvas)
     for line,y in zip(lines,ys):
         bbox=font.getbbox(line)
-        draw.text((box[0]-bbox[0],y-bbox[1]),line,font=font,fill=color)
-    return {"copy":value,"lines":lines,"font_size":font.size,"box":list(box)}
+        glyph=font.getmask(line,mode='L')
+        opaque=Image.frombytes('L',glyph.size,bytes(glyph)).point(lambda a:255 if a>=100 else 0)
+        ink=opaque.getbbox()
+        assert ink is not None,'Text must have visible ink'
+        # Optical left edge: varying glyph sidebearings must not move the
+        # visible first pixel away from the common logo/headline/subtitle rail.
+        draw.text((box[0]-bbox[0]-ink[0],y-bbox[1]),line,font=font,fill=color)
+    return {"copy":value,"lines":lines,"font_size":font.size,"box":list(box),"optical_edge":box[0]}
 
 
-def wordmark(canvas: Image.Image, src: Path) -> None:
+def wordmark(canvas: Image.Image, src: Path, edge: int) -> None:
     original=Image.open(src).convert("RGBA")
     alpha=original.getchannel("A")
     bounds=alpha.getbbox()
@@ -134,7 +140,7 @@ def wordmark(canvas: Image.Image, src: Path) -> None:
     # Preserve native ImageRenderer RGB and opacity, especially the fine vault
     # dial markings in Q; r3 flattened it into a single dark glyph.
     native=crop.resize((target_w,target_h),Image.Resampling.LANCZOS)
-    canvas.paste(native,(78,56),native)
+    canvas.paste(native,(edge,56),native)
 
 def native_island(src: Image.Image, native_capture: Image.Image) -> Image.Image:
     """Reuse the system cutout from the actual simulator capture, not app UI."""
@@ -223,6 +229,7 @@ def detail(canvas: Image.Image, root: Path, spec: dict, manifests: list[dict]) -
 
 def render(root: Path, output: Path, copy: dict) -> dict:
     assert tuple(copy["canvas"])==SIZE and copy["locale"]=="en-US"
+    assert copy['text_edge']>=80 and copy['headline_top']==255 and copy['subtitle_top']==528
     slots=copy["slots"]
     assert len(slots)==10 and len({s["file"] for s in slots})==10
     p,required=native_sources(root,copy)
@@ -235,10 +242,11 @@ def render(root: Path, output: Path, copy: dict) -> dict:
     for index,slot in enumerate(slots,1):
         assert slot["file"].startswith(f"{index:02}-") and slot["file"].endswith(".png")
         canvas=background.copy()
-        wordmark(canvas,root/"branding/native-wordmark.png")
-        headline=text(canvas,slot["headline"],FONT_HEAD,(82,220,1238,460),110,82,
+        edge=copy['text_edge']
+        wordmark(canvas,root/"branding/native-wordmark.png",edge)
+        headline=text(canvas,slot["headline"],FONT_HEAD,(edge,copy['headline_top'],1254,495),110,82,
                       forced_lines=slot.get('headline_lines'))
-        subtitle_box=(66,493,1254,620)
+        subtitle_box=(edge,copy['subtitle_top'],1254,655)
         try:
             subtitle=text(canvas,slot["subtitle"],FONT_TEXT,subtitle_box,57,42,max_lines=1)
         except ValueError:

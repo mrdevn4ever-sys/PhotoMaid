@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Independent r4 audit: capture binding, real logo/system chrome, native pixels and exports.
+"""Independent r5 audit: capture binding, real logo/system chrome, native pixels and exports.
 
 TECHNICAL_PASS is not visual approval, H2 acceptance or App Store authorization.
 """
@@ -39,7 +39,7 @@ def equal_masked(a:Image.Image,b:Image.Image,mask:Image.Image,what:str)->int:
     return n
 
 
-def logo_check(final:Image.Image,source:Path)->None:
+def logo_check(final:Image.Image,source:Path,edge:int)->None:
     with Image.open(source) as raw:
         native=raw.convert('RGBA')
     box=native.getchannel('A').getbbox()
@@ -58,8 +58,21 @@ def logo_check(final:Image.Image,source:Path)->None:
         color=tuple(round(a+(b-a)*t) for a,b in zip((224,239,249),(234,244,251)))
         ImageDraw.Draw(grad).line((0,y,w,y),fill=color)
     grad.paste(native,(0,0),native)
-    actual=final.crop((78,56,78+w,56+h))
+    actual=final.crop((edge,56,edge+w,56+h))
     assert ImageChops.difference(grad,actual).getbbox() is None,'Native vault-dial Q was recolored or redrawn'
+
+def text_rail_check(final:Image.Image,edge:int)->dict:
+    gray=final.convert('L')
+    extents=[]
+    for y0,y1 in ((45,210),(245,505),(520,680)):
+        ink=gray.crop((0,y0,SIZE[0],y1)).point(lambda value:255 if value<150 else 0)
+        region=ink.getbbox()
+        assert region,'Missing logo, headline or subtitle ink'
+        extents.append((region[0],region[1]+y0,region[2],region[3]+y0))
+    assert [r[0] for r in extents]==[edge]*3,'Visible glyphs do not share one left edge'
+    gap=extents[1][1]-extents[0][3]
+    assert 70<=gap<=100,'Logo-to-headline gap incorrect'
+    return {'visible_left_edge':edge,'logo_headline_gap_px':gap}
 
 
 def check_phone(final:Image.Image,raw:Image.Image,box:list[int],overlays:list[dict],label:str)->int:
@@ -106,13 +119,25 @@ def audit(source:Path,output:Path,copy_path:Path)->dict:
     slots=design['slots']
     manifest=json.loads((output/'preview-manifest.json').read_text(encoding='utf-8'))
     p=json.loads((source/'capture_provenance.json').read_text(encoding='utf-8'))
-    fixture=json.loads((source/'fixture-manifest.json').read_text(encoding='utf-8'))
+    attempt_path=output/'attempt-api-readback.json'
+    attempt=json.loads(attempt_path.read_text(encoding='utf-8'))
+    assert attempt['status']=='PASS' and attempt['event']=='workflow_dispatch'
+    assert attempt['run_id']==str(p['workflow_run']) and str(attempt['attempt'])==str(p['run_attempt'])
+    assert attempt['head_sha']==p['commit'] and attempt['head_branch']==p['branch']
+    assert attempt['source_provenance_sha256']==sha(source/'capture_provenance.json')
+    assert attempt['conclusion']=='success' and attempt['job_conclusion']=='success'
+    assert attempt['job_steps'] and all(s['conclusion']=='success' for s in attempt['job_steps'])
+    fixture_path=source/'fixture-manifest.json'
+    fixture=json.loads(fixture_path.read_text(encoding='utf-8'))
+    assert sha(fixture_path)==p['fixture_manifest_sha256'],'Video evidence is not bound to this capture'
     assert design['locale']=='en-US' and tuple(design['canvas'])==SIZE and len(slots)==10
     assert design['phone_box']==[180,700,1140,2787] and design['phone_corner_radius']==94
+    assert design['text_edge']==96 and design['headline_top']==255 and design['subtitle_top']==528
     assert slots[1]['headline_lines']==['Spot large files.','Find duplicates.']
     assert slots[8]['headline_lines']==['Edit a look.','Keep the original.']
     assert slots[4]['source']=='concept-a-later.png'
     assert len(slots[1]['details'])==len(slots[2]['details'])==2
+    assert slots[1]['details'][0]['box'][3]>=slots[1]['details'][1]['box'][1], 'Repeated native row exposed between callouts'
     assert slots[2]['details'][1]['system_dialog'] is True
     assert p['status']=='PASS' and p['fresh_capture'] is True and p['branch']=='hermes/store-concept-a-en'
     assert p['app_language']=='en' and p['sample_media_audit']['status']=='PASS'
@@ -139,7 +164,8 @@ def audit(source:Path,output:Path,copy_path:Path)->dict:
         assert name.startswith(f'{i:02}-') and row['file']==name and row['source']==slot['source']
         assert not BAD.search(slot['headline']+' '+slot['subtitle']),name+': forbidden copy'
         assert ' '.join(slot['headline_lines'])==slot['headline'] and row['headline']['lines']==slot['headline_lines']
-        assert row['subtitle']['font_size']>=42 and row['subtitle']['box']==[66,493,1254,620]
+        assert row['headline']['box']==[96,255,1254,495]
+        assert row['subtitle']['font_size']>=42 and row['subtitle']['box']==[96,528,1254,655]
         assert row['phone_box']==design['phone_box'] and row['phone_corner_radius']==94
         assert row['system_cutout_source']=='concept-a-swipe.png'
         assert row['native_details']==[{'source':d['source'],'native_crop':d['crop'],'target_box':d['box'],
@@ -155,15 +181,17 @@ def audit(source:Path,output:Path,copy_path:Path)->dict:
             icc=im.info.get('icc_profile')
             assert icc and 'sRGB' in ImageCms.getProfileName(ImageCms.ImageCmsProfile(io.BytesIO(icc)))
             final=im.copy()
-        logo_check(final,source/'branding/native-wordmark.png')
+        logo_check(final,source/'branding/native-wordmark.png',design['text_edge'])
+        rail=text_rail_check(final,design['text_edge'])
         raw=source_image(source/'screenshots'/slot['source'])
         base_pixels=check_phone(final,raw,design['phone_box'],slot.get('details',[]),name)
         details=[]
         for n,d in enumerate(slot.get('details',[])):
             shot=source_image(source/'screenshots'/d['source'])
-            details.append(check_detail(final,shot,d,name,occluded_below=i==3 and n==0))
+            details.append(check_detail(final,shot,d,name,occluded_below=i in (2,3) and n==0))
         results.append({'file':name,'sha256':row['sha256'],'sRGB':True,'native_phone_pixels':base_pixels,
-                        'native_detail_pixels':details,'native_wordmark_pixels':True,'native_system_cutout':True})
+                        'native_detail_pixels':details,'native_wordmark_pixels':True,'native_system_cutout':True,
+                        'marketing_text_rail':rail})
     for name,indices,width in [('00-overview.jpg',range(10),185),('00-search-preview.jpg',range(3),115)]:
         thumb=Image.open(output/name).convert('RGB')
         gap=12
@@ -175,7 +203,8 @@ def audit(source:Path,output:Path,copy_path:Path)->dict:
             actual=thumb.crop((gap+pos*(width+gap),gap,gap+pos*(width+gap)+width,gap+height))
             assert max(ImageStat.Stat(ImageChops.difference(expected,actual)).mean)<8,(name,pos)
     report={'status':'TECHNICAL_PASS_VISUAL_AND_H2_PENDING','count':len(results),'canvas':list(SIZE),
-            'provenance_sha256':manifest['provenance_sha256'],'files':results,
+            'provenance_sha256':manifest['provenance_sha256'],
+            'attempt_api_readback_sha256':sha(attempt_path),'files':results,
             'previews':['00-overview.jpg','00-search-preview.jpg'],
             'measured_videos':[{'sha256':v['sha256'],'bytes':v['bytes'],'seconds':v['video']['duration']} for v in videos]}
     (output/'qa-technical.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
