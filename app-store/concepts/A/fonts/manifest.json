@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "purpose": "Marketing text for GaleriQ Concept A Urdu only; not included in the iOS app",
+  "font": {
+    "path": "NotoNastaliqUrdu[wght].ttf",
+    "sha256": "98a4787f34eb6fde57fb9a1121a8f216301196ab0da98ea110cad581be8abbcd",
+    "bytes": 690304,
+    "weight_axis": [400, 700]
+  },
+  "license": {
+    "path": "OFL-NotoNastaliqUrdu.txt",
+    "sha256": "e90279e3fb2003c4d54f8685e25274bd7838b1b21c891520d71dbdb1d4a98907",
+    "license": "SIL Open Font License 1.1"
+  },
+  "source": {
+    "repository": "https://github.com/google/fonts",
+    "commit": "659809eda7ec80537c26fcc286990c183a71dab0",
+    "directory": "ofl/notonastaliqurdu"
+  }
+}
