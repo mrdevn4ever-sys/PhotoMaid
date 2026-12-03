@@ -72,6 +72,15 @@ def load(root, name):
     return fixture_builder.load_json(local_file(root, name))
 
 
+def observed_state(observations, name):
+    """Read the final emitted poll, never the first poll or an earlier success.
+
+    conceptAWait logs every observation under one checkpoint name. The final
+    sample must itself be ready and genuine; v4.checkpoint enforces that.
+    """
+    return v4.checkpoint(observations, name)[1]
+
+
 def validate_pins(root, row):
     need(os.environ.get('GITHUB_REF_NAME') == BRANCH, 'Actual branch differs from manual l10n branch')
     need(os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch', 'Localized capture must be an explicitly dispatched QA run')
@@ -152,9 +161,8 @@ def validate_settings(root, row):
           (proof.get('beforeSwitchValue') == '0' and bool(attempts) and
            attempts[-1].get('afterValue') == '1')),
          'Settings switch must be observed ON already or changed through a bounded real tap')
-    observations = json.loads(local_file(root, proof['publicAppEvidenceFile']).read_text(encoding='utf-8'))
-    initial = next((item.get('state') for item in observations
-                    if item.get('checkpoint') == proof['publicAppCheckpoint']), None)
+    observations = v4.load_evidence(root)
+    initial = observed_state(observations, proof['publicAppCheckpoint'])
     need(type(initial) is dict and initial.get('reduceTransparency') is True and
          initial.get('locale') == row['apple_locale'] and
          initial.get('reduceTransparency') == proof['publicAppReduceTransparency'] and
@@ -225,13 +233,11 @@ def validate_library(root, fixture, row):
     need(v4.library_by_id(library) and len(library['assets']) == 37, 'Exact initial native inventory required')
     sample = v4.legacy.audit_sample_media(library, fixture)
     need(sample['status'] == 'PASS', 'Actual PhotoKit inventory differs from the approved filename/type fixture: ' + '; '.join(sample['errors']))
-    observations = json.loads(local_file(root, 'concept-a-evidence.json').read_text(encoding='utf-8'))
+    observations = v4.load_evidence(root)
     need(type(observations) is list and len(observations) >= 6, 'Real native read-only observation sequence missing')
     if row['rtl']:
-        undone = next((item.get('state') for item in observations
-                       if item.get('checkpoint') == 'l10n-reversed-gesture-undone'), None)
-        initial = next((item.get('state') for item in observations
-                        if item.get('checkpoint') == 'l10n-initial-library'), None)
+        undone = observed_state(observations, 'l10n-reversed-gesture-undone')
+        initial = observed_state(observations, 'l10n-initial-library')
         first_id = next((item.get('id') for item in (initial or {}).get('inventory', [])
                          if item.get('filename') == 'CA_30_pretty_23.jpg'), None)
         records = (undone or {}).get('decisions')
@@ -240,39 +246,39 @@ def validate_library(root, fixture, row):
              records[0].get('id') == first_id and records[0].get('disposition') == 'undecided' and
              'dueDay' not in records[0],
              'Illustrative RTL Later decision must be undone to its real undecided ledger state')
-    initial = next((item.get('state') for item in observations if item.get('checkpoint') == 'l10n-initial-library'), None)
+    initial = observed_state(observations, 'l10n-initial-library')
     need(type(initial) is dict and initial.get('inventory') == library['assets']
          and initial.get('locale') == row['apple_locale'] and initial.get('layoutDirection') == proof['initialDirection']
          and initial.get('fixtureMode') is False and initial.get('reduceTransparency') is True
          and initial.get('setupErrors') == [],
          'Initial PhotoKit and app-language state must bind the actual ordered native readback')
     need(proof.get('logo') == initial.get('logo'), 'Native branding component metadata changed')
-    decisions = next((item.get('state') for item in observations if item.get('checkpoint') == 'l10n-real-decisions'), None)
+    decisions = observed_state(observations, 'l10n-real-decisions')
     need(type(decisions) is dict and len(decisions.get('basketIDs', [])) == 2, 'Two real UI Trash decisions required')
     actual_ids = {item['filename']: item['id'] for item in library['assets']}
     need(set(decisions['basketIDs']) == {actual_ids['CA_30_pretty_23.jpg'], actual_ids['CA_30_pretty_24.jpg']},
          'Physical left swipe must Trash only the two real neutral originals')
     later = next((item for item in decisions.get('decisions', []) if item.get('id') == actual_ids['CA_30_pretty_06.jpg']), {})
     need(later.get('disposition') == 'later', 'Physical right swipe must remain Later even in RTL')
-    scan = next((item.get('state') for item in observations if item.get('checkpoint') == 'duplicate-scan-finished'), None)
+    scan = observed_state(observations, 'duplicate-scan-finished')
     need(type(scan) is dict and scan.get('duplicates', {}).get('complete') is True
          and scan['duplicates'].get('failed') is False and len(scan['duplicates'].get('groups', [])) == 1,
          'One real complete two-image duplicate scan required')
     group = scan['duplicates']['groups'][0]
     need(set(group.get('assetIDs', [])) == {actual_ids['CA_10_duplicate_a.jpg'], actual_ids['CA_11_duplicate_b.jpg']},
          'No injected duplicate group may replace the real hash-identical pair')
-    measured = next((item.get('state') for item in observations if item.get('checkpoint') == 'large-files-measured'), None)
+    measured = observed_state(observations, 'large-files-measured')
     large_ids = {actual_ids['CA_40_large_01.mp4'], actual_ids['CA_40_large_02.mp4']}
     large_rows = measured.get('largeFiles', []) if type(measured) is dict else []
     need(large_ids.issubset({item.get('id') for item in large_rows
                              if item.get('isVideo') is True and type(item.get('bytes')) is int
                              and item['bytes'] > 100_000_000}),
          'Two real native measured >100 MB large videos required')
-    series = next((item.get('state') for item in observations if item.get('checkpoint') == 'l10n-real-series'), None)
+    series = observed_state(observations, 'l10n-real-series')
     series_ids = {actual_ids[f'CA_20_series_{i:02}.jpg'] for i in range(1, 7)}
     need(type(series) is dict and any(set(ids) == series_ids for ids in series.get('series', [])),
          'Actual six-photo native series grouping required')
-    collage = next((item.get('state') for item in observations if item.get('checkpoint') == 'collage-four-originals-loaded'), None)
+    collage = observed_state(observations, 'collage-four-originals-loaded')
     collage_rows = collage.get('collageSources', {}) if type(collage) is dict else {}
     native_collage_ids = {actual_ids[f'CA_30_pretty_{i:02}.jpg'] for i in range(1, 5)}
     need(set(collage_rows.get('projectIDs', [])) == native_collage_ids and

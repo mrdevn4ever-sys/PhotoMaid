@@ -1178,17 +1178,22 @@ final class AppStoreCaptureTests: XCTestCase {
         }
         func savedAnchor(_ name: String, _ key: String) throws {
             let text = t(key)
+            try conceptAV4Require(text != key && !text.isEmpty, "Missing shipped localization for \(key) in \(language)")
             let tree = try String(contentsOf: output.appendingPathComponent("screenshots/\(name).txt"), encoding: .utf8)
             let roles = ["Button", "StaticText", "NavigationBar", "Cell", "Other"]
             let observed = tree.split(separator: "\n").first { line in
-                line.contains(text) && roles.contains { line.range(of: "\\b" + $0 + "\\b", options: .regularExpression) != nil }
+                guard roles.contains(where: { line.range(of: "\\b" + $0 + "\\b", options: .regularExpression) != nil }) else { return false }
+                // A NavigationBar can expose only identifier: 'Duplikate'. That
+                // is not a label; continue to the real StaticText child instead.
+                let actualLabel = observedAXAttribute("label", in: line) ?? ""
+                let actualValue = observedAXAttribute("value", in: line) ?? ""
+                return actualLabel.contains(text) || actualValue.contains(text)
             }
-            let line = try XCTUnwrap(observed, "Actual saved native AX element must contain localized \(key)")
+            let line = try XCTUnwrap(observed, "Actual saved native AX label/value must contain localized \(key)")
             let role = try XCTUnwrap(roles.first {
                 line.range(of: "\\b" + $0 + "\\b", options: .regularExpression) != nil
             }, "Localized native AX anchor lacks an actionable/text role")
-            try conceptAV4Require(text != key && !text.isEmpty, "Missing shipped localization for \(key) in \(language)")
-            let actualLabel = try XCTUnwrap(observedAXAttribute("label", in: line), "Saved native AX label missing for \(key)")
+            let actualLabel = observedAXAttribute("label", in: line) ?? ""
             let actualValue = observedAXAttribute("value", in: line) ?? ""
             try conceptAV4Require(actualLabel.contains(text) || actualValue.contains(text),
                                  "Saved native AX label/value did not contain localized \(key)")
@@ -1196,13 +1201,64 @@ final class AppStoreCaptureTests: XCTestCase {
                             "localizedText": text, "actualLabel": actualLabel, "actualValue": actualValue,
                             "actualRole": role, "nativeAXFile": "screenshots/\(name).txt"])
         }
+        func waitForLocalizedPhotoAccess() throws {
+            // Exact full-access labels observed in the smoke's native dialogs.
+            // Unknown languages never fall back to a button index or generic Allow.
+            // Other UI languages still need native permission-path verification.
+            let fullAccessLabels: [String: [String]] = [
+                "en": ["Allow Full Access", "Allow Access to All Photos"],
+                "de": ["Vollen Zugriff erlauben", "Zugriff auf alle Fotos erlauben"],
+                "ar": ["السماح بالوصول الكامل"],
+                "ja": ["フルアクセスを許可"]
+            ]
+            let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+            let labels = fullAccessLabels[language] ?? []
+            let deadline = Date().addingTimeInterval(45)
+            var tappedLabel: String?
+            func preserve(_ suffix: String) throws {
+                try system.debugDescription.write(to: output.appendingPathComponent("localized-photo-access-\(suffix).txt"), atomically: true, encoding: .utf8)
+                try XCUIScreen.main.screenshot().pngRepresentation.write(to: output.appendingPathComponent("localized-photo-access-\(suffix).png"), options: .atomic)
+            }
+            repeat {
+                if e("today.quick.photos").exists {
+                    try conceptAV4Write(["schema": 1, "status": "PASS", "language": language,
+                                          "storeLocale": storeLocale, "appleLocale": appleLocale,
+                                          "actualTappedFullAccessLabel": tappedLabel ?? "",
+                                          "method": tappedLabel == nil ? "already authorized; actual Today reached" : "one exact observed native full-access Button tap; actual Today reached",
+                                          "systemDialogLanguageVisual": "NOT RUN; not final deletion-dialog approval"],
+                                         to: "localized-photo-access.json")
+                    return
+                }
+                if tappedLabel == nil && !labels.isEmpty {
+                    let candidates = system.buttons.matching(NSPredicate(format: "label IN %@", labels as NSArray))
+                        .allElementsBoundByIndex.filter(\.isHittable)
+                    if !candidates.isEmpty {
+                        try preserve("before")
+                        try conceptAV4Require(candidates.count == 1, "Ambiguous localized full-access Buttons; never choose by index")
+                        let allow = try XCTUnwrap(candidates.first)
+                        let actualLabel = allow.label
+                        try conceptAV4Require(labels.contains(actualLabel), "Native full-access label changed before tap")
+                        tappedLabel = actualLabel // At most one permission tap, even when Today is delayed.
+                        try conceptAV4Write(["schema": 1, "status": "PENDING_TODAY_READBACK",
+                                              "language": language, "storeLocale": storeLocale,
+                                              "actualTappedFullAccessLabel": actualLabel,
+                                              "actualIdentifier": allow.identifier], to: "localized-photo-access.json")
+                        allow.tap()
+                    }
+                }
+                pause(0.5)
+            } while Date() < deadline
+            try preserve("failure") // Preserve the actual system tree/pixels before the failing assertion.
+            try app.debugDescription.write(to: output.appendingPathComponent("localized-photo-access-app-failure.txt"), atomically: true, encoding: .utf8)
+            try conceptAV4Require(false, "Localized photo access did not reach Today; no unknown permission answer was guessed")
+        }
         do {
             try conceptAV4Require(storeLocale == ProcessInfo.processInfo.environment["STORE_CAPTURE_STORE_LOCALE"] &&
                 appleLocale == ProcessInfo.processInfo.environment["STORE_CAPTURE_APPLE_LOCALE"], "Region pin missing")
             try conceptALocalizedReduceTransparency()
             launch("introduction")
             for _ in 0..<5 { tap(e("onboarding.next")) }
-            waitForPhotoAccess()
+            try waitForLocalizedPhotoAccess()
             launch("concept-a-library")
             let initial = try conceptAWait("l10n-initial-library") { $0["readReady"] as? Bool == true && $0["libraryLoaded"] as? Bool == true }
             var settingsProof = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
