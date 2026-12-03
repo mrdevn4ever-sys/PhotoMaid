@@ -5,6 +5,7 @@ mkdir -p "$out"
 python3 scripts/store/record_controller.py "$udid" "$out" > "$out/recorder.log" 2>&1 &
 recorder=$!
 trap 'kill "$recorder" 2>/dev/null || true; wait "$recorder" 2>/dev/null || true' EXIT
+test_locale_args=()
 cases=(-only-testing:PhotoMaidUITests/AppStoreCaptureTests/test00EveryPageInDarkMode
        -only-testing:PhotoMaidUITests/AppStoreCaptureTests/test01DetailPagesInDarkMode
        -only-testing:PhotoMaidUITests/AppStoreCaptureTests/test10AppPreviewReview
@@ -42,6 +43,11 @@ row=json.load(open(sys.argv[1],encoding='utf-8'))
 if (row['language'],row['apple_locale']) != tuple(sys.argv[2:]):
     raise SystemExit('Noncanonical or mismatched localized capture pins')
 PY
+  # The scheme defaults to de/DE. App arguments and simulator globals do not
+  # bind the XCTest runner or the system service presenting PhotoKit dialogs.
+  # Override only this explicit localized QA scenario; preserve legacy modes.
+  capture_region=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1],encoding="utf-8"))["region"])' "$out/locale-map.json")
+  test_locale_args=(-testLanguage "$CAPTURE_LOCALE" -testRegion "$capture_region")
   cases=(-only-testing:PhotoMaidUITests/AppStoreCaptureTests/test09ConceptALocalizedStoreScreenshots)
 fi
 set +e
@@ -54,7 +60,7 @@ TEST_RUNNER_STORE_CAPTURE_FIXTURE_MANIFEST="${CAPTURE_FIXTURE_MANIFEST:-}" xcode
   -enableCodeCoverage NO -resultBundlePath "$out/capture.xcresult" \
   -test-timeouts-enabled YES -default-test-execution-time-allowance 2700 -maximum-test-execution-time-allowance 3600 \
   CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=YES \
-  -skipPackagePluginValidation -skipMacroValidation "${cases[@]}" test-without-building > "$out/tests.log" 2>&1
+  -skipPackagePluginValidation -skipMacroValidation "${test_locale_args[@]}" "${cases[@]}" test-without-building > "$out/tests.log" 2>&1
 status=$?
 set -e
 container=$(xcrun simctl get_app_container "$udid" com.mrdevn4ever.photomaid data 2>/dev/null || true)

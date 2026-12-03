@@ -291,11 +291,29 @@ final class AppStoreCaptureTests: XCTestCase {
                 try VNImageRequestHandler(cgImage: actualImage, options: [:]).perform([readiness])
                 let recognitionFinished = Date().timeIntervalSince1970
                 let actualText = (readiness.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
-                visible = actualText.localizedCaseInsensitiveContains(expectedDate) && actualText.localizedCaseInsensitiveContains(t("change"))
+                // Native DE frame shows Ändern, but Vision returned Andern.
+                // Only that OCR action comparison folds diacritics; date/count,
+                // raw OCR, saved pixels, timing and independent VQA stay strict.
+                let changeVisible = actualText.localizedCaseInsensitiveContains(t("change")) ||
+                    (isConceptALocalized && language == "de" && actualText.range(
+                        of: t("change"), options: [.caseInsensitive, .diacriticInsensitive]) != nil)
+                visible = actualText.localizedCaseInsensitiveContains(expectedDate) && changeVisible
                 frames[index]["ocrPerformed"] = true
                 frames[index]["recognitionStarted"] = recognitionStarted
                 frames[index]["recognitionFinished"] = recognitionFinished
                 frames[index]["recognizedText"] = actualText
+                if isConceptALocalized {
+                    frames[index]["expectedDate"] = expectedDate
+                    frames[index]["expectedChange"] = t("change")
+                    frames[index]["actionComparison"] = language == "de" ? "German OCR action only: case/diacritic insensitive" : "case insensitive exact localized action"
+                    // Judge THESE immutable pixels. A later live-banner wait
+                    // cannot clean an already acquired notification-covered PNG.
+                    let notification = conceptALocalizedHasKnownNotification(actualText)
+                    frames[index]["dateAndActionVisibleBeforeNotificationCheck"] = visible
+                    frames[index]["knownNotificationDetected"] = notification
+                    frames[index]["notificationCheck"] = "immutable OCR rejects Apple Intelligence; independent source VQA still required"
+                    visible = visible && !notification
+                }
                 frames[index]["actualDateAndChangeVisible"] = visible
                 if visible {
                     selectedFrameIndex = index
@@ -1255,6 +1273,13 @@ final class AppStoreCaptureTests: XCTestCase {
         do {
             try conceptAV4Require(storeLocale == ProcessInfo.processInfo.environment["STORE_CAPTURE_STORE_LOCALE"] &&
                 appleLocale == ProcessInfo.processInfo.environment["STORE_CAPTURE_APPLE_LOCALE"], "Region pin missing")
+            // Keep runner, simulator and app locale evidence separate. These
+            // values do not by themselves certify the native dialog language.
+            try conceptAV4Write(["schema": 1, "preferredLanguages": Locale.preferredLanguages,
+                                  "localeIdentifier": Locale.current.identifier,
+                                  "targetLanguage": language, "targetAppleLocale": appleLocale,
+                                  "nativeDialogLanguageVisual": "NOT RUN"],
+                                 to: "concept-a-test-runner-locale.json")
             try conceptALocalizedReduceTransparency()
             launch("introduction")
             for _ in 0..<5 { tap(e("onboarding.next")) }
@@ -1311,6 +1336,7 @@ final class AppStoreCaptureTests: XCTestCase {
                 "Same original media and feed order required in every locale")
             try requestStill("warmup-concept-a-l10n", delay: 0, warmup: true)
             try awaitStill("warmup-concept-a-l10n")
+            try conceptALocalizedAwaitNoSystemBanner("localized-before-held-swipe")
             let heldAt = Date().timeIntervalSince1970
             // RTL marketing acquisition reverses the illustrative horizontal
             // drag; the existing product's physical gesture-to-decision mapping
@@ -1354,6 +1380,7 @@ final class AppStoreCaptureTests: XCTestCase {
             recognitionWarmup.usesLanguageCorrection = false
             try VNImageRequestHandler(cgImage: XCTUnwrap(XCUIScreen.main.screenshot().image.cgImage), options: [:])
                 .perform([recognitionWarmup])
+            try conceptALocalizedAwaitNoSystemBanner("localized-before-later-swipe")
             let beforeLater = feedPosition()
             let laterHeldAt = Date().timeIntervalSince1970
             let laterShot = try XCTUnwrap(try holdSwipe("right", still: "concept-a-l10n-later-swipe",
@@ -1435,15 +1462,15 @@ final class AppStoreCaptureTests: XCTestCase {
             try conceptAV4Require(monthProof["status"] as? String == "PASS" &&
                                  (monthProof["geometry"] as? [String: Any])?["completeCellsAndMenus"] as? Int == 3,
                                  "Completed, partial and untouched real month cells must share the native frame")
-            try captureConceptAV4SmartReview()
+            try captureConceptALocalizedSmartReview()
             let reviewProof = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
                 output.appendingPathComponent("smart-review-proof.json"))) as? [String: Any])
             try conceptAV4Require(reviewProof["status"] as? String == "PASS" &&
-                ["similar", "blurry"].contains(reviewProof["kind"] as? String ?? "") &&
+                reviewProof["kind"] as? String == "similar" &&
                 (reviewProof["resultsButton"] as? String ?? "").count > 0,
-                "Real completed Smart Review results and localized review control required")
+                "Approved similar-shot scene requires genuine completed nonempty similar groups")
             try savedAnchor("concept-a-v4-smart-review", "ana2_stage_finished")
-            try savedAnchor("concept-a-v4-smart-review", reviewProof["kind"] as? String == "similar" ? "ana_similar" : "ana_blurry")
+            try savedAnchor("concept-a-v4-smart-review", "ana_similar")
 
             // LAST: real system PhotoKit alert. Keep its raw native language, never
             // select a translated destructive/cancel button by guessed index or label.
@@ -1478,10 +1505,10 @@ final class AppStoreCaptureTests: XCTestCase {
             try conceptAV4Require(confirmButton.exists && confirmButton.label == confirm, "Actual localized app confirmation required")
             let actualConfirm = confirmButton.label
             tap(confirmButton)
-            let system = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
-            try conceptAV4Require(system.waitForExistence(timeout: 120) && system.buttons.count >= 2,
-                "Real PhotoKit system confirmation with native controls required")
-            let dialogFrame = system.frame
+            // Capture only. This path must NEVER select either native button.
+            let nativeDialog = try conceptALocalizedSystemDialog("localized-final-system-alert", count: 2)
+            let system = nativeDialog.element
+            let dialogFrame = nativeDialog.frame
             let captureBounds = app.frame
             pause(3)
             var nativeShot = XCUIScreen.main.screenshot()
@@ -1506,13 +1533,15 @@ final class AppStoreCaptureTests: XCTestCase {
             try conceptAV4Still("concept-a-l10n-delete-confirm-before", shot: nativeShot)
             try conceptAV4Require(stable >= 3 && system.exists, "Native system dialog/photo preview must stabilize and remain open")
             snap("concept-a-delete-confirm", settle: 0, captured: nativeShot)
-            try XCUIApplication(bundleIdentifier: "com.apple.springboard").debugDescription.write(
+            try nativeDialog.tree.write(
                 to: output.appendingPathComponent("screenshots/concept-a-delete-confirm-system.txt"), atomically: true, encoding: .utf8)
             anchors.append(["file": "screenshots/concept-a-delete-confirm.png", "key": "basket_confirm_media_action",
                             "localizedText": confirm, "actualLabel": actualConfirm, "actualValue": "",
                             "nativeSystemAXFile": "screenshots/concept-a-delete-confirm-system.txt"])
-            try conceptAV4Write(["schema": 1, "systemAlertLabel": system.label,
-                                  "systemButtonLabels": system.buttons.allElementsBoundByIndex.map(\.label),
+            try conceptAV4Write(["schema": 1, "systemAlertLabel": nativeDialog.title,
+                                  "systemButtonLabels": nativeDialog.buttons,
+                                  "nativeDialog": nativeDialog.proof, "nativeButtonsUntouched": true,
+                                  "trashAssetIDs": trashIDs.sorted(),
                                   "actualAppConfirmation": confirm,
                                   "nativeRect": conceptAV4Rect(nativeRect), "consecutiveStableSamples": stable,
                                   "source": "screenshots/concept-a-delete-confirm.png",
@@ -1538,7 +1567,133 @@ final class AppStoreCaptureTests: XCTestCase {
         }
     }
 
-    /// Same five real originals and unlocked grid as the en master; no English OS predicate.
+    private func conceptALocalizedHasKnownNotification(_ text: String) -> Bool {
+        // Actual JA failure contains this untranslated Apple brand in its banner.
+        // This is a known-obstruction screen, NOT a general visual-QA certificate.
+        text.range(of: #"apple\s*intelligence"#, options: [.regularExpression, .caseInsensitive]) != nil
+    }
+
+    private func conceptALocalizedAwaitNoSystemBanner(_ name: String) throws {
+        try conceptAV4Require(isConceptALocalized, "Localized notification preflight only")
+        let started = Date().timeIntervalSince1970
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let banners = system.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier == %@ OR label CONTAINS[c] %@", "NotificationShortLookView", "Apple Intelligence"))
+        let initiallyPresent = banners.count > 0
+        if initiallyPresent { _ = banners.firstMatch.waitForNonExistence(timeout: 30) }
+        let count = banners.count
+        let verifiedAt = Date().timeIntervalSince1970
+        let tree = system.debugDescription
+        try tree.write(to: output.appendingPathComponent(name + ".txt"), atomically: true, encoding: .utf8)
+        try XCUIScreen.main.screenshot().pngRepresentation.write(
+            to: output.appendingPathComponent(name + ".png"), options: .atomic)
+        try conceptAV4Write(["schema": 1, "method": "native SpringBoard notification preflight outside acquisition loop",
+                              "initiallyPresent": initiallyPresent, "remainingBannerCount": count,
+                              "waitStarted": started, "verifiedAt": verifiedAt,
+                              "systemAXFile": name + ".txt", "systemAXSHA256": conceptAV4SHA(Data(tree.utf8)),
+                              "independentSourceVisualQA": "NOT RUN"], to: name + ".json")
+        try conceptAV4Require(count == 0 && !tree.contains("NotificationShortLookView") &&
+                             !conceptALocalizedHasKnownNotification(tree),
+                             "Native notification must leave before the held gesture; never edit its pixels")
+    }
+
+    /// The localized r5 master promises similar groups, never a blurry grid.
+    /// Preserve the legacy test08 helper's separate behavior and source body.
+    private func captureConceptALocalizedSmartReview() throws {
+        try conceptAV4Require(isConceptALocalized, "Localized similar-only scene required")
+        launch("similar")
+        try conceptAV4Require(app.navigationBars[t("ana_similar")].waitForExistence(timeout: 20),
+                             "Actual localized similar analysis route required")
+        let start = button("ana2_start")
+        try conceptAV4Require(start.waitForExistence(timeout: 30) && start.isEnabled,
+                             "Actual similar analysis start must be available")
+        tap(start)
+        let deadline = Date().addingTimeInterval(360)
+        var finished = false
+        repeat {
+            let done = app.descendants(matching: .any)
+                .matching(NSPredicate(format: "label == %@", t("ana2_stage_finished"))).firstMatch
+            let parts = (e("analysis.progress").value as? String ?? "").split(separator: "/").compactMap { Int($0) }
+            if done.exists || (parts.count == 2 && parts[1] > 0 && parts[0] == parts[1]) {
+                finished = true
+                break
+            }
+            pause(1)
+        } while Date() < deadline
+        try conceptAV4Require(finished, "Actual similar analysis must finish")
+        let results = e("analysis.swipe") // The product exposes it only for nonempty actual groups on this route.
+        try conceptAV4Require(results.waitForExistence(timeout: 20),
+                             "Actual similar groups required; do not substitute blurry photos or Series")
+        app.swipeUp(); pause(1)
+        try conceptAV4Require(results.exists && results.isHittable, "Actual similar-group review control must be visible")
+        snap("concept-a-v4-smart-review")
+        try conceptAV4Write(["schema": 1, "status": "PASS", "kind": "similar",
+                              "source": "screenshots/concept-a-v4-smart-review.png",
+                              "title": t("ana_similar"), "resultsButton": results.label,
+                              "noSyntheticResults": true], to: "smart-review-proof.json")
+    }
+
+    /// Read a single coherent native AX tree. Never re-resolve hundreds of
+    /// changing descendant indexes while PhotoKit builds its preview subtree.
+    /// Alert/Sheet are both observed representations of the same native dialog.
+    private func conceptALocalizedSystemDialog(_ name: String, count: Int) throws ->
+        (element: XCUIElement, title: String, buttons: [String], frame: CGRect,
+         proof: [String: Any], tree: String) {
+        try conceptAV4Require(isConceptALocalized && [2, 5].contains(count), "Localized system capture is bounded to two/five fixture photos")
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let query = system.descendants(matching: .any).matching(NSPredicate(
+            format: "(elementType == %d OR elementType == %d) AND label CONTAINS[c] %@",
+            XCUIElement.ElementType.alert.rawValue, XCUIElement.ElementType.sheet.rawValue, "GaleriQ"))
+        let dialog = query.firstMatch
+        try conceptAV4Require(dialog.waitForExistence(timeout: 120) && query.count == 1,
+                             "One actual native GaleriQ PhotoKit alert/sheet required")
+        let tree = dialog.debugDescription
+        let axFile = name + ".txt"
+        try tree.write(to: output.appendingPathComponent(axFile), atomically: true, encoding: .utf8)
+        try XCUIScreen.main.screenshot().pngRepresentation.write(
+            to: output.appendingPathComponent(name + ".png"), options: .atomic)
+        let hierarchy = tree.components(separatedBy: "Path to element:").first ?? ""
+        let lines = hierarchy.split(separator: "\n")
+        let header = try XCTUnwrap(lines.first { $0.hasPrefix("Attributes: Alert,") || $0.hasPrefix("Attributes: Sheet,") },
+                                   "Native dialog must expose its own root, not the app's tree")
+        let title = try XCTUnwrap(conceptALocalizedAXLabel(header))
+        let numbers = title.split(whereSeparator: { $0.wholeNumberValue == nil }).compactMap { digits in
+            Int(digits.compactMap(\.wholeNumberValue).map(String.init).joined())
+        }
+        let labels = try lines.filter { $0.trimmingCharacters(in: .whitespaces).hasPrefix("Button,") }.map {
+            try XCTUnwrap(conceptALocalizedAXLabel($0), "Every actual native dialog button needs a label")
+        }
+        try conceptAV4Require(title.localizedCaseInsensitiveContains("GaleriQ") && numbers == [count] &&
+                             labels.count == 2 && Set(labels).count == 2 &&
+                             labels.allSatisfy { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty },
+                             "Native dialog title must name GaleriQ and exactly the selected count, with two distinct controls")
+        let frame = dialog.frame
+        let proof: [String: Any] = ["schema": 1, "title": title, "titleNumbers": numbers,
+                                    "buttonLabels": labels, "count": count, "axFile": axFile,
+                                    "axSHA256": conceptAV4SHA(Data(tree.utf8)),
+                                    "rootRole": header.hasPrefix("Attributes: Alert,") ? "Alert" : "Sheet",
+                                    "frame": conceptAV4Rect(frame),
+                                    "method": "one native dialog debugDescription; no live descendant-index enumeration",
+                                    "nativeDialogLanguageVisual": "NOT RUN"]
+        return (dialog, title, labels, frame, proof, tree)
+    }
+
+    private func conceptALocalizedAXLabel(_ line: Substring) -> String? {
+        guard let range = line.range(of: "label: ") else { return nil }
+        let field = line[range.upperBound...]
+        guard let quote = field.first, quote == "'" || quote == "\"" else { return nil }
+        var escaped = false
+        var result = ""
+        for character in field.dropFirst() {
+            if escaped { result.append(character); escaped = false; continue }
+            if character == "\\" { escaped = true; continue }
+            if character == quote { return result }
+            result.append(character)
+        }
+        return nil
+    }
+
+    /// Same five real originals and unlocked grid as the en master; exact native action only.
     private func captureConceptALocalizedVault(initial: [String: Any]) throws {
         launch("concept-a-vault")
         let fields = try conceptAV4AdvanceVaultIntro()
@@ -1575,52 +1730,25 @@ final class AppStoreCaptureTests: XCTestCase {
         }
         tap(button("done"))
         tap(app.alerts.buttons[t("vault_import_action")].firstMatch)
-        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
-        try conceptAV4Require(system.waitForExistence(timeout: 120), "Actual PhotoKit import removal prompt required")
-        try system.debugDescription.write(to: output.appendingPathComponent("localized-vault-system-alert.txt"), atomically: true, encoding: .utf8)
-        _ = try conceptAV4Still("localized-vault-system-alert")
-        let candidates = system.buttons.allElementsBoundByIndex
-        // Count only native AX labels, never frame coordinates in debugDescription.
-        let alertLabels = [system.label] + system.descendants(matching: .any).allElementsBoundByIndex.map(\.label)
-        let reportedCount = alertLabels.contains { label in
-            label.split(whereSeparator: { $0.wholeNumberValue == nil }).contains { digits in
-                Int(digits.compactMap(\.wholeNumberValue).map(String.init).joined()) == filenames.count
-            }
-        }
-        try conceptAV4Require(candidates.count == 2 &&
-                             alertLabels.contains(where: { $0.localizedCaseInsensitiveContains("GaleriQ") }) && reportedCount,
-                             "Native PhotoKit alert must name GaleriQ and the five selected originals")
-        // A locale-specific destructive label may be supplied by the native runner's
-        // independently observed system dialog. Otherwise require the deletion verb
-        // shared by TWO shipped localized app actions. Never choose by index/position.
-        let exact = ProcessInfo.processInfo.environment["STORE_CAPTURE_SYSTEM_DELETE_LABEL"]
-        let hasExactLabel = exact.map { !$0.isEmpty } ?? false
-        let first = t("col_delete").lowercased()
-        let second = t("vault_delete_folder").lowercased()
-        let prefix = String(zip(first, second).prefix(while: { $0.0 == $0.1 }).map { $0.0 })
-        let suffix = String(zip(first.reversed(), second.reversed()).prefix(while: { $0.0 == $0.1 }).map { $0.0 }.reversed())
-        let stems = [prefix, suffix].filter { $0.count >= 2 && $0.trimmingCharacters(in: .whitespacesAndNewlines).count >= 2 }
-        let positive = candidates.filter { element in
-            if let exact, !exact.isEmpty { return element.label == exact }
-            return stems.contains { element.label.lowercased().contains($0.trimmingCharacters(in: .whitespacesAndNewlines)) }
-        }
-        // Only when no independently supplied exact label or positive stem matches:
-        // one exact shipped Cancel label identifies the other *by exclusion*.
-        // An unknown translation or ambiguous/missing Cancel remains unresolved.
-        let localizedCancel = t("cancel")
-        let cancelButtons = candidates.filter { $0.label == localizedCancel }
-        let nonCancelButtons = candidates.filter { $0.label != localizedCancel }
-        let byCancelExclusion = !hasExactLabel && positive.isEmpty &&
-            cancelButtons.count == 1 && nonCancelButtons.count == 1 && nonCancelButtons.first?.isHittable == true
-            ? nonCancelButtons.first : nil
-        let chosen = positive.count == 1 ? positive.first : byCancelExclusion
-        try conceptAV4Require(chosen?.isHittable == true && chosen?.label != localizedCancel &&
-                             chosen?.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false,
-                             "Cannot identify one native destructive action by a verified localized label; preserve alert, do not guess")
-        let destructive = try XCTUnwrap(chosen)
-        let affirmative = destructive.label
-        let selectionMethod = byCancelExclusion != nil ? "one exact localized Cancel and one distinct hittable native action" :
-            (hasExactLabel ? "independently supplied exact system label" : "shared localized delete stem")
+        let nativeDialog = try conceptALocalizedSystemDialog("localized-vault-system-alert", count: 5)
+        let system = nativeDialog.element
+        let nativeButtons = nativeDialog.buttons
+        let shippedDelete = t("edit_mk_delete") // Exact standalone Delete, not a substring of a folder action.
+        let observedEnglishPair = Set(nativeButtons) == Set(["Delete", "Don’t Allow"])
+        let affirmative = observedEnglishPair ? "Delete" : shippedDelete
+        try conceptAV4Require(shippedDelete != "edit_mk_delete" &&
+                             nativeButtons.filter { $0 == affirmative }.count == 1,
+                             "Cannot identify exact native Delete label; preserve alert, do not guess")
+        let actualOtherLabel = try XCTUnwrap(nativeButtons.first { $0 != affirmative })
+        // The English pair was actually observed in 47108016064/1. It may let
+        // this diagnostic fixture scenario continue, NEVER pass target-language VQA.
+        let selectionMethod = observedEnglishPair ? "observed native English Delete/Don’t Allow pair; language NOT RUN" :
+            "exact shipped standalone Delete and distinct observed native nonselected action"
+        let destructiveQuery = system.buttons.matching(NSPredicate(format: "label == %@", affirmative))
+        try conceptAV4Require(destructiveQuery.count == 1, "Native Delete must remain unique immediately before the fixture tap")
+        let destructive = destructiveQuery.firstMatch
+        try conceptAV4Require(destructive.exists && destructive.isHittable && destructive.label == affirmative,
+                             "Native fixture Delete changed; never tap a stale index")
         destructive.tap() // Only the five disposable fixture originals, as in the en master.
         try conceptAV4Require(system.waitForNonExistence(timeout: 30), "Native PhotoKit original removal must finish")
         let notice = app.alerts.buttons[t("ok")].firstMatch
@@ -1648,8 +1776,10 @@ final class AppStoreCaptureTests: XCTestCase {
         snap("concept-a-vault")
         try conceptAV4Write(["schema": 1, "status": "PASS", "source": "screenshots/concept-a-vault.png",
                               "sourceFiles": filenames, "originalIDs": originalIDs.sorted(),
-                              "nativeDeleteLabel": affirmative, "nativeCancelLabel": localizedCancel,
-                              "nativeDeleteSelectionMethod": selectionMethod, "nativeAlertLabels": alertLabels,
+                              "nativeDeleteLabel": affirmative, "nativeCancelLabel": actualOtherLabel,
+                              "nativeDeleteSelectionMethod": selectionMethod,
+                              "nativeAlertLabels": [nativeDialog.title] + nativeButtons,
+                              "nativeDialog": nativeDialog.proof,
                               "vault": vault], to: "localized-vault-proof.json")
         tap(button("vault_close"))
         launch("concept-a-vault")

@@ -22,7 +22,7 @@ import concept_a_locales as locales
 BASE = '1000717da3430e8f6c0df199060a907153c663af'
 SWIFT = locales.ROOT / 'PhotoMaidUITests/AppStoreCaptureTests.swift'
 START = '    func test09ConceptALocalizedStoreScreenshots() throws {'
-END = '    /// Same five real originals and unlocked grid as the en master; no English OS predicate.'
+END = '    /// Select ONLY this test in the V4 workflow; retain all legacy scenarios and helpers unchanged.'
 EVIDENCE = os.environ.get('GALERIQ_SMOKE_EVIDENCE')
 
 
@@ -84,7 +84,19 @@ class SwiftSourceContracts(unittest.TestCase):
         old = subprocess.check_output(['git', 'show', BASE + ':PhotoMaidUITests/AppStoreCaptureTests.swift'],
                                       cwd=locales.ROOT).decode('utf-8')
         current = SWIFT.read_text(encoding='utf-8')
-        self.assertEqual(old.split(START, 1)[0], current.split(START, 1)[0])
+        # Exact bounded OCR-only addition to the existing localized branch.
+        # Restore it for the legacy-body comparison; new tests verify its guard.
+        prefix = current.split(START, 1)[0]
+        ocr_start = '                // Native DE frame shows Ändern, but Vision returned Andern.\n'
+        ocr_end = '                visible = actualText.localizedCaseInsensitiveContains(expectedDate) && changeVisible\n'
+        before, extra = prefix.split(ocr_start, 1)
+        _, after = extra.split(ocr_end, 1)
+        prefix = before + '                visible = actualText.localizedCaseInsensitiveContains(expectedDate) && actualText.localizedCaseInsensitiveContains(t("change"))\n' + after
+        receipt_start = '                if isConceptALocalized {\n                    frames[index]["expectedDate"]'
+        before, extra = prefix.split(receipt_start, 1)
+        _, after = extra.split('                }\n', 1)
+        prefix = before + after
+        self.assertEqual(old.split(START, 1)[0], prefix)
         self.assertEqual(old.split(END, 1)[1], current.split(END, 1)[1])
         original_support = subprocess.check_output(['git', 'show', BASE + ':PhotoMaidUITests/UITestSupport.swift'],
                                                   cwd=locales.ROOT).decode('utf-8')

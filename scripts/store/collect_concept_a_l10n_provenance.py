@@ -18,6 +18,7 @@ from pathlib import Path
 import plistlib
 import re
 import sys
+import unicodedata
 
 from PIL import Image
 
@@ -185,6 +186,97 @@ def validate_settings(root, row):
     return {'status': 'PASS', 'native_settings_proof_sha256': digest(local_file(root, 'concept-a-system-settings.json')),
             'native_evidence_sha256': evidence,
             'public_app_readback_status': 'PASS only when initial and Trash native observations independently report reduceTransparency=true'}
+
+
+def pill_action_matches(text, expected, language):
+    """OCR comparison only; never modifies native pixels or certifies VQA.
+
+    Real DE smoke pixels contain Ändern while Vision emitted Andern. Fold
+    combining marks only for the German action, never a date or a count.
+    """
+    if not isinstance(text, str) or not isinstance(expected, str) or not expected:
+        return False
+    if expected.casefold() in text.casefold():
+        return True
+    if language != 'de':
+        return False
+    def fold(value):
+        return ''.join(c for c in unicodedata.normalize('NFD', value.casefold())
+                       if unicodedata.category(c) != 'Mn')
+    return fold(expected) in fold(text)
+
+
+def known_notification_present(text):
+    """Known retained JA obstruction, not a general source-visual certificate."""
+    need(type(text) is str, 'Actual immutable OCR text required')
+    return re.search(r'apple\s*intelligence', text, flags=re.IGNORECASE) is not None
+
+
+def validate_notification_preflight(root, basename, before):
+    proof = load(root, basename + '.json')
+    need(proof.get('schema') == 1
+         and proof.get('method') == 'native SpringBoard notification preflight outside acquisition loop'
+         and type(proof.get('initiallyPresent')) is bool
+         and type(proof.get('remainingBannerCount')) is int and proof['remainingBannerCount'] == 0
+         and type(proof.get('waitStarted')) in (int, float) and type(proof.get('verifiedAt')) in (int, float)
+         and 0 < proof['waitStarted'] <= proof['verifiedAt'] < before
+         and proof.get('systemAXFile') == basename + '.txt'
+         and proof.get('independentSourceVisualQA') == 'NOT RUN',
+         'Actual no-banner preflight must precede the held gesture')
+    path = local_file(root, proof['systemAXFile'])
+    tree = path.read_text(encoding='utf-8')
+    need(digest(path) == proof.get('systemAXSHA256') and 'NotificationShortLookView' not in tree
+         and not known_notification_present(tree), 'Actual preflight system snapshot still contains a known banner')
+    return {'receipt_sha256': digest(local_file(root, basename + '.json')), 'system_ax_sha256': digest(path)}
+
+
+def audit_localized_months(root, screens, library):
+    """V4 requires full independent image records, not the filename-to-SHA map."""
+    return v4.audit_month_progress(root, {item['file']: item for item in screens}, library)
+
+
+def validate_similar_scene(smart):
+    need(type(smart) is dict and smart.get('schema') == 1 and smart.get('status') == 'PASS'
+         and smart.get('kind') == 'similar'
+         and smart.get('source') == 'screenshots/concept-a-v4-smart-review.png'
+         and smart.get('noSyntheticResults') is True
+         and type(smart.get('resultsButton')) is str and smart['resultsButton'].strip(),
+         'Approved similar-shot scene requires actual nonempty similar groups, never a blurry grid')
+
+
+def parse_native_dialog(tree, count):
+    """Independently parse one saved root; do not inspect live AX indexes."""
+    need(type(tree) is str and type(count) is int and count in (2, 5), 'Bounded native dialog input required')
+    hierarchy = tree.split('Path to element:', 1)[0]
+    lines = hierarchy.splitlines()
+    roots = [line for line in lines if line.startswith(('Attributes: Alert,', 'Attributes: Sheet,'))]
+    need(len(roots) == 1, 'Exactly one saved native Alert/Sheet root required')
+    def label(line):
+        match = re.search(r'''\blabel: (['"])((?:\\.|(?!\1).)*)\1''', line)
+        need(match is not None, 'Saved native dialog label absent or unterminated')
+        return re.sub(r'\\(.)', r'\1', match[2])
+    title = label(roots[0])
+    numbers = [int(''.join(str(unicodedata.decimal(c)) for c in token))
+               for token in re.findall(r'\d+', title)]
+    buttons = [label(line) for line in lines if line.lstrip().startswith('Button,')]
+    need('galeriq' in title.casefold() and numbers == [count]
+         and len(buttons) == len(set(buttons)) == 2 and all(b.strip() for b in buttons),
+         'Native title must name GaleriQ/exact count and two distinct nonempty buttons')
+    return {'title': title, 'titleNumbers': numbers, 'buttonLabels': buttons,
+            'rootRole': 'Alert' if roots[0].startswith('Attributes: Alert,') else 'Sheet'}
+
+
+def validate_native_dialog(root, proof, count, basename):
+    need(type(proof) is dict and proof.get('schema') == 1 and proof.get('count') == count
+         and proof.get('axFile') == basename + '.txt'
+         and proof.get('method') == 'one native dialog debugDescription; no live descendant-index enumeration'
+         and proof.get('nativeDialogLanguageVisual') == 'NOT RUN', 'Native dialog receipt contract differs')
+    path = local_file(root, proof['axFile'])
+    need(digest(path) == proof.get('axSHA256'), 'Actual native dialog tree hash mismatch')
+    parsed = parse_native_dialog(path.read_text(encoding='utf-8'), count)
+    need(all(proof.get(key) == value for key, value in parsed.items()), 'Native dialog fields differ from saved snapshot')
+    v4.rect(proof.get('frame'), 'actual native dialog point frame')
+    return parsed
 
 
 def validate_test(root):
@@ -384,8 +476,24 @@ def validate_states(root, row, screens):
          and vault_receipt.get('sourceFiles') == [f'CA_30_pretty_{n:02}.jpg' for n in range(1, 6)]
          and type(vault_receipt.get('nativeDeleteLabel')) is str and vault_receipt['nativeDeleteLabel'].strip(),
          'Filled vault source must bind its real import/deletion receipt to native observation')
+    native_vault = validate_native_dialog(root, vault_receipt.get('nativeDialog'), 5, 'localized-vault-system-alert')
+    native_buttons = native_vault['buttonLabels']
+    shipped_delete = json.loads((concept_a_locales.ROOT / 'PhotoMaid/Resources/Localizable.xcstrings').read_text(encoding='utf-8'))['strings']['edit_mk_delete']['localizations'][row['language']]['stringUnit']['value']
+    english_pair = set(native_buttons) == {'Delete', 'Don’t Allow'}
+    affirmative = 'Delete' if english_pair else shipped_delete
+    need(native_buttons.count(affirmative) == 1 and vault_receipt['nativeDeleteLabel'] == affirmative
+         and vault_receipt.get('nativeCancelLabel') == next(b for b in native_buttons if b != affirmative)
+         and vault_receipt.get('nativeAlertLabels') == [native_vault['title']] + native_buttons
+         and vault_receipt.get('nativeDeleteSelectionMethod') == (
+             'observed native English Delete/Don’t Allow pair; language NOT RUN' if english_pair else
+             'exact shipped standalone Delete and distinct observed native nonselected action'),
+         'Vault must bind the actually observed native Delete/other pair, not app Cancel or an index')
 
     held = load(root, 'stills/concept-a-l10n-later-swipe.json')
+    initial_held = load(root, 'stills/concept-a-l10n-swipe.json')
+    notification_preflights = [validate_notification_preflight(root, basename, before) for basename, before in (
+        ('localized-before-held-swipe', initial_held['requested']),
+        ('localized-before-later-swipe', held['requested']))]
     proof = load(root, 'stills/concept-a-l10n-later-swipe-after-release.json')
     frames, chosen = proof.get('frames'), proof.get('selectedFrameIndex')
     need(held.get('name') == 'concept-a-l10n-later-swipe' and held.get('returncode') == 0
@@ -403,7 +511,11 @@ def validate_states(root, row, screens):
              for index, frame in enumerate(frames)), 'Actual ordered pre-OCR frame capture timestamps required')
     selected = frames[chosen]
     need(selected.get('ocrPerformed') is True and selected.get('actualDateAndChangeVisible') is True
+         and selected.get('dateAndActionVisibleBeforeNotificationCheck') is True
+         and selected.get('knownNotificationDetected') is False
+         and selected.get('notificationCheck') == 'immutable OCR rejects Apple Intelligence; independent source VQA still required'
          and type(selected.get('recognizedText')) is str and selected['recognizedText'].strip()
+         and not known_notification_present(selected['recognizedText'])
          and proof['analysisStarted'] >= proof['acquisitionFinished']
          and selected['captureStarted'] == proof.get('captureStarted')
          and selected['captureFinished'] == proof.get('captureFinished'),
@@ -412,26 +524,34 @@ def validate_states(root, row, screens):
     need(digest(local_file(root, pill_frame)) == by_name['screenshots/concept-a-later.png'],
          'Approved Later source must be the selected post-release pill frame, not the Later list or active drag')
     changed = json.loads((concept_a_locales.ROOT / 'PhotoMaid/Resources/Localizable.xcstrings').read_text(encoding='utf-8'))['strings']['change']['localizations'][row['language']]['stringUnit']['value']
-    need(type(changed) is str and changed.casefold() in selected['recognizedText'].casefold(),
+    need(pill_action_matches(selected['recognizedText'], changed, row['language'])
+         and selected.get('expectedChange') == changed
+         and selected.get('actionComparison') == ('German OCR action only: case/diacritic insensitive' if row['language'] == 'de'
+                                                 else 'case insensitive exact localized action')
+         and type(selected.get('expectedDate')) is str and selected['expectedDate']
+         and selected['expectedDate'].casefold() in selected['recognizedText'].casefold(),
          'Actual selected native pill OCR must contain the localized Change action')
 
-    month = v4.audit_month_progress(root, by_name, load(root, 'concept-a-library.json'))
+    month = audit_localized_months(root, screens, load(root, 'concept-a-library.json'))
     need(month.get('status') == 'PASS' and month.get('completed_month') == '2026-10'
          and month.get('partial_month') == '2026-11' and month.get('untouched_month') == '2026-09',
          'Approved monthly source must show full completed/partial/untouched real cells')
     month['schema_validation'] = 'TEST09_REUSES_STRICT_ACTUAL_V4_MONTH_SCHEMA_1'
     smart = load(root, 'smart-review-proof.json')
     smart_file = 'screenshots/concept-a-v4-smart-review.png'
-    need(smart.get('schema') == 1 and smart.get('status') == 'PASS'
-         and smart.get('kind') in ('similar', 'blurry') and smart.get('source') == smart_file
-         and smart.get('noSyntheticResults') is True
-         and type(smart.get('resultsButton')) is str and smart['resultsButton'].strip(),
-         'Approved analysis source requires completed actual Smart Review with real result control')
+    validate_similar_scene(smart)
     smart_tree = local_file(root, 'screenshots/concept-a-v4-smart-review.txt').read_text(encoding='utf-8')
     need(any('Button' in line and smart['resultsButton'] in line for line in smart_tree.splitlines()),
          'Actual native Smart Review result button must appear in saved source AX')
     dialog = load(root, 'localized-system-dialog.json')
     bounds = v4.rect(dialog.get('nativeRect'), 'actual system-dialog native rect')
+    native_final = validate_native_dialog(root, dialog.get('nativeDialog'), 2, 'localized-final-system-alert')
+    need(dialog.get('nativeButtonsUntouched') is True and set(dialog.get('trashAssetIDs', [])) == expected_trash
+         and dialog.get('systemAlertLabel') == native_final['title']
+         and dialog.get('systemButtonLabels') == native_final['buttonLabels']
+         and local_file(root, 'screenshots/concept-a-delete-confirm-system.txt').read_bytes() ==
+             local_file(root, 'localized-final-system-alert.txt').read_bytes(),
+         'Final two-photo native confirmation must be capture-only and bind exact neutral originals')
     need(dialog.get('source') == 'screenshots/concept-a-delete-confirm.png'
          and type(dialog.get('consecutiveStableSamples')) is int
          and dialog['consecutiveStableSamples'] >= 3
@@ -448,6 +568,7 @@ def validate_states(root, row, screens):
             'filled_vault_items': 5, 'trash_items': 2, 'later_selected_frame': chosen,
             'later_burst_sha256': digest(local_file(root, 'stills/concept-a-l10n-later-swipe-after-release.json')),
             'later_frame_sha256': by_name['screenshots/concept-a-later.png'],
+            'notification_preflights': notification_preflights,
             'vault_proof_sha256': digest(local_file(root, 'localized-vault-proof.json')),
             'month_progress': month, 'smart_review_sha256': digest(local_file(root, 'smart-review-proof.json')),
             'dialog_receipt_sha256': digest(local_file(root, 'localized-system-dialog.json')),
@@ -546,7 +667,7 @@ def validate_ui(root, row, screens):
             changed += 1
     extra = [item for item in anchors if item.get('key') not in KEYS]
     need(len(extra) <= 1 and all(item.get('file') == 'screenshots/concept-a-v4-smart-review.png'
-                                  and item.get('key') in ('ana_similar', 'ana_blurry')
+                                  and item.get('key') == 'ana_similar'
                                   and item.get('localizedText') == catalog[item['key']]['localizations'][row['language']]['stringUnit']['value']
                                   for item in extra),
          'Only the actual localized Smart Review kind may add a second semantic anchor')
