@@ -11,6 +11,14 @@ on:
         description: 'This iteration accepts iphone-medium only (native 1206 x 2622).'
         type: string
         default: iphone-medium
+  workflow_call:
+    inputs:
+      locales:
+        type: string
+        required: true
+      devices:
+        type: string
+        required: true
 permissions:
   contents: read
 concurrency:
