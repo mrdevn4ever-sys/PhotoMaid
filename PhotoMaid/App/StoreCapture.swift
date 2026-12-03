@@ -476,7 +476,11 @@ enum StoreCapture {
              "measuredBytes": item.resources.reduce(Int64(0)) { $0 + $1.size },
              "thumbnailReady": vault.thumbnails[item.id] != nil]
         }
-        return ["locale": Locale.current.identifier, "appVersion": AppConfig.appVersion,
+        let nativeDirection = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .flatMap(\.windows).first(where: \.isKeyWindow)?.effectiveUserInterfaceLayoutDirection
+        return ["locale": Locale.current.identifier,
+                "layoutDirection": nativeDirection == .rightToLeft ? "rtl" : "ltr",
+                "appVersion": AppConfig.appVersion,
                 "fixtureMode": app.isQAFixtureMode, "readReady": app.readReady, "libraryLoaded": app.snapshot.loaded,
                 "reduceMotion": UIAccessibility.isReduceMotionEnabled, "reduceTransparency": UIAccessibility.isReduceTransparencyEnabled,
                 "setupErrors": conceptAErrors,

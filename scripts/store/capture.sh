@@ -32,9 +32,23 @@ elif [ "$CAPTURE_MODE" = concept-a ]; then
 elif [ "$CAPTURE_MODE" = concept-a-v4 ]; then
   [ "$CAPTURE_LOCALE" = en ] || { printf '%s\n' 'Concept A v4 is en-US only'; exit 2; }
   cases=(-only-testing:PhotoMaidUITests/AppStoreCaptureTests/test08ConceptAV4StoreScreenshots)
+elif [ "$CAPTURE_MODE" = concept-a-l10n ]; then
+  [ -n "${CAPTURE_STORE_LOCALE:-}" ] && [ -n "${CAPTURE_APPLE_LOCALE:-}" ] &&
+    [ -f "${CAPTURE_FIXTURE_MANIFEST:-/nonexistent}" ] || { printf '%s\n' 'Exact Store/region/fixture pins required'; exit 2; }
+  python3 scripts/store/concept_a_locales.py resolve "$CAPTURE_STORE_LOCALE" > "$out/locale-map.json"
+  python3 - "$out/locale-map.json" "$CAPTURE_LOCALE" "$CAPTURE_APPLE_LOCALE" <<'PY'
+import json,sys
+row=json.load(open(sys.argv[1],encoding='utf-8'))
+if (row['language'],row['apple_locale']) != tuple(sys.argv[2:]):
+    raise SystemExit('Noncanonical or mismatched localized capture pins')
+PY
+  cases=(-only-testing:PhotoMaidUITests/AppStoreCaptureTests/test09ConceptALocalizedStoreScreenshots)
 fi
 set +e
-TEST_RUNNER_STORE_CAPTURE_LOCALE="$CAPTURE_LOCALE" TEST_RUNNER_STORE_CAPTURE_DIR="$out" xcodebuild \
+TEST_RUNNER_STORE_CAPTURE_LOCALE="$CAPTURE_LOCALE" TEST_RUNNER_STORE_CAPTURE_DIR="$out" \
+TEST_RUNNER_STORE_CAPTURE_STORE_LOCALE="${CAPTURE_STORE_LOCALE:-}" \
+TEST_RUNNER_STORE_CAPTURE_APPLE_LOCALE="${CAPTURE_APPLE_LOCALE:-}" \
+TEST_RUNNER_STORE_CAPTURE_FIXTURE_MANIFEST="${CAPTURE_FIXTURE_MANIFEST:-}" xcodebuild \
   -project PhotoMaid.xcodeproj -scheme PhotoMaid -destination "id=$udid" -derivedDataPath "$derived" \
   -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 \
   -enableCodeCoverage NO -resultBundlePath "$out/capture.xcresult" \
@@ -43,9 +57,9 @@ TEST_RUNNER_STORE_CAPTURE_LOCALE="$CAPTURE_LOCALE" TEST_RUNNER_STORE_CAPTURE_DIR
   -skipPackagePluginValidation -skipMacroValidation "${cases[@]}" test-without-building > "$out/tests.log" 2>&1
 status=$?
 set -e
-container=$(xcrun simctl get_app_container "$udid" com.mrdevn4ever.photomaid data)
+container=$(xcrun simctl get_app_container "$udid" com.mrdevn4ever.photomaid data 2>/dev/null || true)
 [ ! -f "$container/Documents/store-library.json" ] || cp "$container/Documents/store-library.json" "$out/library.json"
-if [ "$CAPTURE_MODE" = concept-a ] || [ "$CAPTURE_MODE" = concept-a-v4 ]; then
+if [ "$CAPTURE_MODE" = concept-a ] || [ "$CAPTURE_MODE" = concept-a-v4 ] || [ "$CAPTURE_MODE" = concept-a-l10n ]; then
   mkdir -p "$out/branding"
   [ ! -f "$container/Documents/store-concept-a-wordmark.png" ] || cp "$container/Documents/store-concept-a-wordmark.png" "$out/branding/native-wordmark.png"
   [ ! -f "$container/Documents/store-concept-a-wordmark.json" ] || cp "$container/Documents/store-concept-a-wordmark.json" "$out/branding/native-wordmark.json"

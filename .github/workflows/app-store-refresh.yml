@@ -1,15 +1,26 @@
-# Branch-scoped capture iteration. No release, App Store Connect, PR or automatic trigger.
-name: GaleriQ – Concept A en-US native capture v4
+# QA-only native sources. Route by explicit inputs, not github.event_name:
+# reusable workflows inherit the caller's event context (ci.yml is dispatched).
+# Legacy locales=en remains callable; unsupported device inputs fail visibly.
+# No Store upload, automatic dispatch, or unconditional product UI changes.
+# A job that never acquires a GitHub macOS runner cannot retry itself. An
+# authorized external one-shot watchdog (scripts/store/retry_unacquired_l10n_run.py)
+# must be supplied a persisted state path and a bounded --max-retries (0..2).
+# Its operator must also verify pinned SHA/ref and exact-attempt API/jobs before
+# acceptance. Each invocation may request only one failed-job rerun, never a
+# fresh dispatch. The in-job CoreSimulator retry covers only an acquired runner.
+name: GaleriQ Concept A - localized native sources
 on:
   workflow_dispatch:
     inputs:
       locales:
-        description: 'This iteration accepts en only; no other languages are produced.'
+        description: 'all (50 Store locales / 45 UI captures), or comma list such as de-DE,ar-SA,ja'
         type: string
-        default: en
+        required: true
+        default: de-DE,ar-SA,ja
       devices:
-        description: 'This iteration accepts iphone-medium only (native 1206 x 2622).'
+        description: 'Only the native iphone-medium device; no resized or inferred device.'
         type: string
+        required: true
         default: iphone-medium
   workflow_call:
     inputs:
@@ -22,11 +33,27 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: galeriq-concept-a-en-${{ github.ref }}
+  group: galeriq-concept-a-l10n-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  capture:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/hermes/store-concept-a-en'
+  call-guard:
+    if: inputs.locales == 'en'
+    runs-on: ubuntu-24.04
+    env:
+      REQUESTED_LOCALES: ${{ inputs.locales }}
+      REQUESTED_DEVICES: ${{ inputs.devices }}
+    steps:
+      - name: Reject unsupported ci.yml reusable calls before allocating macOS
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" != refs/heads/hermes/store-concept-a-en ||
+                "$REQUESTED_LOCALES" != en || "$REQUESTED_DEVICES" != iphone-medium ]]; then
+            echo 'Unsupported workflow_call: only hermes/store-concept-a-en, locales=en, devices=iphone-medium is supported. Use workflow_dispatch for localized captures.' >&2
+            exit 2
+          fi
+  english-call:
+    if: inputs.locales == 'en'
+    needs: call-guard
     name: Fresh 1.0.1 app, genuine library and English evidence
     runs-on: macos-26
     timeout-minutes: 65
@@ -55,9 +82,11 @@ jobs:
       - name: Guard the exact branch, baseline and en-US-only scope
         run: |
           set -euo pipefail
-          test "$GITHUB_REF" = refs/heads/hermes/store-concept-a-en
-          test "$REQUESTED_LOCALES" = en
-          test "$REQUESTED_DEVICES" = iphone-medium
+          if [[ "$GITHUB_REF" != refs/heads/hermes/store-concept-a-en ||
+                "$REQUESTED_LOCALES" != en || "$REQUESTED_DEVICES" != iphone-medium ]]; then
+            echo 'Unsupported workflow_call: only hermes/store-concept-a-en, locales=en, devices=iphone-medium is supported. Use workflow_dispatch for localized captures.' >&2
+            exit 2
+          fi
           git merge-base --is-ancestor "$CONCEPT_BASE_SHA" HEAD
           mkdir -p "$RUNNER_TEMP/store-capture"
           git rev-parse HEAD > "$RUNNER_TEMP/store-capture/source-commit.txt"
@@ -161,3 +190,84 @@ jobs:
         run: |
           xcrun simctl shutdown "$UDID" || true
           xcrun simctl delete "$UDID"
+  plan:
+    if: inputs.locales != 'en'
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.locales.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: locales
+        env:
+          SELECTED: ${{ inputs.locales }}
+          SELECTED_DEVICES: ${{ inputs.devices }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" != refs/heads/hermes/store-concept-a-en || "$SELECTED_DEVICES" != iphone-medium ]]; then
+            echo 'Unsupported localized dispatch: requires hermes/store-concept-a-en and devices=iphone-medium.' >&2
+            exit 2
+          fi
+          python3 scripts/store/concept_a_locales.py check
+          matrix=$(python3 scripts/store/concept_a_locales.py plan "$SELECTED")
+          printf 'matrix=%s\n' "$matrix" >> "$GITHUB_OUTPUT"
+  fixture:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bind the approved 15 stock originals to 37 real fixture resources
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+          python3 -m venv "$RUNNER_TEMP/store-python"
+          "$RUNNER_TEMP/store-python/bin/pip" -q install 'Pillow>=11,<13' 'PyYAML>=6,<7'
+          "$RUNNER_TEMP/store-python/bin/python" scripts/store/build_concept_a_v4_fixture.py \
+            --sources app-store/concepts/A/v4-source-media \
+            --allowlist app-store/concepts/A/qa/v4-fixture-source-allowlist.json \
+            --output "$RUNNER_TEMP/concept-a-fixture"
+          "$RUNNER_TEMP/store-python/bin/python" scripts/store/test_concept_a_v4_fixture.py
+          "$RUNNER_TEMP/store-python/bin/python" scripts/store/test_concept_a_l10n.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: concept-a-verified-37-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/concept-a-fixture
+          if-no-files-found: error
+          retention-days: 7
+  capture:
+    needs: [plan, fixture]
+    name: Native shard ${{ matrix.shard }}
+    runs-on: macos-26
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      CAPTURE_SHARD: ${{ toJSON(matrix.captures) }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: concept-a-verified-37-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/concept-a-fixture
+      - name: Select stable Xcode; build once, then sequentially reboot and capture each language
+        run: |
+          set -euo pipefail
+          scripts/ci/select_xcode.sh
+          command -v xcodegen >/dev/null || brew install xcodegen
+          command -v ffmpeg >/dev/null || brew install ffmpeg
+          python3 -m venv "$RUNNER_TEMP/store-python"
+          "$RUNNER_TEMP/store-python/bin/pip" -q install 'Pillow>=11,<13'
+          "$RUNNER_TEMP/store-python/bin/python" scripts/store/run_concept_a_l10n_shard.py
+      - name: Retain all own-language sources, raw iOS dialogs, provenance and failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: concept-a-l10n-shard-${{ matrix.shard }}-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/l10n-shard
+          if-no-files-found: warn
+          retention-days: 7

@@ -366,7 +366,7 @@ class RegistryTests(TempCase):
         self.assertFalse((self.root / 'videos').exists())
 
     def test_cli_requires_allowlist_and_rejects_single_video(self):
-        env = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1', 'TEMP': 'F:/HermesTemp', 'TMP': 'F:/HermesTemp', 'TMPDIR': 'F:/HermesTemp'}
+        env = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1', 'TEMP': str(self.root), 'TMP': str(self.root), 'TMPDIR': str(self.root)}
         common = [sys.executable, str(SCRIPT), '--sources', str(self.source), '--output', str(self.root / 'cli')]
         result = subprocess.run(common + ['--skip-videos'], env=env, capture_output=True, text=True)
         self.assertEqual(result.returncode, 2)
@@ -1067,7 +1067,7 @@ class ProofGateTests(TempCase):
         info.add_text('purpose', 'UNIT TEST RECTANGLE ONLY, NOT NATIVE CAPTURE')
         for index, name in enumerate(names):
             Image.new('RGB', (1206, 2622), (index, 17, 31)).save(directory / name, pnginfo=info)
-        self.assertEqual(len(collector.validate_native_screens(self.root)), 20)
+        self.assertEqual(len(collector.validate_native_screens(self.root)), len(set(names)))
         # Plain rectangles cannot prove separate native captures. Even an exact
         # named pair must fail without the real independent editor/receipt audit.
         after = directory / 'concept-a-v4-editor-after.png'
@@ -1135,9 +1135,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--report', type=Path)
     args, unittest_args = parser.parse_known_args(argv)
-    # Refuse accidental C-backed unit-test bulk writes on this Windows task.
-    if os.name == 'nt' and not Path(tempfile.gettempdir()).drive.upper().startswith('F:'):
-        parser.error('Set TEMP/TMP/TMPDIR=F:/HermesTemp before running the local tests')
+    # Never create synthetic test originals in a source checkout. The caller's
+    # sandbox TMPDIR (Hermes scratch locally, RUNNER_TEMP in CI) owns all writes.
+    if SCRIPT.resolve().parents[2] in Path(tempfile.gettempdir()).resolve().parents:
+        parser.error('Set TMPDIR to a disposable scratch directory outside the repository')
     start = time.monotonic()
     suite = unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__])
     result = unittest.TextTestRunner(verbosity=2).run(suite)

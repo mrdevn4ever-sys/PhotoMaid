@@ -10,12 +10,15 @@ final class AppStoreCaptureTests: XCTestCase {
     private var app: XCUIApplication!
     private var store: SKTestSession!
     private var language = "en"
+    private var storeLocale = "en-US"
+    private var appleLocale = "en_US"
     private var output = URL(fileURLWithPath: "/tmp/photomaid-store")
     private var localized: Bundle!
     private var shots: [[String: String]] = []
     private var clip: String?
-    private var isConceptA: Bool { name.contains("test07ConceptAStoreScreenshots") || isConceptAV4 }
+    private var isConceptA: Bool { name.contains("test07ConceptAStoreScreenshots") || isConceptAV4 || isConceptALocalized }
     private var isConceptAV4: Bool { name.contains("test08ConceptAV4StoreScreenshots") }
+    private var isConceptALocalized: Bool { name.contains("test09ConceptALocalizedStoreScreenshots") }
     private var conceptAEvidenceLog: [[String: Any]] = []
 
     override func setUp() async throws {
@@ -23,6 +26,12 @@ final class AppStoreCaptureTests: XCTestCase {
             throw XCTSkip("Only run through the explicit App Store capture workflow")
         }
         language = value
+        if isConceptALocalized {
+            storeLocale = try XCTUnwrap(ProcessInfo.processInfo.environment["STORE_CAPTURE_STORE_LOCALE"])
+            appleLocale = try XCTUnwrap(ProcessInfo.processInfo.environment["STORE_CAPTURE_APPLE_LOCALE"])
+            XCTAssertFalse(storeLocale.isEmpty)
+            XCTAssertFalse(appleLocale.isEmpty)
+        }
         output = URL(fileURLWithPath: try XCTUnwrap(ProcessInfo.processInfo.environment["STORE_CAPTURE_DIR"]))
         let resources = Bundle(for: Self.self)
         localized = try XCTUnwrap(Bundle(path: resources.bundlePath + "/\(language).lproj"))
@@ -90,7 +99,7 @@ final class AppStoreCaptureTests: XCTestCase {
         try? FileManager.default.removeItem(at:navigation.appendingPathComponent("hello"))
         app?.terminate()
         app = XCUIApplication()
-        let locale = language == "en" ? "en_US" : language
+        let locale = isConceptALocalized ? appleLocale : (language == "en" ? "en_US" : language)
         app.launchArguments = ["-store-capture", "-store-page", page, "-store-navigation", output.appendingPathComponent("navigation").path, "-AppleLanguages", "(\(language))", "-AppleLocale", locale]
         if isConceptA { app.launchArguments.append("-store-concept-a") }
         app.launch()
@@ -247,7 +256,9 @@ final class AppStoreCaptureTests: XCTestCase {
                                "ocrPerformed": false])
             }
             let analysisStarted = Date().timeIntervalSince1970
-            let expectedDate = String(format: t("later_in_days_again#other"), Int64(2))
+            let expectedDate = isConceptALocalized
+                ? try conceptALocalizedQuantity("later_in_days_again", count: 2)
+                : String(format: t("later_in_days_again#other"), Int64(2))
             var visible = false
             var selectedFrameIndex: Int?
             func writeReadinessProof() throws {
@@ -273,7 +284,8 @@ final class AppStoreCaptureTests: XCTestCase {
                 let actualImage = try XCTUnwrap(frame.shot.image.cgImage)
                 let readiness = VNRecognizeTextRequest()
                 readiness.recognitionLevel = .accurate
-                readiness.recognitionLanguages = ["en-US"]
+                if isConceptALocalized { readiness.automaticallyDetectsLanguage = true }
+                else { readiness.recognitionLanguages = ["en-US"] }
                 readiness.usesLanguageCorrection = false
                 let recognitionStarted = Date().timeIntervalSince1970
                 try VNImageRequestHandler(cgImage: actualImage, options: [:]).perform([readiness])
@@ -991,6 +1003,608 @@ final class AppStoreCaptureTests: XCTestCase {
 
     // MARK: Additive Concept A V4 evidence (QA UI test only)
 
+    // Mirror PhotoMaidCore.PluralRules.lookupOrder for the counts used by this UI target.
+    // The UI-test bundle links the app, not PhotoMaidCore directly; never assume #other for 2.
+    private func conceptALocalizedQuantity(_ key: String, count: Int, _ args: any CVarArg...) throws -> String {
+        let lang = language.lowercased().split(whereSeparator: { $0 == "-" || $0 == "_" }).first.map(String.init) ?? "en"
+        let i = abs(count)
+        let category: String
+        switch lang {
+        case "ja", "ko", "zh", "id", "ms", "th", "vi": category = "other"
+        case "hi", "bn", "gu", "kn", "pa": category = i == 0 || i == 1 ? "one" : "other"
+        case "cs", "sk": category = i == 1 ? "one" : (2...4).contains(i) ? "few" : "other"
+        case "hr", "bs", "sr":
+            category = i % 10 == 1 && i % 100 != 11 ? "one" :
+                ((2...4).contains(i % 10) && !(12...14).contains(i % 100) ? "few" : "other")
+        case "sl":
+            switch i % 100 {
+            case 1: category = "one"
+            case 2: category = "two"
+            case 3, 4: category = "few"
+            default: category = "other"
+            }
+        case "he": category = i == 1 ? "one" : i == 2 ? "two" : "other"
+        case "ca": category = i == 1 ? "one" : i != 0 && i % 1_000_000 == 0 ? "many" : "other"
+        case "fr": category = i == 0 || i == 1 ? "one" : i != 0 && i % 1_000_000 == 0 ? "many" : "other"
+        case "es", "it", "pt":
+            category = i == 1 || (i == 0 && language.lowercased().replacingOccurrences(of: "_", with: "-") == "pt-br")
+                ? "one" : i != 0 && i % 1_000_000 == 0 ? "many" : "other"
+        case "ro": category = i == 1 ? "one" : i == 0 || (1...19).contains(i % 100) ? "few" : "other"
+        case "ru", "uk": category = i % 10 == 1 && i % 100 != 11 ? "one" :
+            ((2...4).contains(i % 10) && !(12...14).contains(i % 100) ? "few" : "many")
+        case "pl": category = i == 1 ? "one" :
+            ((2...4).contains(i % 10) && !(12...14).contains(i % 100) ? "few" : "many")
+        case "ar": category = i == 0 ? "zero" : i == 1 ? "one" : i == 2 ? "two" :
+            (3...10).contains(i % 100) ? "few" : (11...99).contains(i % 100) ? "many" : "other"
+        default: category = i == 1 ? "one" : "other"
+        }
+        let chosen = t(key + "#" + category)
+        let fallback = t(key + "#other")
+        let format = chosen != key + "#" + category ? chosen : fallback
+        try conceptAV4Require(format != key + "#other" && !format.isEmpty,
+                             "Missing actual CLDR localization for \(key), \(count), \(language)")
+        return String(format: format, locale: Locale(identifier: appleLocale), arguments: args.isEmpty ? [count] : args)
+    }
+
+    /// Only test09 uses this native Settings route. Its en-US launch arguments
+    /// localize Preferences alone; the rebooted simulator and PhotoMaid keep the target locale.
+    private func conceptALocalizedReduceTransparency() throws {
+        let preferences = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        preferences.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        preferences.launch()
+        defer { preferences.terminate() }
+        var actualSettingsLabels: [String] = []
+        for labels in [["Accessibility", "Bedienungshilfen"], ["Display & Text Size", "Anzeige & Textgröße"]] {
+            let row = preferences.descendants(matching: .any)
+                .matching(NSPredicate(format: "label IN %@", labels as NSArray)).firstMatch
+            for _ in 0..<8 {
+                if row.exists && row.isHittable { break }
+                preferences.swipeUp(); pause(0.4)
+            }
+            let route = "settings-route-\(actualSettingsLabels.count)"
+            try preferences.debugDescription.write(to: output.appendingPathComponent(route + ".txt"), atomically: true, encoding: .utf8)
+            try preferences.screenshot().pngRepresentation.write(to: output.appendingPathComponent(route + ".png"), options: .atomic)
+            try conceptAV4Require(row.exists && row.isHittable, "Unknown native Settings route: \(labels); see \(route).txt/png")
+            actualSettingsLabels.append(row.label)
+            row.tap(); pause(0.5)
+        }
+        let transparency = preferences.switches.matching(NSPredicate(
+            format: "label CONTAINS[c] %@ OR label CONTAINS[c] %@", "Reduce Transparency", "Transparenz reduzieren"
+        )).firstMatch
+        for _ in 0..<8 {
+            if transparency.exists && transparency.isHittable { break }
+            preferences.swipeUp(); pause(0.4)
+        }
+        try preferences.debugDescription.write(to: output.appendingPathComponent("settings-reduce-transparency-before.txt"), atomically: true, encoding: .utf8)
+        try preferences.screenshot().pngRepresentation.write(to: output.appendingPathComponent("settings-reduce-transparency-before.png"), options: .atomic)
+        try conceptAV4Require(transparency.exists && transparency.isHittable,
+                             "Unknown native Reduce Transparency label/control; see settings-reduce-transparency-before.txt/png")
+        let beforeValue = transparency.value as? String ?? "unknown"
+        let switchFrame = transparency.frame
+        var targetedToggleTap = false
+        var switchTapAttempts: [[String: Any]] = []
+        // The Settings row can wrap a 63pt native leaf switch. Tap the leaf when
+        // present, otherwise the trailing control; retry only freshly observed OFF.
+        for attempt in 0..<3 {
+            let observedBefore = transparency.value as? String ?? "unknown"
+            if observedBefore == "1" { break }
+            try conceptAV4Require(observedBefore == "0", "Unknown native switch state \(observedBefore); never toggle blindly")
+            let nestedToggle = transparency.switches.firstMatch
+            let useLeaf = nestedToggle.exists && nestedToggle.isHittable
+            let target = useLeaf ? nestedToggle : transparency
+            let targetFrame = target.frame
+            let tapStarted = Date().timeIntervalSince1970
+            if useLeaf { target.tap() }
+            else {
+                target.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+                targetedToggleTap = true
+            }
+            let tapFinished = Date().timeIntervalSince1970
+            let observed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '1'"), object: transparency)
+            let observedResult = XCTWaiter.wait(for: [observed], timeout: 8)
+            let afterValue = transparency.value as? String ?? "unknown"
+            switchTapAttempts.append(["attempt": attempt, "beforeValue": observedBefore, "afterValue": afterValue,
+                                      "target": useLeaf ? "nested native Switch.tap" : "row-relative trailing toggle",
+                                      "targetFrame": conceptAV4Rect(targetFrame), "tapStarted": tapStarted,
+                                      "tapFinished": tapFinished, "waitResult": observedResult.rawValue])
+            try preferences.debugDescription.write(to: output.appendingPathComponent("settings-reduce-transparency-attempt-\(attempt).txt"), atomically: true, encoding: .utf8)
+            try preferences.screenshot().pngRepresentation.write(to: output.appendingPathComponent("settings-reduce-transparency-attempt-\(attempt).png"), options: .atomic)
+            try conceptAV4JSON(switchTapAttempts).write(to: output.appendingPathComponent("settings-reduce-transparency-attempts.json"), options: .atomic)
+            if observedResult == .completed && afterValue == "1" { break }
+        }
+        let enabled = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '1'"), object: transparency)
+        let enabledResult = XCTWaiter.wait(for: [enabled], timeout: 8)
+        try preferences.debugDescription.write(to: output.appendingPathComponent("settings-reduce-transparency-after.txt"), atomically: true, encoding: .utf8)
+        try preferences.screenshot().pngRepresentation.write(to: output.appendingPathComponent("settings-reduce-transparency-after.png"), options: .atomic)
+        let actualValue = transparency.value as? String ?? "unknown"
+        try conceptAV4Write(["schema": 1,
+                              "status": enabledResult == .completed && actualValue == "1" ? "PENDING_PUBLIC_APP_READBACK" : "FAIL",
+                              "nativeReadbackStatus": enabledResult == .completed && actualValue == "1" ? "PASS" : "FAIL",
+                              "path": ["Accessibility", "Display & Text Size", "Reduce Transparency"],
+                              "language": language, "storeLocale": storeLocale, "appleLocale": appleLocale,
+                              "preferencesLaunchArguments": preferences.launchArguments,
+                              "actualNavigationLabels": actualSettingsLabels, "actualSwitchLabel": transparency.label,
+                              "beforeSwitchValue": beforeValue, "actualSwitchValue": actualValue,
+                              "actualSwitchFrame": conceptAV4Rect(switchFrame),
+                              "targetedTrailingToggleTap": targetedToggleTap, "toggleTapAttempts": switchTapAttempts,
+                              "method": "real native Settings UI leaf control with bounded observed-OFF retries, not private defaults"],
+                             to: "concept-a-system-settings.json")
+        try conceptAV4Require(enabledResult == .completed && actualValue == "1",
+                             "Native Reduce Transparency must read back ON before PhotoMaid launches")
+    }
+
+    /// Twelve *native* r5 source states on the same disposable 37-resource library.
+    /// Store order is independent of acquisition order: the system confirmation is
+    /// deliberately last, so no unknown translated system button is ever guessed/tapped.
+    /// The system alert's language/opacity remains a separate visual QA gate.
+    func test09ConceptALocalizedStoreScreenshots() throws {
+        // Exactly the ten r5 slot sources plus their two native inset sources.
+        let sources = ["concept-a-swipe", "concept-a-large-files", "concept-a-trash",
+                       "concept-a-vault", "concept-a-later", "concept-a-v4-months",
+                       "concept-a-v4-smart-review", "concept-a-collage", "concept-a-editor",
+                       "concept-a-games", "concept-a-duplicates", "concept-a-delete-confirm"]
+        var anchors: [[String: Any]] = []
+        func anchor(_ name: String, _ key: String, _ element: XCUIElement) throws {
+            let text = t(key)
+            try conceptAV4Require(text != key && !text.isEmpty, "Missing shipped localization for \(key) in \(language)")
+            try conceptAV4Require(element.exists && (element.label.contains(text) ||
+                (element.value as? String ?? "").contains(text)), "Native \(name) lacks actual localized \(key): \(text)")
+            anchors.append(["file": "screenshots/\(name).png", "key": key,
+                            "localizedText": text, "actualLabel": element.label,
+                            "actualValue": element.value as? String ?? ""])
+            try conceptAV4Write(["schema": 1, "storeLocale": storeLocale, "language": language,
+                                  "appleLocale": appleLocale, "anchors": anchors,
+                                  "nativeSources": sources.map { "screenshots/\($0).png" },
+                                  "heldSwipeDirection": ["ar", "he", "ur"].contains(language) ? "right" : "left",
+                                  "rtlIllustrativeGestureUndone": ["ar", "he", "ur"].contains(language),
+                                  "systemDialogLanguage": "NOT RUN; native dialog requires independent visual review"],
+                                 to: "localized-ui-proof.json")
+        }
+        func observedAXAttribute(_ key: String, in line: Substring) -> String? {
+            guard let range = line.range(of: key + ": ") else { return nil }
+            let field = line[range.upperBound...]
+            guard let quote = field.first, quote == "'" || quote == "\"" else {
+                return String(field.prefix(while: { $0 != "," }))
+            }
+            var escaped = false
+            var result = ""
+            for character in field.dropFirst() {
+                if escaped { result.append(character); escaped = false; continue }
+                if character == "\\" { escaped = true; continue }
+                if character == quote { return result }
+                result.append(character)
+            }
+            return nil // An unterminated native AX label is not evidence.
+        }
+        func savedAnchor(_ name: String, _ key: String) throws {
+            let text = t(key)
+            let tree = try String(contentsOf: output.appendingPathComponent("screenshots/\(name).txt"), encoding: .utf8)
+            let roles = ["Button", "StaticText", "NavigationBar", "Cell", "Other"]
+            let observed = tree.split(separator: "\n").first { line in
+                line.contains(text) && roles.contains { line.range(of: "\\b" + $0 + "\\b", options: .regularExpression) != nil }
+            }
+            let line = try XCTUnwrap(observed, "Actual saved native AX element must contain localized \(key)")
+            let role = try XCTUnwrap(roles.first {
+                line.range(of: "\\b" + $0 + "\\b", options: .regularExpression) != nil
+            }, "Localized native AX anchor lacks an actionable/text role")
+            try conceptAV4Require(text != key && !text.isEmpty, "Missing shipped localization for \(key) in \(language)")
+            let actualLabel = try XCTUnwrap(observedAXAttribute("label", in: line), "Saved native AX label missing for \(key)")
+            let actualValue = observedAXAttribute("value", in: line) ?? ""
+            try conceptAV4Require(actualLabel.contains(text) || actualValue.contains(text),
+                                 "Saved native AX label/value did not contain localized \(key)")
+            anchors.append(["file": "screenshots/\(name).png", "key": key,
+                            "localizedText": text, "actualLabel": actualLabel, "actualValue": actualValue,
+                            "actualRole": role, "nativeAXFile": "screenshots/\(name).txt"])
+        }
+        do {
+            try conceptAV4Require(storeLocale == ProcessInfo.processInfo.environment["STORE_CAPTURE_STORE_LOCALE"] &&
+                appleLocale == ProcessInfo.processInfo.environment["STORE_CAPTURE_APPLE_LOCALE"], "Region pin missing")
+            try conceptALocalizedReduceTransparency()
+            launch("introduction")
+            for _ in 0..<5 { tap(e("onboarding.next")) }
+            waitForPhotoAccess()
+            launch("concept-a-library")
+            let initial = try conceptAWait("l10n-initial-library") { $0["readReady"] as? Bool == true && $0["libraryLoaded"] as? Bool == true }
+            var settingsProof = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
+                output.appendingPathComponent("concept-a-system-settings.json"))) as? [String: Any])
+            settingsProof["publicAppCheckpoint"] = "l10n-initial-library"
+            settingsProof["publicAppEvidenceFile"] = "concept-a-evidence.json"
+            settingsProof["publicAppReduceTransparency"] = initial["reduceTransparency"] ?? NSNull()
+            settingsProof["publicAppLocale"] = initial["locale"] ?? NSNull()
+            settingsProof["status"] = initial["reduceTransparency"] as? Bool == true &&
+                initial["locale"] as? String == appleLocale ? "PASS" : "FAIL"
+            try conceptAV4Write(settingsProof, to: "concept-a-system-settings.json")
+            try conceptAV4Require(initial["reduceTransparency"] as? Bool == true,
+                                 "PhotoMaid public state must confirm the native Reduce Transparency setting")
+            try conceptAV4Require(initial["locale"] as? String == appleLocale, "Actual app locale/region differs from Store pin")
+            try conceptAV4Require(initial["appVersion"] as? String == "1.0.1" &&
+                initial["fixtureMode"] as? Bool == false && initial["reduceMotion"] as? Bool == false &&
+                initial["reduceTransparency"] as? Bool == true,
+                "Original release version, genuine PhotoKit and native system presentation required")
+            let rtl = ["ar", "he", "ur"].contains(language)
+            try conceptAV4Require(initial["layoutDirection"] as? String == (rtl ? "rtl" : "ltr"), "Actual native direction is not the shipped UI direction")
+            try conceptAV4Require(initial["eventCount"] as? Int == 0 && initial["basketIDs"] as? [String] == [], "Fresh app ledger required")
+            let inventory = try XCTUnwrap(initial["inventory"] as? [[String: Any]])
+            let fixturePath = try XCTUnwrap(ProcessInfo.processInfo.environment["STORE_CAPTURE_FIXTURE_MANIFEST"])
+            let fixture = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: fixturePath))) as? [String: Any])
+            let records = try XCTUnwrap(fixture["records"] as? [[String: Any]])
+            let actual = inventory.compactMap { $0["filename"] as? String }
+            let expected = records.compactMap { $0["file"] as? String }
+            try conceptAV4Require(fixture["status"] as? String == "PASS" && inventory.count == 37 &&
+                records.count == 37 && Set(actual).count == 37 && Set(actual) == Set(expected) &&
+                inventory.allSatisfy { $0["isScreenshot"] as? Bool == false }, "Exact screenshot-free 37-media PhotoKit fixture required")
+            let logo = try XCTUnwrap(initial["logo"] as? [String: Any])
+            try conceptAV4Require(logo["component"] as? String == "VaultDialWordmark" &&
+                logo["dialComponent"] as? String == "CombinationDial", "Original native dial must render")
+            try conceptAAssertPNG(output.appendingPathComponent("screenshots/concept-a-logo.png"), screen: false)
+            try conceptAV4Write(["schema": 1, "initialInventory": inventory, "initialLocale": initial["locale"] ?? "",
+                                  "initialDirection": initial["layoutDirection"] ?? "", "logo": logo,
+                                  "fixtureManifestSHA256": conceptAV4SHA(Data(contentsOf: URL(fileURLWithPath: fixturePath)))],
+                                 to: "localized-library-proof.json")
+
+            launch("concept-a-feed"); awaitStage()
+            let first = try conceptAAsset("CA_30_pretty_23.jpg", in: initial)
+            // Read-only assigned poster, not an AX child that SwiftUI may omit.
+            let media = try conceptAWait("l10n-feed-loaded") { state in
+                let item = state["feedV4"] as? [String: Any] ?? [:]
+                return item["assetID"] as? String == first["id"] as? String && item["loadState"] as? String == "ready"
+            }
+            let selection = try XCTUnwrap(media["selection"] as? [String: Any])
+            try conceptAV4Require(selection["sourceFiles"] as? [String] ==
+                ["CA_30_pretty_23.jpg", "CA_30_pretty_24.jpg", "CA_30_pretty_06.jpg", "CA_30_pretty_07.jpg", "CA_30_pretty_08.jpg"],
+                "Same original media and feed order required in every locale")
+            try requestStill("warmup-concept-a-l10n", delay: 0, warmup: true)
+            try awaitStill("warmup-concept-a-l10n")
+            let heldAt = Date().timeIntervalSince1970
+            // RTL marketing acquisition reverses the illustrative horizontal
+            // drag; the existing product's physical gesture-to-decision mapping
+            // below remains untouched (left=Trash, right=Later on every phone).
+            try holdSwipe(rtl ? "right" : "left", still: "concept-a-l10n-swipe",
+                          offset: CGVector(dx: rtl ? 150 : -150, dy: -20), holdDuration: 25)
+            // The recorder writes the PNG to screenshots/, the timing receipt to stills/.
+            let still = output.appendingPathComponent("screenshots/concept-a-l10n-swipe.png")
+            let receipt = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
+                output.appendingPathComponent("stills/concept-a-l10n-swipe.json"))) as? [String: Any])
+            try conceptAV4Require((receipt["requested"] as? Double ?? 0) >= heldAt &&
+                (receipt["finished"] as? Double ?? .infinity) < heldAt + 24, "Native swipe must be recorded while the finger remains held")
+            try FileManager.default.copyItem(at: still, to: output.appendingPathComponent("screenshots/concept-a-swipe.png"))
+            try conceptAAssertPNG(output.appendingPathComponent("screenshots/concept-a-swipe.png"))
+            try app.debugDescription.write(to: output.appendingPathComponent("screenshots/concept-a-swipe.txt"), atomically: true, encoding: .utf8)
+            shots.append(["file": "concept-a-swipe.png", "language": language, "appearance": "dark", "status": "PASS"])
+            try anchor("concept-a-swipe", "feed_title_all", e("feed.position"))
+            if rtl {
+                // The illustrative reverse swipe actually committed Later.
+                // Undo via the release UI before the common 2 Trash / 1 Later
+                // scenario so all locales use the same real stock originals.
+                tap(button("undo"))
+                _ = try conceptAWait("l10n-reversed-gesture-undone") { state in
+                    let feed = state["feedV4"] as? [String: Any] ?? [:]
+                    let firstRecord = (state["decisions"] as? [[String: Any]] ?? []).first {
+                        $0["id"] as? String == first["id"] as? String
+                    }
+                    return feed["assetID"] as? String == first["id"] as? String &&
+                        (state["basketIDs"] as? [String]) == [] &&
+                        firstRecord?["disposition"] as? String == "undecided" &&
+                        firstRecord?["dueDay"] == nil
+                }
+                swipeFeed("left") // First real Trash after the illustrative RTL gesture was undone.
+            }
+            swipeFeed("left") // Physical left = Trash, including RTL; preserve actual release behavior.
+            try conceptARequireStage(try conceptAAsset("CA_30_pretty_06.jpg", in: initial))
+            // Warm the same native recognizer before the four-second transient pill.
+            let recognitionWarmup = VNRecognizeTextRequest()
+            recognitionWarmup.recognitionLevel = .accurate
+            recognitionWarmup.automaticallyDetectsLanguage = true
+            recognitionWarmup.usesLanguageCorrection = false
+            try VNImageRequestHandler(cgImage: XCTUnwrap(XCUIScreen.main.screenshot().image.cgImage), options: [:])
+                .perform([recognitionWarmup])
+            let beforeLater = feedPosition()
+            let laterHeldAt = Date().timeIntervalSince1970
+            let laterShot = try XCTUnwrap(try holdSwipe("right", still: "concept-a-l10n-later-swipe",
+                                                      offset: CGVector(dx: 150, dy: -20), holdDuration: 25,
+                                                      captureAfterRelease: true))
+            let laterReceipt = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
+                output.appendingPathComponent("stills/concept-a-l10n-later-swipe.json"))) as? [String: Any])
+            let pillReceipt = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
+                output.appendingPathComponent("stills/concept-a-l10n-later-swipe-after-release.json"))) as? [String: Any])
+            try conceptAV4Require((laterReceipt["requested"] as? Double ?? 0) >= laterHeldAt &&
+                (laterReceipt["finished"] as? Double ?? .infinity) < laterHeldAt + 24 &&
+                pillReceipt["actualDateAndChangeVisible"] as? Bool == true &&
+                pillReceipt["selectedFrameIndex"] as? Int != nil && feedPosition() == beforeLater + 1,
+                "Real localized two-day Later pill and Change must appear in native post-release pixels")
+            try conceptARequireStage(try conceptAAsset("CA_30_pretty_07.jpg", in: initial))
+            snap("concept-a-later", settle: 0, captured: laterShot)
+            try anchor("concept-a-later", "feed_title_all", e("feed.position"))
+            swipeFeed("up")
+            let decided = try conceptAWait("l10n-real-decisions") { state in
+                (state["basketIDs"] as? [String])?.count == 2 &&
+                        ((state["decisions"] as? [[String: Any]])?.count ?? 0) >= 4
+            }
+            let trashIDs = Set(try ["CA_30_pretty_23.jpg", "CA_30_pretty_24.jpg"].map { try conceptAID($0, in: initial) })
+            try conceptAV4Require(Set(decided["basketIDs"] as? [String] ?? []) == trashIDs, "Two real stock-photo Trash decisions required")
+            let laterID = try conceptAID("CA_30_pretty_06.jpg", in: initial)
+            try conceptAV4Require((decided["decisions"] as? [[String: Any]] ?? []).contains {
+                $0["id"] as? String == laterID && $0["disposition"] as? String == "later"
+            }, "Right must remain Later in RTL")
+
+            // Reuse the English capture's *real* native scanner and media assertions;
+            // the labels passed to them are read from this language's .lproj.
+            try captureConceptAScans(initial: initial)
+            // Use the scanner's original completed native snapshot/AX receipt;
+            // never create two receipts for one source filename.
+            try savedAnchor("concept-a-duplicates", "duplicates")
+            try savedAnchor("concept-a-large-files", "large_files")
+            launch("concept-a-analysis")
+            let series = try conceptAObserve("l10n-real-series")
+            let seriesIDs = Set(try (1...6).map { try conceptAID(String(format: "CA_20_series_%02d.jpg", $0), in: initial) })
+            try conceptAV4Require((series["series"] as? [[String]] ?? []).contains { Set($0) == seriesIDs },
+                                 "Real six-photo series grouping must be preserved, without substituting it for Smart Review")
+
+            // Same four-photo canvas, Warm editor recipe and three real matched pairs.
+            try captureConceptACreativeTools(initial: initial)
+            try savedAnchor("concept-a-collage", "col_stage")
+            try savedAnchor("concept-a-editor", "edit_filter_warm")
+            try captureConceptAGames()
+            let game = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
+                output.appendingPathComponent("concept-a-games-round.json"))) as? [String: Any])
+            let matched = try XCTUnwrap(game["matchedValues"] as? [String])
+            try conceptAV4Require(game["matchedPrefix"] as? String == t("memory_matched") &&
+                (game["matchedCardIDs"] as? [String] ?? []).count >= 6 &&
+                matched.count >= 6 && matched.allSatisfy { $0.hasPrefix(t("memory_matched")) },
+                "Actual localized native matched photo pairs required")
+            anchors.append(["file": "screenshots/concept-a-games.png", "key": "memory_matched",
+                            "localizedText": t("memory_matched"), "actualLabel": "",
+                            "actualValue": matched.joined(separator: " | "),
+                            "nativeProofFile": "concept-a-games-round.json"])
+
+            // The approved vault source is the actual unlocked *filled* grid,
+            // with its five originals removed via the localized PhotoKit prompt.
+            try captureConceptALocalizedVault(initial: initial)
+            try savedAnchor("concept-a-vault", "vault2_media")
+
+            launch("later")
+            try conceptAV4Require(!conceptAText(t("later_empty_title")).exists &&
+                button("change_date").waitForExistence(timeout: 30), "Scheduled real Later item must be visible")
+            // The approved r5 source is the post-right-swipe pill saved above,
+            // not this later-list observation (which proves the actual due date).
+            launch("concept-a-months")
+            let tourDone = button("tour_done")
+            if tourDone.waitForExistence(timeout: 5) { tap(tourDone) }
+            try conceptAV4Require(try conceptAObserve("l10n-months-tour-dismissed")["monthsTourSeen"] as? Bool == true,
+                                 "Native Months tutorial must be dismissed before the three progress cells")
+            try captureConceptAV4Months(initial: initial)
+            try savedAnchor("concept-a-v4-months", "months_title")
+            let monthProof = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
+                output.appendingPathComponent("month-progress-proof.json"))) as? [String: Any])
+            try conceptAV4Require(monthProof["status"] as? String == "PASS" &&
+                                 (monthProof["geometry"] as? [String: Any])?["completeCellsAndMenus"] as? Int == 3,
+                                 "Completed, partial and untouched real month cells must share the native frame")
+            try captureConceptAV4SmartReview()
+            let reviewProof = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
+                output.appendingPathComponent("smart-review-proof.json"))) as? [String: Any])
+            try conceptAV4Require(reviewProof["status"] as? String == "PASS" &&
+                ["similar", "blurry"].contains(reviewProof["kind"] as? String ?? "") &&
+                (reviewProof["resultsButton"] as? String ?? "").count > 0,
+                "Real completed Smart Review results and localized review control required")
+            try savedAnchor("concept-a-v4-smart-review", "ana2_stage_finished")
+            try savedAnchor("concept-a-v4-smart-review", reviewProof["kind"] as? String == "similar" ? "ana_similar" : "ana_blurry")
+
+            // LAST: real system PhotoKit alert. Keep its raw native language, never
+            // select a translated destructive/cancel button by guessed index or label.
+            launch("concept-a-trash")
+            let trash = try conceptAWait("l10n-trash-measured") { state in
+                let measurements = state["measurements"] as? [[String: Any]] ?? []
+                return trashIDs.allSatisfy { id in
+                    measurements.contains { $0["id"] as? String == id && $0["state"] as? String == "known" }
+                }
+            }
+            try conceptAV4Require(Set(trash["basketIDs"] as? [String] ?? []) == trashIDs &&
+                trash["reduceTransparency"] as? Bool == true,
+                "Both measured real decisions and clean native system appearance required")
+            let count = String(format: t("basket_count"), locale: Locale(identifier: appleLocale), Int64(2))
+            conceptARequireVisible(conceptAText(count), "Real locale-formatted two-item trash count")
+            let remove = try conceptALocalizedQuantity("basket_empty_media", count: 2)
+            conceptARequireVisible(app.buttons[remove].firstMatch, "Real CLDR two-item Remove control")
+            snap("concept-a-trash")
+            let savedTrash = try String(contentsOf: output.appendingPathComponent("screenshots/concept-a-trash.txt"), encoding: .utf8)
+            let trashAction = try XCTUnwrap(savedTrash.split(separator: "\n").first { line in
+                line.range(of: #"\bButton\b"#, options: .regularExpression) != nil &&
+                    observedAXAttribute("label", in: line) == remove
+            }, "Saved native Trash Button must have the exact localized action label")
+            let actualTrashLabel = try XCTUnwrap(observedAXAttribute("label", in: trashAction))
+            let actualTrashValue = observedAXAttribute("value", in: trashAction) ?? ""
+            anchors.append(["file": "screenshots/concept-a-trash.png", "key": "basket_empty_media",
+                            "localizedText": remove, "actualLabel": actualTrashLabel, "actualValue": actualTrashValue,
+                            "actualRole": "Button", "nativeAXFile": "screenshots/concept-a-trash.txt"])
+            tap(app.buttons[remove].firstMatch)
+            let confirm = String(format: t("basket_confirm_media_action"), locale: Locale(identifier: appleLocale), Int64(2))
+            let confirmButton = app.buttons[confirm].firstMatch
+            try conceptAV4Require(confirmButton.exists && confirmButton.label == confirm, "Actual localized app confirmation required")
+            let actualConfirm = confirmButton.label
+            tap(confirmButton)
+            let system = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+            try conceptAV4Require(system.waitForExistence(timeout: 120) && system.buttons.count >= 2,
+                "Real PhotoKit system confirmation with native controls required")
+            let dialogFrame = system.frame
+            let captureBounds = app.frame
+            pause(3)
+            var nativeShot = XCUIScreen.main.screenshot()
+            let image = try XCTUnwrap(nativeShot.image.cgImage)
+            let scale = CGFloat(image.width) / captureBounds.width
+            let nativeRect = CGRect(x: (dialogFrame.minX - captureBounds.minX) * scale,
+                                    y: (dialogFrame.minY - captureBounds.minY) * scale,
+                                    width: dialogFrame.width * scale, height: dialogFrame.height * scale).integral
+            try conceptAV4Require(CGRect(x: 0, y: 0, width: CGFloat(image.width), height: CGFloat(image.height)).contains(nativeRect)
+                && nativeRect.width < CGFloat(image.width) * 0.95,
+                "Actual native PhotoKit alert must fit in the original simulator screenshot")
+            var lastHash = try conceptAV4PixelSHA(image, rect: nativeRect)
+            var stable = 0
+            for _ in 0..<16 {
+                pause(0.5)
+                let next = XCUIScreen.main.screenshot()
+                let hash = try conceptAV4PixelSHA(XCTUnwrap(next.image.cgImage), rect: nativeRect)
+                stable = hash == lastHash ? stable + 1 : 0
+                nativeShot = next; lastHash = hash
+                if stable >= 3 { break }
+            }
+            try conceptAV4Still("concept-a-l10n-delete-confirm-before", shot: nativeShot)
+            try conceptAV4Require(stable >= 3 && system.exists, "Native system dialog/photo preview must stabilize and remain open")
+            snap("concept-a-delete-confirm", settle: 0, captured: nativeShot)
+            try XCUIApplication(bundleIdentifier: "com.apple.springboard").debugDescription.write(
+                to: output.appendingPathComponent("screenshots/concept-a-delete-confirm-system.txt"), atomically: true, encoding: .utf8)
+            anchors.append(["file": "screenshots/concept-a-delete-confirm.png", "key": "basket_confirm_media_action",
+                            "localizedText": confirm, "actualLabel": actualConfirm, "actualValue": "",
+                            "nativeSystemAXFile": "screenshots/concept-a-delete-confirm-system.txt"])
+            try conceptAV4Write(["schema": 1, "systemAlertLabel": system.label,
+                                  "systemButtonLabels": system.buttons.allElementsBoundByIndex.map(\.label),
+                                  "actualAppConfirmation": confirm,
+                                  "nativeRect": conceptAV4Rect(nativeRect), "consecutiveStableSamples": stable,
+                                  "source": "screenshots/concept-a-delete-confirm.png",
+                                  "languageGate": "NOT RUN; independent native dialog language/pixel QA required"],
+                                 to: "localized-system-dialog.json")
+            try conceptAV4Write(["schema": 1, "storeLocale": storeLocale, "language": language,
+                                  "appleLocale": appleLocale, "heldSwipeDirection": rtl ? "right" : "left",
+                                  "rtlIllustrativeGestureUndone": rtl, "anchors": anchors,
+                                  "nativeSources": sources.map { "screenshots/" + $0 + ".png" },
+                                  "systemDialogLanguage": "NOT RUN; native dialog requires independent visual review"],
+                                 to: "localized-ui-proof.json")
+            for name in sources { try conceptAAssertPNG(output.appendingPathComponent("screenshots/\(name).png")) }
+            try conceptAAssertPNG(output.appendingPathComponent("screenshots/concept-a-logo.png"), screen: false)
+            let captured = shots.compactMap { $0["file"] }
+            try conceptAV4Require(sources.allSatisfy { source in captured.filter { $0 == source + ".png" }.count == 1 },
+                                 "Every approved native r5 source must be captured exactly once")
+        } catch {
+            if app != nil { try? conceptAV4Still("concept-a-l10n-failure", directory: "stills") }
+            try? conceptAV4Write(["schema": 1, "status": "FAIL", "storeLocale": storeLocale,
+                                  "error": String(describing: error), "lastObservation": conceptAEvidenceLog.last ?? [:]],
+                                 to: "localized-failure.json")
+            throw error
+        }
+    }
+
+    /// Same five real originals and unlocked grid as the en master; no English OS predicate.
+    private func captureConceptALocalizedVault(initial: [String: Any]) throws {
+        launch("concept-a-vault")
+        let fields = try conceptAV4AdvanceVaultIntro()
+        for index in 0..<2 {
+            fields.element(boundBy: index).tap()
+            fields.element(boundBy: index).typeText("628491")
+        }
+        tap(button("onb_next"))
+        let face = app.switches.firstMatch
+        if face.exists {
+            if face.value as? String == "1" { face.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap() }
+            tap(button("onb_next"))
+        }
+        tap(button("vault_recovery_skip"))
+        tap(app.alerts.buttons[t("vault_recovery_skip")].firstMatch)
+        let hidden = app.switches[t("vault_hide_entry")]
+        if hidden.value as? String == "1" { hidden.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap() }
+        tap(button("vault_setup_finish"))
+        try conceptAV4Require(app.segmentedControls.buttons[t("vault2_media")].waitForExistence(timeout: 45)
+                             && vaultItems().count == 0, "Fresh localized vault must be empty before native import")
+        tap(button("vault_add"))
+        let filenames = (1...5).map { String(format: "CA_30_pretty_%02d.jpg", $0) }
+        let originalIDs = Set(try filenames.map { try conceptAID($0, in: initial) })
+        for filename in filenames {
+            let source = try conceptAAsset(filename, in: initial)
+            let description = try XCTUnwrap(source["accessibilityValue"] as? String)
+            let cell = app.buttons.matching(NSPredicate(format: "identifier == 'picker.media' AND label == %@", description)).firstMatch
+            if !cell.waitForExistence(timeout: 5) {
+                for _ in 0..<10 where !cell.exists { app.swipeUp() }
+                for _ in 0..<10 where !cell.exists { app.swipeDown() }
+            }
+            tap(cell)
+            try conceptAV4Require(cell.isSelected, "Actual imported original was not selected: \(filename)")
+        }
+        tap(button("done"))
+        tap(app.alerts.buttons[t("vault_import_action")].firstMatch)
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+        try conceptAV4Require(system.waitForExistence(timeout: 120), "Actual PhotoKit import removal prompt required")
+        try system.debugDescription.write(to: output.appendingPathComponent("localized-vault-system-alert.txt"), atomically: true, encoding: .utf8)
+        _ = try conceptAV4Still("localized-vault-system-alert")
+        let candidates = system.buttons.allElementsBoundByIndex
+        // Count only native AX labels, never frame coordinates in debugDescription.
+        let alertLabels = [system.label] + system.descendants(matching: .any).allElementsBoundByIndex.map(\.label)
+        let reportedCount = alertLabels.contains { label in
+            label.split(whereSeparator: { $0.wholeNumberValue == nil }).contains { digits in
+                Int(digits.compactMap(\.wholeNumberValue).map(String.init).joined()) == filenames.count
+            }
+        }
+        try conceptAV4Require(candidates.count == 2 &&
+                             alertLabels.contains(where: { $0.localizedCaseInsensitiveContains("GaleriQ") }) && reportedCount,
+                             "Native PhotoKit alert must name GaleriQ and the five selected originals")
+        // A locale-specific destructive label may be supplied by the native runner's
+        // independently observed system dialog. Otherwise require the deletion verb
+        // shared by TWO shipped localized app actions. Never choose by index/position.
+        let exact = ProcessInfo.processInfo.environment["STORE_CAPTURE_SYSTEM_DELETE_LABEL"]
+        let hasExactLabel = exact.map { !$0.isEmpty } ?? false
+        let first = t("col_delete").lowercased()
+        let second = t("vault_delete_folder").lowercased()
+        let prefix = String(zip(first, second).prefix(while: { $0.0 == $0.1 }).map { $0.0 })
+        let suffix = String(zip(first.reversed(), second.reversed()).prefix(while: { $0.0 == $0.1 }).map { $0.0 }.reversed())
+        let stems = [prefix, suffix].filter { $0.count >= 2 && $0.trimmingCharacters(in: .whitespacesAndNewlines).count >= 2 }
+        let positive = candidates.filter { element in
+            if let exact, !exact.isEmpty { return element.label == exact }
+            return stems.contains { element.label.lowercased().contains($0.trimmingCharacters(in: .whitespacesAndNewlines)) }
+        }
+        // Only when no independently supplied exact label or positive stem matches:
+        // one exact shipped Cancel label identifies the other *by exclusion*.
+        // An unknown translation or ambiguous/missing Cancel remains unresolved.
+        let localizedCancel = t("cancel")
+        let cancelButtons = candidates.filter { $0.label == localizedCancel }
+        let nonCancelButtons = candidates.filter { $0.label != localizedCancel }
+        let byCancelExclusion = !hasExactLabel && positive.isEmpty &&
+            cancelButtons.count == 1 && nonCancelButtons.count == 1 && nonCancelButtons.first?.isHittable == true
+            ? nonCancelButtons.first : nil
+        let chosen = positive.count == 1 ? positive.first : byCancelExclusion
+        try conceptAV4Require(chosen?.isHittable == true && chosen?.label != localizedCancel &&
+                             chosen?.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false,
+                             "Cannot identify one native destructive action by a verified localized label; preserve alert, do not guess")
+        let destructive = try XCTUnwrap(chosen)
+        let affirmative = destructive.label
+        let selectionMethod = byCancelExclusion != nil ? "one exact localized Cancel and one distinct hittable native action" :
+            (hasExactLabel ? "independently supplied exact system label" : "shared localized delete stem")
+        destructive.tap() // Only the five disposable fixture originals, as in the en master.
+        try conceptAV4Require(system.waitForNonExistence(timeout: 30), "Native PhotoKit original removal must finish")
+        let notice = app.alerts.buttons[t("ok")].firstMatch
+        try conceptAV4Require(notice.waitForExistence(timeout: 120), "Wait for actual completed import report")
+        tap(notice)
+        let moved = try conceptAWait("l10n-vault-five-originals-moved", timeout: 120) { state in
+            let vault = state["vault"] as? [String: Any] ?? [:]
+            let items = vault["items"] as? [[String: Any]] ?? []
+            let live = Set((state["inventory"] as? [[String: Any]] ?? []).compactMap { $0["id"] as? String })
+            return vault["importing"] as? Bool == false && vault["stillInPhotos"] as? Int == 0
+                && vault["unlocked"] as? Bool == true && items.count == filenames.count
+                && items.allSatisfy { $0["thumbnailReady"] as? Bool == true }
+                && live.isDisjoint(with: originalIDs)
+        }
+        let vault = try XCTUnwrap(moved["vault"] as? [String: Any])
+        let items = try XCTUnwrap(vault["items"] as? [[String: Any]])
+        try conceptAV4Require(Set(items.compactMap { $0["originalID"] as? String }) == originalIDs &&
+                             Set(items.flatMap { $0["sourceFiles"] as? [String] ?? [] }) == Set(filenames) &&
+                             items.allSatisfy { (($0["measuredBytes"] as? NSNumber)?.int64Value ?? 0) > 0 && $0["sourceID"] as? String == "" } &&
+                             (moved["inventory"] as? [[String: Any]])?.count == 32 && vaultItems().count == 5,
+                             "Five genuine loaded and encrypted vault images, originals removed from Photos")
+        for cell in vaultItems().allElementsBoundByIndex { conceptARequireVisible(cell, "Localized native vault grid") }
+        try conceptAV4Require(!button("vault_still_in_photos_action").exists && !app.alerts.firstMatch.exists,
+                             "Do not hide the native still-in-Photos warning or cover the grid")
+        snap("concept-a-vault")
+        try conceptAV4Write(["schema": 1, "status": "PASS", "source": "screenshots/concept-a-vault.png",
+                              "sourceFiles": filenames, "originalIDs": originalIDs.sorted(),
+                              "nativeDeleteLabel": affirmative, "nativeCancelLabel": localizedCancel,
+                              "nativeDeleteSelectionMethod": selectionMethod, "nativeAlertLabels": alertLabels,
+                              "vault": vault], to: "localized-vault-proof.json")
+        tap(button("vault_close"))
+        launch("concept-a-vault")
+        try conceptAV4Require(app.vaultKeypad.waitForExistence(timeout: 20) &&
+                             e("vault.pin.dots").exists && !vaultItems().firstMatch.exists,
+                             "Real PIN-locked vault after the filled grid")
+        for digit in 0...9 { conceptARequireVisible(e("vault.key.\(digit)"), "Complete native PIN keypad") }
+        snap("concept-a-vault-locked") // Additional QA evidence, not an r5 slot source.
+        tap(button("vault_close"))
+    }
+
     /// Select ONLY this test in the V4 workflow; retain all legacy scenarios and helpers unchanged.
     /// Evidence schemas are versioned independently from the creative version; all objects are JSON primitives.
     func test08ConceptAV4StoreScreenshots() throws {
@@ -1524,6 +2138,10 @@ final class AppStoreCaptureTests: XCTestCase {
         let reviewed = try XCTUnwrap(row["reviewed"] as? Int)
         try conceptAV4Require(total > 0 && (0...total).contains(reviewed), "Invalid observed month progress")
         if reviewed == total { return t("month_done") }
+        if isConceptALocalized {
+            if reviewed == 0 { return try conceptALocalizedQuantity("month_not_started", count: total) }
+            return try conceptALocalizedQuantity("month_progress", count: total, Int64(reviewed), Int64(total))
+        }
         if reviewed == 0 { return String(format: t("month_not_started#" + (total == 1 ? "one" : "other")), Int64(total)) }
         return String(format: t("month_progress#" + (total == 1 ? "one" : "other")), Int64(reviewed), Int64(total))
     }
@@ -2200,7 +2818,10 @@ final class AppStoreCaptureTests: XCTestCase {
         }
         conceptARequireVisible(app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", t("col_stage"))).firstMatch, "Real four-photo collage canvas")
         for index in 1...4 {
-            conceptARequireVisible(app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", String(format: t("collage_photo_n"), Int64(index)))).firstMatch, "Each imported photo's native collage placement")
+            let slot = isConceptALocalized
+                ? String(format: t("collage_photo_n"), locale: Locale(identifier: appleLocale), Int64(index))
+                : String(format: t("collage_photo_n"), Int64(index))
+            conceptARequireVisible(app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", slot)).firstMatch, "Each imported photo's native collage placement")
         }
         XCTAssertFalse(conceptAText(t("col_missing")).exists)
         snap("concept-a-collage")
