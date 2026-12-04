@@ -54,6 +54,11 @@ def screens(language):
                  for n in LEGACY_SCREENS)
 
 
+def text_size_readback(language):
+    """Exact retained simctl wire spelling, distinct from its command input."""
+    return 'extra-Small' if language == 'de' else text_size_policy(language)[0]
+
+
 def duplicate_sources(records, language):
     groups = {}
     for row in records:
@@ -200,7 +205,8 @@ def validate(root, row, catalog):
             need(a.get('enabled') is True and a.get('hittable') is True and ', Disabled' not in matches[0],
                  'Real 3b remove control must remain enabled/hittable and untouched')
     observations = json.loads((root / 'concept-a-evidence.json').read_text(encoding='utf-8'))
-    system_size, app_category = text_size_policy(row['language'])
+    _, app_category = text_size_policy(row['language'])
+    system_size = text_size_readback(row['language'])
     need(type(observations) is list and
          (root / 'content-size.txt').read_text(encoding='utf-8').strip() == system_size and
          proof.get('preferredContentSizeCategory') == app_category,

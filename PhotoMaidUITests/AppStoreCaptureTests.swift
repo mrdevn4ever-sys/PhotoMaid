@@ -213,6 +213,15 @@ final class AppStoreCaptureTests: XCTestCase {
                            holdDuration: TimeInterval? = nil, captureAfterRelease: Bool = false) throws -> XCUIScreenshot? {
         let before = feedPosition()
         XCTAssertGreaterThan(before, 0)
+        let beforeHeld: [String: Any]? = isConceptALocalized
+            ? try conceptAObserve((still ?? "localized-held") + "-before-held") : nil
+        if let beforeHeld {
+            let feed = beforeHeld["feedV4"] as? [String: Any] ?? [:]
+            try conceptAV4Require(feed["loadState"] as? String == "ready" &&
+                feed["isCommitting"] as? Bool == false && feed["gesturePhase"] as? String == "idle" &&
+                feed["gestureSuspended"] as? Bool == false,
+                "Actual current feed must be ready and idle before one held physical gesture")
+        }
         let stage = e("feed.stage")
         let start = stage.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         let defaultOffset: CGVector = switch direction {
@@ -325,10 +334,60 @@ final class AppStoreCaptureTests: XCTestCase {
                 if visible { break }
             }
         }
-        pause(1)
-        XCTAssertEqual(feedPosition(), before + (direction == "down" ? -1 : 1), "Actual feed decision/navigation must advance")
+        if let beforeHeld {
+            try conceptALocalizedAwaitHeldCommit(direction, before: beforeHeld, beforeIndex: before,
+                                                name: still ?? "localized-held")
+        } else {
+            pause(1)
+            XCTAssertEqual(feedPosition(), before + (direction == "down" ? -1 : 1), "Actual feed decision/navigation must advance")
+        }
         if let still { try awaitStill(still) }
         return releasedScreenshot
+    }
+
+    /// Observe the actual result of one input; preserve post-release pixels/AX
+    /// even on failure. No input retry, no change to the product's gesture/timer.
+    private func conceptALocalizedAwaitHeldCommit(_ direction: String, before: [String: Any],
+                                                 beforeIndex: Int, name: String) throws {
+        try conceptAV4Require(isConceptALocalized && ["left", "right"].contains(direction),
+                             "Localized held capture supports physical Trash/Later only")
+        let beforeEvents = try XCTUnwrap(before["eventCount"] as? Int)
+        let feedBefore = try XCTUnwrap(before["feedV4"] as? [String: Any])
+        let assetID = try XCTUnwrap(feedBefore["assetID"] as? String)
+        let selection = try XCTUnwrap(before["selection"] as? [String: Any])
+        let ids = try XCTUnwrap(selection["assetIDs"] as? [String])
+        let index = try XCTUnwrap(ids.firstIndex(of: assetID))
+        try conceptAV4Require(ids.indices.contains(index + 1), "Actual next selected original required")
+        let nextID = ids[index + 1]
+        let disposition = direction == "left" ? "markedForCleanup" : "later"
+        let checkpoint = name + "-post-release"
+        let deadline = Date().addingTimeInterval(60)
+        var after = try conceptAObserve(checkpoint)
+        func committed(_ state: [String: Any]) -> Bool {
+            let feed = state["feedV4"] as? [String: Any] ?? [:]
+            let record = (state["decisions"] as? [[String: Any]] ?? []).first { $0["id"] as? String == assetID }
+            let due = direction != "right" || record?["dueDay"] as? String == before["twoDaysDueDay"] as? String
+            return state["eventCount"] as? Int == beforeEvents + 1 &&
+                record?["disposition"] as? String == disposition && due &&
+                feed["assetID"] as? String == nextID && feed["loadState"] as? String == "ready"
+        }
+        while !committed(after), Date().addingTimeInterval(30.3) < deadline {
+            pause(0.3)
+            after = try conceptAObserve(checkpoint)
+        }
+        let afterIndex = feedPosition()
+        let passed = committed(after) && afterIndex == beforeIndex + 1 && Date() <= deadline
+        let saved = try conceptAV4Still(checkpoint)
+        try conceptAV4Write(["schema": 1, "status": passed ? "PASS" : "FAIL", "phase": "post-release",
+                              "method": "one physical held gesture; exact real ledger, position and next ready asset; no retry",
+                              "direction": direction, "assetID": assetID, "nextAssetID": nextID,
+                              "expectedDisposition": disposition, "beforeEvents": beforeEvents,
+                              "afterEvents": after["eventCount"] ?? NSNull(),
+                              "beforeIndex": beforeIndex, "afterIndex": afterIndex,
+                              "beforeCheckpoint": name + "-before-held", "afterCheckpoint": checkpoint,
+                              "before": before, "after": after, "afterStill": saved],
+                             to: checkpoint + ".json")
+        try conceptAV4Require(passed, "One held physical gesture must commit exactly once and load its next original: \(name)")
     }
     private func requestStill(_ name: String, delay: Double, warmup: Bool = false) throws {
         let directory = output.appendingPathComponent("control")
@@ -1177,8 +1236,8 @@ final class AppStoreCaptureTests: XCTestCase {
             try conceptAV4Write(["schema": 1, "storeLocale": storeLocale, "language": language,
                                   "appleLocale": appleLocale, "anchors": anchors,
                                   "nativeSources": sources.map { "screenshots/\($0).png" },
-                                  "heldSwipeDirection": ["ar", "he", "ur"].contains(language) ? "right" : "left",
-                                  "rtlIllustrativeGestureUndone": ["ar", "he", "ur"].contains(language),
+                                  "heldSwipeDirection": "left",
+                                  "rtlIllustrativeGestureUndone": false,
                                   "systemDialogLanguage": "NOT RUN; native dialog requires independent visual review"],
                                  to: "localized-ui-proof.json")
         }
@@ -1394,11 +1453,10 @@ final class AppStoreCaptureTests: XCTestCase {
             try awaitStill("warmup-concept-a-l10n")
             try conceptALocalizedAwaitNoSystemBanner("localized-before-held-swipe")
             let heldAt = Date().timeIntervalSince1970
-            // RTL marketing acquisition reverses the illustrative horizontal
-            // drag; the existing product's physical gesture-to-decision mapping
-            // below remains untouched (left=Trash, right=Later on every phone).
-            try holdSwipe(rtl ? "right" : "left", still: "concept-a-l10n-swipe",
-                          offset: CGVector(dx: rtl ? 150 : -150, dy: -20), holdDuration: 25)
+            // Physical mapping never changes with UI language: left=Trash,
+            // right=Later. RTL applies only to reading/system list actions.
+            try holdSwipe("left", still: "concept-a-l10n-swipe",
+                          offset: CGVector(dx: -150, dy: -20), holdDuration: 25)
             // The recorder writes the PNG to screenshots/, the timing receipt to stills/.
             let still = output.appendingPathComponent("screenshots/concept-a-l10n-swipe.png")
             let receipt = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
@@ -1410,24 +1468,6 @@ final class AppStoreCaptureTests: XCTestCase {
             try app.debugDescription.write(to: output.appendingPathComponent("screenshots/concept-a-swipe.txt"), atomically: true, encoding: .utf8)
             shots.append(["file": "concept-a-swipe.png", "language": language, "appearance": "dark", "status": "PASS"])
             try anchor("concept-a-swipe", "feed_title_all", e("feed.position"))
-            if rtl {
-                // The illustrative reverse swipe actually committed Later.
-                // Undo via the release UI before the common 2 Trash / 1 Later
-                // scenario so all locales use the same real stock originals.
-                tap(button("undo"))
-                _ = try conceptAWait("l10n-reversed-gesture-undone") { state in
-                    let feed = state["feedV4"] as? [String: Any] ?? [:]
-                    let firstRecord = (state["decisions"] as? [[String: Any]] ?? []).first {
-                        $0["id"] as? String == first["id"] as? String
-                    }
-                    return feed["assetID"] as? String == first["id"] as? String &&
-                        (state["basketIDs"] as? [String]) == [] &&
-                        firstRecord?["disposition"] as? String == "undecided" &&
-                        firstRecord?["dueDay"] == nil
-                }
-                try localizedDecision("left", expected: first,
-                    next: conceptAAsset("CA_30_pretty_24.jpg", in: initial), checkpoint: "l10n-first-trash-drag")
-            }
             // Physical left remains Trash in every layout direction.
             try localizedDecision("left", expected: conceptAAsset("CA_30_pretty_24.jpg", in: initial),
                 next: conceptAAsset("CA_30_pretty_06.jpg", in: initial), checkpoint: "l10n-second-trash-drag")
@@ -1616,8 +1656,8 @@ final class AppStoreCaptureTests: XCTestCase {
                                  to: "localized-system-dialog.json")
             } // Non-English 3b never opens or taps the final app/iOS confirmation.
             try conceptAV4Write(["schema": 1, "storeLocale": storeLocale, "language": language,
-                                  "appleLocale": appleLocale, "heldSwipeDirection": rtl ? "right" : "left",
-                                  "rtlIllustrativeGestureUndone": rtl, "anchors": anchors,
+                                  "appleLocale": appleLocale, "heldSwipeDirection": "left",
+                                  "rtlIllustrativeGestureUndone": false, "anchors": anchors,
                                   "nativeSources": sources.map { "screenshots/" + $0 + ".png" },
                                   "systemDialogLanguage": language == "en"
                                     ? "NOT RUN; native dialog requires independent visual review"

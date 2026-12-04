@@ -99,7 +99,17 @@ class Variant3bControls(unittest.TestCase):
         paths = subprocess.check_output(['git', 'diff', '--name-only', BASE, '--', 'PhotoMaid', 'Sources',
             'project.yml', 'app-store/concepts/A/r5', 'app-store/concepts/A/r5-copy-en.json',
             'app-store/concepts/A/locales/r5-copy-50.json'], cwd=ROOT, text=True)
-        self.assertEqual(paths.strip().splitlines(), ['PhotoMaid/App/StoreCapture.swift'])
+        self.assertEqual(paths.strip().splitlines(), ['PhotoMaid/App/StoreCapture.swift',
+                                                     'PhotoMaid/Features/Feed/FeedViewModel.swift'])
+        # Owner-authorized read-only machine diagnostics are QA/simulator-only.
+        path = 'PhotoMaid/Features/Feed/FeedViewModel.swift'
+        old_feed = subprocess.check_output(['git', 'show', BASE + ':' + path], cwd=ROOT).decode().replace('\r\n', '\n')
+        new_feed = (ROOT / path).read_text(encoding='utf-8')
+        import re
+        def without_qa(value):
+            return re.sub(r'^#if QA_FIXTURES && targetEnvironment\(simulator\)\n.*?^#endif\n', '',
+                          value, flags=re.M | re.S)
+        self.assertEqual(without_qa(old_feed), without_qa(new_feed))
         # The sole app-target addition is a public read-only value in an
         # existing file wholly compiled out without QA_FIXTURES + simulator.
         observer = ROOT / 'PhotoMaid/App/StoreCapture.swift'
@@ -124,8 +134,10 @@ class Variant3bControls(unittest.TestCase):
             return {m[1]: m[0] for m in re.finditer(r'^    (?:(?:private|override) )?func (\w+)\b.*?^    }', text, re.M | re.S)}
         before, after = methods(old), methods(new)
         self.assertEqual(set(before) - set(after), set())
-        self.assertEqual({n for n in before if before[n] != after[n]}, {'test09ConceptALocalizedStoreScreenshots'})
-        self.assertEqual(set(after) - set(before), {'captureConceptATrash3b'})
+        self.assertEqual({n for n in before if before[n] != after[n]}, {'test09ConceptALocalizedStoreScreenshots', 'holdSwipe'})
+        self.assertEqual(set(after) - set(before), {'captureConceptATrash3b', 'conceptALocalizedAwaitHeldCommit'})
+        from test_concept_a_3b_smoke04_regressions import restore_legacy_held_scope
+        self.assertEqual(methods(restore_legacy_held_scope(new))['holdSwipe'], before['holdSwipe'])
         helper = after['captureConceptATrash3b']
         for forbidden in ('.tap()', 'swipeFeed(', '.swipeUp()', 'deleteAssets', 'setValue('):
             self.assertNotIn(forbidden, helper)

@@ -58,7 +58,7 @@ class LocaleContracts(unittest.TestCase):
     def test_native_test_source_protects_release_ui(self):
         test = (locales.ROOT / 'PhotoMaidUITests/AppStoreCaptureTests.swift').read_text(encoding='utf-8')
         self.assertIn('func test09ConceptALocalizedStoreScreenshots()', test)
-        self.assertIn('rtl ? "right" : "left"', test)
+        self.assertNotIn('rtl ? "right" : "left"', test)
         self.assertIn('swipeFeed("left")', test)
         self.assertIn('STORE_CAPTURE_APPLE_LOCALE', test)
         self.assertIn('localized-system-dialog.json', test)
@@ -241,7 +241,7 @@ class ProvenanceNegativeControls(unittest.TestCase):
                        ('basket_empty_media' if key == 'basket_confirm_media_action' else key for key in collector.KEYS))]
         (self.root / 'localized-ui-proof.json').write_text(json.dumps({
             'schema': 1, 'storeLocale': 'ar-SA', 'language': 'ar', 'appleLocale': 'ar_SA',
-            'heldSwipeDirection': 'right', 'rtlIllustrativeGestureUndone': True,
+            'heldSwipeDirection': 'left', 'rtlIllustrativeGestureUndone': False,
             'nativeSources': [item['file'] for item in anchors], 'anchors': anchors}), encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'observed AX role'):
             collector.validate_ui(self.root, self.row, [{'file': item['file']} for item in anchors])
@@ -251,7 +251,7 @@ class ProvenanceNegativeControls(unittest.TestCase):
             'Button, label: "context ' + anchors[0]['localizedText'] + '"\n', encoding='utf-8')
         (self.root / 'localized-ui-proof.json').write_text(json.dumps({
             'schema': 1, 'storeLocale': 'ar-SA', 'language': 'ar', 'appleLocale': 'ar_SA',
-            'heldSwipeDirection': 'right', 'rtlIllustrativeGestureUndone': True,
+            'heldSwipeDirection': 'left', 'rtlIllustrativeGestureUndone': False,
             'nativeSources': [item['file'] for item in anchors], 'anchors': anchors}), encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'complete observed label/value'):
             collector.validate_ui(self.root, self.row, [{'file': item['file']} for item in anchors])
@@ -261,7 +261,7 @@ class ProvenanceNegativeControls(unittest.TestCase):
             encoding='utf-8')
         (self.root / 'localized-ui-proof.json').write_text(json.dumps({
             'schema': 1, 'storeLocale': 'ar-SA', 'language': 'ar', 'appleLocale': 'ar_SA',
-            'heldSwipeDirection': 'right', 'rtlIllustrativeGestureUndone': True,
+            'heldSwipeDirection': 'left', 'rtlIllustrativeGestureUndone': False,
             'nativeSources': [item['file'] for item in anchors], 'anchors': anchors}), encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'observed AX role'):
             collector.validate_ui(self.root, self.row, [{'file': item['file']} for item in anchors])

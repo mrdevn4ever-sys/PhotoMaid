@@ -38,7 +38,7 @@ class Smoke01Controls(unittest.TestCase):
         self.assertLess(helper.index('conceptAV4Still('), helper.index('try conceptAV4Require(passed'))
         self.assertNotIn('try?', helper)
         self.assertIn('"left" ? "markedForCleanup" : "kept"', helper)
-        self.assertIn('"l10n-first-trash-drag"', body)
+        self.assertIn('holdSwipe("left", still: "concept-a-l10n-swipe"', body)
         self.assertIn('"l10n-second-trash-drag"', body)
         self.assertIn('"l10n-keep-drag"', body)
 

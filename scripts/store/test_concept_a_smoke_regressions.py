@@ -67,10 +67,12 @@ class PollingRegressions(unittest.TestCase):
     def test_library_and_settings_use_canonical_poll_selection(self):
         library = inspect.getsource(collector.validate_library)
         settings = inspect.getsource(collector.validate_settings)
-        for name in ('l10n-initial-library', 'l10n-reversed-gesture-undone',
+        for name in ('l10n-initial-library',
                      'l10n-real-decisions', 'duplicate-scan-finished', 'large-files-measured',
                      'l10n-real-series', 'collage-four-originals-loaded'):
             self.assertIn("observed_state(observations, '" + name + "')", library)
+        self.assertIn("observed_state(observations, basename + '-before-held')", library)
+        self.assertIn("observed_state(observations, basename + '-post-release')", library)
         self.assertIn("observed_state(observations, proof['publicAppCheckpoint'])", settings)
         self.assertIn("scan.get('duplicates', {}).get('complete') is True", library)
         self.assertIn("scan['duplicates'].get('failed') is False", library)
@@ -86,7 +88,8 @@ class SwiftSourceContracts(unittest.TestCase):
         current = SWIFT.read_text(encoding='utf-8')
         # Exact bounded OCR-only addition to the existing localized branch.
         # Restore it for the legacy-body comparison; new tests verify its guard.
-        prefix = current.split(START, 1)[0]
+        from test_concept_a_3b_smoke04_regressions import restore_legacy_held_scope
+        prefix = restore_legacy_held_scope(current).split(START, 1)[0]
         ocr_start = '                // Native DE frame shows Ändern, but Vision returned Andern.\n'
         ocr_end = '                visible = actualText.localizedCaseInsensitiveContains(expectedDate) && changeVisible\n'
         before, extra = prefix.split(ocr_start, 1)
@@ -166,8 +169,10 @@ class RetainedSmokeDiagnostics(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'One real complete two-image duplicate scan required'):
             namespace['validate_library'](self.de, fixture, row)
         # The actual native test stopped before this scene. Do not fabricate it.
-        with self.assertRaisesRegex(ValueError, 'Missing actual read-only checkpoint: l10n-real-series'):
+        with self.assertRaisesRegex(ValueError, 'Missing/out-of-root evidence: concept-a-l10n-swipe-post-release.json'):
             collector.validate_library(self.de, fixture, row)
+        with self.assertRaisesRegex(ValueError, 'Missing actual read-only checkpoint: l10n-real-series'):
+            collector.observed_state(self.observations, 'l10n-real-series')
 
     def test_all_three_real_failed_xctests_remain_rejected(self):
         for language in ('de', 'ar', 'ja'):

@@ -114,9 +114,22 @@ final class FeedViewModel {
         }
         let poster = model.posters[ref]
         let sessionReady = model.session.isPreviewReady(ref)
+        // QA-only observation: never alter gestures, readiness, layout or timers.
+        let gesturePhase: String
+        switch model.machine.phase {
+        case .idle: gesturePhase = "idle"
+        case .dragging: gesturePhase = "dragging"
+        case .directionLocked: gesturePhase = "directionLocked"
+        case .commitRequested: gesturePhase = "commitRequested"
+        }
         var result: [String: Any] = [
             "assetID": ref.localIdentifier, "isVideo": asset.isVideo,
             "isLoaded": model.isLoaded, "isCommitting": model.isCommitting,
+            "gesturePhase": gesturePhase, "gestureSuspended": model.machine.isSuspended,
+            "lockedDirection": model.machine.lockedDirection?.rawValue ?? "none",
+            "offset": ["dx": model.offset.width, "dy": model.offset.height],
+            "protectedFavoriteShown": model.protectedFavorite != nil,
+            "customLaterShown": model.customLater != nil, "adCardShown": model.adCard != nil,
             "previewState": previewState, "sessionPreviewReady": sessionReady,
             "posterAssigned": poster != nil,
             "source": "FeedViewModel.posters[current] supplied as FeedMediaPage.cachedPoster",

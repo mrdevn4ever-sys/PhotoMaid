@@ -147,7 +147,9 @@ def capture(row, root, derived, fixture, udid, device_report):
         content_size = three_b.text_size_policy(row['language'])[0]
         run('xcrun', 'simctl', 'ui', udid, 'content_size', content_size)
         run('xcrun', 'simctl', 'ui', udid, 'content_size', output=folder / 'content-size.txt')
-        if (folder / 'content-size.txt').read_text(encoding='utf-8').strip() != content_size:
+        # simctl accepts extra-small, but the retained real readback is extra-Small.
+        # Do not casefold unknown values or weaken the independent UIKit XS gate.
+        if (folder / 'content-size.txt').read_text(encoding='utf-8').strip() != three_b.text_size_readback(row['language']):
             raise ValueError('Actual simulator system text-size readback disagrees')
         run('xcrun', 'simctl', 'status_bar', udid, 'override', '--time', '9:41',
             '--dataNetwork', 'wifi', '--wifiBars', '3', '--cellularMode', 'active',

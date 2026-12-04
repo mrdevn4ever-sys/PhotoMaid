@@ -38,7 +38,7 @@ class SwiftScopeContracts(unittest.TestCase):
                                       cwd=locales.ROOT).decode('utf-8').replace('\r\n', '\n')
         before, after = methods(old), methods(SWIFT)
         changed = {'conceptALocalizedReduceTransparency', 'captureConceptALocalizedSmartReview',
-                   'test09ConceptALocalizedStoreScreenshots'}
+                   'test09ConceptALocalizedStoreScreenshots', 'holdSwipe'}
         self.assertGreater(len(before), 80)
         self.assertEqual(set(before) - set(after), set())
         self.assertEqual({name for name in before if before[name] != after[name]}, changed)
@@ -46,7 +46,7 @@ class SwiftScopeContracts(unittest.TestCase):
             self.assertEqual(before[name], after[name], name)
         self.assertEqual(set(after) - set(before), {'conceptALocalizedMonthControls', 'conceptALocalizedOpenMonth',
             'conceptALocalizedMonthGeometry', 'captureConceptALocalizedMonths', 'captureConceptALocalizedGames',
-            'captureConceptATrash3b'})
+            'captureConceptATrash3b', 'conceptALocalizedAwaitHeldCommit'})
 
     def test_localized_month_title_center_distinct_from_native_ellipsis(self):
         body = methods(SWIFT)['conceptALocalizedMonthControls']

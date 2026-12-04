@@ -399,17 +399,27 @@ def validate_library(root, fixture, row):
     need(sample['status'] == 'PASS', 'Actual PhotoKit inventory differs from the approved filename/type fixture: ' + '; '.join(sample['errors']))
     observations = v4.load_evidence(root)
     need(type(observations) is list and len(observations) >= 6, 'Real native read-only observation sequence missing')
-    if row['rtl']:
-        undone = observed_state(observations, 'l10n-reversed-gesture-undone')
-        initial = observed_state(observations, 'l10n-initial-library')
-        first_id = next((item.get('id') for item in (initial or {}).get('inventory', [])
-                         if item.get('filename') == 'CA_30_pretty_23.jpg'), None)
-        records = (undone or {}).get('decisions')
-        need(type(undone) is dict and undone.get('basketIDs') == [] and
-             type(first_id) is str and first_id and type(records) is list and len(records) == 1 and
-             records[0].get('id') == first_id and records[0].get('disposition') == 'undecided' and
-             'dueDay' not in records[0],
-             'Illustrative RTL Later decision must be undone to its real undecided ledger state')
+    # Physical feed gestures never reverse in RTL. Bind both actual results,
+    # rather than assuming that a held still proves its eventual commit.
+    for basename, direction, disposition in (
+            ('concept-a-l10n-swipe', 'left', 'markedForCleanup'),
+            ('concept-a-l10n-later-swipe', 'right', 'later')):
+        held = load(root, basename + '-post-release.json')
+        before = observed_state(observations, basename + '-before-held')
+        after = observed_state(observations, basename + '-post-release')
+        need(held.get('schema') == 1 and held.get('status') == 'PASS' and
+             held.get('direction') == direction and held.get('expectedDisposition') == disposition and
+             type(before) is dict and type(after) is dict and held.get('before') == before and held.get('after') == after,
+             'Real non-reversed held-gesture native readback required')
+        before_events = before.get('eventCount')
+        decision = next((d for d in after.get('decisions', []) if d.get('id') == held.get('assetID')), {})
+        need(type(before_events) is int and after.get('eventCount') == before_events + 1 and
+             type(held.get('beforeIndex')) is int and held.get('afterIndex') == held['beforeIndex'] + 1 and
+             decision.get('disposition') == disposition and
+             after.get('feedV4', {}).get('assetID') == held.get('nextAssetID') and
+             after.get('feedV4', {}).get('loadState') == 'ready' and
+             (direction != 'right' or decision.get('dueDay') == before.get('twoDaysDueDay')),
+             'Held gesture must commit exactly once with actual position and next ready asset')
     initial = observed_state(observations, 'l10n-initial-library')
     need(type(initial) is dict and initial.get('inventory') == library['assets']
          and initial.get('locale') == row['apple_locale'] and initial.get('layoutDirection') == proof['initialDirection']
@@ -662,9 +672,9 @@ def validate_ui(root, row, screens):
     need(type(proof.get('nativeSources')) is list and len(proof['nativeSources']) == len(SCREENS)
          and set(proof['nativeSources']) == {screen['file'] for screen in screens},
          'Native test09 must enumerate the exact 12 approved r5 sources, including inset sources')
-    need(proof.get('heldSwipeDirection') == ('right' if row['rtl'] else 'left')
-         and proof.get('rtlIllustrativeGestureUndone') is row['rtl'],
-         'RTL swipe acquisition and physical Trash/Later semantics must be separately evidenced')
+    need(proof.get('heldSwipeDirection') == 'left'
+         and proof.get('rtlIllustrativeGestureUndone') is False,
+         'Physical left=Trash/right=Later must not reverse in the RTL feed')
     catalog = json.loads((concept_a_locales.ROOT / 'PhotoMaid/Resources/Localizable.xcstrings').read_text(encoding='utf-8'))['strings']
     anchors = proof.get('anchors')
     need(type(anchors) is list and len(anchors) >= len(SCREENS),

@@ -68,6 +68,14 @@ def native_name(name: str) -> str:
     return 'screenshots/' + MAPPING.get(name, name)
 
 
+def independent_text_size(language: str, readback: str, category: str) -> None:
+    """Independent exact command-wire/UIKit gate; no casefold or shared policy."""
+    wire, app = ('extra-Small', 'UICTContentSizeCategoryXS') if language == 'de' else (
+        ('large', 'UICTContentSizeCategoryL') if language == 'en' else ('medium', 'UICTContentSizeCategoryM'))
+    need(type(readback) is str and readback.strip() == wire and category == app,
+         'Actual simulator text-size and public UIKit category disagree')
+
+
 def normalized(path: Path, alpha: bool = False) -> Image.Image:
     with Image.open(path) as opened:
         opened.load()
@@ -269,8 +277,10 @@ def independent_3b(root: Path, target: dict) -> dict:
     observations = load_observations(root / 'concept-a-evidence.json',
         provenance.get('gates', {}).get('actual_photokit', {}).get('native_observation_sha256'))
     # Independent policy, never imported from the collector or renderer.
-    system_size, app_category = ('extra-small', 'UICTContentSizeCategoryXS') if target['language'] == 'de' else (
+    system_size, app_category = ('extra-Small', 'UICTContentSizeCategoryXS') if target['language'] == 'de' else (
         'medium', 'UICTContentSizeCategoryM')
+    independent_text_size(target['language'], (root / 'content-size.txt').read_text(encoding='utf-8'),
+                          p.get('preferredContentSizeCategory'))
     need(type(observations) is list and p.get('preferredContentSizeCategory') == app_category and
          (root / 'content-size.txt').read_text(encoding='utf-8').strip() == system_size,
          'Actual simulator standard text-size and public app readback missing')
