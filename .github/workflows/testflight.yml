@@ -306,6 +306,7 @@ jobs:
           sparse-checkout: |
             app-store/metadata
             app-store/screenshots
+            docs/review
             scripts/store
             fastlane
       - name: BILDER-Bestätigung und notwendige API-Variablen prüfen

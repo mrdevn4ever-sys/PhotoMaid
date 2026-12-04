@@ -80,6 +80,10 @@ class IAPTextsTests(unittest.TestCase):
         self.assertIn("if: inputs.task == 'store-screenshots'", screenshots_job)
         self.assertIn('if [ "$CONFIRM_UPLOAD" != "BILDER" ]', screenshots_job)
         self.assertIn("PM_CONFIRM_SCREENSHOT_UPLOAD: ${{ inputs.confirm_upload }}", screenshots_job)
+        checkout = screenshots_job.split("          sparse-checkout: |\n", 1)[1].split("\n      - name:", 1)[0]
+        self.assertEqual(set(checkout.split()), {
+            "app-store/metadata", "app-store/screenshots", "docs/review", "scripts/store", "fastlane"
+        })
         self.assertIn("run: fastlane ios store_screenshots", screenshots_job)
         self.assertNotIn("fastlane ios beta", screenshots_job)
         self.assertNotIn("fastlane ios store_metadata", screenshots_job)
