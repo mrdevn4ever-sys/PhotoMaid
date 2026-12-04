@@ -1317,6 +1317,62 @@ final class AppStoreCaptureTests: XCTestCase {
                             "localizedText": text, "actualLabel": actualLabel, "actualValue": actualValue,
                             "actualRole": role, "nativeAXFile": "screenshots/\(name).txt"])
         }
+        var localizedOnboardingSteps: [[String: Any]] = []
+        func completeLocalizedOnboarding() throws {
+            // Smoke06 retained five tap invocations but still showed page 5.
+            // A tap count is not page progress. Resolve each real localized page
+            // and its stable, fully visible Next control before one input.
+            let titleKeys = ["onb_story_title", "onb_try_title", "onb_safe_title",
+                             "onb_offer_title", "onb_access_title"]
+            for (index, key) in titleKeys.enumerated() {
+                let expectedTitle = t(key)
+                let expectedProgress = String(format: t("onb_progress"),
+                    locale: Locale(identifier: appleLocale), arguments: [index + 1, titleKeys.count])
+                let title = app.staticTexts[expectedTitle].firstMatch
+                let progress = app.descendants(matching: .any)
+                    .matching(NSPredicate(format: "label == %@", expectedProgress)).firstMatch
+                let next = app.buttons["onboarding.next"]
+                let deadline = Date().addingTimeInterval(45)
+                var previousFrame: CGRect?
+                var stableSince: TimeInterval?
+                var ready = false
+                repeat {
+                    if title.exists && progress.exists && next.exists && next.isEnabled && next.isHittable {
+                        let frame = next.frame
+                        let visible = !frame.isEmpty &&
+                            [frame.minX, frame.minY, frame.maxX, frame.maxY].allSatisfy { $0.isFinite } &&
+                            app.windows.firstMatch.frame.contains(frame)
+                        if visible, let previousFrame, previousFrame == frame,
+                           let stableSince, ProcessInfo.processInfo.systemUptime - stableSince >= 0.5 {
+                            ready = true
+                            break
+                        }
+                        if !visible || previousFrame != frame {
+                            previousFrame = visible ? frame : nil
+                            stableSince = visible ? ProcessInfo.processInfo.systemUptime : nil
+                        }
+                    } else {
+                        previousFrame = nil
+                        stableSince = nil
+                    }
+                    pause(0.2) // Poll actual page/control readiness, not a blind transition delay.
+                } while Date() < deadline
+                let name = String(format: "localized-onboarding-before-%02d", index + 1)
+                try app.debugDescription.write(to: output.appendingPathComponent(name + ".txt"), atomically: true, encoding: .utf8)
+                try XCUIScreen.main.screenshot().pngRepresentation.write(to: output.appendingPathComponent(name + ".png"), options: .atomic)
+                try conceptAV4Require(ready && title.exists && progress.exists && next.isHittable &&
+                    next.isEnabled && next.frame == previousFrame,
+                    "Actual localized onboarding page/progress and stable Next must be ready: \(index + 1)")
+                localizedOnboardingSteps.append(["page": index + 1, "titleKey": key, "actualTitle": title.label,
+                              "actualProgress": progress.label, "nextIdentifier": next.identifier,
+                              "beforePNG": name + ".png", "beforeAX": name + ".txt",
+                              "inputRequestedAt": Date().timeIntervalSince1970])
+                try conceptAV4Write(["schema": 1, "language": language, "appleLocale": appleLocale,
+                                      "status": "PENDING_TODAY_READBACK", "steps": localizedOnboardingSteps],
+                                     to: "localized-onboarding-inputs.json")
+                next.tap() // One real input per verified page; the next iteration proves advancement.
+            }
+        }
         func waitForLocalizedPhotoAccess() throws {
             // Exact full-access labels observed in the smoke's native dialogs.
             // Unknown languages never fall back to a button index or generic Allow.
@@ -1336,7 +1392,15 @@ final class AppStoreCaptureTests: XCTestCase {
                 try XCUIScreen.main.screenshot().pngRepresentation.write(to: output.appendingPathComponent("localized-photo-access-\(suffix).png"), options: .atomic)
             }
             repeat {
-                if e("today.quick.photos").exists {
+                if e("today.quick.photos").exists && e("today.quick.photos").isHittable &&
+                    !app.buttons["onboarding.next"].exists {
+                    try conceptAV4Require(localizedOnboardingSteps.count == 5,
+                        "Today readback must follow all five actual localized onboarding pages")
+                    try conceptAV4Write(["schema": 1, "language": language, "appleLocale": appleLocale,
+                                          "status": "TODAY_READBACK_COMPLETE", "steps": localizedOnboardingSteps,
+                                          "actualTodayIdentifier": e("today.quick.photos").identifier,
+                                          "completedAt": Date().timeIntervalSince1970],
+                                         to: "localized-onboarding-inputs.json")
                     try conceptAV4Write(["schema": 1, "status": "PASS", "language": language,
                                           "storeLocale": storeLocale, "appleLocale": appleLocale,
                                           "actualTappedFullAccessLabel": tappedLabel ?? "",
@@ -1428,7 +1492,7 @@ final class AppStoreCaptureTests: XCTestCase {
                                  to: "concept-a-test-runner-locale.json")
             try conceptALocalizedReduceTransparency()
             launch("introduction")
-            for _ in 0..<5 { tap(e("onboarding.next")) }
+            try completeLocalizedOnboarding()
             try waitForLocalizedPhotoAccess()
             launch("concept-a-library")
             let initial = try conceptAWait("l10n-initial-library") { $0["readReady"] as? Bool == true && $0["libraryLoaded"] as? Bool == true }
