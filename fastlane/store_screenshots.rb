@@ -114,3 +114,24 @@ module GaleriQStoreScreenshots
     true
   end
 end
+
+# `ruby fastlane/store_screenshots.rb`: actual 500-file preflight, read-only.
+# Use deliver's own device classifier, not an inferred device-group label.
+if $PROGRAM_NAME == __FILE__
+  require "deliver/app_screenshot"
+  project_root = File.expand_path("..", __dir__)
+  root = File.join(project_root, "app-store/screenshots")
+  expected = GaleriQStoreScreenshots.expected(
+    root: root, metadata: File.join(project_root, "app-store/metadata")
+  )
+  expected.each do |locale, rows|
+    rows.each do |row|
+      path = File.join(root, locale, row.fetch(:name))
+      actual = Deliver::AppScreenshot.calculate_display_type(path)
+      raise "#{locale}/#{row[:name]}: deliver erkennt nicht iPhone 6,9″ (#{actual.inspect})" unless
+        actual == GaleriQStoreScreenshots::DISPLAY_TYPE
+    end
+  end
+  puts "Screenshot-Preflight PASS: #{expected.length} Locales × #{GaleriQStoreScreenshots::NAMES.length} PNG; " \
+       "1320×2868, RGB ohne Alpha, 01–10, deliver iPhone 6,9″"
+end

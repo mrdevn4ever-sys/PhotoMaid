@@ -29,7 +29,7 @@ Ne trebaš nikakav račun, a GaleriQ nikada nikamo ne prenosi tvoje fotografije.
 
 BESPLATNO ILI PRO
 Sve funkcije možeš koristiti besplatno. Besplatna verzija prikazuje oglase i dopušta brisanje do 100 stavki dnevno. Uz neobavezni video jednom dnevno otključavaš još 100. GaleriQ Pro je jednokratna kupnja, a ne pretplata: bez oglasa, neograničeno brisanje i nove mape u trezoru bez gledanja videa.""",
-    notes="Trezor je sada pregledniji i ostavlja više mjesta tvojim fotografijama. GaleriQ možeš ocijeniti izravno u postavkama. Ako trenutačno nema oglasa, sada vidiš kratku obavijest. Uz to manja poboljšanja.",
+    notes="Novi izgled u App Storeu: nove snimke zaslona i ažurirani opisi na svim jezicima. U aplikaciji sve radi kao i prije.",
     iap="Bez oglasa, briši bez granica, mape trezora bez videa",
 )
 
@@ -59,7 +59,7 @@ Nepotřebujete žádný účet a GaleriQ vaše fotky nikdy nikam nenahrává.
 
 ZDARMA NEBO PRO
 Všechny funkce můžete používat zdarma. Bezplatná verze zobrazuje reklamy a umožňuje smazat až 100 položek denně. Volitelným videem si jednou denně odemknete dalších 100. GaleriQ Pro je jednorázový nákup, ne předplatné: bez reklam, neomezené mazání a nové složky v trezoru bez sledování videí.""",
-    notes="Trezor je teď přehlednější a nechává vašim fotkám víc místa. GaleriQ můžete ohodnotit přímo v nastavení. Když zrovna není k dispozici žádná reklama, uvidíte krátké upozornění. K tomu drobná vylepšení.",
+    notes="Nový vzhled v App Storu: nové snímky obrazovky a aktualizované popisy ve všech jazycích. V aplikaci vše funguje stejně jako dřív.",
     iap="Bez reklam, mažte bez limitu, složky trezoru bez videa",
 )
 
@@ -89,7 +89,7 @@ Du behøver ingen konto, og GaleriQ uploader aldrig dine fotos nogen steder.
 
 GRATIS ELLER PRO
 Alle funktioner er gratis at bruge. Gratisversionen viser reklamer og lader dig slette op til 100 emner om dagen. Med en frivillig video låser du 100 mere op én gang om dagen. GaleriQ Pro er et engangskøb, ikke et abonnement: ingen reklamer, ubegrænset sletning og nye mapper i boksen uden at se videoer.""",
-    notes="Boksen er nu mere overskuelig og giver dine fotos mere plads. Du kan bedømme GaleriQ direkte under Indstillinger. Hvis der ikke er en reklame tilgængelig, ser du nu en kort besked. Plus små forbedringer.",
+    notes="Et nyt udtryk i App Store: nye skærmbilleder og opdaterede beskrivelser på alle sprog. Alt i appen fungerer som før.",
     iap="Ingen reklamer, slet uden grænse, boksmapper uden video",
 )
 
@@ -119,7 +119,7 @@ Et tarvitse tiliä, eikä GaleriQ koskaan lataa kuviasi minnekään.
 
 ILMAINEN TAI PRO
 Kaikkia toimintoja voi käyttää ilmaiseksi. Ilmaisversio näyttää mainoksia, ja voit poistaa enintään 100 kohdetta päivässä. Vapaaehtoisella videolla avaat kerran päivässä 100 lisää. GaleriQ Pro on kertaosto, ei tilaus: ei mainoksia, rajaton poistaminen ja uusien holvikansioiden luominen ilman mainosvideoiden katsomista.""",
-    notes="Holvi on nyt selkeämpi ja jättää kuvillesi enemmän tilaa. Voit arvioida GaleriQ:n suoraan asetuksista. Jos mainosta ei ole saatavilla, näet nyt lyhyen ilmoituksen. Lisäksi pieniä parannuksia.",
+    notes="Uusi ilme App Storessa: uudet kuvakaappaukset ja päivitetyt kuvaukset kaikilla kielillä. Sovellus toimii edelleen aivan kuten ennenkin.",
     iap="Ei mainoksia, poista rajatta, holvikansio ilman videota",
 )
 
@@ -149,7 +149,7 @@ S["el"] = dict(
 
 ΔΩΡΕΑΝ Ή PRO
 Όλες οι λειτουργίες είναι δωρεάν. Η δωρεάν έκδοση δείχνει διαφημίσεις και επιτρέπει τη διαγραφή έως 100 στοιχείων την ημέρα. Με ένα προαιρετικό βίντεο ξεκλειδώνεις άλλα 100, μία φορά την ημέρα. Το GaleriQ Pro είναι εφάπαξ αγορά, όχι συνδρομή: χωρίς διαφημίσεις, απεριόριστη διαγραφή και δημιουργία νέων φακέλων στο θησαυροφυλάκιο χωρίς να βλέπεις διαφημιστικά βίντεο.""",
-    notes="Το θησαυροφυλάκιο είναι πλέον πιο τακτοποιημένο και αφήνει περισσότερο χώρο στις φωτογραφίες σου. Μπορείς να αξιολογήσεις το GaleriQ απευθείας από τις Ρυθμίσεις. Αν δεν υπάρχει διαθέσιμη διαφήμιση, βλέπεις τώρα ένα σύντομο μήνυμα. Και μικρές βελτιώσεις.",
+    notes="Νέα εμφάνιση στο App Store: νέα στιγμιότυπα οθόνης και ενημερωμένες περιγραφές σε όλες τις γλώσσες. Όλα στην εφαρμογή λειτουργούν όπως πριν.",
     iap="Χωρίς διαφημίσεις, άπειρο σβήσιμο, φάκελοι δίχως βίντεο",
 )
 
@@ -179,7 +179,7 @@ Nincs szükséged fiókra, és a GaleriQ soha sehova nem tölti fel a fotóidat.
 
 INGYENES VAGY PRO
 Minden funkció ingyenesen használható. Az ingyenes verzió hirdetéseket jelenít meg, és naponta legfeljebb 100 elem törlését engedi. Egy önkéntes videóval naponta egyszer további 100-at oldasz fel. A GaleriQ Pro egyszeri vásárlás, nem előfizetés: nincs hirdetés, korlátlan törlés és új mappák létrehozása a széfben reklámvideók megtekintése nélkül.""",
-    notes="A széf mostantól áttekinthetőbb, és több helyet hagy a fotóidnak. A GaleriQ-t közvetlenül a beállításokban értékelheted. Ha éppen nincs elérhető hirdetés, most rövid üzenetet látsz. Emellett apró fejlesztések.",
+    notes="Új megjelenés az App Store-ban: új képernyőképek és frissített leírások minden nyelven. Az alkalmazásban minden ugyanúgy működik, mint eddig.",
     iap="Nincs reklám, korlátlan törlés, széfmappák videó nélkül",
 )
 
@@ -209,7 +209,7 @@ Du trenger ingen konto, og GaleriQ laster aldri opp bildene dine noe sted.
 
 GRATIS ELLER PRO
 Alle funksjoner er gratis å bruke. Gratisversjonen viser reklame og lar deg slette opptil 100 objekter om dagen. Med en frivillig video låser du opp 100 til én gang om dagen. GaleriQ Pro er et engangskjøp, ikke et abonnement: ingen reklame, ubegrenset sletting og nye mapper i safen uten å se videoer.""",
-    notes="Safen er nå ryddigere og gir bildene dine mer plass. Du kan vurdere GaleriQ rett fra innstillingene. Hvis ingen reklame er tilgjengelig, ser du nå en kort melding. I tillegg små forbedringer.",
+    notes="Et nytt uttrykk i App Store: nye skjermbilder og oppdaterte beskrivelser på alle språk. Alt i appen fungerer som før.",
     iap="Ingen reklame, slett ubegrenset, hvelvmapper uten video",
 )
 
@@ -239,7 +239,7 @@ Nepotrebujete žiadny účet a GaleriQ vaše fotky nikdy nikam nenahráva.
 
 ZADARMO ALEBO PRO
 Všetky funkcie môžete používať zadarmo. Bezplatná verzia zobrazuje reklamy a umožňuje vymazať až 100 položiek denne. Dobrovoľným videom si raz denne odomknete ďalších 100. GaleriQ Pro je jednorazový nákup, nie predplatné: bez reklám, neobmedzené mazanie a nové priečinky v trezore bez sledovania videí.""",
-    notes="Trezor je teraz prehľadnejší a necháva vašim fotkám viac miesta. GaleriQ môžete ohodnotiť priamo v nastaveniach. Keď práve nie je dostupná žiadna reklama, uvidíte krátke upozornenie. K tomu drobné vylepšenia.",
+    notes="Nový vzhľad v App Store: nové snímky obrazovky a aktualizované popisy vo všetkých jazykoch. V aplikácii všetko funguje ako doteraz.",
     iap="Bez reklám, maž bez limitu, priečinky trezoru bez videa",
 )
 
@@ -269,7 +269,7 @@ Ne potrebuješ računa, GaleriQ pa tvojih fotografij nikoli ne naloži nikamor.
 
 BREZPLAČNO ALI PRO
 Vse funkcije lahko uporabljaš brezplačno. Brezplačna različica prikazuje oglase in omogoča brisanje do 100 elementov na dan. Z neobveznim videoposnetkom enkrat na dan odkleneš še 100. GaleriQ Pro je enkratni nakup, ne naročnina: brez oglasov, neomejeno brisanje in nove mape v sefu brez ogledovanja videoposnetkov.""",
-    notes="Sef je zdaj preglednejši in tvojim fotografijam pušča več prostora. GaleriQ lahko oceniš neposredno v nastavitvah. Če oglas trenutno ni na voljo, zdaj vidiš kratko obvestilo. Poleg tega manjše izboljšave.",
+    notes="Sveža podoba v trgovini App Store: novi posnetki zaslona in posodobljeni opisi v vseh jezikih. V aplikaciji vse deluje kot prej.",
     iap="Brez oglasov, neomejeno briši, mape trezorja brez videa",
 )
 
@@ -299,6 +299,6 @@ Du behöver inget konto, och GaleriQ laddar aldrig upp dina bilder någonstans.
 
 GRATIS ELLER PRO
 Alla funktioner är gratis att använda. Gratisversionen visar annonser och låter dig radera upp till 100 objekt per dag. Med en frivillig video låser du upp 100 till en gång per dag. GaleriQ Pro är ett engångsköp, inte en prenumeration: inga annonser, obegränsad radering och nya mappar i valvet utan att titta på videor.""",
-    notes="Valvet är nu mer överskådligt och ger dina bilder mer plats. Du kan betygsätta GaleriQ direkt i inställningarna. Om ingen annons är tillgänglig ser du nu ett kort meddelande. Plus små förbättringar.",
+    notes="Ett nytt utseende i App Store: nya skärmbilder och uppdaterade beskrivningar på alla språk. Allt i appen fungerar precis som tidigare.",
     iap="Inga annonser, radera obegränsat, valvmappar utan video",
 )

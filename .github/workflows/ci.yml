@@ -204,8 +204,19 @@ jobs:
           python3 scripts/android_strings_to_xcstrings.py --check
           python3 scripts/i18n/new_languages.py check
           python3 scripts/store/metadata_texts.py --check
+          python3 -m unittest discover -s scripts/store -p 'test_iap_texts.py' -v
           ruby -c fastlane/Fastfile
+          ruby fastlane/test_iap_texts.rb
           ruby fastlane/test_store_screenshots.rb
+      - uses: ruby/setup-ruby@v1
+        if: ${{ hashFiles('app-store/screenshots/**/*.png') != '' }}
+        with:
+          ruby-version: "3.3"
+      - name: Store-Bilder mit deliver offline prüfen (nur wenn Bilder vorliegen)
+        if: ${{ hashFiles('app-store/screenshots/**/*.png') != '' }}
+        run: |
+          gem install fastlane --no-document
+          ruby fastlane/store_screenshots.rb
       - name: Simulator wählen
         id: sim
         env:

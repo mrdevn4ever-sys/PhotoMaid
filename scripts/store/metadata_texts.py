@@ -510,24 +510,24 @@ IAP = {
 }
 
 
-# „Neuerungen in dieser Version“ (Pflicht bei Updates, höchstens 4000 Zeichen). Version 1.0.1.
+# „Neuerungen in dieser Version“ (Pflicht bei Updates, höchstens 4000 Zeichen). Version 1.0.2.
 RELEASE_NOTES = {
-    "en-US": "The vault is now tidier, with more room for your photos. You can rate GaleriQ right from Settings. If no ad is available, you now see a short note instead of nothing. Plus small improvements.",
-    "de-DE": "Der Tresor ist jetzt aufgeräumter und lässt deinen Fotos mehr Platz. In den Einstellungen kannst du GaleriQ direkt bewerten. Ist gerade keine Werbung verfügbar, siehst du jetzt einen kurzen Hinweis. Dazu kleine Verbesserungen.",
-    "es-ES": "La caja fuerte ahora está más ordenada y deja más espacio a tus fotos. Puedes valorar GaleriQ directamente desde Ajustes. Si no hay ningún anuncio disponible, ahora verás un breve aviso. Y pequeñas mejoras.",
-    "fr-FR": "Le coffre-fort est désormais plus épuré et laisse plus de place à vos photos. Vous pouvez noter GaleriQ directement depuis les Réglages. Si aucune publicité n'est disponible, un court message s'affiche désormais. Et quelques petites améliorations.",
-    "it": "La cassaforte ora è più ordinata e lascia più spazio alle tue foto. Puoi valutare GaleriQ direttamente dalle Impostazioni. Se non è disponibile nessuna pubblicità, ora vedi un breve avviso. E piccoli miglioramenti.",
-    "ja": "保管庫がすっきりして、写真をより広く表示できるようになりました。設定から GaleriQ を直接評価できます。広告がないときは、短いお知らせが表示されるようになりました。そのほか細かな改善を行いました。",
-    "ko": "금고가 더 깔끔해져서 사진을 더 넓게 볼 수 있어요. 설정에서 GaleriQ를 바로 평가할 수 있어요. 광고가 없을 때는 이제 짧은 안내가 표시돼요. 그 밖의 작은 개선도 있어요.",
-    "nl-NL": "De kluis is nu overzichtelijker en geeft je foto's meer ruimte. Je kunt GaleriQ direct beoordelen via Instellingen. Is er even geen advertentie beschikbaar, dan zie je nu een korte melding. Plus kleine verbeteringen.",
-    "pl": "Sejf jest teraz bardziej przejrzysty i zostawia więcej miejsca na zdjęcia. GaleriQ możesz ocenić bezpośrednio w Ustawieniach. Gdy żadna reklama nie jest dostępna, zobaczysz teraz krótką informację. Do tego drobne poprawki.",
-    "pt-PT": "O cofre está agora mais arrumado e deixa mais espaço às suas fotos. Pode avaliar o GaleriQ diretamente nas Definições. Se não houver nenhum anúncio disponível, aparece agora um aviso curto. E pequenas melhorias.",
-    "ro": "Seiful este acum mai ordonat și lasă mai mult loc pozelor tale. Poți evalua GaleriQ direct din Configurări. Dacă nu este disponibilă nicio reclamă, acum vezi un scurt mesaj. Plus mici îmbunătățiri.",
-    "ru": "Сейф стал аккуратнее, и для фото теперь больше места. Оценить GaleriQ можно прямо в Настройках. Если реклама сейчас недоступна, вы увидите короткое сообщение. А также небольшие улучшения.",
-    "tr": "Kasa artık daha sade ve fotoğraflarına daha fazla yer bırakıyor. GaleriQ'yu doğrudan Ayarlar'dan değerlendirebilirsin. Şu anda reklam yoksa artık kısa bir bilgi görürsün. Ayrıca küçük iyileştirmeler.",
-    "uk": "Сейф став охайнішим, і для фото тепер більше місця. Оцінити GaleriQ можна прямо в Параметрах. Якщо реклама зараз недоступна, ви побачите коротке повідомлення. А також невеликі покращення.",
-    "zh-Hans": "保险箱现在更简洁，给照片留出更多空间。你可以直接在设置中为 GaleriQ 评分。暂时没有广告时，现在会显示一条简短提示。另有一些小改进。",
-    "ar-SA": "أصبحت الخزنة أكثر ترتيبًا وتترك مساحة أكبر لصورك. يمكنك تقييم GaleriQ مباشرة من الإعدادات. إذا لم يتوفر أي إعلان، تظهر لك الآن رسالة قصيرة. بالإضافة إلى تحسينات صغيرة.",
+    "en-US": "A fresh look on the App Store: new screenshots and updated descriptions in every language. Everything in the app works just as before.",
+    "de-DE": "Neuer Auftritt im App Store: frische Bilder und überarbeitete Beschreibungen in allen Sprachen. In der App funktioniert alles wie gewohnt.",
+    "es-ES": "Una nueva imagen en el App Store: nuevas capturas de pantalla y descripciones actualizadas en todos los idiomas. Todo en la app funciona como antes.",
+    "fr-FR": "Une nouvelle présentation sur l’App Store : de nouvelles captures d’écran et des descriptions actualisées dans toutes les langues. Dans l’application, tout fonctionne comme avant.",
+    "it": "Un nuovo look sull’App Store: nuovi screenshot e descrizioni aggiornate in tutte le lingue. Nell’app tutto funziona come prima.",
+    "ja": "App Storeの掲載ページが新しくなりました。新しいスクリーンショットと、すべての言語で更新した説明を掲載しています。アプリの機能はこれまでどおりです。",
+    "ko": "App Store에서 새로운 모습을 선보입니다. 새 스크린샷과 모든 언어에서 업데이트된 설명을 제공합니다. 앱은 이전과 똑같이 작동합니다.",
+    "nl-NL": "Een frisse uitstraling in de App Store: nieuwe screenshots en bijgewerkte beschrijvingen in alle talen. In de app werkt alles zoals voorheen.",
+    "pl": "Nowy wygląd w App Store: nowe zrzuty ekranu i zaktualizowane opisy we wszystkich językach. W aplikacji wszystko działa tak jak dotychczas.",
+    "pt-PT": "Um visual renovado na App Store: novas capturas de ecrã e descrições atualizadas em todos os idiomas. Na aplicação, tudo continua a funcionar como antes.",
+    "ro": "Un aspect nou în App Store: capturi de ecran noi și descrieri actualizate în toate limbile. În aplicație, totul funcționează la fel ca înainte.",
+    "ru": "Новый облик в App Store: новые скриншоты и обновлённые описания на всех языках. В приложении всё работает как прежде.",
+    "tr": "App Store'da yeni bir görünüm: yeni ekran görüntüleri ve tüm dillerde güncellenmiş açıklamalar. Uygulamadaki her şey eskisi gibi çalışıyor.",
+    "uk": "Новий вигляд в App Store: нові знімки екрана та оновлені описи всіма мовами. У застосунку все працює, як і раніше.",
+    "zh-Hans": "App Store 页面焕新：换上了新截图，所有语言的描述也已更新。App 内一切照常运行。",
+    "ar-SA": "إطلالة جديدة على App Store: لقطات شاشة جديدة وأوصاف محدّثة بجميع اللغات. كل شيء في التطبيق يعمل كما كان من قبل.",
 }
 
 # Werbetext ohne Pauschalversprechen „Fotos verlassen nie das iPhone“ (10.11.2026): GaleriQ lädt nichts hoch,

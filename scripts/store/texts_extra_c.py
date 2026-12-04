@@ -29,7 +29,7 @@ GaleriQ מראה מה תופס הכי הרבה מקום: סרטונים גדול
 
 חינם או Pro
 אפשר להשתמש בכל הפונקציות בחינם. הגרסה החינמית מציגה פרסומות ומאפשרת למחוק עד 100 פריטים ביום. עם סרטון אופציונלי פותחים עוד 100, פעם ביום. GaleriQ Pro הוא רכישה חד-פעמית, לא מנוי: בלי פרסומות, מחיקה ללא הגבלה ותיקיות חדשות בכספת בלי לצפות בסרטונים.""",
-    notes="הכספת מסודרת יותר ומשאירה יותר מקום לתמונות שלך. אפשר לדרג את GaleriQ ישירות מההגדרות. כשאין פרסומת זמינה, מופיעה עכשיו הודעה קצרה. ועוד שיפורים קטנים.",
+    notes="מראה חדש ב-App Store: צילומי מסך חדשים ותיאורים מעודכנים בכל השפות. באפליקציה הכול עובד בדיוק כמו קודם.",
     iap="בלי פרסומות, מחיקה בלי הגבלה, תיקיות בכספת בלי סרטון",
 )
 
@@ -59,7 +59,7 @@ Kamu tidak perlu akun, dan GaleriQ tidak pernah mengunggah fotomu ke mana pun.
 
 GRATIS ATAU PRO
 Semua fitur bisa dipakai gratis. Versi gratis menampilkan iklan dan memungkinkan menghapus hingga 100 item per hari. Dengan video opsional, kamu membuka 100 lagi sekali sehari. GaleriQ Pro adalah pembelian sekali, bukan langganan: tanpa iklan, hapus tanpa batas, dan folder brankas baru tanpa menonton video.""",
-    notes="Brankas kini lebih rapi dan memberi lebih banyak ruang untuk fotomu. Kamu bisa memberi nilai GaleriQ langsung dari Pengaturan. Jika tidak ada iklan yang tersedia, kini muncul pemberitahuan singkat. Ditambah perbaikan kecil.",
+    notes="Tampilan baru di App Store: tangkapan layar baru dan deskripsi yang diperbarui dalam setiap bahasa. Di dalam aplikasi, semuanya tetap berfungsi seperti sebelumnya.",
     iap="Tanpa iklan, hapus tanpa batas; folder tanpa video",
 )
 
@@ -89,7 +89,7 @@ Anda tidak memerlukan akaun, dan GaleriQ tidak pernah memuat naik foto anda ke m
 
 PERCUMA ATAU PRO
 Semua ciri boleh digunakan secara percuma. Versi percuma memaparkan iklan dan membenarkan anda memadam sehingga 100 item sehari. Dengan video pilihan, anda membuka 100 lagi sekali sehari. GaleriQ Pro ialah pembelian sekali, bukan langganan: tiada iklan, padam tanpa had dan folder peti besi baharu tanpa menonton video.""",
-    notes="Peti besi kini lebih kemas dan memberi lebih ruang kepada foto anda. Anda boleh menilai GaleriQ terus dari Tetapan. Jika tiada iklan tersedia, kini anda melihat makluman ringkas. Serta penambahbaikan kecil.",
+    notes="Penampilan baharu di App Store: tangkapan skrin baharu dan perihalan yang dikemas kini dalam semua bahasa. Segala-galanya dalam aplikasi berfungsi seperti biasa.",
     iap="Tiada iklan, padam tanpa had, folder peti tanpa video",
 )
 
@@ -119,7 +119,7 @@ GaleriQ แสดงว่าอะไรกินพื้นที่มาก
 
 ฟรีหรือ Pro
 ใช้ได้ทุกฟีเจอร์ฟรี เวอร์ชันฟรีจะแสดงโฆษณาและให้ลบได้สูงสุด 100 รายการต่อวัน ดูวิดีโอแบบไม่บังคับเพื่อปลดล็อกเพิ่มอีก 100 รายการวันละครั้ง GaleriQ Pro เป็นการซื้อครั้งเดียว ไม่ใช่การสมัครสมาชิก: ไม่มีโฆษณา ลบได้ไม่จำกัด และสร้างโฟลเดอร์ใหม่ในตู้เซฟได้โดยไม่ต้องดูวิดีโอ""",
-    notes="ตู้เซฟดูเรียบร้อยขึ้นและมีพื้นที่ให้รูปของคุณมากขึ้น คุณให้คะแนน GaleriQ ได้จากการตั้งค่าโดยตรง หากไม่มีโฆษณาให้ดู ตอนนี้จะมีข้อความสั้น ๆ แจ้ง และมีการปรับปรุงเล็กน้อย",
+    notes="หน้าแอปบน App Store โฉมใหม่: ภาพหน้าจอใหม่และคำอธิบายที่อัปเดตในทุกภาษา ทุกอย่างในแอปยังทำงานเหมือนเดิม",
     iap="ไม่มีโฆษณา ลบไม่จำกัด โฟลเดอร์นิรภัยไม่ต้องดูวิดีโอ",
 )
 
@@ -149,7 +149,7 @@ Bạn không cần tài khoản nào, và GaleriQ không bao giờ tải ảnh c
 
 MIỄN PHÍ HOẶC PRO
 Mọi tính năng đều dùng miễn phí. Bản miễn phí có quảng cáo và cho phép xóa tối đa 100 mục mỗi ngày. Xem một video tùy chọn để mở thêm 100 mục, mỗi ngày một lần. GaleriQ Pro là gói mua một lần, không phải gói đăng ký: không quảng cáo, xóa không giới hạn và tạo thư mục mới trong két sắt mà không cần xem video.""",
-    notes="Két sắt giờ gọn gàng hơn và dành nhiều chỗ hơn cho ảnh của bạn. Bạn có thể đánh giá GaleriQ ngay trong phần Cài đặt. Khi không có quảng cáo, giờ bạn sẽ thấy một thông báo ngắn. Cùng một số cải tiến nhỏ.",
+    notes="Diện mạo mới trên App Store: ảnh chụp màn hình mới và phần mô tả được cập nhật bằng mọi ngôn ngữ. Mọi thứ trong ứng dụng vẫn hoạt động như trước.",
     iap="Không quảng cáo, xóa vô hạn, thư mục két khỏi xem video",
 )
 
@@ -179,6 +179,6 @@ GaleriQ दिखाता है कि सबसे ज़्यादा ज�
 
 मुफ़्त या Pro
 सभी फ़ीचर मुफ़्त में इस्तेमाल किए जा सकते हैं। मुफ़्त वर्शन में विज्ञापन दिखते हैं और रोज़ 100 आइटम तक डिलीट किए जा सकते हैं। एक वैकल्पिक वीडियो देखकर दिन में एक बार 100 और अनलॉक करें। GaleriQ Pro एक बार की ख़रीद है, सब्सक्रिप्शन नहीं: कोई विज्ञापन नहीं, असीमित डिलीट और वीडियो देखे बिना तिजोरी में नए फ़ोल्डर।""",
-    notes="तिजोरी अब ज़्यादा साफ़-सुथरी है और आपकी फ़ोटो को ज़्यादा जगह देती है। आप सेटिंग्स से सीधे GaleriQ को रेटिंग दे सकते हैं। विज्ञापन उपलब्ध न होने पर अब एक छोटा संदेश दिखता है। साथ में छोटे सुधार।",
+    notes="App Store पर नया रूप: नए स्क्रीनशॉट और सभी भाषाओं में अपडेट किए गए विवरण। ऐप में सब कुछ पहले की तरह ही काम करता है।",
     iap="बिना विज्ञापन, असीमित डिलीट, बिना वीडियो वॉल्ट फ़ोल्डर",
 )
