@@ -51,6 +51,19 @@ def load(path: Path) -> dict:
     return value
 
 
+def load_observations(path: Path, expected_sha256: str) -> list[dict]:
+    """Read the emitted observation ARRAY, bound to canonical native provenance."""
+    need(type(expected_sha256) is str and SHA.fullmatch(expected_sha256) and
+         sha(path) == expected_sha256,
+         'Actual native observation bytes differ from captured provenance')
+    value = json.loads(path.read_text(encoding='utf-8'))
+    need(type(value) is list and bool(value) and
+         all(type(item) is dict and type(item.get('checkpoint')) is str and
+             bool(item['checkpoint']) and type(item.get('state')) is dict for item in value),
+         'Nonempty native checkpoint/state observation array required: ' + str(path))
+    return value
+
+
 def native_name(name: str) -> str:
     return 'screenshots/' + MAPPING.get(name, name)
 
@@ -252,7 +265,9 @@ def independent_3b(root: Path, target: dict) -> dict:
             need(', Disabled' not in line and a.get('enabled') is True and a.get('hittable') is True,
                  '3b remove Button must be real, enabled and untouched')
         frames[key] = a['frame']
-    observations = load(root / 'concept-a-evidence.json')
+    provenance = load(root / 'capture_provenance.json')
+    observations = load_observations(root / 'concept-a-evidence.json',
+        provenance.get('gates', {}).get('actual_photokit', {}).get('native_observation_sha256'))
     need(type(observations) is list and p.get('preferredContentSizeCategory') == 'UICTContentSizeCategoryM' and
          (root / 'content-size.txt').read_text(encoding='utf-8').strip() == 'medium',
          'Actual simulator standard text-size and public app readback missing')

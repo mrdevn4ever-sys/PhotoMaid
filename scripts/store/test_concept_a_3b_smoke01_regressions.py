@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import re
+import tempfile
 import unittest
 
 import concept_a_3b_contract as contract
@@ -68,6 +69,51 @@ class Smoke01Controls(unittest.TestCase):
         self.assertIn('"nativeFooter"', body)
         self.assertIn('footer.label', body)
         self.assertNotIn('.tap()', body)
+
+    def test_independent_3b_reads_the_provenance_bound_emitted_array(self):
+        source = inspect.getsource(auditor.independent_3b)
+        self.assertIn('observations = load_observations(', source)
+        self.assertIn("load(root / 'capture_provenance.json')", source)
+        self.assertIn("get('native_observation_sha256')", source)
+        self.assertNotIn("observations = load(root / 'concept-a-evidence.json')", source)
+
+    def test_observation_array_rejects_wrong_container_malformed_rows_and_hash(self):
+        # Contract-only malformed JSON controls, never invented native results.
+        with tempfile.TemporaryDirectory(dir=os.environ['TMPDIR']) as folder:
+            path = Path(folder) / 'invalid-observations.json'
+            for value in ({}, [], [None], ['not an observation'],
+                          [{'checkpoint': '', 'state': {}}],
+                          [{'checkpoint': 'unit-only', 'state': []}],
+                          [{'checkpoint': 1, 'state': {}}]):
+                with self.subTest(value=value):
+                    path.write_text(json.dumps(value), encoding='utf-8')
+                    with self.assertRaisesRegex(ValueError, 'observation array required'):
+                        auditor.load_observations(path, auditor.sha(path))
+            for digest in (None, '', 'f' * 64, '0' * 63, 'F' * 64):
+                with self.subTest(digest=digest), self.assertRaisesRegex(ValueError, 'captured provenance'):
+                    auditor.load_observations(path, digest)
+
+    def test_actual_emitted_observation_array_preserved_with_raw_hash(self):
+        folder = os.environ.get('GALERIQ_3B_SMOKE01_ROOT')
+        if not folder:
+            self.skipTest('Retained real emitted arrays required; NOT new native approval')
+        for language in ('ar', 'ja'):
+            root = Path(folder) / language
+            path = root / 'concept-a-evidence.json'
+            provenance = json.loads((root / 'capture_provenance.json').read_text(encoding='utf-8'))
+            digest = provenance['gates']['actual_photokit']['native_observation_sha256']
+            actual = json.loads(path.read_text(encoding='utf-8'))
+            self.assertIs(type(actual), list)
+            self.assertTrue(actual)
+            self.assertEqual(auditor.load_observations(path, digest), actual)
+            with tempfile.TemporaryDirectory(dir=os.environ['TMPDIR']) as temporary:
+                changed = Path(temporary) / 'changed-bytes.json'
+                changed.write_bytes(path.read_bytes() + b'\n')
+                with self.assertRaisesRegex(ValueError, 'captured provenance'):
+                    auditor.load_observations(changed, digest)
+            # The dictionary-only loader must remain strict for other receipts.
+            with self.assertRaisesRegex(ValueError, 'JSON object required'):
+                auditor.load(path)
 
     def test_actual_japanese_clip_rejected_and_arabic_full_footer_accepted(self):
         folder = os.environ.get('GALERIQ_3B_SMOKE01_ROOT')
