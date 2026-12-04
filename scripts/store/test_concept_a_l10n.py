@@ -100,7 +100,7 @@ class LocaleContracts(unittest.TestCase):
         self.assertIn('test08ConceptAV4StoreScreenshots',
                       (locales.ROOT / 'scripts/store/capture.sh').read_text(encoding='utf-8'))
         self.assertIn('run_concept_a_l10n_shard.py', str(data['jobs']['capture']['steps']))
-        self.assertEqual(data['jobs']['capture']['env']['CAPTURE_IOS_RUNTIME'], '26.4')
+        self.assertEqual(data['jobs']['capture']['env']['CAPTURE_IOS_RUNTIME'], '26.5')
         self.assertIn("os.environ['CAPTURE_IOS_RUNTIME']", inspect.getsource(runner.main))
         self.assertIn("'--ios-runtime', ios_runtime", inspect.getsource(runner.main))
         self.assertIn("device.get('runtime_requested') == requested", inspect.getsource(collector.collect))

@@ -249,7 +249,7 @@ jobs:
       CAPTURE_SHARD: ${{ toJSON(matrix.captures) }}
       # QA-only runtime investigation. Keep the en-US callable path and all
       # production app resources unchanged; fail rather than fall back to 26.2.
-      CAPTURE_IOS_RUNTIME: '26.4'
+      CAPTURE_IOS_RUNTIME: '26.5'
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@v4
