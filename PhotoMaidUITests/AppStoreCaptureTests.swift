@@ -1339,7 +1339,8 @@ final class AppStoreCaptureTests: XCTestCase {
             launch("concept-a-library")
             let initial = try conceptAWait("l10n-initial-library") { $0["readReady"] as? Bool == true && $0["libraryLoaded"] as? Bool == true }
             try conceptAV4Require(initial["preferredContentSizeCategory"] as? String ==
-                (language == "en" ? "UICTContentSizeCategoryL" : "UICTContentSizeCategoryM"),
+                (language == "en" ? "UICTContentSizeCategoryL" :
+                    (language == "de" ? "UICTContentSizeCategoryXS" : "UICTContentSizeCategoryM")),
                 "Actual app must adopt the independently read simulator system text size")
             var settingsProof = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
                 output.appendingPathComponent("concept-a-system-settings.json"))) as? [String: Any])
@@ -1721,7 +1722,8 @@ final class AppStoreCaptureTests: XCTestCase {
              "box": [120, top, 1200, top + bh]]
         ]
         let capturedState = try conceptAObserve("l10n-trash-3b-captured")
-        try conceptAV4Require(capturedState["preferredContentSizeCategory"] as? String == "UICTContentSizeCategoryM",
+        try conceptAV4Require(capturedState["preferredContentSizeCategory"] as? String ==
+            (language == "de" ? "UICTContentSizeCategoryXS" : "UICTContentSizeCategoryM"),
                              "3b must retain the actual system text-size readback")
         try conceptAV4Write(["schema": 2, "status": "PASS", "variant": "3b-native-app-trash-no-dialog",
                               "storeLocale": storeLocale, "language": language, "appleLocale": appleLocale,

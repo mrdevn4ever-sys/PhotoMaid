@@ -141,10 +141,10 @@ def capture(row, root, derived, fixture, udid, device_report):
             raise ValueError('Actual simulator primary language/region readback disagrees')
         run('xcrun', 'simctl', 'ui', udid, 'appearance', 'dark')
         # Actual supported system Dynamic Type, not a per-view/app font override.
-        # The Japanese 3b footer at default large extended behind the bottom bar.
-        # Use one standard notch smaller for localized sources; English retained
-        # r5 pixels and its capture presentation remain unchanged.
-        content_size = 'large' if row['language'] == 'en' else 'medium'
+        # Smoke 3 proved Arabic/Japanese medium complete, but the longer German
+        # footer still clipped. Change only de to real system extra-small;
+        # retain en large and every other localized medium capture presentation.
+        content_size = three_b.text_size_policy(row['language'])[0]
         run('xcrun', 'simctl', 'ui', udid, 'content_size', content_size)
         run('xcrun', 'simctl', 'ui', udid, 'content_size', output=folder / 'content-size.txt')
         if (folder / 'content-size.txt').read_text(encoding='utf-8').strip() != content_size:

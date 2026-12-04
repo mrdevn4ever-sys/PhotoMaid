@@ -44,13 +44,17 @@ class Smoke01Controls(unittest.TestCase):
 
     def test_system_size_is_real_readback_not_product_font_override(self):
         source = inspect.getsource(runner.capture)
-        self.assertIn("content_size = 'large' if row['language'] == 'en' else 'medium'", source)
+        self.assertIn("content_size = three_b.text_size_policy(row['language'])[0]", source)
+        self.assertEqual(contract.text_size_policy('en'), ('large', 'UICTContentSizeCategoryL'))
+        self.assertEqual(contract.text_size_policy('de'), ('extra-small', 'UICTContentSizeCategoryXS'))
+        for language in ('ar', 'ja'):
+            self.assertEqual(contract.text_size_policy(language), ('medium', 'UICTContentSizeCategoryM'))
         self.assertIn("'simctl', 'ui', udid, 'content_size', content_size", source)
         self.assertIn("'simctl', 'ui', udid, 'content_size', output=folder / 'content-size.txt'", source)
         self.assertLess(source.index("'content_size', content_size"), source.index("'scripts/store/capture.sh'"))
         for token in ('.dynamicTypeSize(', '.environment(\\.sizeCategory', 'preferredContentSizeCategory ='):
             self.assertNotIn(token, source)
-        contract_source = inspect.getsource(contract.validate)
+        contract_source = inspect.getsource(contract.validate) + inspect.getsource(contract.text_size_policy)
         audit_source = inspect.getsource(auditor.independent_3b)
         for actual in (contract_source, audit_source):
             self.assertIn("get('schema') == 2", actual)

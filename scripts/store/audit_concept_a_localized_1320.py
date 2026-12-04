@@ -268,13 +268,16 @@ def independent_3b(root: Path, target: dict) -> dict:
     provenance = load(root / 'capture_provenance.json')
     observations = load_observations(root / 'concept-a-evidence.json',
         provenance.get('gates', {}).get('actual_photokit', {}).get('native_observation_sha256'))
-    need(type(observations) is list and p.get('preferredContentSizeCategory') == 'UICTContentSizeCategoryM' and
-         (root / 'content-size.txt').read_text(encoding='utf-8').strip() == 'medium',
+    # Independent policy, never imported from the collector or renderer.
+    system_size, app_category = ('extra-small', 'UICTContentSizeCategoryXS') if target['language'] == 'de' else (
+        'medium', 'UICTContentSizeCategoryM')
+    need(type(observations) is list and p.get('preferredContentSizeCategory') == app_category and
+         (root / 'content-size.txt').read_text(encoding='utf-8').strip() == system_size,
          'Actual simulator standard text-size and public app readback missing')
     for name in ('l10n-initial-library', 'l10n-trash-3b-captured'):
         samples = [item.get('state') for item in observations if item.get('checkpoint') == name]
         need(bool(samples) and type(samples[-1]) is dict and
-             samples[-1].get('preferredContentSizeCategory') == 'UICTContentSizeCategoryM',
+             samples[-1].get('preferredContentSizeCategory') == app_category,
              'Final native app text-size readback differs: ' + name)
     need(type(text('basket_media_footer')) is str and bool(text('basket_media_footer')), 'Native footer localization missing')
     independent_footer(p.get('nativeFooter'), tree, text('basket_media_footer'), frames['basket_empty_media'])

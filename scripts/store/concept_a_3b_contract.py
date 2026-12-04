@@ -39,6 +39,16 @@ def variant(language):
     return 'r5-english-ios-dialog' if language == 'en' else '3b-native-app-trash-no-dialog'
 
 
+def text_size_policy(language):
+    """Actual supported simulator setting and public UIKit category, not UI edits."""
+    if language == 'en':
+        return 'large', 'UICTContentSizeCategoryL'
+    if language == 'de':
+        # Smoke 3: genuine medium German footer is clipped by the bottom bar.
+        return 'extra-small', 'UICTContentSizeCategoryXS'
+    return 'medium', 'UICTContentSizeCategoryM'
+
+
 def screens(language):
     return tuple('concept-a-trash-detail' if language != 'en' and n == 'concept-a-delete-confirm' else n
                  for n in LEGACY_SCREENS)
@@ -190,14 +200,15 @@ def validate(root, row, catalog):
             need(a.get('enabled') is True and a.get('hittable') is True and ', Disabled' not in matches[0],
                  'Real 3b remove control must remain enabled/hittable and untouched')
     observations = json.loads((root / 'concept-a-evidence.json').read_text(encoding='utf-8'))
+    system_size, app_category = text_size_policy(row['language'])
     need(type(observations) is list and
-         (root / 'content-size.txt').read_text(encoding='utf-8').strip() == 'medium' and
-         proof.get('preferredContentSizeCategory') == 'UICTContentSizeCategoryM',
+         (root / 'content-size.txt').read_text(encoding='utf-8').strip() == system_size and
+         proof.get('preferredContentSizeCategory') == app_category,
          'Real supported simulator text-size readback and app category required')
     for checkpoint in ('l10n-initial-library', 'l10n-trash-3b-captured'):
         samples = [item.get('state') for item in observations if item.get('checkpoint') == checkpoint]
         need(bool(samples) and type(samples[-1]) is dict and
-             samples[-1].get('preferredContentSizeCategory') == 'UICTContentSizeCategoryM',
+             samples[-1].get('preferredContentSizeCategory') == app_category,
              'Actual app system text-size final readback differs: ' + checkpoint)
     footer_text = catalog.get('basket_media_footer', {}).get('localizations', {}).get(row['language'], {}).get('stringUnit', {}).get('value')
     need(type(footer_text) is str and bool(footer_text), 'Shipped explanatory footer missing')
