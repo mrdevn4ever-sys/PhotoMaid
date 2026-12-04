@@ -93,6 +93,56 @@ jobs:
             ${{ runner.temp }}/diagnostic-checkout-status.txt
           if-no-files-found: warn
           retention-days: 7
+  diagnostic-27-guard:
+    if: inputs.locales == 'diagnostic-27'
+    runs-on: ubuntu-24.04
+    env:
+      REQUESTED_LOCALES: ${{ inputs.locales }}
+      REQUESTED_DEVICES: ${{ inputs.devices }}
+    steps:
+      - name: Restrict this separate runtime-resource probe to manual QA
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_EVENT_NAME" == workflow_dispatch &&
+             "$GITHUB_REF" == refs/heads/hermes/store-concept-a-en &&
+             "$REQUESTED_LOCALES" == diagnostic-27 &&
+             "$REQUESTED_DEVICES" == iphone-medium ]]
+  diagnostic-27:
+    if: inputs.locales == 'diagnostic-27'
+    needs: diagnostic-27-guard
+    name: iOS 27 PhotoLibraryServices localization inventory (no app capture)
+    runs-on: xcode-27
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect the installed iOS 27.2 system resource, read only
+        env:
+          REQUESTED_LOCALES: ${{ inputs.locales }}
+          REQUESTED_DEVICES: ${{ inputs.devices }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_EVENT_NAME" == workflow_dispatch &&
+             "$GITHUB_REF" == refs/heads/hermes/store-concept-a-en &&
+             "$REQUESTED_LOCALES" == diagnostic-27 &&
+             "$REQUESTED_DEVICES" == iphone-medium ]]
+          test -z "$(git status --porcelain)"
+          export DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer
+          test -d "$DEVELOPER_DIR"
+          xcodebuild -version
+          python3 scripts/store/diagnostics/scan_photokit_runtime.py \
+            --runtime com.apple.CoreSimulator.SimRuntime.iOS-27-2 \
+            --output "$RUNNER_TEMP/photokit-ios-27-resources.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: concept-a-photokit-ios-27-resource-probe-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/photokit-ios-27-resources.json
+          if-no-files-found: warn
+          retention-days: 7
   call-guard:
     if: inputs.locales == 'en'
     runs-on: ubuntu-24.04
@@ -248,7 +298,7 @@ jobs:
           xcrun simctl shutdown "$UDID" || true
           xcrun simctl delete "$UDID"
   plan:
-    if: inputs.locales != 'en' && inputs.locales != 'diagnostic'
+    if: inputs.locales != 'en' && inputs.locales != 'diagnostic' && inputs.locales != 'diagnostic-27'
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.locales.outputs.matrix }}
