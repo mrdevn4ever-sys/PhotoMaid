@@ -468,11 +468,11 @@ final class AppStoreCaptureTests: XCTestCase {
         }
         for _ in 0..<6 {
             if isVisible() { break }
-            if language == "ar" { row.swipeRight() } else { row.swipeLeft() }
+            if ["ar", "he", "ur"].contains(language) { row.swipeRight() } else { row.swipeLeft() }
         }
         for _ in 0..<6 {
             if isVisible() { break }
-            if language == "ar" { row.swipeLeft() } else { row.swipeRight() }
+            if ["ar", "he", "ur"].contains(language) { row.swipeLeft() } else { row.swipeRight() }
         }
         XCTAssertTrue(isVisible(), "Editor tool must be scrolled into view: \(tool)")
         tap(target)
@@ -2142,7 +2142,7 @@ final class AppStoreCaptureTests: XCTestCase {
         let controls = try conceptALocalizedMonthControls(row)
         let text = controls.titleText
         try conceptAV4Require(text.isHittable && controls.rowButton.isHittable && controls.rowButton.isEnabled
-                             && (language == "ar" ? text.frame.midX > controls.rowButton.frame.midX
+                             && (["ar", "he", "ur"].contains(language) ? text.frame.midX > controls.rowButton.frame.midX
                                  : text.frame.midX < controls.rowButton.frame.midX),
                              "Tap the observed month title on its real row, RTL on the right, never the menu")
         // The title leaf's center is safely inside the row, away from either
@@ -2208,7 +2208,7 @@ final class AppStoreCaptureTests: XCTestCase {
                                  "Observed native Months collection must cover the real scroll region")
             // CollectionView itself is AX-unhittable on iOS 26 despite visible
             // cells. Drag in the actual on-screen list, not the AX container.
-            let start = app.coordinate(withNormalizedOffset: CGVector(dx: language == "ar" ? 0.92 : 0.08, dy: 0.55))
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: ["ar", "he", "ur"].contains(language) ? 0.92 : 0.08, dy: 0.55))
             start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: max(-80, min(80, shift)))))
             pause(0.3)
         }

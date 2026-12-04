@@ -130,6 +130,13 @@ class Variant3bControls(unittest.TestCase):
         import re
         old = subprocess.check_output(['git', 'show', BASE + ':PhotoMaidUITests/AppStoreCaptureTests.swift'], cwd=ROOT).decode().replace('\r\n', '\n')
         new = (ROOT / 'PhotoMaidUITests/AppStoreCaptureTests.swift').read_text(encoding='utf-8')
+        # Owner-authorized normal RTL navigation now includes Hebrew/Urdu.
+        # Normalize only these four exact legacy conditions; the dedicated
+        # regression rejects ar-only, missing/extra RTL sets and all other edits.
+        from test_concept_a_rtl_capture_routes import validate as validate_rtl_routes
+        self.assertTrue(validate_rtl_routes(new))
+        self.assertEqual(old.count('language == "ar"'), 4)
+        old = old.replace('language == "ar"', '["ar", "he", "ur"].contains(language)')
         def methods(text):
             return {m[1]: m[0] for m in re.finditer(r'^    (?:(?:private|override) )?func (\w+)\b.*?^    }', text, re.M | re.S)}
         before, after = methods(old), methods(new)

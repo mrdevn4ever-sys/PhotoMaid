@@ -89,6 +89,12 @@ class SwiftSourceContracts(unittest.TestCase):
         old = subprocess.check_output(['git', 'show', BASE + ':PhotoMaidUITests/AppStoreCaptureTests.swift'],
                                       cwd=locales.ROOT).decode('utf-8')
         current = SWIFT.read_text(encoding='utf-8')
+        # Only the two inherited editor-rail predicates are expanded by the
+        # owner-authorized ar/he/ur navigation patch; all other bytes stay bound.
+        from test_concept_a_rtl_capture_routes import validate as validate_rtl_routes
+        self.assertTrue(validate_rtl_routes(current))
+        self.assertEqual(old.count('language == "ar"'), 2)
+        old = old.replace('language == "ar"', '["ar", "he", "ur"].contains(language)')
         # Exact bounded OCR-only addition to the existing localized branch.
         # Restore it for the legacy-body comparison; new tests verify its guard.
         from test_concept_a_3b_smoke04_regressions import restore_legacy_held_scope

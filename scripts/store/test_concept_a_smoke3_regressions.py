@@ -36,6 +36,12 @@ class SwiftScopeContracts(unittest.TestCase):
     def test_only_three_existing_localized_methods_change_and_five_helpers_are_added(self):
         old = subprocess.check_output(['git', 'show', BASE + ':PhotoMaidUITests/AppStoreCaptureTests.swift'],
                                       cwd=locales.ROOT).decode('utf-8').replace('\r\n', '\n')
+        # Preserve exact legacy comparison after only the separately tested
+        # normal-RTL editor predicates are expanded to ar/he/ur.
+        from test_concept_a_rtl_capture_routes import validate as validate_rtl_routes
+        self.assertTrue(validate_rtl_routes(SWIFT))
+        self.assertEqual(old.count('language == "ar"'), 2)
+        old = old.replace('language == "ar"', '["ar", "he", "ur"].contains(language)')
         before, after = methods(old), methods(SWIFT)
         changed = {'conceptALocalizedReduceTransparency', 'captureConceptALocalizedSmartReview',
                    'test09ConceptALocalizedStoreScreenshots', 'holdSwipe'}
