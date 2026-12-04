@@ -36,6 +36,7 @@ import audit_concept_a_locale_copy as copy_gate
 import concept_a_locales as locale_map
 import locale_text_hb as hb
 import render_concept_a_1320 as base
+import concept_a_3b_contract as three_b
 
 ROOT = Path(__file__).resolve().parents[2]
 MASTER = ROOT / 'app-store/concepts/A/r5-copy-en.json'
@@ -45,7 +46,11 @@ SIZE = (1320, 2868)
 PHONE = (180, 700, 1140, 2787)
 HEAD = (96, 255, 1224, 495)
 SUB = (96, 528, 1224, 655)
-SRGB_ICC = ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes()
+ENGLISH3 = ROOT / 'app-store/concepts/A/r5/en-US/03-confirm-delete.png'
+ENGLISH3_BINDING = ROOT / 'app-store/concepts/A/locales/r5-english3-binding.json'
+# Reuse the accepted explicit profile, not a clock-dependent new ICC header.
+with Image.open(ENGLISH3) as _accepted:
+    SRGB_ICC = _accepted.info['icc_profile']
 SHA = re.compile(r'[0-9a-f]{64}\Z')
 COMMIT = re.compile(r'[0-9a-f]{40}\Z')
 POSITIVE = re.compile(r'[1-9][0-9]*\Z')
@@ -154,8 +159,8 @@ def validate_locale_binding(store: str, provenance: dict, alias: dict,
     target = locale_map.resolve(store)
     native = provenance.get('locale')
     run = provenance.get('run')
-    need(provenance.get('schema_version') == 2 and provenance.get('status') == 'PASS' and
-         provenance.get('scene') == 'concept-a-r5-localized-twelve-native-ui-sources' and
+    need(provenance.get('schema_version') == 3 and provenance.get('status') == 'PASS' and
+         provenance.get('scene') == three_b.SCENE and
          provenance.get('errors') == [] and type(native) is dict and type(run) is dict,
          'Exact localized native collector PASS required')
     representative = native.get('store_locale')
@@ -184,20 +189,27 @@ def validate_locale_binding(store: str, provenance: dict, alias: dict,
          alias.get('same_native_region') is (target['region'] == native['region']) and
          alias.get('native_provenance_sha256') == provenance_sha and
          alias.get('native_capture_status') == 'PASS' and
+         alias.get('run_id') == run_id and alias.get('run_attempt') == attempt and
+         alias.get('capture_commit') == commit and
+         alias.get('image3_variant') == three_b.variant(target['language']) and
+         alias.get('native_sources_sha256') == {r['file']: r['sha256'] for r in provenance.get('screens', [])} and
          str(alias.get('marketing_copy_status', '')).startswith('NOT RUN'),
          'Store alias not bound to the exact same-language native capture bytes')
     need(provenance.get('native_xctest') ==
          {'status': 'PASS', 'test': TEST, 'passed': 1, 'failed': 0, 'skipped': 0},
          'Exactly one passing unskipped localized native test09 required')
     for gate in ('fixture', 'native_xctest', 'actual_photokit', 'source_pixels',
-                 'approved_scene_states', 'native_settings', 'ui_localization', 'app_and_device'):
+                 'approved_scene_states', 'native_settings', 'ui_localization', 'app_and_device', 'image3_variant'):
         need(provenance.get('gates', {}).get(gate, {}).get('status') == 'PASS',
              'Native capture gate not PASS: ' + gate)
     need(provenance['gates'].get('run_pins', {}).get('commit') == commit and
          provenance['gates']['run_pins'].get('run_attempt') == attempt,
          'Native runner pin gate differs from capture binding')
-    need(provenance.get('visual_qa') == 'NOT RUN' and
-         str(provenance.get('native_dialog_language_and_appearance', '')).startswith('NOT RUN'),
+    need(provenance.get('image3_variant') == three_b.variant(target['language']) and
+         provenance['gates']['image3_variant'].get('variant') == three_b.variant(target['language']) and
+         provenance.get('visual_qa') == 'NOT RUN' and
+         str(provenance.get('native_dialog_language_and_appearance', '')).startswith(
+             'NOT RUN' if target['language'] == 'en' else 'NOT APPLICABLE'),
          'Unreviewed native dialog/visual gate must not be claimed as PASS')
     return {'language': target['language'], 'representative': representative,
             'commit': commit, 'branch': BRANCH, 'run_id': run_id, 'run_attempt': attempt}
@@ -226,14 +238,25 @@ def preflight(source_root: Path, stores: list[str]) -> tuple[dict, dict, list[di
         alias_path = bound_file(root, f'store-locale-provenance/{store}.json')
         alias = checked_json(alias_path)
         pins = validate_locale_binding(store, provenance, alias, native_sha)
+        store_required = {'screenshots/' + name + '.png' for name in three_b.screens(language)}
         screen_rows = provenance.get('screens', []) + provenance.get('detail_screens', [])
         need(type(provenance.get('screens')) is list and
              type(provenance.get('detail_screens', [])) is list and
-             len(screen_rows) == len(required) and
-             {row.get('file') for row in screen_rows} == required,
+             len(screen_rows) == 12 and
+             {row.get('file') for row in screen_rows} == store_required,
              'All twelve hash-bound native sources (including two detail scenes) required')
         verified = {row['file']: validate_native_file(root, row['file'], row)
                     for row in screen_rows}
+        need(all(r.get('run_id') == pins['run_id'] and r.get('run_attempt') == pins['run_attempt'] and
+                 r.get('capture_commit') == pins['commit'] and r.get('capture_language') == language for r in screen_rows),
+             'Every native source must bind this exact run/attempt/commit/language')
+        three_b.duplicate_sources(screen_rows, language)
+        image3 = three_b.validate(root, locale_map.resolve(pins['representative']),
+            checked_json(ROOT / 'PhotoMaid/Resources/Localizable.xcstrings')['strings']) if language != 'en' else None
+        if image3 is not None:
+            need(provenance['gates']['image3_variant'] == image3,
+                 'Native 3b collector and renderer disagree on exact source/text/no-dialog proof')
+        reviews = checked_source_review(root, pins, verified)
         logo = provenance.get('native_dial_logo')
         need(type(logo) is dict, 'Native dial/wordmark absent')
         logo_row = validate_native_file(root, 'branding/native-wordmark.png', logo,
@@ -255,16 +278,49 @@ def preflight(source_root: Path, stores: list[str]) -> tuple[dict, dict, list[di
              'Wrong target-language marketing-copy binding')
         bindings.append({'store_locale': store, 'root': root, 'pins': pins,
                          'provenance_sha256': native_sha, 'alias_sha256': sha(alias_path),
-                         'native_inputs': verified, 'wordmark': logo_row})
+                         'native_inputs': verified, 'wordmark': logo_row, 'image3': image3,
+                         'review_bindings': reviews})
     # Pixel-identical screens across different UI languages are a suspicious
     # substitution even when aliases legitimately share a single language root.
     by_language = {}
     for b in bindings:
         by_language.setdefault(b['pins']['language'], b)
-    for relative in required:
+    for relative in required - {'screenshots/concept-a-delete-confirm.png'}:
         hashes = [b['native_inputs'][relative]['sha256'] for b in by_language.values()]
         need(len(hashes) == len(set(hashes)), 'Cross-language native UI PNG reused: ' + relative)
     return design, bundle, bindings
+
+
+def checked_source_review(root: Path, pins: dict, verified: dict) -> dict:
+    attempt = checked_json(bound_file(root, 'native-run-attempt.json'))
+    jobs = checked_json(bound_file(root, 'native-run-jobs.json'))
+    need(type(attempt.get('id')) is int and str(attempt['id']) == pins['run_id'] and
+         type(attempt.get('run_attempt')) is int and str(attempt['run_attempt']) == pins['run_attempt'] and
+         attempt.get('head_sha') == pins['commit'] and attempt.get('head_branch') == BRANCH and
+         attempt.get('event') == 'workflow_dispatch' and attempt.get('status') == 'completed' and
+         attempt.get('conclusion') == 'success' and attempt.get('path') == '.github/workflows/app-store-refresh.yml',
+         'Exact successful native run/attempt API response required; later reruns cannot certify these sources')
+    rows = jobs.get('jobs')
+    need(type(rows) is list and type(jobs.get('total_count')) is int and jobs['total_count'] == len(rows) and rows and
+         all(j.get('status') == 'completed' and j.get('conclusion') in ('success', 'skipped')
+             and str(j.get('run_id')) == pins['run_id'] and j.get('head_sha') == pins['commit']
+             and j.get('run_attempt') == int(pins['run_attempt']) for j in rows),
+         'Complete exact-attempt native job inventory required')
+    capture = [j for j in rows if j.get('name', '').startswith('Native shard ')]
+    need(capture and all(j['conclusion'] == 'success' and j.get('runner_name') and
+         any(s.get('name') == 'Select stable Xcode; build once, then sequentially reboot and capture each language'
+             and s.get('conclusion') == 'success' for s in j.get('steps', [])) for j in capture),
+         'Native capture/build execution is not proved by runner acquisition or a workflow badge')
+    review = checked_json(bound_file(root, 'source-visual-review.json'))
+    need(review.get('schema') == 1 and review.get('status') == 'PASS' and
+         all(review.get(key) == pins[key] for key in ('run_id', 'run_attempt', 'commit')) and
+         review.get('image3_variant') == three_b.variant(pins['language']) and
+         review.get('source_sha256') == {key: row['sha256'] for key, row in verified.items()} and
+         review.get('method') == 'actual native pixels and saved AX reviewed; no generated UI' and
+         type(review.get('findings')) is list and len(review['findings']) >= 12,
+         'Every native source needs hash-bound actual pixel/AX review before Store rendering')
+    return {name: sha(root / name) for name in
+            ('native-run-attempt.json', 'native-run-jobs.json', 'source-visual-review.json')}
 
 
 def _brand_size(root: Path, row: dict) -> tuple[int, int]:
@@ -307,7 +363,7 @@ def draw_wordmark(canvas: Image.Image, path: Path, rtl: bool) -> dict:
 
 
 def append_detail(canvas: Image.Image, root: Path, detail: dict) -> dict:
-    relative = 'screenshots/' + NATIVE_NAMES[detail['source']]
+    relative = 'screenshots/' + (detail['source'] if detail['source'] == 'concept-a-trash-detail.png' else NATIVE_NAMES[detail['source']])
     original = image_srgb(root / relative)
     crop, box = tuple(detail['crop']), tuple(detail['box'])
     need(0 <= crop[0] < crop[2] <= original.width and 0 <= crop[1] < crop[3] <= original.height,
@@ -395,13 +451,27 @@ def render(source_root: Path, output: Path, stores: list[str]) -> dict:
                 donor = image_srgb(root / 'screenshots/concept-a-swipe.png')
                 phone = base.native_island(phone, donor)
                 base.paste_rounded(canvas, phone, PHONE, 94, shadow=True, border=8)
-                details = [append_detail(canvas, root, d) for d in slot.get('details', [])]
+                detail_specs = b['image3']['native_details'] if position == 3 and b['image3'] else slot.get('details', [])
+                details = [append_detail(canvas, root, d) for d in detail_specs]
+                if position == 3 and item['language'] == 'en':
+                    # Retain the accepted English native composition exactly;
+                    # regional marketing copy remains the immutable locale bundle.
+                    accepted = ENGLISH3
+                    need(sha(accepted) == '1d4ae5bf368d8126d951ec5bcf69bf24a037e5ece024443ca2b4a6666ac14144',
+                         'Approved English r5 image 3 changed')
+                    retained = image_srgb(accepted)
+                    canvas.paste(retained.crop((0, 700, 1320, 2868)), (0, 700))
                 filename = slot['file']
                 need(filename == translated['file'] and filename.startswith(f'{position:02}-') and
                      not FORBIDDEN.search(' '.join(lines) + ' ' + translated['subtitle']),
                      'Wrong slot filename/order or forbidden copy')
                 target = folder / filename
-                canvas.save(target, format='PNG', optimize=True, icc_profile=SRGB_ICC)
+                if position == 3 and store in ('en-US', 'en-GB', 'en-CA'):
+                    need(lines == slot['headline_lines'] and translated['subtitle'] == slot['subtitle'],
+                         'Exact English r5 reuse cannot discard a regional copy difference')
+                    shutil.copyfile(ENGLISH3, target)
+                else:
+                    canvas.save(target, format='PNG', optimize=True, icc_profile=SRGB_ICC)
                 with Image.open(target) as actual:
                     actual.load()
                     need(actual.format == 'PNG' and actual.size == SIZE and actual.mode == 'RGB' and
@@ -412,6 +482,9 @@ def render(source_root: Path, output: Path, stores: list[str]) -> dict:
                                  'phone_box': list(PHONE), 'phone_corner_radius': 94,
                                  'system_cutout_source': 'screenshots/concept-a-swipe.png',
                                  'native_details': details, 'wordmark': logo,
+                                 'image3_variant': three_b.variant(item['language']) if position == 3 else None,
+                                 'retained_english_native_region': [0, 700, 1320, 2868] if position == 3 and item['language'] == 'en' else None,
+                                 'retained_english_evidence': checked_json(ENGLISH3_BINDING) if position == 3 and item['language'] == 'en' else None,
                                  'headline': heading, 'subtitle': caption})
             previews = []
             for name, rows, width in (('00-overview.jpg', rendered, 185),
@@ -432,6 +505,9 @@ def render(source_root: Path, output: Path, stores: list[str]) -> dict:
                        'capture': b['pins'], 'provenance_sha256': b['provenance_sha256'],
                        'store_alias_sha256': b['alias_sha256'],
                        'native_inputs': {**b['native_inputs'], b['wordmark']['file']: b['wordmark']},
+                       'image3_variant': three_b.variant(item['language']),
+                       'image3_proof': b['image3'], 'review_bindings': b['review_bindings'],
+                       'english3_binding_sha256': sha(ENGLISH3_BINDING) if item['language'] == 'en' else None,
                        'master_sha256': sha(MASTER), 'copy_bundle_sha256': sha(BUNDLE),
                        'font_manifest_sha256': sha(FONT_MANIFEST), 'font_files': fonts,
                        'renderer_sha256': sha(Path(__file__)), 'text_helper_sha256': sha(Path(hb.__file__)),

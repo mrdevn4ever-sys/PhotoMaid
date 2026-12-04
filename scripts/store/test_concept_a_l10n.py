@@ -81,7 +81,7 @@ class LocaleContracts(unittest.TestCase):
         self.assertNotIn('build', data['jobs'])
         self.assertEqual(data['jobs']['english-call']['if'], "inputs.locales == 'en'")
         self.assertEqual(data['jobs']['english-call']['needs'], 'call-guard')
-        self.assertEqual(data['jobs']['plan']['if'], "inputs.locales != 'en'")
+        self.assertEqual(data['jobs']['plan']['if'], "inputs.locales != 'en' && inputs.locales != 'diagnostic' && inputs.locales != 'diagnostic-27'")
         self.assertEqual(data['jobs']['call-guard']['if'], "inputs.locales == 'en'")
         self.assertEqual(data['jobs']['call-guard']['runs-on'], 'ubuntu-24.04')
         self.assertIn('Unsupported workflow_call', str(data['jobs']['call-guard']['steps']))
@@ -100,7 +100,7 @@ class LocaleContracts(unittest.TestCase):
         self.assertIn('test08ConceptAV4StoreScreenshots',
                       (locales.ROOT / 'scripts/store/capture.sh').read_text(encoding='utf-8'))
         self.assertIn('run_concept_a_l10n_shard.py', str(data['jobs']['capture']['steps']))
-        self.assertEqual(data['jobs']['capture']['env']['CAPTURE_IOS_RUNTIME'], '26.5')
+        self.assertEqual(data['jobs']['capture']['env']['CAPTURE_IOS_RUNTIME'], '26.4')
         self.assertIn("os.environ['CAPTURE_IOS_RUNTIME']", inspect.getsource(runner.main))
         self.assertIn("'--ios-runtime', ios_runtime", inspect.getsource(runner.main))
         self.assertIn("device.get('runtime_requested') == requested", inspect.getsource(collector.collect))
@@ -237,7 +237,8 @@ class ProvenanceNegativeControls(unittest.TestCase):
                     'localizedText': catalog.get(key, {}).get('localizations', {}).get('ar', {}).get('stringUnit', {}).get('value', 'formatted native quantity'),
                     'actualLabel': catalog.get(key, {}).get('localizations', {}).get('ar', {}).get('stringUnit', {}).get('value', 'formatted native quantity'),
                     'nativeAXFile': f'screenshots/{name}.txt'}
-                   for name, key in zip(collector.SCREENS, collector.KEYS)]
+                   for name, key in zip(collector.three_b.screens('ar'),
+                       ('basket_empty_media' if key == 'basket_confirm_media_action' else key for key in collector.KEYS))]
         (self.root / 'localized-ui-proof.json').write_text(json.dumps({
             'schema': 1, 'storeLocale': 'ar-SA', 'language': 'ar', 'appleLocale': 'ar_SA',
             'heldSwipeDirection': 'right', 'rtlIllustrativeGestureUndone': True,

@@ -45,7 +45,8 @@ class SwiftScopeContracts(unittest.TestCase):
         for name in set(before) - changed:
             self.assertEqual(before[name], after[name], name)
         self.assertEqual(set(after) - set(before), {'conceptALocalizedMonthControls', 'conceptALocalizedOpenMonth',
-            'conceptALocalizedMonthGeometry', 'captureConceptALocalizedMonths', 'captureConceptALocalizedGames'})
+            'conceptALocalizedMonthGeometry', 'captureConceptALocalizedMonths', 'captureConceptALocalizedGames',
+            'captureConceptATrash3b'})
 
     def test_localized_month_title_center_distinct_from_native_ellipsis(self):
         body = methods(SWIFT)['conceptALocalizedMonthControls']

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "policy": "Retain the approved English image-3 native composition exactly. Non-English variants may not consume any of these pixels.",
+  "accepted_export": "app-store/concepts/A/r5/en-US/03-confirm-delete.png",
+  "accepted_export_sha256": "1d4ae5bf368d8126d951ec5bcf69bf24a037e5ece024443ca2b4a6666ac14144",
+  "source_manifest_sha256": "9391f78349c419790ef0caeae1daf6bd4207bfbf6533d038bf006518bc96a965",
+  "source_provenance_sha256": "c3af41f0bcff8f0eb7ff208b0137f6fa0fdc071c110dacdcd888f9196ac762db",
+  "capture_commit": "91993afeb3dfd2e6dc8fdd9d27041de5a681ae28",
+  "workflow_run": "47051423735",
+  "run_attempt": "1",
+  "native_sha256": {
+    "screenshots/concept-a-trash.png": "4dc12fdfcaf07db271a4f2f98bdb2ed2979bce9802d909c7983d028efce618cd",
+    "screenshots/concept-a-delete-confirm.png": "8d8a097bd5bf6016d51741842e8b789f8df8ba391d1ab4a36df83eed94a5aa97",
+    "screenshots/concept-a-swipe.png": "8fefb0c3649ff54b0cedb21562b71cac55e0b19f2a00ff7b627dd7d3a0dc3970"
+  },
+  "whole_export_reuse": ["en-US", "en-GB", "en-CA"],
+  "native_region_reuse_with_unchanged_regional_copy": ["en-AU"],
+  "retained_native_region": [0, 700, 1320, 2868],
+  "note": "r5-copy-50.json deliberately has a distinct en-AU headline. Preserve it; this is an English regional marketing adaptation, not a recaptured or translated system dialog. Historical source attribution overrides the new run for this retained native region only."
+}

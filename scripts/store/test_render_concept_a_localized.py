@@ -46,8 +46,8 @@ class LocalizedConceptAContract(unittest.TestCase):
     def test_english_native_provenance_rejected_for_arabic(self):
         # Even perfect-looking hash metadata cannot turn en UI into ar native UI.
         en = renderer.locale_map.resolve('en-US')
-        proof = {'schema_version': 2, 'status': 'PASS', 'errors': [],
-                 'scene': 'concept-a-r5-localized-twelve-native-ui-sources', 'locale': en,
+        proof = {'schema_version': 3, 'status': 'PASS', 'errors': [],
+                 'scene': renderer.three_b.SCENE, 'locale': en,
                  'run': {'store_locale': 'en-US', 'language': 'en', 'region': 'US',
                          'apple_locale': 'en_US', 'branch': renderer.BRANCH,
                          'commit': 'a'*40, 'run_id': '123', 'run_attempt': '1',
@@ -95,20 +95,24 @@ class LocalizedConceptAContract(unittest.TestCase):
                'commit': 'b'*40, 'branch': renderer.BRANCH, 'run_id': '345',
                'run_attempt': '2', 'workflow_url': 'https://github.com/o/r/actions/runs/345/attempts/2',
                'store_locales': ['ar-SA']}
-        p = {'schema_version': 2, 'status': 'PASS', 'errors': [],
-             'scene': 'concept-a-r5-localized-twelve-native-ui-sources', 'locale': ar,
+        p = {'schema_version': 3, 'status': 'PASS', 'errors': [],
+             'scene': renderer.three_b.SCENE, 'locale': ar,
              'run': run, 'native_xctest': {'status': 'PASS', 'test': renderer.TEST,
                                          'passed': 1, 'failed': 0, 'skipped': 0},
              'gates': {key: {'status': 'PASS'} for key in (
                  'fixture', 'native_xctest', 'actual_photokit', 'source_pixels',
-                 'approved_scene_states', 'native_settings', 'ui_localization', 'app_and_device')},
-             'visual_qa': 'NOT RUN', 'native_dialog_language_and_appearance': 'NOT RUN'}
+                 'approved_scene_states', 'native_settings', 'ui_localization', 'app_and_device', 'image3_variant')},
+             'image3_variant': '3b-native-app-trash-no-dialog',
+             'visual_qa': 'NOT RUN', 'native_dialog_language_and_appearance': 'NOT APPLICABLE'}
+        p['gates']['image3_variant']['variant'] = '3b-native-app-trash-no-dialog'
         p['gates']['run_pins'] = {'commit': run['commit'], 'run_attempt': '2'}
         alias = {'schema': 1, 'store_locale': 'ar-SA', 'ui_language': 'ar',
                  'store_region': 'SA', 'capture_store_locale': 'ar-SA',
                  'capture_apple_locale': 'ar_SA', 'capture_region': 'SA',
                  'same_native_region': True, 'native_provenance_sha256': sha,
                  'native_capture_status': 'PASS', 'marketing_copy_status': 'NOT RUN'}
+        alias.update({'run_id': '345', 'run_attempt': '2', 'capture_commit': 'b'*40,
+                      'image3_variant': '3b-native-app-trash-no-dialog', 'native_sources_sha256': {}})
         self.assertEqual(renderer.validate_locale_binding('ar-SA', p, alias, sha)['run_attempt'], '2')
         alias['native_provenance_sha256'] = 'c'*64
         with self.assertRaisesRegex(ValueError, 'alias'):

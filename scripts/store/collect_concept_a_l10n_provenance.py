@@ -25,6 +25,7 @@ from PIL import Image
 import build_concept_a_v4_fixture as fixture_builder
 import collect_concept_a_v4_provenance as v4
 import concept_a_locales
+import concept_a_3b_contract as three_b
 
 BRANCH = 'hermes/store-concept-a-en'
 TEST = 'AppStoreCaptureTests/test09ConceptALocalizedStoreScreenshots'
@@ -461,10 +462,11 @@ def validate_screens(root, row, receipts):
         need(type(name) is str and name not in by_file, 'Duplicate native screenshot receipt')
         need(item.get('language') == row['language'], 'UI test receipt used another language')
         by_file[name] = item
-    expected = {name + '.png' for name in SCREENS}
+    names = three_b.screens(row['language'])
+    expected = {name + '.png' for name in names}
     need(expected <= set(by_file), 'Native capture receipts omit an approved r5 slot/detail source')
     actual = []
-    for name in SCREENS:
+    for name in names:
         relative = f'screenshots/{name}.png'
         need(name + '.png' in by_file, 'Missing own-locale actual capture receipt: ' + name)
         path = local_file(root, relative)
@@ -475,8 +477,7 @@ def validate_screens(root, row, receipts):
                  'Genuine opaque full-size iPhone screen required: ' + relative)
             actual.append({'file': relative, 'sha256': digest(path), 'bytes': path.stat().st_size,
                            'width': image.width, 'height': image.height, 'mode': image.mode})
-    need(len({item['sha256'] for item in actual}) == len(SCREENS),
-         'Different approved native scenes unexpectedly reuse the same screenshot bytes')
+    three_b.duplicate_sources(actual, row['language'])
     held = load(root, 'stills/concept-a-l10n-swipe.json')
     need(held.get('name') == 'concept-a-l10n-swipe' and type(held.get('returncode')) is int
          and held['returncode'] == 0 and type(held.get('requested')) in (int, float)
@@ -614,22 +615,27 @@ def validate_states(root, row, screens):
     smart_tree = local_file(root, 'screenshots/concept-a-v4-smart-review.txt').read_text(encoding='utf-8')
     need(any('Button' in line and smart['resultsButton'] in line for line in smart_tree.splitlines()),
          'Actual native Smart Review result button must appear in saved source AX')
-    dialog = load(root, 'localized-system-dialog.json')
-    bounds = v4.rect(dialog.get('nativeRect'), 'actual system-dialog native rect')
-    native_final = validate_native_dialog(root, dialog.get('nativeDialog'), 2, 'localized-final-system-alert')
-    need(dialog.get('nativeButtonsUntouched') is True and set(dialog.get('trashAssetIDs', [])) == expected_trash
-         and dialog.get('systemAlertLabel') == native_final['title']
-         and dialog.get('systemButtonLabels') == native_final['buttonLabels']
-         and local_file(root, 'screenshots/concept-a-delete-confirm-system.txt').read_bytes() ==
-             local_file(root, 'localized-final-system-alert.txt').read_bytes(),
-         'Final two-photo native confirmation must be capture-only and bind exact neutral originals')
-    need(dialog.get('source') == 'screenshots/concept-a-delete-confirm.png'
-         and type(dialog.get('consecutiveStableSamples')) is int
-         and dialog['consecutiveStableSamples'] >= 3
-         and v4.contains((0, 0, 1206, 2622), bounds)
-         and digest(local_file(root, 'stills/concept-a-l10n-delete-confirm-before.png'))
-             == by_name['screenshots/concept-a-delete-confirm.png'],
-         'Approved delete source must be the unchanged, stabilized real iOS dialog frame')
+    if row['language'] == 'en':
+        dialog = load(root, 'localized-system-dialog.json')
+        bounds = v4.rect(dialog.get('nativeRect'), 'actual system-dialog native rect')
+        native_final = validate_native_dialog(root, dialog.get('nativeDialog'), 2, 'localized-final-system-alert')
+        need(dialog.get('nativeButtonsUntouched') is True and set(dialog.get('trashAssetIDs', [])) == expected_trash
+             and dialog.get('systemAlertLabel') == native_final['title']
+             and dialog.get('systemButtonLabels') == native_final['buttonLabels']
+             and local_file(root, 'screenshots/concept-a-delete-confirm-system.txt').read_bytes() ==
+                 local_file(root, 'localized-final-system-alert.txt').read_bytes(),
+             'Final two-photo native confirmation must be capture-only and bind exact neutral originals')
+        need(dialog.get('source') == 'screenshots/concept-a-delete-confirm.png'
+             and type(dialog.get('consecutiveStableSamples')) is int
+             and dialog['consecutiveStableSamples'] >= 3
+             and v4.contains((0, 0, 1206, 2622), bounds)
+             and digest(local_file(root, 'stills/concept-a-l10n-delete-confirm-before.png'))
+                 == by_name['screenshots/concept-a-delete-confirm.png'],
+             'Approved delete source must be the unchanged, stabilized real iOS dialog frame')
+    else:
+        captured = state('l10n-trash-3b-captured')
+        need(captured.get('basketIDs') == trash.get('basketIDs') and captured.get('decisions') == trash.get('decisions'),
+             '3b capture must preserve the same actual Trash/ledger state without confirmation input')
     games = load(root, 'concept-a-games-round.json')
     need(games.get('cardCount') == 24 and type(games.get('matchedCardIDs')) is list
          and len(set(games['matchedCardIDs'])) >= 6 and games.get('finished') is False
@@ -642,11 +648,13 @@ def validate_states(root, row, screens):
             'notification_preflights': notification_preflights,
             'vault_proof_sha256': digest(local_file(root, 'localized-vault-proof.json')),
             'month_progress': month, 'smart_review_sha256': digest(local_file(root, 'smart-review-proof.json')),
-            'dialog_receipt_sha256': digest(local_file(root, 'localized-system-dialog.json')),
+            'dialog_receipt_sha256': digest(local_file(root, 'localized-system-dialog.json')) if row['language'] == 'en' else None,
             'games_round_sha256': digest(local_file(root, 'concept-a-games-round.json'))}
 
 
 def validate_ui(root, row, screens):
+    names = three_b.screens(row['language'])
+    keys = tuple('basket_empty_media' if row['language'] != 'en' and key == 'basket_confirm_media_action' else key for key in KEYS)
     proof = load(root, 'localized-ui-proof.json')
     need(proof.get('schema') == 1 and proof.get('storeLocale') == row['store_locale']
          and proof.get('language') == row['language'] and proof.get('appleLocale') == row['apple_locale'],
@@ -665,7 +673,7 @@ def validate_ui(root, row, screens):
          and len({(item.get('file'), item.get('key')) for item in anchors}) == len(anchors),
          'Native anchor set must equal the r5 sources with unique observed semantic keys')
     changed = 0
-    for name, key in zip(SCREENS, KEYS):
+    for name, key in zip(names, keys):
         a = next((item for item in anchors if item['file'] == f'screenshots/{name}.png' and item.get('key') == key), None)
         need(a is not None, name + ': required source semantic/AX key missing')
         need(a.get('key') == key, name + ': expected screen semantic/key changed')
@@ -749,19 +757,23 @@ def validate_ui(root, row, screens):
                   or re.search(r'\blabel:\s*"' + re.escape(item['actualLabel']) + r'"', line))
                  for line in lines), 'Actual Smart Review kind label must exist on its saved native AX role')
     need(row['language'] == 'en' or changed >= 3, 'Only English UI anchors were observed for a non-English Store locale')
-    dialog = load(root, 'localized-system-dialog.json')
-    confirmation = next(item for item in anchors if item['file'] == 'screenshots/concept-a-delete-confirm.png')
-    need(dialog.get('schema') == 1 and dialog.get('actualAppConfirmation') == confirmation['localizedText']
-         and type(dialog.get('systemButtonLabels')) is list and len(dialog['systemButtonLabels']) >= 2
-         and all(type(label) is str and bool(label.strip()) for label in dialog['systemButtonLabels'])
-         and type(dialog.get('systemAlertLabel')) is str and bool(dialog['systemAlertLabel'].strip()),
-         'Actual SpringBoard alert labels and native action context required')
-    system_ax = local_file(root, 'screenshots/concept-a-delete-confirm-system.txt').read_text(encoding='utf-8')
-    need(all(any('Button' in line and label in line for line in system_ax.splitlines())
-                 for label in dialog['systemButtonLabels']),
-         'Actual saved SpringBoard alert AX must contain both observed system buttons')
-    need(dialog.get('languageGate', '').startswith('NOT RUN') and proof.get('systemDialogLanguage', '').startswith('NOT RUN'),
-         'System alert language may not be falsely marked verified')
+    if row['language'] == 'en':
+        dialog = load(root, 'localized-system-dialog.json')
+        confirmation = next(item for item in anchors if item['file'] == 'screenshots/concept-a-delete-confirm.png')
+        need(dialog.get('schema') == 1 and dialog.get('actualAppConfirmation') == confirmation['localizedText']
+             and type(dialog.get('systemButtonLabels')) is list and len(dialog['systemButtonLabels']) >= 2
+             and all(type(label) is str and bool(label.strip()) for label in dialog['systemButtonLabels'])
+             and type(dialog.get('systemAlertLabel')) is str and bool(dialog['systemAlertLabel'].strip()),
+             'Actual SpringBoard alert labels and native action context required')
+        system_ax = local_file(root, 'screenshots/concept-a-delete-confirm-system.txt').read_text(encoding='utf-8')
+        need(all(any('Button' in line and label in line for line in system_ax.splitlines())
+                     for label in dialog['systemButtonLabels']),
+             'Actual saved SpringBoard alert AX must contain both observed system buttons')
+        need(dialog.get('languageGate', '').startswith('NOT RUN') and proof.get('systemDialogLanguage', '').startswith('NOT RUN'),
+             'System alert language may not be falsely marked verified')
+    else:
+        need(proof.get('systemDialogLanguage') == 'NOT APPLICABLE; variant 3b does not open the final confirmation',
+             'Non-English native UI proof must explicitly exclude final system-dialog pixels')
     game = load(root, 'concept-a-games-round.json')
     game_anchor = next(item for item in anchors if item['file'] == 'screenshots/concept-a-games.png')
     need(game.get('matchedPrefix') == game_anchor['localizedText']
@@ -770,7 +782,7 @@ def validate_ui(root, row, screens):
          'Actual localized matched photo-card readback required')
     return {'status': 'PASS', 'native_ui_anchors': len(SCREENS), 'non_english_keys': changed,
             'ui_proof_sha256': digest(local_file(root, 'localized-ui-proof.json')),
-            'system_dialog_sha256': digest(local_file(root, 'localized-system-dialog.json')),
+            'system_dialog_sha256': digest(local_file(root, 'localized-system-dialog.json')) if row['language'] == 'en' else None,
             'system_dialog_language_visual': 'NOT RUN'}
 
 
@@ -801,6 +813,8 @@ def collect(root, sources, allowlist, fixture_root, locale):
     pins = gate('run_pins', lambda: validate_pins(root, row))
     design = gate('approved_r5_source_set', approved_sources)
     gate('native_settings', lambda: validate_settings(root, row))
+    gate('image3_variant', lambda: three_b.validate(root, row, json.loads((concept_a_locales.ROOT / 'PhotoMaid/Resources/Localizable.xcstrings').read_text(encoding='utf-8'))['strings'])
+         if row['language'] != 'en' else {'status': 'PASS', 'variant': three_b.variant('en'), 'visual_qa': 'NOT RUN'})
     manifest = gate('fixture', lambda: validate_fixture(root, sources, allowlist, fixture_root))
     test = gate('native_xctest', lambda: validate_test(root))
     fixture = manifest[0] if manifest else None
@@ -852,10 +866,10 @@ def collect(root, sources, allowlist, fixture_root, locale):
     bound_screens = [{**screen, 'run_id': pins['run_id'], 'run_attempt': pins['run_attempt'],
                       'capture_commit': pins['commit'], 'capture_language': row['language']}
                      for screen in files[0]] if files and pins else []
-    report = {'schema_version': 2, 'status': 'FAIL' if errors else 'PASS',
+    report = {'schema_version': 3, 'status': 'FAIL' if errors else 'PASS',
               'native_source_status': 'FAIL' if errors else 'PASS',
               'store_readiness_status': 'NOT RUN; marketing copy, system-dialog visual QA, exports and exact-attempt API completion remain independent',
-              'scene': 'concept-a-r5-localized-twelve-native-ui-sources', 'locale': row,
+              'scene': three_b.SCENE, 'locale': row, 'image3_variant': three_b.variant(row['language']),
               'approved_r5_source_master': design,
               'run': pins, 'fixture': manifest[1] if manifest else None,
               'native_xctest': test[0] if test else None,
@@ -863,7 +877,7 @@ def collect(root, sources, allowlist, fixture_root, locale):
               'screens': bound_screens,
               'source_pixels_sha256': {screen['file']: screen['sha256'] for screen in bound_screens},
               'native_dial_logo': files[1] if files else None,
-              'gates': gates, 'native_dialog_language_and_appearance': 'NOT RUN; inspect actual system-alert pixels/AX per locale',
+              'gates': gates, 'native_dialog_language_and_appearance': ('NOT RUN; inspect actual English system-alert pixels/AX' if row['language'] == 'en' else 'NOT APPLICABLE; 3b contains no final app/iOS dialog'),
               'visual_qa': 'NOT RUN', 'store_exports': 'NOT RUN',
               'exact_attempt_api_completion': 'NOT RUN; only post-run GET /actions/runs/ID/attempts/N + complete jobs can establish this',
               'captured_at': dt.datetime.now(dt.timezone.utc).isoformat(), 'errors': errors}

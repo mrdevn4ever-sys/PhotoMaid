@@ -1163,7 +1163,8 @@ final class AppStoreCaptureTests: XCTestCase {
         let sources = ["concept-a-swipe", "concept-a-large-files", "concept-a-trash",
                        "concept-a-vault", "concept-a-later", "concept-a-v4-months",
                        "concept-a-v4-smart-review", "concept-a-collage", "concept-a-editor",
-                       "concept-a-games", "concept-a-duplicates", "concept-a-delete-confirm"]
+                       "concept-a-games", "concept-a-duplicates",
+                       language == "en" ? "concept-a-delete-confirm" : "concept-a-trash-detail"]
         var anchors: [[String: Any]] = []
         func anchor(_ name: String, _ key: String, _ element: XCUIElement) throws {
             let text = t(key)
@@ -1491,7 +1492,8 @@ final class AppStoreCaptureTests: XCTestCase {
             conceptARequireVisible(conceptAText(count), "Real locale-formatted two-item trash count")
             let remove = try conceptALocalizedQuantity("basket_empty_media", count: 2)
             conceptARequireVisible(app.buttons[remove].firstMatch, "Real CLDR two-item Remove control")
-            snap("concept-a-trash")
+            if language == "en" { snap("concept-a-trash") }
+            else { try captureConceptATrash3b(remove: remove, count: count) }
             let savedTrash = try String(contentsOf: output.appendingPathComponent("screenshots/concept-a-trash.txt"), encoding: .utf8)
             let trashAction = try XCTUnwrap(savedTrash.split(separator: "\n").first { line in
                 line.range(of: #"\bButton\b"#, options: .regularExpression) != nil &&
@@ -1502,6 +1504,12 @@ final class AppStoreCaptureTests: XCTestCase {
             anchors.append(["file": "screenshots/concept-a-trash.png", "key": "basket_empty_media",
                             "localizedText": remove, "actualLabel": actualTrashLabel, "actualValue": actualTrashValue,
                             "actualRole": "Button", "nativeAXFile": "screenshots/concept-a-trash.txt"])
+            if language != "en" {
+                // Same immutable snapshot, not an invented confirmation screen.
+                anchors.append(["file": "screenshots/concept-a-trash-detail.png", "key": "basket_empty_media",
+                                "localizedText": remove, "actualLabel": actualTrashLabel, "actualValue": actualTrashValue,
+                                "actualRole": "Button", "nativeAXFile": "screenshots/concept-a-trash-detail.txt"])
+            } else {
             tap(app.buttons[remove].firstMatch)
             let confirm = String(format: t("basket_confirm_media_action"), locale: Locale(identifier: appleLocale), Int64(2))
             let confirmButton = app.buttons[confirm].firstMatch
@@ -1550,11 +1558,14 @@ final class AppStoreCaptureTests: XCTestCase {
                                   "source": "screenshots/concept-a-delete-confirm.png",
                                   "languageGate": "NOT RUN; independent native dialog language/pixel QA required"],
                                  to: "localized-system-dialog.json")
+            } // Non-English 3b never opens or taps the final app/iOS confirmation.
             try conceptAV4Write(["schema": 1, "storeLocale": storeLocale, "language": language,
                                   "appleLocale": appleLocale, "heldSwipeDirection": rtl ? "right" : "left",
                                   "rtlIllustrativeGestureUndone": rtl, "anchors": anchors,
                                   "nativeSources": sources.map { "screenshots/" + $0 + ".png" },
-                                  "systemDialogLanguage": "NOT RUN; native dialog requires independent visual review"],
+                                  "systemDialogLanguage": language == "en"
+                                    ? "NOT RUN; native dialog requires independent visual review"
+                                    : "NOT APPLICABLE; variant 3b does not open the final confirmation"],
                                  to: "localized-ui-proof.json")
             for name in sources { try conceptAAssertPNG(output.appendingPathComponent("screenshots/\(name).png")) }
             try conceptAAssertPNG(output.appendingPathComponent("screenshots/concept-a-logo.png"), screen: false)
@@ -1568,6 +1579,98 @@ final class AppStoreCaptureTests: XCTestCase {
                                  to: "localized-failure.json")
             throw error
         }
+    }
+
+    /// test09 only: keep the complete real phone and two native enlarged bands.
+    /// No layout changes, model injection, dialog input or synthetic app content.
+    private func captureConceptATrash3b(remove: String, count: String) throws {
+        try conceptAV4Require(isConceptALocalized && language != "en", "Non-English test09 variant 3b only")
+        try conceptALocalizedAwaitNoSystemBanner("localized-before-trash-3b")
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let appAlerts = app.alerts.count, appSheets = app.sheets.count
+        let systemAlerts = system.alerts.count, systemSheets = system.sheets.count
+        try conceptAV4Require(appAlerts == 0 && appSheets == 0 && systemAlerts == 0 && systemSheets == 0,
+                             "Variant 3b must show genuine app Trash with no app or iOS dialog")
+        let bounds = app.frame
+        var actual: [[String: Any]] = []
+        var textFrames: [CGRect] = []
+        for (key, text) in [("basket", t("basket")), ("basket_count", count), ("basket_intro", t("basket_intro"))] {
+            let leaves = app.staticTexts.matching(NSPredicate(format: "label == %@", text))
+                .allElementsBoundByIndex.filter { $0.exists && bounds.contains($0.frame) &&
+                    $0.frame.height >= (key == "basket" ? 30 : 10) }
+            try conceptAV4Require(leaves.count == 1, "One full native text-bearing 3b leaf required for \(key)")
+            let leaf = try XCTUnwrap(leaves.first)
+            actual.append(["key": key, "actualRole": "StaticText", "actualLabel": leaf.label,
+                           "frame": conceptAV4Rect(leaf.frame)])
+            textFrames.append(leaf.frame)
+        }
+        let button = app.buttons[remove].firstMatch
+        try conceptAV4Require(button.exists && button.isEnabled && button.isHittable && bounds.contains(button.frame),
+                             "Complete real native two-item remove Button required, without tapping it")
+        let buttonFrame = button.frame
+        actual.append(["key": "basket_empty_media", "actualRole": "Button", "actualLabel": button.label,
+                       "frame": conceptAV4Rect(buttonFrame), "enabled": button.isEnabled, "hittable": button.isHittable])
+        let shot = XCUIScreen.main.screenshot()
+        let cg = try XCTUnwrap(shot.image.cgImage)
+        try conceptAV4Require(cg.width == 1206 && cg.height == 2622 && bounds == CGRect(x: 0, y: 0, width: 402, height: 874),
+                             "3b requires the complete actual native iPhone viewport")
+        snap("concept-a-trash", settle: 0, captured: shot)
+        let screenshot = output.appendingPathComponent("screenshots/concept-a-trash.png")
+        let ax = output.appendingPathComponent("screenshots/concept-a-trash.txt")
+        let detail = output.appendingPathComponent("screenshots/concept-a-trash-detail.png")
+        let detailAX = output.appendingPathComponent("screenshots/concept-a-trash-detail.txt")
+        try FileManager.default.copyItem(at: screenshot, to: detail)
+        try FileManager.default.copyItem(at: ax, to: detailAX)
+        shots.append(["file": "concept-a-trash-detail.png", "language": language, "appearance": "dark", "status": "PASS"])
+        let systemAX = output.appendingPathComponent("localized-trash-3b-system.txt")
+        try system.debugDescription.write(to: systemAX, atomically: true, encoding: .utf8)
+        // OCR only the immutable saved screenshot, never an expected-text overlay.
+        let recognition = VNRecognizeTextRequest()
+        recognition.recognitionLevel = .accurate
+        recognition.automaticallyDetectsLanguage = true
+        recognition.usesLanguageCorrection = false
+        try VNImageRequestHandler(cgImage: cg, options: [:]).perform([recognition])
+        let lines: [[String: Any]] = (recognition.results ?? []).compactMap { observation in
+            guard let text = observation.topCandidates(1).first else { return nil }
+            return ["text": text.string, "confidence": Double(text.confidence),
+                    "normalizedRect": conceptAV4Rect(observation.boundingBox)]
+        }
+        try conceptAV4Require(!lines.isEmpty, "Actual 3b immutable-pixel OCR required")
+        let allText = lines.compactMap { $0["text"] as? String }.joined(separator: "\n")
+        try conceptAV4Require(allText.range(of: #"allow\s*[“\"']?galeriq|don[’']?t\s+allow|allow.{0,70}to\s+delete|free|photomaid|[$€£¥]"#,
+                                            options: [.regularExpression, .caseInsensitive]) == nil,
+                             "English system or forbidden price/free text in immutable 3b pixels")
+        let headerTop = Int(floor(try XCTUnwrap(textFrames.map(\.minY).min()) * 3)) - 18
+        let headerBottom = Int(ceil(try XCTUnwrap(textFrames.map(\.maxY).max()) * 3)) + 18
+        let buttonTop = Int(floor(buttonFrame.minY * 3)) - 18
+        let buttonBottom = Int(ceil(buttonFrame.maxY * 3)) + 18
+        let hh = Int((Double(headerBottom - headerTop) * 1080 / 1206).rounded(.toNearestOrEven))
+        let bh = Int((Double(buttonBottom - buttonTop) * 1080 / 1206).rounded(.toNearestOrEven))
+        let center = 700 + Double(buttonTop + buttonBottom) / 2 * 2087 / 2622
+        let top = Int((center - Double(bh) / 2).rounded(.toNearestOrEven))
+        let details: [[String: Any]] = [
+            ["source": "concept-a-trash-detail.png", "crop": [0, headerTop, 1206, headerBottom],
+             "box": [120, 925, 1200, 925 + hh]],
+            ["source": "concept-a-trash-detail.png", "crop": [0, buttonTop, 1206, buttonBottom],
+             "box": [120, top, 1200, top + bh]]
+        ]
+        _ = try conceptAObserve("l10n-trash-3b-captured")
+        try conceptAV4Write(["schema": 1, "status": "PASS", "variant": "3b-native-app-trash-no-dialog",
+                              "storeLocale": storeLocale, "language": language, "appleLocale": appleLocale,
+                              "source": "screenshots/concept-a-trash.png", "detailSource": "screenshots/concept-a-trash-detail.png",
+                              "method": "one immutable native screenshot and saved app AX; same-state detail, no input",
+                              "dialogOpened": false, "dialogButtonsTapped": 0,
+                              "appAlertCount": appAlerts, "appSheetCount": appSheets,
+                              "systemAlertCount": systemAlerts, "systemSheetCount": systemSheets,
+                              "screenshotSHA256": conceptAV4SHA(Data(contentsOf: screenshot)),
+                              "detailSHA256": conceptAV4SHA(Data(contentsOf: detail)),
+                              "sourceAXSHA256": conceptAV4SHA(Data(contentsOf: ax)),
+                              "detailAXSHA256": conceptAV4SHA(Data(contentsOf: detailAX)),
+                              "systemAXSHA256": conceptAV4SHA(Data(contentsOf: systemAX)),
+                              "anchors": actual, "recognizedLines": lines,
+                              "ocrMethod": "Vision on the immutable native Trash screenshot after capture",
+                              "fullViewport": [0, 0, 1206, 2622], "nativeDetails": details,
+                              "sourceVisualQA": "NOT RUN"], to: "localized-trash-3b.json")
     }
 
     private func conceptALocalizedHasKnownNotification(_ text: String) -> Bool {

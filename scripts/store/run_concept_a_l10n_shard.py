@@ -20,6 +20,7 @@ import sys
 import traceback
 
 import concept_a_locales as locales
+import concept_a_3b_contract as three_b
 
 ROOT = locales.ROOT
 SOURCE = ROOT / 'app-store/concepts/A/v4-source-media'
@@ -208,6 +209,8 @@ def capture(row, root, derived, fixture, udid, device_report):
                             'run_attempt': provenance['run']['run_attempt'],
                             'capture_commit': provenance['run']['commit'],
                             'native_capture_status': 'PASS',
+                            'image3_variant': three_b.variant(row['language']),
+                            'image3_proof_sha256': provenance['gates']['image3_variant'].get('proof_sha256'),
                             'system_dialog_language_visual': 'NOT RUN',
                             'store_readiness_status': 'NOT RUN',
                             'marketing_copy_status': 'NOT RUN; separately generated for this Store locale',

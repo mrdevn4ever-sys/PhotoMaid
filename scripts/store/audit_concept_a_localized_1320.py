@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import io
 import json
+import math
 from pathlib import Path
 import re
 import struct
@@ -69,8 +70,8 @@ def normalized(path: Path, alpha: bool = False) -> Image.Image:
 def native_records(root: Path, p: dict, alias: dict, store: str, expected: set[str]) -> dict:
     target = locale_map.resolve(store)
     locale, run = p.get('locale'), p.get('run')
-    need(p.get('status') == 'PASS' and p.get('schema_version') == 2 and p.get('errors') == [] and
-         p.get('scene') == 'concept-a-r5-localized-twelve-native-ui-sources' and
+    need(p.get('status') == 'PASS' and p.get('schema_version') == 3 and p.get('errors') == [] and
+         p.get('scene') == 'concept-a-r5-3b-localized-twelve-native-ui-sources' and
          type(locale) is dict and type(run) is dict,
          'Own-language native capture provenance not PASS')
     representative = locale.get('store_locale')
@@ -97,18 +98,22 @@ def native_records(root: Path, p: dict, alias: dict, store: str, expected: set[s
          alias.get('same_native_region') is (target['region'] == locale['region']) and
          alias.get('native_provenance_sha256') == provenance_sha and
          alias.get('native_capture_status') == 'PASS' and
+         alias.get('run_id') == run['run_id'] and alias.get('run_attempt') == run['run_attempt'] and
+         alias.get('capture_commit') == run['commit'] and
+         alias.get('image3_variant') == p.get('image3_variant') and
+         alias.get('native_sources_sha256') == {r['file']: r['sha256'] for r in p.get('screens', [])} and
          str(alias.get('marketing_copy_status', '')).startswith('NOT RUN'),
          'Own Store alias does not bind the exact native provenance bytes')
     need(p.get('native_xctest') == {'status': 'PASS', 'test': TEST,
                                     'passed': 1, 'failed': 0, 'skipped': 0},
          'Native test09 not exactly one passed/no skips')
     for gate in ('fixture', 'native_xctest', 'source_pixels', 'approved_scene_states',
-                 'native_settings', 'ui_localization', 'actual_photokit', 'app_and_device'):
+                 'native_settings', 'ui_localization', 'actual_photokit', 'app_and_device', 'image3_variant'):
         need(p.get('gates', {}).get(gate, {}).get('status') == 'PASS', 'Native gate not PASS: ' + gate)
     need(p['gates'].get('run_pins', {}).get('commit') == run['commit'] and
          p['gates']['run_pins'].get('run_attempt') == run['run_attempt'] and
          p.get('visual_qa') == 'NOT RUN' and
-         str(p.get('native_dialog_language_and_appearance', '')).startswith('NOT RUN'),
+         str(p.get('native_dialog_language_and_appearance', '')).startswith('NOT RUN' if target['language'] == 'en' else 'NOT APPLICABLE'),
          'Native capture/readback or visual status contradicts manifest')
     binding = root / 'store-locale-binding.json'
     need(sha(binding) == run.get('store_locale_binding_sha256'), 'Native alias registry hash changed')
@@ -120,8 +125,15 @@ def native_records(root: Path, p: dict, alias: dict, store: str, expected: set[s
     rows = p.get('screens', []) + p.get('detail_screens', [])
     need(type(p.get('screens')) is list and type(p.get('detail_screens', [])) is list and
          len(rows) == 12 and {r.get('file') for r in rows} == expected and
-         len({r.get('sha256') for r in rows}) == 12,
-         'Twelve genuine distinct native screen hashes required, including two details')
+         len({r.get('sha256') for r in rows}) == (12 if target['language'] == 'en' else 11),
+         'Twelve native sources required; only non-English same-state Trash/detail may share bytes')
+    groups = {}
+    for record in rows:
+        groups.setdefault(record.get('sha256'), set()).add(record.get('file'))
+    repeated = [names for names in groups.values() if len(names) > 1]
+    need(not repeated if target['language'] == 'en' else repeated == [
+        {'screenshots/concept-a-trash.png', 'screenshots/concept-a-trash-detail.png'}],
+         'Undeclared duplicate native scene or substituted system dialog')
     result = {}
     for row in rows:
         name = row['file']
@@ -130,6 +142,8 @@ def native_records(root: Path, p: dict, alias: dict, store: str, expected: set[s
              type(row.get('sha256')) is str and SHA.fullmatch(row['sha256']) and
              sha(path) == row['sha256'] and
              (row.get('width'), row.get('height')) == (1206, 2622) and
+             row.get('run_id') == run['run_id'] and row.get('run_attempt') == run['run_attempt'] and
+             row.get('capture_commit') == run['commit'] and row.get('capture_language') == target['language'] and
              row.get('mode') in ('RGB', 'RGBA'), 'Native source hash/geometry differs: ' + name)
         with Image.open(path) as image:
             image.load()
@@ -150,6 +164,92 @@ def native_records(root: Path, p: dict, alias: dict, store: str, expected: set[s
              logo.getchannel('A').getextrema()[0] < 255, 'Transparent native dial absent')
     result[brand['file']] = brand['sha256']
     return result
+
+
+def independent_3b(root: Path, target: dict) -> dict:
+    """Independently read actual saved native AX/pixels, not renderer assertions."""
+    p = load(root / 'localized-trash-3b.json')
+    need(target['language'] != 'en' and p.get('variant') == '3b-native-app-trash-no-dialog' and
+         p.get('schema') == 1 and p.get('status') == 'PASS' and
+         p.get('language') == target['language'] and p.get('appleLocale') == target['apple_locale'] and
+         p.get('source') == 'screenshots/concept-a-trash.png' and
+         p.get('detailSource') == 'screenshots/concept-a-trash-detail.png' and
+         p.get('dialogOpened') is False and type(p.get('dialogButtonsTapped')) is int and p['dialogButtonsTapped'] == 0 and
+         all(type(p.get(k)) is int and p[k] == 0 for k in ('appAlertCount', 'appSheetCount', 'systemAlertCount', 'systemSheetCount')),
+         'Non-English 3b may not contain or open a confirmation dialog')
+    for key, file in (('screenshotSHA256', 'screenshots/concept-a-trash.png'),
+                      ('detailSHA256', 'screenshots/concept-a-trash-detail.png'),
+                      ('sourceAXSHA256', 'screenshots/concept-a-trash.txt'),
+                      ('detailAXSHA256', 'screenshots/concept-a-trash-detail.txt'),
+                      ('systemAXSHA256', 'localized-trash-3b-system.txt')):
+        need(p.get(key) == sha(root / file), '3b actual native evidence hash mismatch: ' + file)
+    need(p['screenshotSHA256'] == p['detailSHA256'] and p['sourceAXSHA256'] == p['detailAXSHA256'] and
+         p.get('fullViewport') == [0, 0, 1206, 2622], '3b must retain one entire immutable native phone')
+    tree = (root / 'screenshots/concept-a-trash.txt').read_text(encoding='utf-8').split('Path to element:', 1)[0]
+    system = (root / 'localized-trash-3b-system.txt').read_text(encoding='utf-8').split('Path to element:', 1)[0]
+    need(not re.search(r'\b(?:Alert|Sheet),', tree + system) and "label: 'GaleriQ'" in tree,
+         '3b saved actual AX contains a native dialog or wrong app')
+    def label(line):
+        m = re.search(r'''\blabel:\s*(['"])((?:\\.|(?!\1).)*)\1''', line)
+        return re.sub(r'\\(.)', r'\1', m[2]) if m else None
+    anchors = p.get('anchors')
+    need(type(anchors) is list and len(anchors) == 4 and {a.get('key') for a in anchors} ==
+         {'basket', 'basket_count', 'basket_intro', 'basket_empty_media'}, 'Actual whole Trash card/button anchors missing')
+    strings = load(ROOT / 'PhotoMaid/Resources/Localizable.xcstrings')['strings']
+    def text(key):
+        return strings.get(key, {}).get('localizations', {}).get(target['language'], {}).get('stringUnit', {}).get('value')
+    lang = target['language'].split('-')[0]
+    category = 'two' if lang in ('ar', 'he', 'sl') else 'few' if lang in ('cs', 'sk', 'hr', 'bs', 'sr', 'ro', 'ru', 'uk', 'pl') else 'other'
+    frames = {}
+    for a in anchors:
+        key = a['key']
+        template = (text(key + '#' + category) or text(key + '#other')) if key == 'basket_empty_media' else text(key)
+        need(type(template) is str and template and type(a.get('actualLabel')) is str, 'Shipped 3b native text absent')
+        pieces = re.split(r'%(?:[1-9][0-9]*\$)?(?:lld|ld|d|i)', template)
+        pattern = r'(\d+)'.join(re.escape(part) for part in pieces)
+        actual = re.fullmatch(pattern, a['actualLabel'])
+        need(actual is not None and all(int(n) == 2 for n in actual.groups()), 'Native 3b shipped text/count mismatch')
+        role = 'Button' if key == 'basket_empty_media' else 'StaticText'
+        candidates = []
+        for line in tree.splitlines():
+            if not line.lstrip().startswith(role + ',') or label(line) != a['actualLabel']:
+                continue
+            m = re.search(r'\{\{\s*(-?[0-9.]+)\s*,\s*(-?[0-9.]+)\s*\},\s*\{\s*([0-9.]+)\s*,\s*([0-9.]+)\s*\}\}', line)
+            if m:
+                f = dict(zip(('x', 'y', 'width', 'height'), map(float, m.groups())))
+                if f['height'] >= (30 if key == 'basket' else 10):
+                    candidates.append((f, line))
+        need(len(candidates) == 1 and a.get('actualRole') == role, 'Actual 3b native text-bearing leaf ambiguous')
+        frame, line = candidates[0]
+        need(all(abs(frame[k] - a['frame'][k]) <= .11 for k in frame) and
+             0 <= frame['x'] < frame['x'] + frame['width'] <= 402.1 and
+             0 <= frame['y'] < frame['y'] + frame['height'] <= 874,
+             '3b complete native text/control is clipped or its frame is invented')
+        if role == 'Button':
+            need(', Disabled' not in line and a.get('enabled') is True and a.get('hittable') is True,
+                 '3b remove Button must be real, enabled and untouched')
+        frames[key] = a['frame']
+    labels = '\n'.join(label(line) or '' for line in tree.splitlines())
+    ocr = p.get('recognizedLines')
+    need(type(ocr) is list and ocr and p.get('ocrMethod') == 'Vision on the immutable native Trash screenshot after capture',
+         'Immutable native 3b pixel OCR missing')
+    visible = labels + '\n' + '\n'.join(line['text'] for line in ocr)
+    need(not re.search(r'allow\s*[“\"\']?galeriq|don[’\']?t\s+allow|allow.{0,70}to\s+delete|delete\s+\d+\s+photos?', visible, re.I)
+         and not copy_gate.FORBIDDEN.search(visible) and not re.search(r'[$€£¥]', visible),
+         'English system text or forbidden price/free term in non-English image 3')
+    texts = [frames[k] for k in ('basket', 'basket_count', 'basket_intro')]
+    h = [0, math.floor(min(f['y'] for f in texts) * 3) - 18, 1206,
+         math.ceil(max(f['y'] + f['height'] for f in texts) * 3) + 18]
+    f = frames['basket_empty_media']
+    b = [0, math.floor(f['y'] * 3) - 18, 1206, math.ceil((f['y'] + f['height']) * 3) + 18]
+    hh, bh = round((h[3]-h[1])*1080/1206), round((b[3]-b[1])*1080/1206)
+    top = round(700 + (b[1]+b[3])/2*2087/2622 - bh/2)
+    specs = [{'source': 'concept-a-trash-detail.png', 'crop': h, 'box': [120, 925, 1200, 925+hh]},
+             {'source': 'concept-a-trash-detail.png', 'crop': b, 'box': [120, top, 1200, top+bh]}]
+    need(0 <= h[1] < h[3] < b[1] < b[3] <= 2622 and 925+hh < 1680 and
+         2300 <= top < top+bh <= 2787 and p.get('nativeDetails') == specs,
+         '3b foreground card/button must contain the actual native boundaries without upscale')
+    return specs
 
 
 def check_png(path: Path, expected_hash: str) -> Image.Image:
@@ -258,6 +358,39 @@ def jpeg_matches(actual: Path, reference: Image.Image, digest: str, label: str) 
              'JPEG spatial order, tile pixels or encoder settings differ: ' + label)
 
 
+def independent_run_review(root: Path, provenance: dict, natives: dict) -> dict:
+    run = provenance['run']
+    response = load(root / 'native-run-attempt.json')
+    jobs = load(root / 'native-run-jobs.json')
+    need(type(response.get('id')) is int and str(response['id']) == run['run_id'] and
+         type(response.get('run_attempt')) is int and str(response['run_attempt']) == run['run_attempt'] and
+         response.get('head_sha') == run['commit'] and response.get('head_branch') == run['branch'] and
+         response.get('status') == 'completed' and response.get('conclusion') == 'success' and
+         response.get('event') == 'workflow_dispatch' and response.get('path') == '.github/workflows/app-store-refresh.yml',
+         'Auditor requires the exact successful native run attempt, never another attempt')
+    entries = jobs.get('jobs')
+    need(type(entries) is list and entries and type(jobs.get('total_count')) is int and jobs['total_count'] == len(entries) and
+         all(j.get('status') == 'completed' and j.get('conclusion') in ('success', 'skipped') and
+             str(j.get('run_id')) == run['run_id'] and j.get('head_sha') == run['commit'] and
+             j.get('run_attempt') == int(run['run_attempt']) for j in entries),
+         'Auditor requires the complete exact-attempt job inventory')
+    captured = [j for j in entries if j.get('name', '').startswith('Native shard ')]
+    need(captured and all(j['conclusion'] == 'success' and j.get('runner_name') and
+         any(s.get('name') == 'Select stable Xcode; build once, then sequentially reboot and capture each language' and
+             s.get('conclusion') == 'success' for s in j.get('steps', [])) for j in captured),
+         'Auditor cannot accept unacquired runner or unexecuted native capture')
+    review = load(root / 'source-visual-review.json')
+    need(review.get('schema') == 1 and review.get('status') == 'PASS' and
+         all(review.get(k) == run[k] for k in ('run_id', 'run_attempt', 'commit')) and
+         review.get('image3_variant') == provenance.get('image3_variant') and
+         review.get('method') == 'actual native pixels and saved AX reviewed; no generated UI' and
+         review.get('source_sha256') == {k: v for k, v in natives.items() if k.startswith('screenshots/')} and
+         type(review.get('findings')) is list and len(review['findings']) >= 12,
+         'Auditor requires actual source pixel/AX approval bound to these twelve files')
+    return {name: sha(root / name) for name in
+            ('native-run-attempt.json', 'native-run-jobs.json', 'source-visual-review.json')}
+
+
 def audit(source_root: Path, output: Path) -> dict:
     locale_map.validate()
     copy_gate.audit(BUNDLE)
@@ -292,10 +425,18 @@ def audit(source_root: Path, output: Path) -> dict:
         p = load(root / 'capture_provenance.json')
         alias_file = root / f'store-locale-provenance/{store}.json'
         alias = load(alias_file)
-        natives = native_records(root, p, alias, store, source_names)
+        expected_sources = (source_names - {'screenshots/concept-a-delete-confirm.png'} |
+                            {'screenshots/concept-a-trash-detail.png'}) if target['language'] != 'en' else source_names
+        natives = native_records(root, p, alias, store, expected_sources)
+        image3_specs = independent_3b(root, p['locale']) if target['language'] != 'en' else None
         language_screens.setdefault(target['language'], natives)
         manifest_path = folder / 'preview-manifest.json'
         manifest = load(manifest_path)
+        expected_variant = 'r5-english-ios-dialog' if target['language'] == 'en' else '3b-native-app-trash-no-dialog'
+        need(p.get('image3_variant') == manifest.get('image3_variant') == expected_variant and
+             p['gates']['image3_variant'].get('variant') == expected_variant and
+             manifest.get('review_bindings') == independent_run_review(root, p, natives),
+             'Independent native variant/source-review/run-attempt binding differs')
         need(summary == {'store_locale': store, 'ui_language': target['language'],
                          'preview_manifest_sha256': sha(manifest_path),
                          'native_provenance_sha256': sha(root / 'capture_provenance.json'),
@@ -318,7 +459,7 @@ def audit(source_root: Path, output: Path) -> dict:
              manifest.get('text_helper_sha256') == sha(Path(hb.__file__)) and
              manifest.get('english_geometry_helper_sha256') == sha(ROOT / 'scripts/store/render_concept_a_1320.py') and
              manifest.get('srgb_icc_sha256') == hashlib.sha256(
-                 ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes()).hexdigest(),
+                 Image.open(ROOT / 'app-store/concepts/A/r5/en-US/03-confirm-delete.png').info['icc_profile']).hexdigest(),
              'Per-locale design/copy/font/ICC/native run pins differ')
         for gate in ('source_visual_qa', 'native_dialog_language_visual', 'final_visual_qa',
                      'search_scale_visual_qa', 'owner_approval', 'store_upload'):
@@ -385,8 +526,27 @@ def audit(source_root: Path, output: Path) -> dict:
             need(ImageChops.difference(gradient, final.crop((left, 56, left+size[0], 56+size[1]))).getbbox() is None,
                  'Composited native dial pixels altered')
             actual_details = row['native_details']
-            need(len(actual_details) == len(spec.get('details', [])), 'Native detail count changed')
-            for original, detail in zip(spec.get('details', []), actual_details):
+            details_spec = image3_specs if i == 2 and image3_specs is not None else spec.get('details', [])
+            need(len(actual_details) == len(details_spec), 'Native detail count changed')
+            if i == 2 and target['language'] == 'en':
+                approved = ROOT / 'app-store/concepts/A/r5/en-US/03-confirm-delete.png'
+                historical = ROOT / 'app-store/concepts/A/locales/r5-english3-binding.json'
+                need(sha(approved) == '1d4ae5bf368d8126d951ec5bcf69bf24a037e5ece024443ca2b4a6666ac14144' and
+                     manifest.get('english3_binding_sha256') == sha(historical) and
+                     row.get('retained_english_evidence') == load(historical) and
+                     row.get('retained_english_native_region') == [0, 700, 1320, 2868] and
+                     ImageChops.difference(final.crop((0, 700, 1320, 2868)),
+                         normalized(approved).crop((0, 700, 1320, 2868))).getbbox() is None,
+                     'Approved English r5 native Trash + iOS-dialog composition must remain exact')
+                if store in ('en-US', 'en-GB', 'en-CA'):
+                    need(sha(folder / row['file']) == sha(approved), 'English image 3 must remain byte-identical to approved r5')
+                continue
+            if i == 2:
+                need(row.get('image3_variant') == '3b-native-app-trash-no-dialog' and
+                     row.get('retained_english_native_region') is None and
+                     all(not d.get('system_dialog') and d['source'] == 'screenshots/concept-a-trash-detail.png'
+                         for d in actual_details), 'System-English pixels explicitly forbidden in non-English image 3')
+            for original, detail in zip(details_spec, actual_details):
                 relative = native_name(original['source'])
                 need(detail['source'] == relative and detail['source_sha256'] == natives[relative] and
                      detail['native_crop'] == original['crop'] and detail['target_box'] == original['box'] and
@@ -395,7 +555,7 @@ def audit(source_root: Path, output: Path) -> dict:
                      'Native detail source/crop modified')
                 compare_patch(final, normalized(root / relative), original['crop'],
                               original['box'], store + '/' + row['file'] + ':' + relative,
-                              pad=120)
+                              pad=12 if i == 2 else 120)
             phone_interior(final, normalized(root / row['source']),
                            normalized(root / 'screenshots/concept-a-swipe.png'), actual_details,
                            store + '/' + row['file'])
@@ -412,7 +572,7 @@ def audit(source_root: Path, output: Path) -> dict:
         reports.append({'store_locale': store, 'ui_language': target['language'],
                         'native_provenance_sha256': sha(root / 'capture_provenance.json'),
                         'png_count': 10, 'status': 'TECHNICAL_PASS_VISUAL_NOT_RUN'})
-    for filename in source_names:
+    for filename in source_names - {'screenshots/concept-a-delete-confirm.png'}:
         distinct = [value[filename] for value in language_screens.values()]
         need(len(distinct) == len(set(distinct)), 'Cross-language UI source substituted: ' + filename)
     # Contact sheet: independently derive every actual cell coordinate and

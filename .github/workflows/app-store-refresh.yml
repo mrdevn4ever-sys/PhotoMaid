@@ -354,9 +354,10 @@ jobs:
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       CAPTURE_SHARD: ${{ toJSON(matrix.captures) }}
-      # QA-only runtime investigation. Keep the en-US callable path and all
-      # production app resources unchanged; fail rather than fall back to 26.2.
-      CAPTURE_IOS_RUNTIME: '26.5'
+      # The last complete three-language capture passed on 26.4. Variant 3b
+      # removes the final non-English dialog; it is not another runtime probe.
+      # Keep the en-US callable path and production resources unchanged.
+      CAPTURE_IOS_RUNTIME: '26.4'
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@v4
