@@ -831,8 +831,13 @@ def collect(root, sources, allowlist, fixture_root, locale):
         need(info.get('CFBundleDisplayName') == 'GaleriQ' and info.get('CFBundleShortVersionString') == '1.0.1'
              and info.get('CFBundleIdentifier') == 'com.mrdevn4ever.photomaid', 'Actual built app identity mismatch')
         device = load(root, 'device.json')
+        requested = os.environ.get('CAPTURE_IOS_RUNTIME')
+        need(requested in ('26.4', '26.5'), 'Explicit localized QA runtime pin required')
         need(device.get('name') == 'iPhone 17 Pro' and device.get('device_class') == 'iphone-medium'
-             and device.get('os_version') == '26.2', 'Wrong native simulator/model/runtime')
+             and device.get('runtime_requested') == requested
+             and device.get('runtime') == 'com.apple.CoreSimulator.SimRuntime.iOS-' + requested.replace('.', '-')
+             and re.fullmatch(re.escape(requested) + r'(?:\.\d+)?', device.get('os_version', '')),
+             'Wrong native simulator/model/runtime')
         os_languages = local_file(root, 'simulator-languages.txt')
         os_region = local_file(root, 'simulator-region.txt')
         need(concept_a_locales.primary_apple_language(os_languages.read_text(encoding='utf-8')) == row['language']

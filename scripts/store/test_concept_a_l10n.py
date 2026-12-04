@@ -14,6 +14,7 @@ from unittest.mock import patch
 import concept_a_locales as locales
 import collect_concept_a_l10n_provenance as collector
 import run_concept_a_l10n_shard as runner
+import create_capture_simulator as simulator
 
 
 class LocaleContracts(unittest.TestCase):
@@ -99,8 +100,32 @@ class LocaleContracts(unittest.TestCase):
         self.assertIn('test08ConceptAV4StoreScreenshots',
                       (locales.ROOT / 'scripts/store/capture.sh').read_text(encoding='utf-8'))
         self.assertIn('run_concept_a_l10n_shard.py', str(data['jobs']['capture']['steps']))
+        self.assertEqual(data['jobs']['capture']['env']['CAPTURE_IOS_RUNTIME'], '26.4')
+        self.assertIn("os.environ['CAPTURE_IOS_RUNTIME']", inspect.getsource(runner.main))
+        self.assertIn("'--ios-runtime', ios_runtime", inspect.getsource(runner.main))
+        self.assertIn("device.get('runtime_requested') == requested", inspect.getsource(collector.collect))
         self.assertIn("run('xcrun', 'simctl', 'erase', udid", inspect.getsource(runner.capture))
         self.assertIn("run('xcrun', 'simctl', 'delete', udid", inspect.getsource(runner.main))
+
+    def test_real_iphone_runtime_selection_is_exact_and_fails_closed(self):
+        rows = [
+            {'isAvailable': True, 'name': 'iOS 26.2', 'version': '26.2',
+             'identifier': 'com.apple.CoreSimulator.SimRuntime.iOS-26-2'},
+            {'isAvailable': True, 'name': 'iOS 26.4', 'version': '26.4.1',
+             'identifier': 'com.apple.CoreSimulator.SimRuntime.iOS-26-4'},
+            {'isAvailable': False, 'name': 'iOS 26.5', 'version': '26.5',
+             'identifier': 'com.apple.CoreSimulator.SimRuntime.iOS-26-5'},
+        ]
+        self.assertEqual(simulator.select_iphone_runtime(rows, '26.4')['version'], '26.4.1')
+        self.assertEqual(simulator.select_iphone_runtime(rows, '26.2')['version'], '26.2')
+        for candidate in ('26.3', '26.5', '26.4.1', '27.1'):
+            with self.subTest(candidate=candidate), self.assertRaisesRegex(ValueError, 'BLOCKED'):
+                simulator.select_iphone_runtime(rows, candidate)
+        for wrong in (rows[:1], [{**rows[1], 'identifier': rows[0]['identifier']}],
+                      [{**rows[1], 'version': '26.5'}], [{**rows[1], 'isAvailable': False}],
+                      rows[1:2] * 2):
+            with self.subTest(wrong=wrong), self.assertRaisesRegex(ValueError, 'BLOCKED'):
+                simulator.select_iphone_runtime(wrong, '26.4')
 
 
 class ProvenanceNegativeControls(unittest.TestCase):

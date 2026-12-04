@@ -228,6 +228,9 @@ def main():
     root = temp / 'l10n-shard'
     root.mkdir(parents=True, exist_ok=True)
     rows = json.loads(os.environ['CAPTURE_SHARD'])
+    ios_runtime = os.environ['CAPTURE_IOS_RUNTIME']
+    if ios_runtime not in ('26.4', '26.5'):
+        raise ValueError('Localized runtime investigation requires an explicit real iOS 26.4/26.5 pin')
     if type(rows) is not list or not 1 <= len(rows) <= 6 or len(set(row['language'] for row in rows)) != len(rows):
         raise ValueError('Each acquired macOS shard requires one to six distinct native UI languages')
     selected = {store for row in rows for store in row['store_locales']}
@@ -251,12 +254,15 @@ def main():
         for attempt in range(2):
             try:
                 run(sys.executable, ROOT / 'scripts/store/create_capture_simulator.py',
-                    'iphone-medium', device_report, output=root / f'simulator-create-{attempt + 1}.log', timeout=600)
+                    'iphone-medium', device_report, '--ios-runtime', ios_runtime,
+                    output=root / f'simulator-create-{attempt + 1}.log', timeout=600)
                 break
             except Exception:
                 if attempt == 1:
                     raise
         udid = json.loads(device_report.read_text(encoding='utf-8'))['udid']
+        if json.loads(device_report.read_text(encoding='utf-8')).get('runtime_requested') != ios_runtime:
+            raise ValueError('Simulator runtime receipt differs from this QA shard pin')
         for row in rows:
             result = capture(row, root, derived, fixture, udid, device_report)
             results.append(result)
