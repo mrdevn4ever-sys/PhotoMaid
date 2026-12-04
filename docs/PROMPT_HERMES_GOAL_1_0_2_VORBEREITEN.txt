@@ -1,0 +1,38 @@
+/goal Alles für GaleriQ 1.0.2 ist fertig vorbereitet und geprüft – OHNE App Store Connect: 500 Store-Bilder (Konzept A, 50 Store-Sprachen, echte lokalisierte App-Aufnahmen), Store-Texte, Pro-Texte, „Neuerungen“ in 50 Sprachen, Version 1.0.2 im Repo, CI grün, alle Upload-Wege offline geprüft – und eine Startliste, mit der die Connect-Phase später in einem Rutsch läuft. Du hast mir den Abschlussbericht geschickt.
+
+Antworte auf Deutsch, kurz, Status PASS / FAIL / NOT RUN / BLOCKED. Nach jedem Schritt eine Statuszeile, dann selbstständig weiter. Wird das Werkzeuglimit knapp: Zwischenstand melden und im nächsten Durchlauf genau dort weitermachen.
+
+WICHTIGSTE REGEL: KEIN App Store Connect. Nicht im Browser, nicht über Workflows. Also NICHT ausführen: testflight.yml mit task=testflight, store-texts, iap-texts oder store-screenshots; keine Anmeldung bei Apple; nichts hochladen, nichts einreichen, nichts veröffentlichen. Erlaubt: Repo, ci.yml, der Aufnahme-Workflow app-store-refresh.yml, lokale Prüfungen.
+
+EINZIGER HALTEPUNKT
+H4. Eine Bild-Szene scheitert nach 2 eigenen Korrekturen weiter nur an der Testbedienung → melden, gemeinsam entscheiden. Sonst nicht auf mich warten.
+
+REGELN
+- Repo mrdevn4ever-sys/photomaid. Release-Branch `claude/galeriq-localization-1-0-1-bgpw9u` (App-Code = live 1.0.1 (36)). Bilder-Branch `hermes/store-concept-a-en`. Kein Merge nach main, kein PR, kein Force-Push. `claude/v1.1` nicht anfassen.
+- Produktionscode nicht ändern (außer MARKETING_VERSION). Aufnahme-Hilfen nur hinter `#if QA_FIXTURES && targetEnvironment(simulator)`.
+- CLAUDE.md gilt (sichtbar nur „GaleriQ“, „PhotoMaid“ nie zeigen/umbenennen, keine erfundenen Zahlen, keine fremden Marken, keine Personenfotos).
+- Kein „free“ in jeder Form, kein „gratis/kostenlos/frei“ als Preis, keine Preise in Name, Untertitel, Suchbegriffen, Werbetext, Bildtexten, Pro-Texten.
+- GitHub-Actions-Minuten freigegeben, auch für wiederholte Aufnahmen. „not acquired by Runner“ → neu starten (zählt nicht als Versuch). Aufnahme-Fehler: Ursache aus dem Log, korrigieren, pushen, neu starten – bis zu 4 Versuche je Stufe ohne Rückfrage. Nur EINE aktive Automatik (Cron 431643375731 weiterverwenden oder ersetzen, nie zwei).
+- Nach jedem Datei-Patch mit `git status`/`git diff` prüfen, dass er wirklich gelandet ist.
+
+STAND (04.12.2026)
+- Englisch r5 freigegeben (app-store/concepts/A/r5/en-US). Bildtexte 50 Sprachen: app-store/concepts/A/locales/r5-copy-50.json, Glyphen/Layout PASS.
+- Bild 3 entschieden: en-US/en-GB/en-AU/en-CA wie r5 (Papierkorb + echter englischer iOS-Löschdialog). Alle anderen: Variante 3b ohne iOS-Dialog (Papierkorb der App in Zielsprache, vergrößert Karte „… Noch nichts gelöscht …“ + Knopf „… entfernen“, echte App-Texte, keine Retusche). Grund: Die Simulator-Ressourcen haben den PhotoKit-Dialog nicht lokalisiert.
+- 3b auf adc933a gepusht; DE/AR/JA-Smoke Run 47284235560 lief. Offen: Eine Änderung an scripts/store/audit_concept_a_localized_1320.py ist laut Verifier NICHT gelandet – prüfen.
+- Release-Branch: Store-Texte 1.0.2 (1ca6c53) und Pro-Texte + Lane iap_texts (c4368d1) fertig, Screenshot-Lane vorhanden, CI 47280046744 PASS. MARKETING_VERSION noch 1.0.1. Support-Seite mit Kontakt + FAQ: PASS.
+- „Neuerungen“ 1.0.2 von mir bestätigt:
+  DE: „Neuer Auftritt im App Store: frische Bilder und überarbeitete Beschreibungen in allen Sprachen. In der App funktioniert alles wie gewohnt.“
+  EN: “A fresh look on the App Store: new screenshots and updated descriptions in every language. Everything in the app works just as before.”
+
+SCHRITTE
+1. Audit-Patch: fehlende Änderung an audit_concept_a_localized_1320.py klären, nachziehen, pushen. Ergebnis von Smoke 47284235560 auswerten (Pixel/AX-Sichtprüfung: App-UI in Zielsprache, 3b korrekt, RTL richtig, nichts abgeschnitten). FAIL → korrigieren und neu (Automatik).
+2. Alle übrigen App-Sprachen gebündelt aufnehmen (pro Job einmal bauen, 5–6 Sprachen nacheinander). 45 App-Sprachen → 50 Store-Locales (eigene Bildtexte je Locale).
+3. Rendern + Prüfen je Store-Locale: 10 PNG, 1320 × 2868, RGB, kein Alpha; Layout wie r5 (bündig ≥ 80 px, RTL rechtsbündig, Gestenpfeile nicht gespiegelt); Überschrift max. 2 Zeilen, verkleinern statt abschneiden; keine .notdef-Kästchen; kein „free“/Preiswort, kein „PhotoMaid“; kein englischer Systemtext auf nicht-englischen Bildern. Kontaktbogen aller 50 an mich.
+4. Bilder auf den Release-Branch übernehmen: app-store/screenshots/<locale>/01…10 (Namen so, wie die Lane store_screenshots sie erwartet).
+5. „Neuerungen“ 1.0.2 in alle 50 Store-Locales (Quellen scripts/store/metadata_texts.py + texts_extra_*.py; natürlich formuliert, nichts hinzufügen), MARKETING_VERSION in project.yml auf 1.0.2, `python3 scripts/store/metadata_texts.py` + `--check` PASS.
+6. Offline-Prüfung aller Upload-Wege (ohne Apple): `ruby -c fastlane/Fastfile`; Tests der Lane iap_texts (scripts/store/test_iap_texts.py, fastlane/test_iap_texts.rb); für store_screenshots ein lokales Prüfskript: 50 Ordner, je 10 Dateien, Reihenfolge, 1320 × 2868, von deliver als iPhone 6,9″ erkannt. Alles PASS.
+7. CI auf dem Release-Branch: `gh workflow run ci.yml --ref claude/galeriq-localization-1-0-1-bgpw9u` → grün.
+8. Startliste `docs/review/RELEASE_1_0_2_READY.md` auf dem Release-Branch: genaue Reihenfolge für später (mit `gh`-Befehlen und Bestätigungen):
+   a) Anmeldung in App Store Connect (durch mich) · b) Seidi2 antworten („Danke dir! Genau das war das Ziel: Aufräumen, das Spaß macht. Viel Freude weiterhin!“) · c) Build: task=testflight (UPLOAD) · d) Version 1.0.2 anlegen, Build wählen, „manuell veröffentlichen“, Support-URL · e) task=store-texts (TEXTE), task=iap-texts (IAP), task=store-screenshots (BILDER), jeweils Readback · f) Prüfer-Infos, In-App-Kauf zur Einreichung hinzufügen · g) Pflichtprüfung · h) Einreichen.
+   Dazu: Commit, CI-Run-ID, Aufnahme-Run-IDs, Prüfstatus jeder Datei/Locale.
+9. ZIEL ERREICHT, wenn 1–8 PASS sind. Abschlussbericht: Tabelle aller Schritte, Commits, Run-IDs, Kontaktbogen, offene Punkte. Automatik danach beenden. Nichts bei Apple gemacht.
