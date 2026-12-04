@@ -357,32 +357,67 @@ final class AppStoreCaptureTests: XCTestCase {
         let selection = try XCTUnwrap(before["selection"] as? [String: Any])
         let ids = try XCTUnwrap(selection["assetIDs"] as? [String])
         let index = try XCTUnwrap(ids.firstIndex(of: assetID))
-        try conceptAV4Require(ids.indices.contains(index + 1), "Actual next selected original required")
+        let beforeRows = try XCTUnwrap(before["decisions"] as? [[String: Any]])
+        let beforeIDs = beforeRows.compactMap { $0["id"] as? String }
+        try conceptAV4Require(ids.indices.contains(index + 1) && Set(ids).count == ids.count &&
+            beforeIndex == index + 1 && beforeIDs.count == beforeRows.count &&
+            Set(beforeIDs).count == beforeRows.count && !beforeIDs.contains(assetID),
+            "Fresh target, unique existing records and exact current/next selection required")
         let nextID = ids[index + 1]
         let disposition = direction == "left" ? "markedForCleanup" : "later"
+        // One decision, not one event: standard Later persists its decision,
+        // then applyDefaultLater -> schedule persists .scheduleChanged separately.
+        // Both commands amend ONE item row; only the decision advances the feed.
+        let expectedEventDelta = direction == "right" ? 2 : 1
         let checkpoint = name + "-post-release"
         let deadline = Date().addingTimeInterval(60)
         var after = try conceptAObserve(checkpoint)
         func committed(_ state: [String: Any]) -> Bool {
-            let feed = state["feedV4"] as? [String: Any] ?? [:]
-            let record = (state["decisions"] as? [[String: Any]] ?? []).first { $0["id"] as? String == assetID }
-            let due = direction != "right" || record?["dueDay"] as? String == before["twoDaysDueDay"] as? String
-            return state["eventCount"] as? Int == beforeEvents + 1 &&
-                record?["disposition"] as? String == disposition && due &&
-                feed["assetID"] as? String == nextID && feed["loadState"] as? String == "ready"
+            guard let feed = state["feedV4"] as? [String: Any],
+                  let afterRows = state["decisions"] as? [[String: Any]],
+                  let afterSelection = state["selection"] as? [String: Any] else { return false }
+            let afterIDs = afterRows.compactMap { $0["id"] as? String }
+            guard afterRows.count == beforeRows.count + 1 && afterIDs.count == afterRows.count &&
+                Set(afterIDs).count == afterRows.count &&
+                Set(afterIDs) == Set(beforeIDs).union([assetID]),
+                let record = afterRows.first(where: { $0["id"] as? String == assetID }) else { return false }
+            let oldRowsUnchanged = beforeRows.allSatisfy { old in
+                guard let id = old["id"] as? String,
+                      let unchanged = afterRows.first(where: { $0["id"] as? String == id }) else { return false }
+                return NSDictionary(dictionary: old).isEqual(NSDictionary(dictionary: unchanged))
+            }
+            var expectedKeys: Set<String> = ["id", "disposition", "revision"]
+            if direction == "right" {
+                guard let dueDay = before["twoDaysDueDay"] as? String, !dueDay.isEmpty,
+                      record["dueDay"] as? String == dueDay else { return false }
+                expectedKeys.insert("dueDay")
+            }
+            return state["eventCount"] as? Int == beforeEvents + expectedEventDelta &&
+                oldRowsUnchanged && Set(record.keys) == expectedKeys &&
+                record["revision"] as? Int == expectedEventDelta &&
+                record["disposition"] as? String == disposition &&
+                NSDictionary(dictionary: selection).isEqual(NSDictionary(dictionary: afterSelection)) &&
+                feed["assetID"] as? String == nextID && feed["loadState"] as? String == "ready" &&
+                feed["isCommitting"] as? Bool == false && feed["gesturePhase"] as? String == "idle" &&
+                feed["gestureSuspended"] as? Bool == false
         }
         while !committed(after), Date().addingTimeInterval(30.3) < deadline {
             pause(0.3)
             after = try conceptAObserve(checkpoint)
         }
         let afterIndex = feedPosition()
-        let passed = committed(after) && afterIndex == beforeIndex + 1 && Date() <= deadline
+        let position = e("feed.position")
+        let positionFrame = position.frame
+        let positionVisible = position.exists && position.isHittable && !positionFrame.isEmpty &&
+            [positionFrame.minX, positionFrame.minY, positionFrame.maxX, positionFrame.maxY].allSatisfy { $0.isFinite } &&
+            app.windows.firstMatch.frame.contains(positionFrame)
+        let passed = committed(after) && afterIndex == beforeIndex + 1 && positionVisible && Date() <= deadline
         let saved = try conceptAV4Still(checkpoint)
-        try conceptAV4Write(["schema": 1, "status": passed ? "PASS" : "FAIL", "phase": "post-release",
-                              "method": "one physical held gesture; exact real ledger, position and next ready asset; no retry",
+        try conceptAV4Write(["schema": 2, "status": passed ? "PASS" : "FAIL", "phase": "post-release",
+                              "method": "one physical held gesture; exact action-specific ledger, position and next ready asset; no retry",
                               "direction": direction, "assetID": assetID, "nextAssetID": nextID,
-                              "expectedDisposition": disposition, "beforeEvents": beforeEvents,
-                              "afterEvents": after["eventCount"] ?? NSNull(),
+                              "expectedDisposition": disposition, "expectedEventDelta": expectedEventDelta,
+                              "beforeEvents": beforeEvents, "afterEvents": after["eventCount"] ?? NSNull(),
                               "beforeIndex": beforeIndex, "afterIndex": afterIndex,
                               "beforeCheckpoint": name + "-before-held", "afterCheckpoint": checkpoint,
                               "before": before, "after": after, "afterStill": saved],

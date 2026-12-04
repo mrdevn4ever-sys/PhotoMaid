@@ -385,6 +385,126 @@ def validate_test(root):
     return result, receipts, digest(receipts_path)
 
 
+def same_native_json(first, second):
+    """JSON value equality without Python's True == 1 or 2.0 == 2 coercion."""
+    return json.dumps(first, sort_keys=True, allow_nan=False, separators=(',', ':')) == json.dumps(
+        second, sort_keys=True, allow_nan=False, separators=(',', ':'))
+
+
+def validate_held_transition(before, after, direction):
+    """Fresh fixture only: one new decision; Later also persists one schedule event.
+
+    Product provenance: FeedViewModel.commit/applyDefaultLater/schedule and
+    DecisionLedger.historyKind/apply. This is an exact +1/+2 contract, not a
+    tolerance for repeated input or unrelated ledger changes.
+    """
+    need(direction in ('left', 'right'), 'Only physical Trash/standard Later is a held action')
+    need(type(before) is dict and type(after) is dict, 'Actual before/after held states required')
+    before_events, after_events = before.get('eventCount'), after.get('eventCount')
+    delta = 2 if direction == 'right' else 1
+    need(type(before_events) is int and before_events >= 0 and type(after_events) is int
+         and after_events == before_events + delta, 'Exact action-specific held event delta required')
+    first, last = before.get('feedV4'), after.get('feedV4')
+    selection = before.get('selection')
+    need(type(first) is dict and type(last) is dict and type(selection) is dict
+         and same_native_json(selection, after.get('selection')), 'Actual unchanged held feed selection required')
+    ids, asset = selection.get('assetIDs'), first.get('assetID')
+    need(type(ids) is list and all(type(value) is str and value for value in ids)
+         and len(ids) == len(set(ids)) and type(asset) is str and asset in ids,
+         'Unique actual held selection/current asset required')
+    index = ids.index(asset)
+    need(index + 1 < len(ids) and first.get('loadState') == 'ready'
+         and first.get('isCommitting') is False and last.get('assetID') == ids[index + 1]
+         and last.get('loadState') == 'ready' and last.get('isCommitting') is False,
+         'Held gesture must load exactly its adjacent ready successor')
+    old, new = v4.decision_map(before), v4.decision_map(after)
+    need(all(type(record.get('revision')) is int and record['revision'] > 0
+             for record in [*old.values(), *new.values()]), 'Every held ledger revision must be an actual integer')
+    need(asset not in old and set(new) == set(old) | {asset}
+         and all(same_native_json(new[key], value) for key, value in old.items()),
+         'Held gesture requires exactly one new target record and unchanged existing rows')
+    record = new[asset]
+    disposition = 'later' if direction == 'right' else 'markedForCleanup'
+    need(record.get('disposition') == disposition and type(record.get('revision')) is int
+         and record['revision'] == delta, 'Wrong held decision action/revision')
+    expected_keys = {'id', 'disposition', 'revision'}
+    if direction == 'right':
+        due = before.get('twoDaysDueDay')
+        need(type(due) is str and re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', due)
+             and record.get('dueDay') == due, 'Held standard Later requires its actual stored two-day due date')
+        try:
+            dt.date.fromisoformat(due)
+        except ValueError:
+            need(False, 'Held standard Later has an invalid due date')
+        expected_keys.add('dueDay')
+    need(set(record) == expected_keys, 'Unexpected held decision fields or Trash due date')
+    return {'assetID': asset, 'nextAssetID': ids[index + 1], 'expectedDisposition': disposition,
+            'expectedEventDelta': delta, 'beforeEvents': before_events, 'afterEvents': after_events,
+            'beforeIndex': index + 1, 'afterIndex': index + 2}
+
+
+def held_ax_position(root, png, language):
+    """Read visible position from the saved native AX leaf, not JSON invention."""
+    path = local_file(root, png.removesuffix('.png') + '.txt')
+    tree = path.read_text(encoding='utf-8').split('Path to element:', 1)[0]
+    leaves = [line for line in tree.splitlines() if line.lstrip().startswith('StaticText,')
+              and three_b.quoted(line, 'identifier') == 'feed.position']
+    need(len(leaves) == 1, 'Exactly one saved native feed.position leaf required')
+    windows = [line for line in tree.splitlines() if line.lstrip().startswith('Window (Main),')
+               and three_b.quoted(line, 'identifier') == 'store.capture.concept-a-feed']
+    need(len(windows) == 1, 'Exactly one saved native feed viewport required')
+    viewport = v4.rect(three_b.frame_from_line(windows[0]), 'Actual saved native feed viewport')
+    frame = v4.rect(three_b.frame_from_line(leaves[0]), 'Actual saved native feed.position frame')
+    need(viewport == (0, 0, 402, 874) and
+         viewport[0] <= frame[0] < frame[2] <= viewport[2] and
+         viewport[1] <= frame[1] < frame[3] <= viewport[3],
+         'Complete saved native feed.position frame must be inside its actual viewport')
+    label = three_b.quoted(leaves[0], 'label')
+    need(type(label) is str, 'Actual saved native position label required')
+    numbers = re.findall(r'\d+', label)
+    need(len(numbers) == 2, 'Actual saved localized position/count required')
+    catalog = json.loads((concept_a_locales.ROOT / 'PhotoMaid/Resources/Localizable.xcstrings').read_text(encoding='utf-8'))['strings']
+    fmt = catalog['feed_position']['localizations'][language]['stringUnit']['value']
+    total_first = '%2$' in fmt and '%1$' in fmt and fmt.index('%2$') < fmt.index('%1$')
+    return (int(numbers[-1]), int(numbers[0])) if total_first else (int(numbers[0]), int(numbers[-1]))
+
+
+def validate_held_commit(root, observations, basename, direction, language):
+    """Bind one actual input's final observation, receipt and post-release PNG/AX."""
+    before_name, after_name = basename + '-before-held', basename + '-post-release'
+    before_order, before = v4.checkpoint(observations, before_name)
+    after_order, after = v4.checkpoint(observations, after_name)
+    need(before_order < after_order, 'Held native checkpoints are out of order')
+    result = validate_held_transition(before, after, direction)
+    held = load(root, basename + '-post-release.json')
+    need(type(held.get('schema')) is int and held['schema'] == 2 and held.get('status') == 'PASS'
+         and held.get('phase') == 'post-release' and held.get('direction') == direction
+         and held.get('beforeCheckpoint') == before_name and held.get('afterCheckpoint') == after_name
+         and same_native_json(held.get('before'), before) and same_native_json(held.get('after'), after),
+         'Exact held receipt must bind the final actual native checkpoints')
+    for key in ('assetID', 'nextAssetID', 'expectedDisposition', 'expectedEventDelta',
+                'beforeEvents', 'afterEvents', 'beforeIndex', 'afterIndex'):
+        need(type(held.get(key)) is type(result[key]) and held[key] == result[key],
+             'Held receipt disagrees with independently derived ' + key)
+    for state in (before, after):
+        feed = state['feedV4']
+        need(feed.get('gesturePhase') == 'idle' and feed.get('gestureSuspended') is False,
+             'Held native gesture must be idle and unsuspended before/after its one input')
+    png = 'stills/' + after_name + '.png'
+    need(held.get('afterStill') == png, 'Held receipt must retain its own unchanged post-release PNG/AX')
+    path = local_file(root, png)
+    with Image.open(path) as image:
+        image.load()
+        need(image.size == (1206, 2622) and image.mode in ('RGB', 'RGBA')
+             and image.convert('RGBA').getchannel('A').getextrema() == (255, 255),
+             'Real opaque full-size post-release native frame required')
+    position, total = held_ax_position(root, png, language)
+    need(position == result['afterIndex'] and total == len(before['selection']['assetIDs']),
+         'Saved native post-release position must advance once in the actual localized label')
+    return {**result, 'status': 'PASS', 'receipt_sha256': digest(local_file(root, basename + '-post-release.json')),
+            'after_png_sha256': digest(path), 'after_ax_sha256': digest(local_file(root, png.removesuffix('.png') + '.txt'))}
+
+
 def validate_library(root, fixture, row):
     proof = load(root, 'localized-library-proof.json')
     library = load(root, 'concept-a-library.json')
@@ -399,27 +519,11 @@ def validate_library(root, fixture, row):
     need(sample['status'] == 'PASS', 'Actual PhotoKit inventory differs from the approved filename/type fixture: ' + '; '.join(sample['errors']))
     observations = v4.load_evidence(root)
     need(type(observations) is list and len(observations) >= 6, 'Real native read-only observation sequence missing')
-    # Physical feed gestures never reverse in RTL. Bind both actual results,
-    # rather than assuming that a held still proves its eventual commit.
-    for basename, direction, disposition in (
-            ('concept-a-l10n-swipe', 'left', 'markedForCleanup'),
-            ('concept-a-l10n-later-swipe', 'right', 'later')):
-        held = load(root, basename + '-post-release.json')
-        before = observed_state(observations, basename + '-before-held')
-        after = observed_state(observations, basename + '-post-release')
-        need(held.get('schema') == 1 and held.get('status') == 'PASS' and
-             held.get('direction') == direction and held.get('expectedDisposition') == disposition and
-             type(before) is dict and type(after) is dict and held.get('before') == before and held.get('after') == after,
-             'Real non-reversed held-gesture native readback required')
-        before_events = before.get('eventCount')
-        decision = next((d for d in after.get('decisions', []) if d.get('id') == held.get('assetID')), {})
-        need(type(before_events) is int and after.get('eventCount') == before_events + 1 and
-             type(held.get('beforeIndex')) is int and held.get('afterIndex') == held['beforeIndex'] + 1 and
-             decision.get('disposition') == disposition and
-             after.get('feedV4', {}).get('assetID') == held.get('nextAssetID') and
-             after.get('feedV4', {}).get('loadState') == 'ready' and
-             (direction != 'right' or decision.get('dueDay') == before.get('twoDaysDueDay')),
-             'Held gesture must commit exactly once with actual position and next ready asset')
+    # Physical decisions remain LTR even inside an RTL app. Bind exact action-
+    # specific events, one new decision row and genuine post-release PNG/AX.
+    held_results = [validate_held_commit(root, observations, basename, direction, row['language'])
+                    for basename, direction in (('concept-a-l10n-swipe', 'left'),
+                                                ('concept-a-l10n-later-swipe', 'right'))]
     initial = observed_state(observations, 'l10n-initial-library')
     need(type(initial) is dict and initial.get('inventory') == library['assets']
          and initial.get('locale') == row['apple_locale'] and initial.get('layoutDirection') == proof['initialDirection']
@@ -462,7 +566,7 @@ def validate_library(root, fixture, row):
             'native_observation_sha256': digest(local_file(root, 'concept-a-evidence.json')),
             'library_proof_sha256': digest(local_file(root, 'localized-library-proof.json')),
             'photo_count': 35, 'video_count': 2, 'real_trash_decisions': 2, 'real_later_decisions': 1,
-            'actual_duplicate_groups': 1}
+            'actual_duplicate_groups': 1, 'held_gesture_readbacks': held_results}
 
 
 def validate_screens(root, row, receipts):

@@ -71,8 +71,11 @@ class PollingRegressions(unittest.TestCase):
                      'l10n-real-decisions', 'duplicate-scan-finished', 'large-files-measured',
                      'l10n-real-series', 'collage-four-originals-loaded'):
             self.assertIn("observed_state(observations, '" + name + "')", library)
-        self.assertIn("observed_state(observations, basename + '-before-held')", library)
-        self.assertIn("observed_state(observations, basename + '-post-release')", library)
+        self.assertIn('validate_held_commit(', library)
+        held = inspect.getsource(collector.validate_held_commit)
+        self.assertIn('v4.checkpoint(observations, before_name)', held)
+        self.assertIn('v4.checkpoint(observations, after_name)', held)
+        self.assertIn('before_order < after_order', held)
         self.assertIn("observed_state(observations, proof['publicAppCheckpoint'])", settings)
         self.assertIn("scan.get('duplicates', {}).get('complete') is True", library)
         self.assertIn("scan['duplicates'].get('failed') is False", library)
@@ -169,7 +172,7 @@ class RetainedSmokeDiagnostics(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'One real complete two-image duplicate scan required'):
             namespace['validate_library'](self.de, fixture, row)
         # The actual native test stopped before this scene. Do not fabricate it.
-        with self.assertRaisesRegex(ValueError, 'Missing/out-of-root evidence: concept-a-l10n-swipe-post-release.json'):
+        with self.assertRaisesRegex(ValueError, 'Missing actual read-only checkpoint: concept-a-l10n-swipe-before-held'):
             collector.validate_library(self.de, fixture, row)
         with self.assertRaisesRegex(ValueError, 'Missing actual read-only checkpoint: l10n-real-series'):
             collector.observed_state(self.observations, 'l10n-real-series')

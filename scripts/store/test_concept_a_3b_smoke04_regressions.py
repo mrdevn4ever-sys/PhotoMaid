@@ -123,7 +123,7 @@ class Smoke04Controls(unittest.TestCase):
         self.assertNotIn('l10n-reversed-gesture-undone', body)
         self.assertIn('holdSwipe("right", still: "concept-a-l10n-later-swipe"', body)
         helper = re.search(r'^    private func conceptALocalizedAwaitHeldCommit\b.*?^    }', swift, re.M | re.S)[0]
-        for token in ('beforeEvents + 1', 'afterIndex == beforeIndex + 1', '"markedForCleanup"', '"later"',
+        for token in ('beforeEvents + expectedEventDelta', 'afterIndex == beforeIndex + 1', '"markedForCleanup"', '"later"',
                       'feed["assetID"] as? String == nextID', 'feed["loadState"] as? String == "ready"',
                       'conceptAV4Still(', 'try conceptAV4Require(passed', '"post-release"'):
             self.assertIn(token, helper)
