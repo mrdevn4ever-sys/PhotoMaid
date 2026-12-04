@@ -118,6 +118,7 @@ module ScreenshotTest
         root: screenshots, metadata: metadata, report: report_path, classify: classify
       ) }
       audit["final_visual_qa"] = "PASS"
+      File.write(report_path, JSON.pretty_generate(audit))
       File.binwrite(native_path, File.binread(native_path) + "tampered")
       rejected("Nachweise fehlen") { GaleriQStoreScreenshots.preflight(
         root: screenshots, metadata: metadata, report: report_path, classify: classify
@@ -134,12 +135,18 @@ module ScreenshotTest
       File.write(visual_path, JSON.pretty_generate(visual))
       audit["visual_review_evidence_sha256"] = Digest::SHA256.file(visual_path).hexdigest
       audit["locales"].first["files"].first["sha256"] = "f" * 64
+      visual["locales"].first["files"].first["sha256"] = "f" * 64
+      File.write(visual_path, JSON.pretty_generate(visual))
+      audit["visual_review_evidence_sha256"] = Digest::SHA256.file(visual_path).hexdigest
       File.write(report_path, JSON.pretty_generate(audit))
       rejected("SHA/Größe") { GaleriQStoreScreenshots.preflight(
         root: screenshots, metadata: metadata, report: report_path, classify: classify
       ) }
-      audit["locales"].first["files"].first["sha256"] =
-        Digest::SHA256.file(File.join(screenshots, locales.first, names.first)).hexdigest
+      restored_sha = Digest::SHA256.file(File.join(screenshots, locales.first, names.first)).hexdigest
+      audit["locales"].first["files"].first["sha256"] = restored_sha
+      visual["locales"].first["files"].first["sha256"] = restored_sha
+      File.write(visual_path, JSON.pretty_generate(visual))
+      audit["visual_review_evidence_sha256"] = Digest::SHA256.file(visual_path).hexdigest
       File.write(report_path, JSON.pretty_generate(audit))
       rejected("iPhone 6,9") { GaleriQStoreScreenshots.preflight(
         root: screenshots, metadata: metadata, report: report_path, classify: ->(_path) { "OTHER" }
