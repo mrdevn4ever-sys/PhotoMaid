@@ -1,0 +1,45 @@
+# GaleriQ 1.0.2 – offline vorbereitete Startliste
+
+**Geltungsbereich:** Dieser Auftrag endet vor App Store Connect. Die folgenden Apple-Schritte sind ausschließlich eine Startliste für einen späteren, neu autorisierten Auftrag. Nichts davon wurde hier ausgeführt. Kein Upload, keine Einreichung, keine Veröffentlichung und keine externe TestFlight-Verteilung. Veröffentlichung später ausschließlich **manuell**.
+
+## Vorbereitung und Belege
+
+| Gate | Status | Beleg |
+|---|---|---|
+| Release-Quellen, Version | PASS | `project.yml`: `MARKETING_VERSION: "1.0.2"`; App-Produktionscode bleibt Stand 1.0.1 (36). Release-Branch `claude/galeriq-localization-1-0-1-bgpw9u`, Vorbereitungs-Commit `79092eddbdd928a642817a47d85927449fa210c9`. |
+| Store-Texte | PASS (lokal) | `python scripts/store/metadata_texts.py --check` gegen exakt 50 deployverbundene Locales. Kein Apple-Readback. |
+| Pro-Texte | PASS (lokal) | 50 Locale-Einträge und Offline-Mocktest; kein Apple-Readback. |
+| Neuerungen | PASS (lokal) | Nutzerbestätigter DE-/EN-Sinn, sinngleich in 50 `release_notes.txt` und ihren Generatorquellen. |
+| Support-Seite | PASS (öffentlich) | `https://mrdevn4ever-sys.github.io/galeriq/`: DE-/EN-Kontakt und FAQ; ASC-Support-URL ist ungeprüft. |
+| Bilder | NOT RUN | Aufnahme-Branch `hermes/store-concept-a-en`; Run `47284235560`, Attempt 1 auf `adc933a0f72cceafbd5e309e62bd645a3f1da1f6` ist fehlgeschlagen; Diagnose/Korrektur läuft. Finale 50 × 10 stehen aus. |
+| CI | NOT RUN (neuer Stand) | Run `47295325391` auf `79092eddbdd928a642817a47d85927449fa210c9` gestartet; Endergebnis und finale Bilder noch ausstehend. Vorbereitungs-CI `47280046744` auf `d7635be4f2a33fb627de306d4b3df51c48368b90` war grün, bestätigt **nicht** spätere Änderungen. |
+| App Store Connect | NOT RUN | Im aktuellen Auftrag ausdrücklich verboten. |
+
+Die finale Dateiprüfung gehört in `docs/review/RELEASE_1_0_2_FILE_AUDIT.json`: **ein eigener Status, SHA-256, Bildgeometrie und Farbmodus für jedes der 500 PNGs** sowie zugehörige Locale-/Aufnahme-Run-/Attempt-Bindung. Der Bericht darf erst nach tatsächlichem Rendern, Übertragen und unabhängiger Sichtprüfung als PASS bezeichnet werden. Finale Commit- und Run-IDs hier nachtragen; diese Zwischenstände sind keine Freigabe.
+
+## Späterer Ablauf – derzeit strikt NOT RUN
+
+Vor jeder Aktion Release-HEAD, alle 50 Locale-/500 Datei-Gates und CI auf **demselben finalen Commit** prüfen. Die folgenden Befehle sind Dokumentation, **nicht in diesem Auftrag ausführen**:
+
+1. **Anmeldung:** Eigentümer meldet sich selbst in App Store Connect im sichtbaren Chrome an. App-Identität, Version 1.0.2 und bestehende Daten zunächst lesen; keine Zugangsdaten in Chat, Repo oder Logs.
+2. **Seidi2:** Unter Bewertungen → Seidi2 prüfen, ob eine Antwort bereits vorliegt. Falls offen, exakt antworten: „Danke dir! Genau das war das Ziel: Aufräumen, das Spaß macht. Viel Freude weiterhin!“ Danach Sichtbarkeit oder „ausstehend“ zurücklesen.
+3. **Interner Build, kein externer TestFlight-Vertrieb:**
+
+   ```sh
+   gh workflow run testflight.yml -R mrdevn4ever-sys/photomaid --ref claude/galeriq-localization-1-0-1-bgpw9u -f task=testflight -f run_tests=true -f allow_test_ads=false -f confirm_upload=UPLOAD -f changelog='1.0.2: Store-Präsentation'
+   ```
+
+   Run-ID, HEAD, Build-Nummer, Upload und Apple-Verarbeitung getrennt belegen. Testwerbung ist für den App Store ausgeschlossen.
+4. **Version 1.0.2:** Bei Apple gegebenenfalls anlegen (nicht doppelt), verarbeiteten Build auswählen, Veröffentlichung ausdrücklich **manuell** einstellen, Support-URL `https://mrdevn4ever-sys.github.io/galeriq/` eintragen; jede Änderung vor/nach Speichern erneut lesen.
+5. **Store-Texte, Pro-Texte, Screenshots** ausschließlich nach Vollständigkeitsprüfung und mit jeweiligem Apple-Readback:
+
+   ```sh
+   gh workflow run testflight.yml -R mrdevn4ever-sys/photomaid --ref claude/galeriq-localization-1-0-1-bgpw9u -f task=store-texts -f confirm_upload=TEXTE
+   gh workflow run testflight.yml -R mrdevn4ever-sys/photomaid --ref claude/galeriq-localization-1-0-1-bgpw9u -f task=iap-texts -f confirm_upload=IAP
+   gh workflow run testflight.yml -R mrdevn4ever-sys/photomaid --ref claude/galeriq-localization-1-0-1-bgpw9u -f task=store-screenshots -f confirm_upload=BILDER
+   ```
+
+   Nach jedem Befehl genau dessen Run-ID/Attempt/HEAD und den Ziel-Datensatz aus Apple zurücklesen: 50 Store-Locales und sämtliche Felder, 50/50 GaleriQ-Pro-Lokalisierungen, 50 × 10 Screenshots in korrekter Reihenfolge und 1320 × 2868. Ein grüner Workflow allein ersetzt das nicht.
+6. **Prüfer-Informationen:** Kontakt und Notizen aus 1.0.1, insbesondere `docs/APP_REVIEW_NOTES.md`, mit bestehendem Stand abgleichen und erhalten; „GaleriQ Pro“ der Version zur gemeinsamen Prüfung hinzufügen. Kein Kauf/Preis-/Datenschutz-/AdMob-Edit.
+7. **Pflichtprüfung vor Einreichung:** Seidi2 beantwortet · Support-URL mit Kontakt gespeichert · Bilder 50 × 10 bei Apple zurückgelesen · Texte 1.0.2 zurückgelesen · Pro-Texte 50/50 · Build 1.0.2 ausgewählt · Veröffentlichung manuell · Altersfreigabe 4+ · keine offenen Pflichtfeld-/Fehlermeldungen · offline Bilder-/CI-/Dateiaudit PASS. Bei einem FAIL/BLOCKED nicht einreichen.
+8. **Erst mit neuer ausdrücklicher Autorisierung:** Version 1.0.2 und In-App-Kauf gemeinsam zur Prüfung einreichen; „Warten auf Prüfung“ nach Reload belegen. **Nicht veröffentlichen.**

@@ -208,6 +208,11 @@ jobs:
           ruby -c fastlane/Fastfile
           ruby fastlane/test_iap_texts.rb
           ruby fastlane/test_store_screenshots.rb
+      - name: Release-Bilder-Transfer offline testen (50 x 10, keine Apple-Verbindung)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/store-audit-venv"
+          "$RUNNER_TEMP/store-audit-venv/bin/pip" install Pillow
+          "$RUNNER_TEMP/store-audit-venv/bin/python" -m unittest discover -s scripts/store -p 'test_stage_concept_a_release.py' -v
       - uses: ruby/setup-ruby@v1
         if: ${{ hashFiles('app-store/screenshots/**/*.png') != '' }}
         with:
