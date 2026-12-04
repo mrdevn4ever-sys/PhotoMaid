@@ -1,0 +1,43 @@
+/goal Alle 500 Store-Bilder für GaleriQ 1.0.2 (Konzept A, 50 Store-Sprachen, echte lokalisierte App-Aufnahmen) sind fertig, geprüft und auf dem Release-Branch – zusammen mit allem anderen für 1.0.2 – OHNE App Store Connect. Du hast mir Kontaktbogen und Abschlussbericht geschickt.
+
+ZEIT UND VERSUCHE: UNBEGRENZT. Es gibt kein Versuchslimit. Arbeite selbstständig weiter, bis das Ziel erreicht ist – über beliebig viele Durchläufe, Aufnahme-Läufe und Tage. Frag mich NICHT nach Freigaben für weitere Läufe; GitHub-Actions-Minuten sind unbegrenzt freigegeben. Wird das Werkzeuglimit knapp: Zwischenstand kurz notieren und im nächsten Durchlauf genau dort weitermachen.
+
+MELDE DICH NUR BEI:
+1. Kontaktbogen aller 50 fertig (zur Info, dann weiter).
+2. Ziel erreicht (Abschlussbericht).
+3. Echter App-Fehler (z. B. Text in der App abgeschnitten/verdeckt) – mit Screenshot; NICHT im Produktionscode reparieren, für die Aufnahme einen Zustand wählen, in dem alles sichtbar ist, und weitermachen.
+4. Eine Entscheidung, die nur ich treffen kann (Inhalt eines Bildes ändern).
+Sonst kurze Statuszeilen (PASS / FAIL / NOT RUN / BLOCKED), auf Deutsch.
+
+KEIN APP STORE CONNECT: keine Anmeldung bei Apple, kein Upload, kein Build zu Apple, keine Einreichung. Nicht ausführen: testflight.yml mit task=testflight, store-texts, iap-texts, store-screenshots.
+
+REGELN
+- Repo mrdevn4ever-sys/photomaid. Release-Branch `claude/galeriq-localization-1-0-1-bgpw9u` (App-Code = live 1.0.1 (36)). Bilder-Branch `hermes/store-concept-a-en`. Kein Merge nach main, kein PR, kein Force-Push. `claude/v1.1` nicht anfassen.
+- Produktionscode nicht ändern (außer MARKETING_VERSION). Aufnahme-Hilfen nur hinter `#if QA_FIXTURES && targetEnvironment(simulator)`. Prüfungen nicht lockern, um grün zu werden – Ursachen beheben.
+- CLAUDE.md gilt (sichtbar nur „GaleriQ“, „PhotoMaid“ nie zeigen/umbenennen, keine erfundenen Zahlen, keine fremden Marken, keine Personenfotos).
+- Kein „free“ in jeder Form, kein „gratis/kostenlos/frei“ als Preis, keine Preise in Bildtexten. Kein englischer Systemtext auf nicht-englischen Bildern.
+- Nur EINE Automatik (Cron 431643375731 weiterverwenden). Berichte immer mit dem echten Run-Status (`gh run view`), nie aus älteren Notizen.
+- Nach jedem Datei-Patch mit `git status`/`git diff` prüfen, dass er wirklich gelandet ist.
+- „The job was not acquired by Runner …“ = GitHub-Engpass → später einfach neu starten.
+
+FESTE ENTSCHEIDUNGEN
+- Englisch r5 ist freigegeben (app-store/concepts/A/r5/en-US) – Vorlage für Layout und Ablauf. Bildtexte aller 50 Sprachen: app-store/concepts/A/locales/r5-copy-50.json.
+- Bild 3: en-US/en-GB/en-AU/en-CA wie r5 (Papierkorb + echter englischer iOS-Löschdialog). Alle anderen Sprachen: Variante 3b ohne iOS-Dialog (Papierkorb der App in Zielsprache, vergrößert Karte „… Noch nichts gelöscht …“ + Knopf „… entfernen“, echte App-Texte, keine Retusche).
+- RTL (ar, he, ur): Der Aufräum-Feed ist fest links→rechts (FeedMediaPage/FeedChrome erzwingen .leftToRight) – Wischrichtungen dort NICHT umkehren (links = Papierkorb, rechts = Später, hoch = Behalten, runter = zurück). Umkehren nur bei normalen Listenzeilen mit System-Wischaktionen. Bildlayout RTL rechtsbündig, Gestenpfeile nicht spiegeln.
+- „Neuerungen“ 1.0.2 (bestätigt): DE „Neuer Auftritt im App Store: frische Bilder und überarbeitete Beschreibungen in allen Sprachen. In der App funktioniert alles wie gewohnt.“ · EN “A fresh look on the App Store: new screenshots and updated descriptions in every language. Everything in the app works just as before.”
+
+LERNEN STATT WIEDERHOLEN
+- Gleicher Fehler 3-mal hintereinander ohne Fortschritt → Ansatz wechseln statt dasselbe erneut zu versuchen: z. B. die Szene über die vorhandene Store-Capture-Navigation (`-store-page`, StoreCapture) direkt in den gewünschten Zustand bringen statt per echter Gestenfolge; Elemente nur über Kennungen/`t("…")`; feste Wartezeiten durch Warten auf konkrete Elemente ersetzen.
+- Fehlende Beweisdateien (z. B. concept-a-system-settings.json, localized-trash-3b.json): Ursache im Ablauf finden (Pfad, Reihenfolge, Abbruch vorher), nicht die Prüfung entfernen.
+- Erst DE/AR/JA grün (inkl. Sichtprüfung), dann alle übrigen Sprachen gebündelt (pro Job einmal bauen, 5–6 Sprachen nacheinander). Einzelne Sprachen, die danach scheitern, gezielt nachholen.
+
+SCHRITTE BIS ZUM ZIEL
+1. DE/AR/JA-Smoke grün (App-UI in Zielsprache, 3b korrekt, RTL richtig, nichts abgeschnitten).
+2. Alle 45 App-Sprachen aufnehmen → 50 Store-Locales (Store-Locales ohne eigene App-Sprache nutzen die passende Aufnahme, aber ihre eigenen Bildtexte).
+3. Rendern + Prüfen je Store-Locale: 10 PNG, 1320 × 2868, RGB, kein Alpha; Layout wie r5 (bündig ≥ 80 px); Überschrift max. 2 Zeilen, verkleinern statt abschneiden; keine .notdef-Kästchen; kein „PhotoMaid“. Kontaktbogen aller 50 an mich.
+4. Bilder auf den Release-Branch: app-store/screenshots/<locale>/01…10 (wie die Lane store_screenshots sie erwartet).
+5. „Neuerungen“ in alle 50 Store-Locales, MARKETING_VERSION 1.0.2, `python3 scripts/store/metadata_texts.py` + `--check` PASS.
+6. Offline-Prüfung der Upload-Wege: `ruby -c fastlane/Fastfile`, Tests iap_texts, Prüfskript für store_screenshots (50 Ordner × 10, Reihenfolge, Größe, als iPhone 6,9″ erkannt).
+7. CI auf dem Release-Branch grün.
+8. Startliste docs/review/RELEASE_1_0_2_READY.md aktualisieren (Reihenfolge der späteren Connect-Phase mit `gh`-Befehlen, Run-IDs, Commits, Prüfstatus je Locale).
+9. ZIEL ERREICHT: Abschlussbericht (Tabelle aller Schritte, Commits, Run-IDs, offene Punkte), Automatik beenden. Nichts bei Apple gemacht.
