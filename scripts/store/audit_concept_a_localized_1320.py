@@ -19,6 +19,7 @@ import struct
 from PIL import Image, ImageChops, ImageCms, ImageDraw, ImageFilter, ImageOps
 
 import audit_concept_a_locale_copy as copy_gate
+import audit_concept_a_held_receipts as held_audit
 import concept_a_locales as locale_map
 import locale_text_hb as hb
 
@@ -131,6 +132,9 @@ def native_records(root: Path, p: dict, alias: dict, store: str, expected: set[s
     for gate in ('fixture', 'native_xctest', 'source_pixels', 'approved_scene_states',
                  'native_settings', 'ui_localization', 'actual_photokit', 'app_and_device', 'image3_variant'):
         need(p.get('gates', {}).get(gate, {}).get('status') == 'PASS', 'Native gate not PASS: ' + gate)
+    # Recompute both actual physical gestures from raw observations and PNG/AX.
+    # A collector's PASS or self-consistent receipt is not independent evidence.
+    held_audit.audit(root, target['language'], p)
     need(p['gates'].get('run_pins', {}).get('commit') == run['commit'] and
          p['gates']['run_pins'].get('run_attempt') == run['run_attempt'] and
          p.get('visual_qa') == 'NOT RUN' and

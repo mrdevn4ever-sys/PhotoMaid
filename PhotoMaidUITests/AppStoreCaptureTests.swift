@@ -1554,14 +1554,17 @@ final class AppStoreCaptureTests: XCTestCase {
             let heldAt = Date().timeIntervalSince1970
             // Physical mapping never changes with UI language: left=Trash,
             // right=Later. RTL applies only to reading/system list actions.
+            // Smoke07/2 JA: even after warmup, simctl completion took 35.5 s.
+            // Hold the REAL finger longer, not a product timer. heldAt precedes
+            // all helper reads/input, so +59 is still before a 60 s hold releases.
             try holdSwipe("left", still: "concept-a-l10n-swipe",
-                          offset: CGVector(dx: -150, dy: -20), holdDuration: 25)
+                          offset: CGVector(dx: -150, dy: -20), holdDuration: 60)
             // The recorder writes the PNG to screenshots/, the timing receipt to stills/.
             let still = output.appendingPathComponent("screenshots/concept-a-l10n-swipe.png")
             let receipt = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
                 output.appendingPathComponent("stills/concept-a-l10n-swipe.json"))) as? [String: Any])
             try conceptAV4Require((receipt["requested"] as? Double ?? 0) >= heldAt &&
-                (receipt["finished"] as? Double ?? .infinity) < heldAt + 24, "Native swipe must be recorded while the finger remains held")
+                (receipt["finished"] as? Double ?? .infinity) < heldAt + 59, "Native swipe must be recorded while the finger remains held")
             try FileManager.default.copyItem(at: still, to: output.appendingPathComponent("screenshots/concept-a-swipe.png"))
             try conceptAAssertPNG(output.appendingPathComponent("screenshots/concept-a-swipe.png"))
             try app.debugDescription.write(to: output.appendingPathComponent("screenshots/concept-a-swipe.txt"), atomically: true, encoding: .utf8)
@@ -1582,14 +1585,14 @@ final class AppStoreCaptureTests: XCTestCase {
             let beforeLater = feedPosition()
             let laterHeldAt = Date().timeIntervalSince1970
             let laterShot = try XCTUnwrap(try holdSwipe("right", still: "concept-a-l10n-later-swipe",
-                                                      offset: CGVector(dx: 150, dy: -20), holdDuration: 25,
+                                                      offset: CGVector(dx: 150, dy: -20), holdDuration: 60,
                                                       captureAfterRelease: true))
             let laterReceipt = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
                 output.appendingPathComponent("stills/concept-a-l10n-later-swipe.json"))) as? [String: Any])
             let pillReceipt = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
                 output.appendingPathComponent("stills/concept-a-l10n-later-swipe-after-release.json"))) as? [String: Any])
             try conceptAV4Require((laterReceipt["requested"] as? Double ?? 0) >= laterHeldAt &&
-                (laterReceipt["finished"] as? Double ?? .infinity) < laterHeldAt + 24 &&
+                (laterReceipt["finished"] as? Double ?? .infinity) < laterHeldAt + 59 &&
                 pillReceipt["actualDateAndChangeVisible"] as? Bool == true &&
                 pillReceipt["selectedFrameIndex"] as? Int != nil && feedPosition() == beforeLater + 1,
                 "Real localized two-day Later pill and Change must appear in native post-release pixels")
