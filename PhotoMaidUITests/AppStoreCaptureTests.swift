@@ -1287,9 +1287,11 @@ final class AppStoreCaptureTests: XCTestCase {
                 return feed["assetID"] as? String == expectedID && feed["loadState"] as? String == "ready"
             }
             let beforeEvents = try XCTUnwrap(before["eventCount"] as? Int)
-            let beforeIndex = try XCTUnwrap(before["feedPosition"] as? Int)
+            // Position is actual localized AX, not a member of the observer JSON.
+            let beforeIndex = feedPosition()
+            try conceptAV4Require(beforeIndex > 0, "Actual localized feed position must be readable")
             let disposition = direction == "left" ? "markedForCleanup" : "kept"
-            let stage = app.otherElements["feed.media.stage"].firstMatch
+            let stage = e("feed.stage")
             try conceptAV4Require(stage.exists && stage.isHittable, "Real feed stage unavailable")
             let start = stage.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
             let end = start.withOffset(direction == "left" ? CGVector(dx: -150, dy: 0) : CGVector(dx: 0, dy: -150))
@@ -1302,7 +1304,6 @@ final class AppStoreCaptureTests: XCTestCase {
                 let feed = state["feedV4"] as? [String: Any] ?? [:]
                 let rows = state["decisions"] as? [[String: Any]] ?? []
                 return state["eventCount"] as? Int == beforeEvents + 1 &&
-                    state["feedPosition"] as? Int == beforeIndex + 1 &&
                     rows.first { $0["id"] as? String == expectedID }?["disposition"] as? String == disposition &&
                     feed["assetID"] as? String == nextID && feed["loadState"] as? String == "ready"
             }
@@ -1310,13 +1311,14 @@ final class AppStoreCaptureTests: XCTestCase {
                 pause(0.3)
                 after = try conceptAObserve(checkpoint + "-result")
             }
-            let passed = committed(after) && Date() <= deadline
+            let afterIndex = feedPosition()
+            let passed = committed(after) && afterIndex == beforeIndex + 1 && Date() <= deadline
             let still = try conceptAV4Still(checkpoint + "-result")
             try conceptAV4Write(["schema": 1, "method": "one explicit native drag; no retry; exact observed ledger and next ready asset",
                                   "direction": direction, "assetID": expectedID, "nextAssetID": nextID,
                                   "expectedDisposition": disposition, "beforeEvents": beforeEvents,
                                   "afterEvents": after["eventCount"] ?? NSNull(), "beforeIndex": beforeIndex,
-                                  "afterIndex": after["feedPosition"] ?? NSNull(), "started": started, "released": released,
+                                  "afterIndex": afterIndex, "started": started, "released": released,
                                   "status": passed ? "PASS" : "FAIL", "afterStill": still], to: checkpoint + ".json")
             try conceptAV4Require(passed, "One real localized drag must commit once and load the expected next asset: \(checkpoint)")
         }
