@@ -36,6 +36,63 @@ concurrency:
   group: galeriq-concept-a-l10n-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  diagnostic-guard:
+    if: inputs.locales == 'diagnostic'
+    runs-on: ubuntu-24.04
+    env:
+      REQUESTED_LOCALES: ${{ inputs.locales }}
+      REQUESTED_DEVICES: ${{ inputs.devices }}
+      WORKFLOW_NAME: ${{ github.workflow }}
+    steps:
+      - name: Require this exact manual QA request before macOS allocation
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ||
+                "$WORKFLOW_NAME" != 'GaleriQ Concept A - localized native sources' ||
+                "$GITHUB_REF" != refs/heads/hermes/store-concept-a-en ||
+                "$REQUESTED_LOCALES" != diagnostic || "$REQUESTED_DEVICES" != iphone-medium ]]; then
+            echo 'Diagnostic requires direct manual dispatch on the image branch with locales=diagnostic and devices=iphone-medium.' >&2
+            exit 2
+          fi
+  diagnostic:
+    if: inputs.locales == 'diagnostic'
+    needs: diagnostic-guard
+    name: System language only (no GaleriQ build/capture)
+    runs-on: macos-26
+    timeout-minutes: 85
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Recheck source and scope; select installed Xcode
+        env:
+          REQUESTED_LOCALES: ${{ inputs.locales }}
+          REQUESTED_DEVICES: ${{ inputs.devices }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_EVENT_NAME" == workflow_dispatch &&
+             "$GITHUB_REF" == refs/heads/hermes/store-concept-a-en &&
+             "$REQUESTED_LOCALES" == diagnostic && "$REQUESTED_DEVICES" == iphone-medium ]]
+          git status --porcelain > "$RUNNER_TEMP/diagnostic-checkout-status.txt"
+          test ! -s "$RUNNER_TEMP/diagnostic-checkout-status.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/diagnostic-source-sha.txt"
+          scripts/ci/select_xcode.sh
+          command -v xcodegen >/dev/null || brew install xcodegen
+      - name: Probe real no-override system UI after two OS preference methods
+        run: python3 scripts/store/diagnostics/diagnose_simulator_locale.py
+      - name: Preserve raw XCUITest, SpringBoard/Settings and runtime resources on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: concept-a-system-locale-diagnostic-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/system-locale-diagnostic
+            ${{ runner.temp }}/diagnostic-source-sha.txt
+            ${{ runner.temp }}/diagnostic-checkout-status.txt
+          if-no-files-found: warn
+          retention-days: 7
   call-guard:
     if: inputs.locales == 'en'
     runs-on: ubuntu-24.04
@@ -191,7 +248,7 @@ jobs:
           xcrun simctl shutdown "$UDID" || true
           xcrun simctl delete "$UDID"
   plan:
-    if: inputs.locales != 'en'
+    if: inputs.locales != 'en' && inputs.locales != 'diagnostic'
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.locales.outputs.matrix }}
