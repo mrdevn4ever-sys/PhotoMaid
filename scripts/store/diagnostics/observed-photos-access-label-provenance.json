@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "source": "actual retained native SpringBoard AX",
+  "bindings": [
+    {
+      "language": "ar",
+      "exact_native_label": "السماح بالوصول الكامل",
+      "actual_ax": "F:\\HermesOutput\\GaleriQ\\ConceptA-3b-50\\run-47370845977\\attempt-1\\native-artifact\\ar\\localized-photo-access-before.txt",
+      "actual_ax_sha256": "49fada2d7b79f88d7e7685dcde85cdd8cff04d601c7fba446cd42a21988fa042",
+      "line": 168,
+      "actual_ax_line": "                      Button, 0x117c74dc0, {{57.0, 674.7}, {288.0, 48.0}}, label: 'السماح بالوصول الكامل'",
+      "source_run": "47370845977",
+      "source_attempt": "1",
+      "source_commit": "d4ea88301f5bd61412d5c5331b9fe997d38ace67",
+      "scope": "Observed setup permission label only; failed overall attempt never a final image source"
+    },
+    {
+      "language": "ja",
+      "exact_native_label": "フルアクセスを許可",
+      "actual_ax": "F:\\HermesOutput\\GaleriQ\\ConceptA-3b-50\\run-47370845977\\attempt-1\\native-artifact\\ja\\localized-photo-access-before.txt",
+      "actual_ax_sha256": "7d6daf10c251c9ffc37e589641fff67322256292be4639d0ddf9bf525aee4fce",
+      "line": 168,
+      "actual_ax_line": "                      Button, 0x113424dc0, {{57.0, 685.3}, {288.0, 48.0}}, label: 'フルアクセスを許可'",
+      "source_run": "47370845977",
+      "source_attempt": "1",
+      "source_commit": "d4ea88301f5bd61412d5c5331b9fe997d38ace67",
+      "scope": "Observed setup permission label only; failed overall attempt never a final image source"
+    }
+  ]
+}

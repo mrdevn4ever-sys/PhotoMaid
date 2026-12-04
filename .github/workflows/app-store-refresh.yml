@@ -143,6 +143,50 @@ jobs:
           path: ${{ runner.temp }}/photokit-ios-27-resources.json
           if-no-files-found: warn
           retention-days: 7
+  permission-resources-guard:
+    if: inputs.locales == 'permission-resources'
+    runs-on: ubuntu-24.04
+    env:
+      REQUESTED_LOCALES: ${{ inputs.locales }}
+      REQUESTED_DEVICES: ${{ inputs.devices }}
+    steps:
+      - name: Restrict read-only runtime discovery to the sole image writer
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_EVENT_NAME" == workflow_dispatch &&
+             "$GITHUB_REF" == refs/heads/hermes/store-concept-a-en &&
+             "$GITHUB_WORKFLOW" == 'GaleriQ Concept A - localized native sources' &&
+             "$REQUESTED_LOCALES" == permission-resources &&
+             "$REQUESTED_DEVICES" == iphone-medium ]]
+  permission-resources:
+    if: inputs.locales == 'permission-resources'
+    needs: permission-resources-guard
+    name: Installed Photos permission resources only (no app or simulator input)
+    runs-on: macos-26
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Select installed toolchain and inventory exact runtime resources
+        env:
+          REQUESTED_LOCALES: ${{ inputs.locales }}
+          REQUESTED_DEVICES: ${{ inputs.devices }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          scripts/ci/select_xcode.sh
+          python3 scripts/store/diagnostics/run_permission_resource_probe.py
+      - name: Retain real resources and partial discovery without promoting permission approval
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: concept-a-permission-resources-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/permission-resources
+          if-no-files-found: warn
+          retention-days: 7
   call-guard:
     if: inputs.locales == 'en'
     runs-on: ubuntu-24.04
@@ -298,7 +342,7 @@ jobs:
           xcrun simctl shutdown "$UDID" || true
           xcrun simctl delete "$UDID"
   plan:
-    if: inputs.locales != 'en' && inputs.locales != 'diagnostic' && inputs.locales != 'diagnostic-27'
+    if: inputs.locales != 'en' && inputs.locales != 'diagnostic' && inputs.locales != 'diagnostic-27' && inputs.locales != 'permission-resources'
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.locales.outputs.matrix }}
