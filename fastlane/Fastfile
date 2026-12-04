@@ -2,6 +2,7 @@
 # Anleitung: docs/CI_TESTFLIGHT.md. Keine Zertifikate/Schlüssel im Repository.
 require "base64"
 require "fileutils"
+require "json"
 require "securerandom"
 require "shellwords"
 require "tmpdir"
@@ -262,5 +263,64 @@ platform :ios do
     )
     UI.success("#{message}; Produkt angelegt=#{product_created}, Version angelegt=#{version_created}, " \
                "Locales angelegt=#{locales_created}, geändert=#{locales_updated}")
+  end
+
+  desc "Nur 50 × 10 geprüfte iPhone-Store-Bilder für die bestehende Version 1.0.2; ohne Metadaten, Build oder Einreichung"
+  lane :store_screenshots do
+    UI.user_error!("Screenshot-Upload blockiert: PM_CONFIRM_SCREENSHOT_UPLOAD muss exakt BILDER sein") unless ENV["PM_CONFIRM_SCREENSHOT_UPLOAD"] == "BILDER"
+    require File.join(__dir__, "store_screenshots")
+    version_name = ENV.fetch("PM_STORE_VERSION")
+    UI.user_error!("Screenshot-Upload nur für Version 1.0.2") unless version_name == GaleriQStoreScreenshots::VERSION
+    project_root = File.expand_path("..", __dir__)
+    screenshots = File.join(project_root, "app-store/screenshots")
+    metadata = File.join(project_root, "app-store/metadata")
+    expected = GaleriQStoreScreenshots.expected(root: screenshots, metadata: metadata)
+    sh("python3 #{File.join(project_root, 'scripts/store/metadata_texts.py').shellescape} --check")
+    api_key = app_store_connect_api_key(
+      key_id: ENV.fetch("APP_STORE_CONNECT_KEY_ID"),
+      issuer_id: ENV.fetch("APP_STORE_CONNECT_ISSUER_ID"),
+      key_content: ENV.fetch("APP_STORE_CONNECT_API_KEY_BASE64"),
+      is_key_content_base64: true,
+      in_house: false
+    )
+    bundle_id = ENV.fetch("PM_BUNDLE_ID")
+    app = Spaceship::ConnectAPI::App.find(bundle_id)
+    UI.user_error!("Screenshot-Upload: App nicht eindeutig gefunden") unless app && app.bundle_id == bundle_id
+    edit_version = app.get_edit_app_store_version(platform: Spaceship::ConnectAPI::Platform::IOS)
+    UI.user_error!("Screenshot-Upload: bearbeitbare Version 1.0.2 fehlt") unless edit_version && edit_version.version_string == version_name
+    fetch_set = lambda { |id| Spaceship::ConnectAPI::AppScreenshotSet.get(
+      app_screenshot_set_id: id, includes: "appScreenshots"
+    ) }
+    evidence_root = ENV.fetch("RUNNER_TEMP", Dir.tmpdir)
+    File.write(File.join(evidence_root, "galeriq-screenshots-before.json"),
+               JSON.pretty_generate(GaleriQStoreScreenshots.snapshot(version: edit_version, fetch_set: fetch_set)))
+    deliver(
+      api_key: api_key,
+      app_identifier: bundle_id,
+      app_version: version_name,
+      screenshots_path: screenshots,
+      overwrite_screenshots: true,
+      skip_metadata: true,
+      skip_screenshots: false,
+      skip_binary_upload: true,
+      skip_app_version_update: true,
+      submit_for_review: false,
+      automatic_release: false,
+      run_precheck_before_submit: false,
+      force: true
+    )
+    # New Apple reads, not deliver's in-memory response. Exact locale, set,
+    # filename/order, RGB dimensions, file bytes, MD5 and processing status.
+    fresh_app = Spaceship::ConnectAPI::App.find(bundle_id)
+    fresh_version = fresh_app&.get_edit_app_store_version(platform: Spaceship::ConnectAPI::Platform::IOS)
+    UI.user_error!("Screenshot-Readback: bearbeitbare Version fehlt") unless fresh_version
+    File.write(File.join(evidence_root, "galeriq-screenshots-after.json"),
+               JSON.pretty_generate(GaleriQStoreScreenshots.snapshot(version: fresh_version, fetch_set: fetch_set)))
+    GaleriQStoreScreenshots.verify_readback(
+      expected: expected,
+      version: fresh_version,
+      fetch_set: fetch_set
+    )
+    UI.success("App-Store-Screenshot-Readback PASS: Version #{version_name}, 50 Locales × 10 Bilder, Reihenfolge, Größe und Bytes identisch")
   end
 end

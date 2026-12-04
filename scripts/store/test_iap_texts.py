@@ -66,16 +66,23 @@ class IAPTextsTests(unittest.TestCase):
 
     def test_dispatch_is_exclusive_and_confirmed(self):
         workflow = (ROOT / ".github/workflows/testflight.yml").read_text(encoding="utf-8")
-        self.assertIn("options: [testflight, store-texts, iap-texts]", workflow)
+        self.assertIn("options: [testflight, store-texts, iap-texts, store-screenshots]", workflow)
         self.assertIn("if: inputs.task == 'testflight'", workflow)
         self.assertIn("if: inputs.task == 'store-texts'", workflow)
-        iap_job = workflow.split("\n  iap-texts:\n", 1)[1]
+        iap_job = workflow.split("\n  iap-texts:\n", 1)[1].split("\n  store-screenshots:\n", 1)[0]
         self.assertIn("if: inputs.task == 'iap-texts'", iap_job)
         self.assertIn('if [ "$CONFIRM_UPLOAD" != "IAP" ]', iap_job)
         self.assertIn("PM_CONFIRM_IAP_UPLOAD: ${{ inputs.confirm_upload }}", iap_job)
         self.assertIn("run: fastlane ios iap_texts", iap_job)
         self.assertNotIn("fastlane ios beta", iap_job)
         self.assertNotIn("fastlane ios store_metadata", iap_job)
+        screenshots_job = workflow.split("\n  store-screenshots:\n", 1)[1]
+        self.assertIn("if: inputs.task == 'store-screenshots'", screenshots_job)
+        self.assertIn('if [ "$CONFIRM_UPLOAD" != "BILDER" ]', screenshots_job)
+        self.assertIn("PM_CONFIRM_SCREENSHOT_UPLOAD: ${{ inputs.confirm_upload }}", screenshots_job)
+        self.assertIn("run: fastlane ios store_screenshots", screenshots_job)
+        self.assertNotIn("fastlane ios beta", screenshots_job)
+        self.assertNotIn("fastlane ios store_metadata", screenshots_job)
 
 
 if __name__ == "__main__":

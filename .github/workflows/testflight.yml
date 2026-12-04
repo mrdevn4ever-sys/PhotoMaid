@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "testflight = Build (UPLOAD); store-texts = Store-Texte (TEXTE); iap-texts = nur GaleriQ Pro IAP-Texte (IAP)"
+        description: "testflight = Build (UPLOAD); store-texts = Store-Texte (TEXTE); iap-texts = Pro-Texte (IAP); store-screenshots = Bilder (BILDER)"
         type: choice
-        options: [testflight, store-texts, iap-texts]
+        options: [testflight, store-texts, iap-texts, store-screenshots]
         default: testflight
       changelog:
         description: "Was testen? (erscheint in TestFlight unter „Was ist zu testen“)"
@@ -23,7 +23,7 @@ on:
         type: boolean
         default: false
       confirm_upload:
-        description: "Bestätigung: testflight=UPLOAD, store-texts=TEXTE, iap-texts=IAP"
+        description: "Bestätigung: testflight=UPLOAD, store-texts=TEXTE, iap-texts=IAP, store-screenshots=BILDER"
         type: string
         required: true
         default: ""
@@ -210,7 +210,7 @@ jobs:
       APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
       PM_BUNDLE_ID: ${{ vars.PM_BUNDLE_ID || 'com.mrdevn4ever.photomaid' }}
       PM_TEAM_ID: ${{ vars.PM_TEAM_ID || 'HUN9MS832X' }}
-      PM_STORE_VERSION: "1.0.1"
+      PM_STORE_VERSION: "1.0.2"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -284,3 +284,61 @@ jobs:
         run: gem install fastlane --no-document
       - name: IAP-Texte abgleichen und Readback prüfen
         run: fastlane ios iap_texts
+
+  # Nur zehn 1320x2868-Bilder je exakt 50 Store-Locales, für die bereits
+  # bearbeitbare 1.0.2. Kein Build, keine Metadaten, kein Review/Release.
+  store-screenshots:
+    if: inputs.task == 'store-screenshots'
+    name: Lokalisierte Store-Bilder nach App Store Connect
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    environment: testflight
+    env:
+      APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
+      PM_BUNDLE_ID: ${{ vars.PM_BUNDLE_ID || 'com.mrdevn4ever.photomaid' }}
+      PM_STORE_VERSION: "1.0.2"
+      PM_CONFIRM_SCREENSHOT_UPLOAD: ${{ inputs.confirm_upload }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            app-store/metadata
+            app-store/screenshots
+            scripts/store
+            fastlane
+      - name: BILDER-Bestätigung und notwendige API-Variablen prüfen
+        env:
+          CONFIRM_UPLOAD: ${{ inputs.confirm_upload }}
+        run: |
+          set -euo pipefail
+          if [ "$CONFIRM_UPLOAD" != "BILDER" ]; then
+            echo "::error::Abgebrochen: confirm_upload muss exakt BILDER sein."; exit 1
+          fi
+          for v in APP_STORE_CONNECT_KEY_ID APP_STORE_CONNECT_ISSUER_ID APP_STORE_CONNECT_API_KEY_BASE64; do
+            [ -n "${!v}" ] || { echo "::error::Secret $v fehlt"; exit 1; }
+          done
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Nur offline Screenshot-Vertrag prüfen
+        run: |
+          ruby -c fastlane/Fastfile
+          ruby -c fastlane/store_screenshots.rb
+          ruby fastlane/test_store_screenshots.rb
+          python3 scripts/store/metadata_texts.py --check
+      - name: fastlane installieren
+        run: gem install fastlane --no-document
+      - name: Upload ohne Binärdatei/Metadaten/Einreichung und Apple-Readback
+        run: fastlane ios store_screenshots
+      - name: Apple-Bilder vorher/nachher belegen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: galeriq-screenshots-apple-readback
+          path: |
+            ${{ runner.temp }}/galeriq-screenshots-before.json
+            ${{ runner.temp }}/galeriq-screenshots-after.json
+          if-no-files-found: warn
+          retention-days: 30

@@ -205,6 +205,7 @@ jobs:
           python3 scripts/i18n/new_languages.py check
           python3 scripts/store/metadata_texts.py --check
           ruby -c fastlane/Fastfile
+          ruby fastlane/test_store_screenshots.rb
       - name: Simulator wählen
         id: sim
         env:
