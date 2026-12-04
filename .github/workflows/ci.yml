@@ -212,7 +212,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/store-audit-venv"
           "$RUNNER_TEMP/store-audit-venv/bin/pip" install Pillow
-          "$RUNNER_TEMP/store-audit-venv/bin/python" -m unittest discover -s scripts/store -p 'test_stage_concept_a_release.py' -v
+          "$RUNNER_TEMP/store-audit-venv/bin/python" -m unittest discover -s scripts/store -p 'test_*concept_a_release.py' -v
       - uses: ruby/setup-ruby@v1
         if: ${{ hashFiles('app-store/screenshots/**/*.png') != '' }}
         with:

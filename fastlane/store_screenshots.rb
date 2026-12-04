@@ -12,6 +12,8 @@ module GaleriQStoreScreenshots
   HEIGHT = 2868
   NAMES = (1..10).map { |n| format("%02d.png", n) }.freeze
   PNG_SIGNATURE = "\x89PNG\r\n\x1a\n".b.freeze
+  AUDIT_MARKER = "LOCALIZED_TECHNICAL_PASS 50 Store locales, 45 UI languages, " \
+                 "500 PNG native-pixel/ICC/hash-bound checks; VISUAL_NOT_RUN"
 
   def self.png_dimensions(path)
     header = File.binread(path, 33)
@@ -80,6 +82,30 @@ module GaleriQStoreScreenshots
     contact = File.join(File.dirname(report), "RELEASE_1_0_2_CONTACT_SHEET.jpg")
     raise "Kontaktbogen-Hash stimmt nicht" unless Digest::SHA256.file(contact).hexdigest ==
       receipt.fetch("contact_sheet_sha256")
+    directory = File.dirname(report)
+    native_path = File.join(directory, "RELEASE_1_0_2_NATIVE_AUDIT.json")
+    visual_path = File.join(directory, "RELEASE_1_0_2_VISUAL_REVIEW.json")
+    raise "Unabhängige/visuelle Nachweise fehlen oder weichen ab" unless
+      Digest::SHA256.file(native_path).hexdigest == receipt.fetch("native_audit_evidence_sha256") &&
+      Digest::SHA256.file(visual_path).hexdigest == receipt.fetch("visual_review_evidence_sha256")
+    native = JSON.parse(File.read(native_path))
+    visual = JSON.parse(File.read(visual_path))
+    raise "Unabhängiger Auditor nicht an 50×10 PNG/Renderer-Index gebunden" unless
+      native.fetch("schema") == 1 && native.fetch("status") == "PASS" &&
+      native.fetch("auditor_result") == AUDIT_MARKER &&
+      native.fetch("auditor_commit").match?(/\A[0-9a-f]{40}\z/) &&
+      native.fetch("auditor_sha256").match?(/\A[0-9a-f]{64}\z/) &&
+      native.fetch("source_index_sha256") == receipt.fetch("source_index_sha256") &&
+      native.fetch("store_locale_count") == 50 && native.fetch("ui_language_count") == 45 &&
+      native.fetch("png_count") == 500 && native.fetch("visual_qa") == "NOT RUN"
+    raise "Sichtprüfung fehlt oder ist nicht an 50×10 PNG gebunden" unless
+      visual.fetch("schema") == 1 && visual.fetch("status") == "PASS" &&
+      visual.fetch("method") == "actual final pixels reviewed full-size and search-size" &&
+      visual.fetch("source_index_sha256") == receipt.fetch("source_index_sha256") &&
+      visual.fetch("contact_sheet_sha256") == receipt.fetch("contact_sheet_sha256") &&
+      visual.fetch("locales").is_a?(Array) && visual.fetch("locales").length == 50
+    reviews = visual.fetch("locales").to_h { |row| [row.fetch("locale"), row] }
+    raise "Sichtprüfungs-Locales weichen ab" unless reviews.keys.sort == expected.keys.sort
     locales = receipt.fetch("locales")
     raise "Dateiaudit enthält nicht die 50 Soll-Locales" unless
       locales.is_a?(Array) && locales.map { |r| r.fetch("locale") }.sort == expected.keys.sort
@@ -87,8 +113,19 @@ module GaleriQStoreScreenshots
       locale = row.fetch("locale")
       raise "#{locale}: unabhängige/visuelle Locale-Abnahme fehlt" unless row.fetch("status") == "PASS"
       files = row.fetch("files")
-      raise "#{locale}: falsche 01–10-Folgen" unless files.is_a?(Array) &&
-        files.map { |entry| entry.fetch("file") } == NAMES
+      review = reviews.fetch(locale)
+      decisions = review.fetch("files")
+      raise "#{locale}: falsche 01–10-Folgen oder Sichtprüfungsdateien" unless
+        files.is_a?(Array) && files.map { |entry| entry.fetch("file") } == NAMES &&
+        review.fetch("status") == "PASS" && decisions.is_a?(Array) &&
+        decisions.map { |entry| entry.fetch("file") } == NAMES
+      files.zip(decisions).each do |entry, decision|
+        raise "#{locale}/#{entry['file']}: Sichtprüfung nicht an finale Pixel gebunden" unless
+          decision.fetch("sha256") == entry.fetch("sha256") &&
+          %w[status full_size search_size native_ui_language not_clipped policy_copy rtl_if_applicable].all? { |key|
+            decision.fetch(key) == "PASS"
+          }
+      end
       files.zip(expected.fetch(locale)).each do |entry, intended|
         path = File.join(root, locale, entry.fetch("file"))
         raise "#{locale}/#{entry['file']}: Pixel-/Visual-Abnahme fehlt" unless

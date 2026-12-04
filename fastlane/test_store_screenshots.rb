@@ -82,6 +82,30 @@ module ScreenshotTest
                         "independent_audit" => "PASS", "visual" => "PASS" }
                     end }
                 end }
+      native_path = File.join(review, "RELEASE_1_0_2_NATIVE_AUDIT.json")
+      visual_path = File.join(review, "RELEASE_1_0_2_VISUAL_REVIEW.json")
+      native = { "schema" => 1, "status" => "PASS", "auditor_commit" => "c" * 40,
+                 "auditor_sha256" => "a" * 64, "source_index_sha256" => "a" * 64,
+                 "auditor_result" => GaleriQStoreScreenshots::AUDIT_MARKER,
+                 "store_locale_count" => 50, "ui_language_count" => 45,
+                 "png_count" => 500, "visual_qa" => "NOT RUN" }
+      visual = { "schema" => 1, "status" => "PASS",
+                 "source_index_sha256" => "a" * 64,
+                 "contact_sheet_sha256" => audit["contact_sheet_sha256"],
+                 "method" => "actual final pixels reviewed full-size and search-size",
+                 "locales" => audit.fetch("locales").map do |row|
+                   { "locale" => row.fetch("locale"), "status" => "PASS",
+                     "files" => row.fetch("files").map do |file|
+                       { "file" => file.fetch("file"), "sha256" => file.fetch("sha256"),
+                         "status" => "PASS", "full_size" => "PASS", "search_size" => "PASS",
+                         "native_ui_language" => "PASS", "not_clipped" => "PASS",
+                         "policy_copy" => "PASS", "rtl_if_applicable" => "PASS" }
+                     end }
+                 end }
+      File.write(native_path, JSON.pretty_generate(native))
+      File.write(visual_path, JSON.pretty_generate(visual))
+      audit["native_audit_evidence_sha256"] = Digest::SHA256.file(native_path).hexdigest
+      audit["visual_review_evidence_sha256"] = Digest::SHA256.file(visual_path).hexdigest
       File.write(report_path, JSON.pretty_generate(audit))
       classifications = 0
       classify = lambda { |_path| classifications += 1; GaleriQStoreScreenshots::DISPLAY_TYPE }
@@ -94,6 +118,21 @@ module ScreenshotTest
         root: screenshots, metadata: metadata, report: report_path, classify: classify
       ) }
       audit["final_visual_qa"] = "PASS"
+      File.binwrite(native_path, File.binread(native_path) + "tampered")
+      rejected("Nachweise fehlen") { GaleriQStoreScreenshots.preflight(
+        root: screenshots, metadata: metadata, report: report_path, classify: classify
+      ) }
+      File.write(native_path, JSON.pretty_generate(native))
+      visual["locales"].first["files"].first["not_clipped"] = "NOT RUN"
+      File.write(visual_path, JSON.pretty_generate(visual))
+      audit["visual_review_evidence_sha256"] = Digest::SHA256.file(visual_path).hexdigest
+      File.write(report_path, JSON.pretty_generate(audit))
+      rejected("Sichtprüfung nicht an finale Pixel") { GaleriQStoreScreenshots.preflight(
+        root: screenshots, metadata: metadata, report: report_path, classify: classify
+      ) }
+      visual["locales"].first["files"].first["not_clipped"] = "PASS"
+      File.write(visual_path, JSON.pretty_generate(visual))
+      audit["visual_review_evidence_sha256"] = Digest::SHA256.file(visual_path).hexdigest
       audit["locales"].first["files"].first["sha256"] = "f" * 64
       File.write(report_path, JSON.pretty_generate(audit))
       rejected("SHA/Größe") { GaleriQStoreScreenshots.preflight(

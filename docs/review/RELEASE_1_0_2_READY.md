@@ -17,6 +17,17 @@
 
 Die finale Dateiprüfung gehört in `docs/review/RELEASE_1_0_2_FILE_AUDIT.json`: **ein eigener Status, SHA-256, Bildgeometrie und Farbmodus für jedes der 500 PNGs** sowie zugehörige Locale-/Aufnahme-Run-/Attempt-Bindung. Der Bericht darf erst nach tatsächlichem Rendern, Übertragen und unabhängiger Sichtprüfung als PASS bezeichnet werden. Finale Commit- und Run-IDs hier nachtragen; diese Zwischenstände sind keine Freigabe.
 
+### Abschließende Offline-Freigabekette – NOT RUN
+
+Nach grünem 45-Sprachen-Capture, hashgebundenem Quellen-Review und Render/Audit auf dem Bilder-Branch: `python scripts/store/stage_concept_a_release.py --source <vollstaendiger-render-output>`. Der Stager schreibt 50×10 Dateien nach `app-store/screenshots`, den Kontaktbogen und einen Dateiaudit mit **NOT RUN** für unabhängigen Audit/Sicht/Deliver. Erst nach echter Betrachtung jedes finalen PNGs in voller und Suchgröße eine externe `visual-review.json` erstellen: `schema: 1`, `status: PASS`, `source_index_sha256`, `contact_sheet_sha256`, `method: actual final pixels reviewed full-size and search-size`, 50 geordnete Locales mit je zehn geordneten `{file, sha256, status, full_size, search_size, native_ui_language, not_clipped, policy_copy, rtl_if_applicable}`-Einträgen; jeder Prüfstatus nur nach tatsächlichem PASS. Danach:
+
+```sh
+python scripts/store/finalize_concept_a_release.py --source <vollstaendiger-render-output> --native-root <45-sprachen-quellenwurzel> --concept-repo F:/GaleriQ-102-concept --auditor-python <python-mit-Pillow-und-HarfBuzz> --visual-review <gepruefte-visual-review.json>
+ruby fastlane/store_screenshots.rb  # mit installiertem Fastlane; echter Deliver-Classifier für alle 500
+```
+
+Der Finalizer führt den unabhängigen nativen Pixel-Auditor erneut aus und bindet dessen Code/Commit, Index, 500 Dateien und manuelle Sichtbefunde an den Release-Audit. Der Ruby-Preflight liest Audit/Quellenprüfung/Sichtbefund zurück und scheitert vor jeglicher Apple-Anmeldung, sobald ein Gate oder ein Hash fehlt. Die aktuellen synthetischen Tests sind **kein** Ersatz für diese reale Kette. Erst dann die 500 Dateien, die beiden Evidenzdateien und den Audit scoped committen, erneut `ci.yml` auf dem exakten Release-HEAD ausführen und CI-/Capture-IDs sowie jeden Locale-/Dateistatus hier ergänzen.
+
 ## Späterer Ablauf – derzeit strikt NOT RUN
 
 Vor jeder Aktion Release-HEAD, alle 50 Locale-/500 Datei-Gates und CI auf **demselben finalen Commit** prüfen. Die folgenden Befehle sind Dokumentation, **nicht in diesem Auftrag ausführen**:
