@@ -61,6 +61,50 @@ module ScreenshotTest
       end
       expected = GaleriQStoreScreenshots.expected(root: screenshots, metadata: metadata)
       raise "fixture mismatch" unless expected.length == 50 && expected.values.all? { |rows| rows.length == 10 }
+      review = File.join(root, "review")
+      FileUtils.mkdir_p(review)
+      contact = File.join(review, "RELEASE_1_0_2_CONTACT_SHEET.jpg")
+      File.binwrite(contact, "synthetic fixture only")
+      report_path = File.join(review, "RELEASE_1_0_2_FILE_AUDIT.json")
+      audit = { "schema" => 2, "status" => "PASS", "source_index_sha256" => "a" * 64,
+                "master_sha256" => "ab8f9d85dadfeeabd1a301f1c67aed5355644a86592eb94177911c96652a3ecf",
+                "copy_bundle_sha256" => "9b7e42d973d9101413ae2e6765622e139a4142a517e0d23d9d60ce5a8aaa3a44",
+                "locale_count" => 50, "file_count" => 500,
+                "contact_sheet_sha256" => Digest::SHA256.file(contact).hexdigest,
+                "independent_native_pixel_audit" => "PASS", "final_visual_qa" => "PASS",
+                "locales" => expected.map do |locale, files|
+                  { "locale" => locale, "status" => "PASS",
+                    "files" => files.map do |row|
+                      path = File.join(screenshots, locale, row[:name])
+                      { "file" => row[:name], "sha256" => Digest::SHA256.file(path).hexdigest,
+                        "size_bytes" => row[:bytes], "pixels" => [1320, 2868], "mode" => "RGB",
+                        "native_source_sha256" => "b" * 64, "render_integrity" => "PASS",
+                        "independent_audit" => "PASS", "visual" => "PASS" }
+                    end }
+                end }
+      File.write(report_path, JSON.pretty_generate(audit))
+      classifications = 0
+      classify = lambda { |_path| classifications += 1; GaleriQStoreScreenshots::DISPLAY_TYPE }
+      raise "synthetic preflight failed" unless GaleriQStoreScreenshots.preflight(
+        root: screenshots, metadata: metadata, report: report_path, classify: classify
+      ).length == 50 && classifications == 500
+      audit["final_visual_qa"] = "NOT RUN"
+      File.write(report_path, JSON.pretty_generate(audit))
+      rejected("nicht freigegeben") { GaleriQStoreScreenshots.preflight(
+        root: screenshots, metadata: metadata, report: report_path, classify: classify
+      ) }
+      audit["final_visual_qa"] = "PASS"
+      audit["locales"].first["files"].first["sha256"] = "f" * 64
+      File.write(report_path, JSON.pretty_generate(audit))
+      rejected("SHA/Größe") { GaleriQStoreScreenshots.preflight(
+        root: screenshots, metadata: metadata, report: report_path, classify: classify
+      ) }
+      audit["locales"].first["files"].first["sha256"] =
+        Digest::SHA256.file(File.join(screenshots, locales.first, names.first)).hexdigest
+      File.write(report_path, JSON.pretty_generate(audit))
+      rejected("iPhone 6,9") { GaleriQStoreScreenshots.preflight(
+        root: screenshots, metadata: metadata, report: report_path, classify: ->(_path) { "OTHER" }
+      ) }
       sets = {}
       locs = locales.map do |locale|
         shots = expected.fetch(locale).map do |row|

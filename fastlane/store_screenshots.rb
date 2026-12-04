@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 # Offline screenshot preflight and independent ASC readback. No API writes here.
 require "digest"
+require "json"
 require "set"
 require "zlib"
 
@@ -63,6 +64,60 @@ module GaleriQStoreScreenshots
     end
   end
 
+  # Fail closed before any ASC authentication. The staging receipt starts with
+  # NOT RUN for independent native auditing and human visual review; neither
+  # synthetic fixtures nor a green build can upgrade those gates implicitly.
+  def self.verify_release_audit(root:, report:, expected:)
+    receipt = JSON.parse(File.read(report))
+    raise "Release-Dateiaudit nicht freigegeben" unless receipt.fetch("schema") == 2 &&
+      receipt.fetch("status") == "PASS" &&
+      %w[independent_native_pixel_audit final_visual_qa].all? { |k| receipt.fetch(k) == "PASS" } &&
+      receipt.fetch("locale_count") == 50 && receipt.fetch("file_count") == 500
+    raise "Release-Dateiaudit ohne bindenden Renderer-Index" unless
+      receipt.fetch("source_index_sha256").match?(/\A[0-9a-f]{64}\z/) &&
+      receipt.fetch("master_sha256") == "ab8f9d85dadfeeabd1a301f1c67aed5355644a86592eb94177911c96652a3ecf" &&
+      receipt.fetch("copy_bundle_sha256") == "9b7e42d973d9101413ae2e6765622e139a4142a517e0d23d9d60ce5a8aaa3a44"
+    contact = File.join(File.dirname(report), "RELEASE_1_0_2_CONTACT_SHEET.jpg")
+    raise "Kontaktbogen-Hash stimmt nicht" unless Digest::SHA256.file(contact).hexdigest ==
+      receipt.fetch("contact_sheet_sha256")
+    locales = receipt.fetch("locales")
+    raise "Dateiaudit enthält nicht die 50 Soll-Locales" unless
+      locales.is_a?(Array) && locales.map { |r| r.fetch("locale") }.sort == expected.keys.sort
+    locales.each do |row|
+      locale = row.fetch("locale")
+      raise "#{locale}: unabhängige/visuelle Locale-Abnahme fehlt" unless row.fetch("status") == "PASS"
+      files = row.fetch("files")
+      raise "#{locale}: falsche 01–10-Folgen" unless files.is_a?(Array) &&
+        files.map { |entry| entry.fetch("file") } == NAMES
+      files.zip(expected.fetch(locale)).each do |entry, intended|
+        path = File.join(root, locale, entry.fetch("file"))
+        raise "#{locale}/#{entry['file']}: Pixel-/Visual-Abnahme fehlt" unless
+          %w[render_integrity independent_audit visual].all? { |key| entry.fetch(key) == "PASS" }
+        raise "#{locale}/#{entry['file']}: fehlende gebundene Native-Quelle" unless
+          entry.fetch("native_source_sha256").match?(/\A[0-9a-f]{64}\z/)
+        raise "#{locale}/#{entry['file']}: Dateiaudit/SHA/Größe weicht ab" unless
+          entry.fetch("sha256") == Digest::SHA256.file(path).hexdigest &&
+          entry.fetch("size_bytes") == intended.fetch(:bytes) &&
+          entry.fetch("pixels") == [WIDTH, HEIGHT] && entry.fetch("mode") == "RGB"
+      end
+    end
+    true
+  end
+
+  def self.preflight(root:, metadata:, report:, classify:)
+    expected = expected(root: root, metadata: metadata)
+    verify_release_audit(root: root, report: report, expected: expected)
+    expected.each do |locale, rows|
+      rows.each do |row|
+        path = File.join(root, locale, row.fetch(:name))
+        actual = classify.call(path)
+        raise "#{locale}/#{row[:name]}: deliver erkennt nicht iPhone 6,9″ (#{actual.inspect})" unless
+          actual == DISPLAY_TYPE
+      end
+    end
+    expected
+  end
+
   # Auditable before/after inventory; no opaque Apple IDs or credentials.
   def self.snapshot(version:, fetch_set:)
     { "version" => version.version_string,
@@ -121,17 +176,12 @@ if $PROGRAM_NAME == __FILE__
   require "deliver/app_screenshot"
   project_root = File.expand_path("..", __dir__)
   root = File.join(project_root, "app-store/screenshots")
-  expected = GaleriQStoreScreenshots.expected(
-    root: root, metadata: File.join(project_root, "app-store/metadata")
+  expected = GaleriQStoreScreenshots.preflight(
+    root: root,
+    metadata: File.join(project_root, "app-store/metadata"),
+    report: File.join(project_root, "docs/review/RELEASE_1_0_2_FILE_AUDIT.json"),
+    classify: Deliver::AppScreenshot.method(:calculate_display_type)
   )
-  expected.each do |locale, rows|
-    rows.each do |row|
-      path = File.join(root, locale, row.fetch(:name))
-      actual = Deliver::AppScreenshot.calculate_display_type(path)
-      raise "#{locale}/#{row[:name]}: deliver erkennt nicht iPhone 6,9″ (#{actual.inspect})" unless
-        actual == GaleriQStoreScreenshots::DISPLAY_TYPE
-    end
-  end
   puts "Screenshot-Preflight PASS: #{expected.length} Locales × #{GaleriQStoreScreenshots::NAMES.length} PNG; " \
        "1320×2868, RGB ohne Alpha, 01–10, deliver iPhone 6,9″"
 end

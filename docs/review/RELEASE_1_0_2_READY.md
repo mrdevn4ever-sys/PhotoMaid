@@ -11,8 +11,8 @@
 | Pro-Texte | PASS (lokal) | 50 Locale-Einträge und Offline-Mocktest; kein Apple-Readback. |
 | Neuerungen | PASS (lokal) | Nutzerbestätigter DE-/EN-Sinn, sinngleich in 50 `release_notes.txt` und ihren Generatorquellen. |
 | Support-Seite | PASS (öffentlich) | `https://mrdevn4ever-sys.github.io/galeriq/`: DE-/EN-Kontakt und FAQ; ASC-Support-URL ist ungeprüft. |
-| Bilder | NOT RUN | Aufnahme-Branch `hermes/store-concept-a-en`; Run `47284235560`, Attempt 1 auf `adc933a0f72cceafbd5e309e62bd645a3f1da1f6` ist fehlgeschlagen; Diagnose/Korrektur läuft. Finale 50 × 10 stehen aus. |
-| CI | NOT RUN (neuer Stand) | Run `47295325391` auf `79092eddbdd928a642817a47d85927449fa210c9` gestartet; Endergebnis und finale Bilder noch ausstehend. Vorbereitungs-CI `47280046744` auf `d7635be4f2a33fb627de306d4b3df51c48368b90` war grün, bestätigt **nicht** spätere Änderungen. |
+| Bilder | FAIL / NOT RUN | Smoke `47284235560` auf `adc933a` scheiterte an DE-Wisch; JA-Footer beschnitten. Reparatur `3954ca8`, Smoke `47301613789` bei dieser Aktualisierung noch aktiv. 45-Sprachen-Matrix, 500 finale PNGs, unabhängiger Pixel-Audit und Sichtprüfung stehen aus. |
+| CI | PASS (älterer Stand) / NOT RUN (Endstand) | `47295325391` und `47297649902` waren erfolgreich; der zweite Lauf gilt für `77f3edf18074093a5ec07b5fdef071d5774b4549`. Er enthielt nur synthetische Transferprüfungen, keine realen 500 PNGs/Deliver-Klassifizierung. Nach jeder weiteren Änderung und finalem Bildtransfer CI auf dem neuen HEAD wiederholen. |
 | App Store Connect | NOT RUN | Im aktuellen Auftrag ausdrücklich verboten. |
 
 Die finale Dateiprüfung gehört in `docs/review/RELEASE_1_0_2_FILE_AUDIT.json`: **ein eigener Status, SHA-256, Bildgeometrie und Farbmodus für jedes der 500 PNGs** sowie zugehörige Locale-/Aufnahme-Run-/Attempt-Bindung. Der Bericht darf erst nach tatsächlichem Rendern, Übertragen und unabhängiger Sichtprüfung als PASS bezeichnet werden. Finale Commit- und Run-IDs hier nachtragen; diese Zwischenstände sind keine Freigabe.

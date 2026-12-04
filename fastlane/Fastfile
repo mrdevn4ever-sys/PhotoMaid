@@ -274,7 +274,12 @@ platform :ios do
     project_root = File.expand_path("..", __dir__)
     screenshots = File.join(project_root, "app-store/screenshots")
     metadata = File.join(project_root, "app-store/metadata")
-    expected = GaleriQStoreScreenshots.expected(root: screenshots, metadata: metadata)
+    require "deliver/app_screenshot"
+    audit_report = File.join(project_root, "docs/review/RELEASE_1_0_2_FILE_AUDIT.json")
+    expected = GaleriQStoreScreenshots.preflight(
+      root: screenshots, metadata: metadata, report: audit_report,
+      classify: Deliver::AppScreenshot.method(:calculate_display_type)
+    )
     sh("python3 #{File.join(project_root, 'scripts/store/metadata_texts.py').shellescape} --check")
     api_key = app_store_connect_api_key(
       key_id: ENV.fetch("APP_STORE_CONNECT_KEY_ID"),
@@ -308,6 +313,9 @@ platform :ios do
       automatic_release: false,
       run_precheck_before_submit: false,
       force: true
+    )
+    GaleriQStoreScreenshots.verify_release_audit(
+      root: screenshots, report: audit_report, expected: expected
     )
     # New Apple reads, not deliver's in-memory response. Exact locale, set,
     # filename/order, RGB dimensions, file bytes, MD5 and processing status.
