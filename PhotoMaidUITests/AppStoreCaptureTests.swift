@@ -1274,6 +1274,52 @@ final class AppStoreCaptureTests: XCTestCase {
             try app.debugDescription.write(to: output.appendingPathComponent("localized-photo-access-app-failure.txt"), atomically: true, encoding: .utf8)
             try conceptAV4Require(false, "Localized photo access did not reach Today; no unknown permission answer was guessed")
         }
+        // Localized lane only: the 0.2s XCTest swipe in smoke-01 did not
+        // commit. Make one explicit real drag, then independently require its
+        // ledger event and next loaded asset. Never retry an ambiguous input.
+        func localizedDecision(_ direction: String, expected: [String: Any],
+                               next: [String: Any], checkpoint: String) throws {
+            try conceptAV4Require(direction == "left" || direction == "up", "Only native Trash/Keep in this helper")
+            let expectedID = try XCTUnwrap(expected["id"] as? String)
+            let nextID = try XCTUnwrap(next["id"] as? String)
+            let before = try conceptAV4Wait(checkpoint + "-ready") { state in
+                let feed = state["feedV4"] as? [String: Any] ?? [:]
+                return feed["assetID"] as? String == expectedID && feed["loadState"] as? String == "ready"
+            }
+            let beforeEvents = try XCTUnwrap(before["eventCount"] as? Int)
+            let beforeIndex = try XCTUnwrap(before["feedPosition"] as? Int)
+            let disposition = direction == "left" ? "markedForCleanup" : "kept"
+            let stage = app.otherElements["feed.media.stage"].firstMatch
+            try conceptAV4Require(stage.exists && stage.isHittable, "Real feed stage unavailable")
+            let start = stage.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            let end = start.withOffset(direction == "left" ? CGVector(dx: -150, dy: 0) : CGVector(dx: 0, dy: -150))
+            let started = Date().timeIntervalSince1970
+            start.press(forDuration: 0.12, thenDragTo: end, withVelocity: XCUIGestureVelocity(rawValue: 320), thenHoldForDuration: 0.8)
+            let released = Date().timeIntervalSince1970
+            let deadline = Date().addingTimeInterval(45)
+            var after = try conceptAObserve(checkpoint + "-result")
+            func committed(_ state: [String: Any]) -> Bool {
+                let feed = state["feedV4"] as? [String: Any] ?? [:]
+                let rows = state["decisions"] as? [[String: Any]] ?? []
+                return state["eventCount"] as? Int == beforeEvents + 1 &&
+                    state["feedPosition"] as? Int == beforeIndex + 1 &&
+                    rows.first { $0["id"] as? String == expectedID }?["disposition"] as? String == disposition &&
+                    feed["assetID"] as? String == nextID && feed["loadState"] as? String == "ready"
+            }
+            while !committed(after), Date().addingTimeInterval(30.3) < deadline {
+                pause(0.3)
+                after = try conceptAObserve(checkpoint + "-result")
+            }
+            let passed = committed(after) && Date() <= deadline
+            let still = try conceptAV4Still(checkpoint + "-result")
+            try conceptAV4Write(["schema": 1, "method": "one explicit native drag; no retry; exact observed ledger and next ready asset",
+                                  "direction": direction, "assetID": expectedID, "nextAssetID": nextID,
+                                  "expectedDisposition": disposition, "beforeEvents": beforeEvents,
+                                  "afterEvents": after["eventCount"] ?? NSNull(), "beforeIndex": beforeIndex,
+                                  "afterIndex": after["feedPosition"] ?? NSNull(), "started": started, "released": released,
+                                  "status": passed ? "PASS" : "FAIL", "afterStill": still], to: checkpoint + ".json")
+            try conceptAV4Require(passed, "One real localized drag must commit once and load the expected next asset: \(checkpoint)")
+        }
         do {
             try conceptAV4Require(storeLocale == ProcessInfo.processInfo.environment["STORE_CAPTURE_STORE_LOCALE"] &&
                 appleLocale == ProcessInfo.processInfo.environment["STORE_CAPTURE_APPLE_LOCALE"], "Region pin missing")
@@ -1290,6 +1336,9 @@ final class AppStoreCaptureTests: XCTestCase {
             try waitForLocalizedPhotoAccess()
             launch("concept-a-library")
             let initial = try conceptAWait("l10n-initial-library") { $0["readReady"] as? Bool == true && $0["libraryLoaded"] as? Bool == true }
+            try conceptAV4Require(initial["preferredContentSizeCategory"] as? String ==
+                (language == "en" ? "UICTContentSizeCategoryL" : "UICTContentSizeCategoryM"),
+                "Actual app must adopt the independently read simulator system text size")
             var settingsProof = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
                 output.appendingPathComponent("concept-a-system-settings.json"))) as? [String: Any])
             settingsProof["publicAppCheckpoint"] = "l10n-initial-library"
@@ -1373,9 +1422,12 @@ final class AppStoreCaptureTests: XCTestCase {
                         firstRecord?["disposition"] as? String == "undecided" &&
                         firstRecord?["dueDay"] == nil
                 }
-                swipeFeed("left") // First real Trash after the illustrative RTL gesture was undone.
+                try localizedDecision("left", expected: first,
+                    next: conceptAAsset("CA_30_pretty_24.jpg", in: initial), checkpoint: "l10n-first-trash-drag")
             }
-            swipeFeed("left") // Physical left = Trash, including RTL; preserve actual release behavior.
+            // Physical left remains Trash in every layout direction.
+            try localizedDecision("left", expected: conceptAAsset("CA_30_pretty_24.jpg", in: initial),
+                next: conceptAAsset("CA_30_pretty_06.jpg", in: initial), checkpoint: "l10n-second-trash-drag")
             try conceptARequireStage(try conceptAAsset("CA_30_pretty_06.jpg", in: initial))
             // Warm the same native recognizer before the four-second transient pill.
             let recognitionWarmup = VNRecognizeTextRequest()
@@ -1402,7 +1454,8 @@ final class AppStoreCaptureTests: XCTestCase {
             try conceptARequireStage(try conceptAAsset("CA_30_pretty_07.jpg", in: initial))
             snap("concept-a-later", settle: 0, captured: laterShot)
             try anchor("concept-a-later", "feed_title_all", e("feed.position"))
-            swipeFeed("up")
+            try localizedDecision("up", expected: conceptAAsset("CA_30_pretty_07.jpg", in: initial),
+                next: conceptAAsset("CA_30_pretty_08.jpg", in: initial), checkpoint: "l10n-keep-drag")
             let decided = try conceptAWait("l10n-real-decisions") { state in
                 (state["basketIDs"] as? [String])?.count == 2 &&
                         ((state["decisions"] as? [[String: Any]])?.count ?? 0) >= 4
@@ -1624,6 +1677,17 @@ final class AppStoreCaptureTests: XCTestCase {
         shots.append(["file": "concept-a-trash-detail.png", "language": language, "appearance": "dark", "status": "PASS"])
         let systemAX = output.appendingPathComponent("localized-trash-3b-system.txt")
         try system.debugDescription.write(to: systemAX, atomically: true, encoding: .utf8)
+        // The full phone is visible behind the foreground cards. Require the
+        // whole actual explanatory footer, not just the four enlarged anchors.
+        // Save native pixels/AX above even if this real visibility gate fails.
+        let footers = app.staticTexts.matching(NSPredicate(format: "label == %@", t("basket_media_footer")))
+            .allElementsBoundByIndex.filter { $0.exists && $0.frame.height >= 10 }
+        try conceptAV4Require(footers.count == 1, "One actual complete native explanatory footer required")
+        let footer = try XCTUnwrap(footers.first)
+        let footerFrame = footer.frame
+        let footerMaxY = buttonFrame.minY - 32 // Above selection label and its real bottom-bar spacing.
+        try conceptAV4Require(bounds.contains(footerFrame) && footerFrame.maxY <= footerMaxY,
+                             "Whole native Trash footer must fit above the bottom bar, never clip text")
         // OCR only the immutable saved screenshot, never an expected-text overlay.
         let recognition = VNRecognizeTextRequest()
         recognition.recognitionLevel = .accurate
@@ -1654,8 +1718,10 @@ final class AppStoreCaptureTests: XCTestCase {
             ["source": "concept-a-trash-detail.png", "crop": [0, buttonTop, 1206, buttonBottom],
              "box": [120, top, 1200, top + bh]]
         ]
-        _ = try conceptAObserve("l10n-trash-3b-captured")
-        try conceptAV4Write(["schema": 1, "status": "PASS", "variant": "3b-native-app-trash-no-dialog",
+        let capturedState = try conceptAObserve("l10n-trash-3b-captured")
+        try conceptAV4Require(capturedState["preferredContentSizeCategory"] as? String == "UICTContentSizeCategoryM",
+                             "3b must retain the actual system text-size readback")
+        try conceptAV4Write(["schema": 2, "status": "PASS", "variant": "3b-native-app-trash-no-dialog",
                               "storeLocale": storeLocale, "language": language, "appleLocale": appleLocale,
                               "source": "screenshots/concept-a-trash.png", "detailSource": "screenshots/concept-a-trash-detail.png",
                               "method": "one immutable native screenshot and saved app AX; same-state detail, no input",
@@ -1668,6 +1734,10 @@ final class AppStoreCaptureTests: XCTestCase {
                               "detailAXSHA256": conceptAV4SHA(Data(contentsOf: detailAX)),
                               "systemAXSHA256": conceptAV4SHA(Data(contentsOf: systemAX)),
                               "anchors": actual, "recognizedLines": lines,
+                              "preferredContentSizeCategory": capturedState["preferredContentSizeCategory"] ?? NSNull(),
+                              "nativeFooter": ["key": "basket_media_footer", "actualRole": "StaticText",
+                                               "actualLabel": footer.label, "frame": conceptAV4Rect(footerFrame),
+                                               "unobscuredMaxY": Double(footerMaxY)],
                               "ocrMethod": "Vision on the immutable native Trash screenshot after capture",
                               "fullViewport": [0, 0, 1206, 2622], "nativeDetails": details,
                               "sourceVisualQA": "NOT RUN"], to: "localized-trash-3b.json")

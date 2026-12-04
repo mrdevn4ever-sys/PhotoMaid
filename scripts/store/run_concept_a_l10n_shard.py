@@ -140,6 +140,15 @@ def capture(row, root, derived, fixture, udid, device_report):
         if locales.primary_apple_language(languages) != row['language'] or row['apple_locale'] != region:
             raise ValueError('Actual simulator primary language/region readback disagrees')
         run('xcrun', 'simctl', 'ui', udid, 'appearance', 'dark')
+        # Actual supported system Dynamic Type, not a per-view/app font override.
+        # The Japanese 3b footer at default large extended behind the bottom bar.
+        # Use one standard notch smaller for localized sources; English retained
+        # r5 pixels and its capture presentation remain unchanged.
+        content_size = 'large' if row['language'] == 'en' else 'medium'
+        run('xcrun', 'simctl', 'ui', udid, 'content_size', content_size)
+        run('xcrun', 'simctl', 'ui', udid, 'content_size', output=folder / 'content-size.txt')
+        if (folder / 'content-size.txt').read_text(encoding='utf-8').strip() != content_size:
+            raise ValueError('Actual simulator system text-size readback disagrees')
         run('xcrun', 'simctl', 'status_bar', udid, 'override', '--time', '9:41',
             '--dataNetwork', 'wifi', '--wifiBars', '3', '--cellularMode', 'active',
             '--cellularBars', '4', '--batteryState', 'discharging', '--batteryLevel', '100')

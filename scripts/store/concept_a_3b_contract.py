@@ -115,13 +115,34 @@ def detail_specs(anchors):
     ]
 
 
+def footer_geometry(footer, tree, expected_text, button_frame):
+    """Require the complete genuine footer above the actual bottom control bar."""
+    need(type(footer) is dict and footer.get('key') == 'basket_media_footer' and
+         footer.get('actualRole') == 'StaticText' and footer.get('actualLabel') == expected_text,
+         'Actual native explanatory footer label/role missing')
+    f = footer.get('frame')
+    need(type(f) is dict and set(f) == {'x', 'y', 'width', 'height'} and
+         all(type(v) in (int, float) and math.isfinite(v) for v in f.values()) and
+         0 <= f['x'] < f['x'] + f['width'] <= 402.1 and 0 <= f['y'] and f['height'] >= 10,
+         'Native explanatory footer frame missing')
+    bottom = button_frame['y'] - 32
+    need(type(footer.get('unobscuredMaxY')) in (int, float) and
+         abs(footer['unobscuredMaxY'] - bottom) <= .11 and
+         f['y'] + f['height'] <= bottom,
+         'Complete native Trash footer intersects the bottom bar')
+    matches = [line for line in tree.splitlines() if line.lstrip().startswith('StaticText,') and
+               quoted(line, 'label') == expected_text and
+               all(abs(frame_from_line(line)[k] - f[k]) <= .11 for k in f)]
+    need(len(matches) == 1, 'Footer geometry must bind one actual saved native text leaf')
+
+
 def validate(root, row, catalog):
     root = Path(root)
     need(row['language'] != 'en' and row['store_locale'] not in EN_STORES,
          'Variant 3b cannot replace approved English iOS-dialog image 3')
     path = root / 'localized-trash-3b.json'
     proof = json.loads(path.read_text(encoding='utf-8'))
-    need(proof.get('schema') == 1 and proof.get('status') == 'PASS'
+    need(proof.get('schema') == 2 and proof.get('status') == 'PASS'
          and proof.get('variant') == variant(row['language'])
          and proof.get('language') == row['language'] and proof.get('storeLocale') == row['store_locale']
          and proof.get('appleLocale') == row['apple_locale']
@@ -168,6 +189,20 @@ def validate(root, row, catalog):
         if role == 'Button':
             need(a.get('enabled') is True and a.get('hittable') is True and ', Disabled' not in matches[0],
                  'Real 3b remove control must remain enabled/hittable and untouched')
+    observations = json.loads((root / 'concept-a-evidence.json').read_text(encoding='utf-8'))
+    need(type(observations) is list and
+         (root / 'content-size.txt').read_text(encoding='utf-8').strip() == 'medium' and
+         proof.get('preferredContentSizeCategory') == 'UICTContentSizeCategoryM',
+         'Real supported simulator text-size readback and app category required')
+    for checkpoint in ('l10n-initial-library', 'l10n-trash-3b-captured'):
+        samples = [item.get('state') for item in observations if item.get('checkpoint') == checkpoint]
+        need(bool(samples) and type(samples[-1]) is dict and
+             samples[-1].get('preferredContentSizeCategory') == 'UICTContentSizeCategoryM',
+             'Actual app system text-size final readback differs: ' + checkpoint)
+    footer_text = catalog.get('basket_media_footer', {}).get('localizations', {}).get(row['language'], {}).get('stringUnit', {}).get('value')
+    need(type(footer_text) is str and bool(footer_text), 'Shipped explanatory footer missing')
+    footer_geometry(proof.get('nativeFooter'), tree, footer_text,
+                    next(a['frame'] for a in anchors if a['key'] == 'basket_empty_media'))
     ocr = proof.get('recognizedLines')
     need(type(ocr) is list and bool(ocr) and all(type(line.get('text')) is str and line['text'] for line in ocr)
          and proof.get('ocrMethod') == 'Vision on the immutable native Trash screenshot after capture',
@@ -179,6 +214,8 @@ def validate(root, row, catalog):
     need(proof.get('nativeDetails') == details and proof.get('fullViewport') == [0, 0, 1206, 2622]
          and proof.get('sourceVisualQA') == 'NOT RUN', 'Actual complete phone and native 3b crop geometry not bound')
     return {'status': 'PASS', 'variant': variant(row['language']), 'proof_sha256': sha(path),
+            'content_size_sha256': sha(root / 'content-size.txt'),
+            'complete_footer': 'PASS; actual native leaf above bottom bar; source visual review NOT RUN',
             'source_sha256': proof['screenshotSHA256'], 'detail_sha256': proof['detailSHA256'],
             'native_details': details, 'full_viewport': [0, 0, 1206, 2622],
             'native_system_dialog': 'ABSENT; AX and immutable-pixel OCR checked, source VQA NOT RUN',

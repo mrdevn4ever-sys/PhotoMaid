@@ -99,7 +99,16 @@ class Variant3bControls(unittest.TestCase):
         paths = subprocess.check_output(['git', 'diff', '--name-only', BASE, '--', 'PhotoMaid', 'Sources',
             'project.yml', 'app-store/concepts/A/r5', 'app-store/concepts/A/r5-copy-en.json',
             'app-store/concepts/A/locales/r5-copy-50.json'], cwd=ROOT, text=True)
-        self.assertEqual(paths, '')
+        self.assertEqual(paths.strip().splitlines(), ['PhotoMaid/App/StoreCapture.swift'])
+        # The sole app-target addition is a public read-only value in an
+        # existing file wholly compiled out without QA_FIXTURES + simulator.
+        observer = ROOT / 'PhotoMaid/App/StoreCapture.swift'
+        old = subprocess.check_output(['git', 'show', BASE + ':PhotoMaid/App/StoreCapture.swift'], cwd=ROOT).decode().replace('\r\n', '\n')
+        new = observer.read_text(encoding='utf-8')
+        addition = '                "preferredContentSizeCategory": UIApplication.shared.preferredContentSizeCategory.rawValue,\n'
+        self.assertEqual(new.count(addition), 1)
+        self.assertTrue(new.startswith('#if QA_FIXTURES && targetEnvironment(simulator)\n'))
+        self.assertEqual(new.replace(addition, ''), old)
         self.assertEqual(contract.sha(ROOT / 'app-store/concepts/A/r5/en-US/03-confirm-delete.png'),
                          '1d4ae5bf368d8126d951ec5bcf69bf24a037e5ece024443ca2b4a6666ac14144')
         self.assertEqual(contract.sha(ROOT / 'app-store/concepts/A/v5-copy-en.json'),

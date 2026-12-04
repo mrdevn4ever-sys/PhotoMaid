@@ -166,11 +166,34 @@ def native_records(root: Path, p: dict, alias: dict, store: str, expected: set[s
     return result
 
 
+def independent_footer(footer: dict, tree: str, expected: str, button: dict) -> None:
+    """Recompute full native footer bounds without importing the source contract."""
+    need(type(footer) is dict and footer.get('key') == 'basket_media_footer' and
+         footer.get('actualRole') == 'StaticText' and footer.get('actualLabel') == expected,
+         'Complete native explanatory footer missing')
+    leaves = []
+    for line in tree.splitlines():
+        label = re.search(r'''\blabel:\s*(['"])((?:\\.|(?!\1).)*)\1''', line)
+        if not line.lstrip().startswith('StaticText,') or not label or re.sub(r'\\(.)', r'\1', label[2]) != expected:
+            continue
+        frame = re.search(r'\{\{\s*(-?[0-9.]+)\s*,\s*(-?[0-9.]+)\s*\},\s*\{\s*([0-9.]+)\s*,\s*([0-9.]+)\s*\}\}', line)
+        if frame:
+            leaves.append(dict(zip(('x', 'y', 'width', 'height'), map(float, frame.groups()))))
+    need(len(leaves) == 1 and type(footer.get('frame')) is dict, 'Actual native footer leaf ambiguous')
+    f = leaves[0]
+    limit = button['y'] - 32
+    need(all(type(footer['frame'].get(k)) in (int, float) and abs(f[k] - footer['frame'][k]) <= .11 for k in f) and
+         type(footer.get('unobscuredMaxY')) in (int, float) and abs(footer['unobscuredMaxY'] - limit) <= .11 and
+         0 <= f['x'] < f['x'] + f['width'] <= 402.1 and 0 <= f['y'] and f['height'] >= 10 and
+         f['y'] + f['height'] <= limit,
+         'Actual complete native Trash footer clipped by bottom bar')
+
+
 def independent_3b(root: Path, target: dict) -> dict:
     """Independently read actual saved native AX/pixels, not renderer assertions."""
     p = load(root / 'localized-trash-3b.json')
     need(target['language'] != 'en' and p.get('variant') == '3b-native-app-trash-no-dialog' and
-         p.get('schema') == 1 and p.get('status') == 'PASS' and
+         p.get('schema') == 2 and p.get('status') == 'PASS' and
          p.get('language') == target['language'] and p.get('appleLocale') == target['apple_locale'] and
          p.get('source') == 'screenshots/concept-a-trash.png' and
          p.get('detailSource') == 'screenshots/concept-a-trash-detail.png' and
@@ -229,6 +252,17 @@ def independent_3b(root: Path, target: dict) -> dict:
             need(', Disabled' not in line and a.get('enabled') is True and a.get('hittable') is True,
                  '3b remove Button must be real, enabled and untouched')
         frames[key] = a['frame']
+    observations = load(root / 'concept-a-evidence.json')
+    need(type(observations) is list and p.get('preferredContentSizeCategory') == 'UICTContentSizeCategoryM' and
+         (root / 'content-size.txt').read_text(encoding='utf-8').strip() == 'medium',
+         'Actual simulator standard text-size and public app readback missing')
+    for name in ('l10n-initial-library', 'l10n-trash-3b-captured'):
+        samples = [item.get('state') for item in observations if item.get('checkpoint') == name]
+        need(bool(samples) and type(samples[-1]) is dict and
+             samples[-1].get('preferredContentSizeCategory') == 'UICTContentSizeCategoryM',
+             'Final native app text-size readback differs: ' + name)
+    need(type(text('basket_media_footer')) is str and bool(text('basket_media_footer')), 'Native footer localization missing')
+    independent_footer(p.get('nativeFooter'), tree, text('basket_media_footer'), frames['basket_empty_media'])
     labels = '\n'.join(label(line) or '' for line in tree.splitlines())
     ocr = p.get('recognizedLines')
     need(type(ocr) is list and ocr and p.get('ocrMethod') == 'Vision on the immutable native Trash screenshot after capture',

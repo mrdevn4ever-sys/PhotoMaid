@@ -491,6 +491,7 @@ enum StoreCapture {
                 "appVersion": AppConfig.appVersion,
                 "fixtureMode": app.isQAFixtureMode, "readReady": app.readReady, "libraryLoaded": app.snapshot.loaded,
                 "reduceMotion": UIAccessibility.isReduceMotionEnabled, "reduceTransparency": UIAccessibility.isReduceTransparencyEnabled,
+                "preferredContentSizeCategory": UIApplication.shared.preferredContentSizeCategory.rawValue,
                 "setupErrors": conceptAErrors,
                 "inventory": inventory, "selection": conceptASelection, "measurements": measurements,
                 "duplicates": duplicates, "largeFiles": largeRows, "largeMeasuring": SizeMeasuring.shared.running,
