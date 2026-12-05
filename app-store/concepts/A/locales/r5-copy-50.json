@@ -1,0 +1,4306 @@
+{
+  "schema": 1,
+  "source_master": "r5-copy-en.json",
+  "locales": {
+    "ar-SA": {
+      "rtl": true,
+      "language": "ar",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "مرّر لترتيب صورك.",
+            "واحتفظ بما يهمك."
+          ],
+          "subtitle": "احتفظ بها، أو انقلها إلى السلة، أو قرّر لاحقًا."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "اكتشف الملفات الكبيرة.",
+            "واعثر على النسخ المكررة."
+          ],
+          "subtitle": "راجع النسخ قبل أن تقرّر."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "لا يُحذف شيء",
+            "دون تأكيدك."
+          ],
+          "subtitle": "راجع سلة المهملات. يطلب iOS تأكيدك."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "صورك الخاصة،",
+            "داخل خزنة مقفلة."
+          ],
+          "subtitle": "خزنة مشفّرة على جهازك."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "لم تحسم أمرك بعد؟",
+            "قرّر لاحقًا."
+          ],
+          "subtitle": "عُد إليها حين تكون مستعدًا."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "صورك،",
+            "شهرًا بشهر."
+          ],
+          "subtitle": "اختر شهرًا وتابع تقدّمك."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "اعثر على لقطات متشابهة.",
+            "وأنت صاحب القرار."
+          ],
+          "subtitle": "راجع المجموعات المقترحة واختر ما تحتفظ به."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "أنشئ كولاجًا",
+            "من صورك."
+          ],
+          "subtitle": "اختر تخطيطًا ونمطًا."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "عدّل مظهر الصورة.",
+            "واحتفظ بالأصل."
+          ],
+          "subtitle": "عاين المظهر واحفظ نسخة منفصلة."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "خذ استراحة.",
+            "واستمتع بلعبة قصيرة."
+          ],
+          "subtitle": "مع إعلانات. GaleriQ Pro: شراء لمرة واحدة، بلا اشتراك."
+        }
+      ]
+    },
+    "bn-BD": {
+      "rtl": false,
+      "language": "bn",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "সোয়াইপ করে গুছিয়ে নিন।",
+            "যা গুরুত্বপূর্ণ, তা রাখুন।"
+          ],
+          "subtitle": "রাখুন, ট্র্যাশে দিন বা পরে সিদ্ধান্ত নিন।"
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "বড় ফাইল খুঁজুন।",
+            "ডুপ্লিকেট খুঁজুন।"
+          ],
+          "subtitle": "সিদ্ধান্তের আগে কপিগুলো দেখে নিন।"
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "আপনার সম্মতি ছাড়া",
+            "কিছুই মোছা হয় না।"
+          ],
+          "subtitle": "ট্র্যাশ দেখুন। মুছতে iOS আবার নিশ্চিত করতে বলবে।"
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "ব্যক্তিগত ছবি।",
+            "ভল্টে সুরক্ষিত।"
+          ],
+          "subtitle": "আপনার ডিভাইসে এনক্রিপ্ট করা ভল্ট।"
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "এখনও নিশ্চিত নন?",
+            "পরে সিদ্ধান্ত নিন।"
+          ],
+          "subtitle": "প্রস্তুত হলে আবার ফিরে আসুন।"
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "আপনার ছবি,",
+            "মাস ধরে ধরে।"
+          ],
+          "subtitle": "মাস বেছে নিন। কতটা এগোলেন দেখুন।"
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "মিল আছে এমন ছবি খুঁজুন।",
+            "সিদ্ধান্ত আপনার।"
+          ],
+          "subtitle": "প্রস্তাবিত ছবির দল দেখুন, কী রাখবেন বেছে নিন।"
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "নিজের ছবি দিয়ে",
+            "কোলাজ বানান।"
+          ],
+          "subtitle": "একটি লেআউট আর স্টাইল বেছে নিন।"
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "ছবিতে নতুন লুক দিন।",
+            "আসল ছবিটি রাখুন।"
+          ],
+          "subtitle": "আগে দেখে নিন, তারপর আলাদা কপি হিসেবে সেভ করুন।"
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "একটু বিরতি নিন।",
+            "খেলুন কিছুক্ষণ।"
+          ],
+          "subtitle": "বিজ্ঞাপনসহ। GaleriQ Pro: একবার কিনলেই হবে, সাবস্ক্রিপশন নয়।"
+        }
+      ]
+    },
+    "ca": {
+      "rtl": false,
+      "language": "ca",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Llisca per endreçar.",
+            "Conserva el que importa."
+          ],
+          "subtitle": "Conserva, envia a la paperera o decideix més tard."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Detecta fitxers grans.",
+            "Troba duplicats."
+          ],
+          "subtitle": "Revisa les còpies abans de decidir."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Res no s’esborra",
+            "sense la teva confirmació."
+          ],
+          "subtitle": "Revisa la paperera. iOS et demana que ho confirmis."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Fotos privades.",
+            "Tancades a la caixa forta."
+          ],
+          "subtitle": "Una caixa forta xifrada al teu dispositiu."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Encara no ho tens clar?",
+            "Decideix més tard."
+          ],
+          "subtitle": "Torna-hi quan estiguis a punt."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Les teves fotos,",
+            "mes a mes."
+          ],
+          "subtitle": "Tria un mes i mira com avances."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Troba fotos semblants.",
+            "Tu decideixes."
+          ],
+          "subtitle": "Revisa els grups suggerits i tria què conserves."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Fes un collage",
+            "amb les teves fotos."
+          ],
+          "subtitle": "Tria un disseny i un estil."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Dona un altre aire a la foto.",
+            "Conserva l’original."
+          ],
+          "subtitle": "Previsualitza l’edició i desa’n una còpia a part."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Fes una pausa.",
+            "Juga una estona."
+          ],
+          "subtitle": "Amb anuncis. GaleriQ Pro: compra única, sense subscripció."
+        }
+      ]
+    },
+    "zh-Hans": {
+      "rtl": false,
+      "language": "zh-Hans",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "滑动分类。",
+            "留下重要的照片。"
+          ],
+          "subtitle": "保留、放入回收站，或稍后再决定。"
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "找出大文件，",
+            "发现重复内容。"
+          ],
+          "subtitle": "先查看这些副本，再做决定。"
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "未经你确认，",
+            "不会删除任何照片。"
+          ],
+          "subtitle": "查看回收站；iOS 会请你确认删除。"
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "私密照片，",
+            "妥善锁入保险箱。"
+          ],
+          "subtitle": "设备上的加密保险箱。"
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "还没想好？",
+            "稍后再决定。"
+          ],
+          "subtitle": "准备好时再回来看看。"
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "你的照片，",
+            "按月整理。"
+          ],
+          "subtitle": "选一个月份，查看整理进度。"
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "找出相似照片，",
+            "由你决定去留。"
+          ],
+          "subtitle": "查看推荐的分组，自行决定保留哪些照片。"
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "用自己的照片，",
+            "制作拼图。"
+          ],
+          "subtitle": "挑选布局和风格。"
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "调整照片风格，",
+            "保留原图。"
+          ],
+          "subtitle": "先预览效果，再另存一份副本。"
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "休息一下，",
+            "玩一会儿。"
+          ],
+          "subtitle": "含广告。GaleriQ Pro：一次性购买，无需订阅。"
+        }
+      ]
+    },
+    "zh-Hant": {
+      "rtl": false,
+      "language": "zh-Hant",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "滑動分類。",
+            "留下重要的照片。"
+          ],
+          "subtitle": "保留、移到垃圾桶，或稍後再決定。"
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "找出大型檔案，",
+            "發現重複項目。"
+          ],
+          "subtitle": "決定前，先查看這些複本。"
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "未經你確認，",
+            "不會刪除任何照片。"
+          ],
+          "subtitle": "檢查垃圾桶；iOS 會請你確認刪除。"
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "私密照片，",
+            "鎖進保險箱。"
+          ],
+          "subtitle": "裝置上的加密保險箱。"
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "還沒想好？",
+            "稍後再決定。"
+          ],
+          "subtitle": "準備好了再回來看看。"
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "你的照片，",
+            "按月整理。"
+          ],
+          "subtitle": "選個月份，看看整理進度。"
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "找出相似照片，",
+            "由你決定去留。"
+          ],
+          "subtitle": "查看建議的群組，選擇要保留的照片。"
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "用自己的照片，",
+            "製作拼貼。"
+          ],
+          "subtitle": "挑選版型與風格。"
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "調整照片風格，",
+            "保留原圖。"
+          ],
+          "subtitle": "預覽效果，再另存一份複本。"
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "休息一下，",
+            "玩一會兒。"
+          ],
+          "subtitle": "含廣告。GaleriQ Pro：一次購買，無需訂閱。"
+        }
+      ]
+    },
+    "hr": {
+      "rtl": false,
+      "language": "hr",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Povuci i razvrstaj.",
+            "Zadrži ono što ti je važno."
+          ],
+          "subtitle": "Zadrži, premjesti u smeće ili odluči kasnije."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Uoči velike datoteke.",
+            "Pronađi duplikate."
+          ],
+          "subtitle": "Pregledaj kopije prije nego odlučiš."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Ništa se ne briše",
+            "bez tvoje potvrde."
+          ],
+          "subtitle": "Pregledaj smeće. iOS traži tvoju potvrdu."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Privatne fotografije.",
+            "Zaključane u trezoru."
+          ],
+          "subtitle": "Šifrirani trezor na tvom uređaju."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Dvoumiš se?",
+            "Odluči kasnije."
+          ],
+          "subtitle": "Vrati se kad dođe pravi trenutak."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Tvoje fotografije,",
+            "mjesec po mjesec."
+          ],
+          "subtitle": "Odaberi mjesec i prati svoj napredak."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Pronađi slične snimke.",
+            "Ti odlučuješ."
+          ],
+          "subtitle": "Pregledaj predložene grupe i odaberi što ostaje."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Izradi kolaž",
+            "od svojih fotografija."
+          ],
+          "subtitle": "Odaberi raspored i stil."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Uredi izgled fotografije.",
+            "Sačuvaj izvornik."
+          ],
+          "subtitle": "Pregledaj izgled i spremi zasebnu kopiju."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Predahni.",
+            "Zaigraj malo."
+          ],
+          "subtitle": "Uz oglase. GaleriQ Pro: jednokratna kupnja, bez pretplate."
+        }
+      ]
+    },
+    "cs": {
+      "rtl": false,
+      "language": "cs",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Přejetím třiďte fotky.",
+            "Ponechte si ty důležité."
+          ],
+          "subtitle": "Ponechte si je, dejte do koše nebo rozhodněte později."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Najděte velké soubory.",
+            "Objevte duplicity."
+          ],
+          "subtitle": "Než se rozhodnete, projděte si kopie."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Nic se nesmaže",
+            "bez vašeho potvrzení."
+          ],
+          "subtitle": "Projděte koš. iOS vás požádá o potvrzení."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Soukromé fotky.",
+            "Pod zámkem v trezoru."
+          ],
+          "subtitle": "Šifrovaný trezor přímo ve vašem zařízení."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Ještě váháte?",
+            "Rozhodněte se později."
+          ],
+          "subtitle": "Vraťte se k nim, až budete připraveni."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Vaše fotky,",
+            "měsíc po měsíci."
+          ],
+          "subtitle": "Vyberte měsíc a sledujte svůj postup."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Najděte podobné snímky.",
+            "Rozhodnutí je na vás."
+          ],
+          "subtitle": "Projděte navržené skupiny a vyberte, co ponechat."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Tvořte koláže",
+            "ze svých fotek."
+          ],
+          "subtitle": "Vyberte rozvržení a styl."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Upravte vzhled fotky.",
+            "Originál si ponechte."
+          ],
+          "subtitle": "Prohlédněte si úpravu a uložte samostatnou kopii."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Dejte si pauzu.",
+            "Zahrajte si chvíli."
+          ],
+          "subtitle": "S reklamami. GaleriQ Pro: jednorázový nákup, bez předplatného."
+        }
+      ]
+    },
+    "da": {
+      "rtl": false,
+      "language": "da",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Swipe og sorter.",
+            "Behold det, der betyder noget."
+          ],
+          "subtitle": "Behold, læg i papirkurven, eller beslut dig senere."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Find store filer.",
+            "Opdag dubletter."
+          ],
+          "subtitle": "Gennemgå kopierne, før du beslutter dig."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Intet slettes",
+            "uden din bekræftelse."
+          ],
+          "subtitle": "Gennemgå papirkurven. iOS beder dig bekræfte."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Private fotos.",
+            "Låst inde i boksen."
+          ],
+          "subtitle": "En krypteret boks på din enhed."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "I tvivl?",
+            "Beslut dig senere."
+          ],
+          "subtitle": "Vend tilbage, når du er klar."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Dine fotos,",
+            "måned for måned."
+          ],
+          "subtitle": "Vælg en måned, og følg dine fremskridt."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Find lignende fotos.",
+            "Du bestemmer."
+          ],
+          "subtitle": "Gennemgå foreslåede grupper, og vælg, hvad du vil beholde."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Lav en collage",
+            "med dine egne fotos."
+          ],
+          "subtitle": "Vælg layout og stil."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Giv fotoet et nyt udtryk.",
+            "Behold originalen."
+          ],
+          "subtitle": "Forhåndsvis ændringen, og gem en separat kopi."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Tag en pause.",
+            "Spil lidt."
+          ],
+          "subtitle": "Med reklamer. GaleriQ Pro: engangskøb, intet abonnement."
+        }
+      ]
+    },
+    "nl-NL": {
+      "rtl": false,
+      "language": "nl",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Swipe om te sorteren.",
+            "Bewaar wat telt."
+          ],
+          "subtitle": "Bewaar, zet in de prullenbak of beslis later."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Vind grote bestanden.",
+            "Spoor duplicaten op."
+          ],
+          "subtitle": "Bekijk de kopieën voordat je beslist."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Niets wordt verwijderd",
+            "zonder jouw bevestiging."
+          ],
+          "subtitle": "Bekijk je prullenbak. iOS vraagt je om bevestiging."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Privéfoto’s.",
+            "Veilig in de kluis."
+          ],
+          "subtitle": "Een versleutelde kluis op je apparaat."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Nog niet zeker?",
+            "Beslis later."
+          ],
+          "subtitle": "Kom terug wanneer je eraan toe bent."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Je foto’s,",
+            "maand voor maand."
+          ],
+          "subtitle": "Kies een maand en zie hoe ver je bent."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Vind vergelijkbare foto’s.",
+            "Jij beslist."
+          ],
+          "subtitle": "Bekijk voorgestelde groepen en kies wat je bewaart."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Maak een collage",
+            "met je eigen foto’s."
+          ],
+          "subtitle": "Kies een indeling en een stijl."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Geef je foto een nieuwe look.",
+            "Bewaar het origineel."
+          ],
+          "subtitle": "Bekijk de look vooraf en sla een aparte kopie op."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Neem even pauze.",
+            "Speel een spelletje."
+          ],
+          "subtitle": "Met advertenties. GaleriQ Pro: eenmalige aankoop, geen abonnement."
+        }
+      ]
+    },
+    "en-AU": {
+      "rtl": false,
+      "language": "en",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Swipe to sort.",
+            "Keep what counts."
+          ],
+          "subtitle": "Keep, move to trash or decide later."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Spot large files.",
+            "Find duplicates."
+          ],
+          "subtitle": "Check the copies before you decide."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Nothing gets deleted",
+            "without your say-so."
+          ],
+          "subtitle": "Review your trash. iOS asks you to confirm."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Private photos.",
+            "Locked away."
+          ],
+          "subtitle": "An encrypted vault on your device."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Not sure yet?",
+            "Decide later."
+          ],
+          "subtitle": "Come back when you're ready."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Your photos,",
+            "month by month."
+          ],
+          "subtitle": "Pick a month and see your progress."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Find similar shots.",
+            "You make the call."
+          ],
+          "subtitle": "Review suggested groups and choose what stays."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Make a collage",
+            "with your photos."
+          ],
+          "subtitle": "Choose a layout and a style."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Try a new look.",
+            "Keep the original."
+          ],
+          "subtitle": "Preview the look and save a separate copy."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Take a break.",
+            "Play for a bit."
+          ],
+          "subtitle": "With ads. GaleriQ Pro: one purchase, no subscription."
+        }
+      ]
+    },
+    "en-CA": {
+      "rtl": false,
+      "language": "en",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Swipe to sort.",
+            "Keep what matters."
+          ],
+          "subtitle": "Keep, trash or decide later."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Spot large files.",
+            "Find duplicates."
+          ],
+          "subtitle": "Review the copies before you decide."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Nothing deletes",
+            "without you."
+          ],
+          "subtitle": "Review your trash. iOS asks you to confirm."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Private photos.",
+            "Locked away."
+          ],
+          "subtitle": "An encrypted vault on your device."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Not sure yet?",
+            "Decide later."
+          ],
+          "subtitle": "Come back when you are ready."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Your photos,",
+            "month by month."
+          ],
+          "subtitle": "Pick a month. See your progress."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Find similar shots.",
+            "You decide."
+          ],
+          "subtitle": "Review suggested groups and choose what stays."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Make a collage",
+            "with your photos."
+          ],
+          "subtitle": "Choose a layout and a style."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Edit a look.",
+            "Keep the original."
+          ],
+          "subtitle": "Preview a look and save a separate copy."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Take a break.",
+            "Play a little."
+          ],
+          "subtitle": "With ads. GaleriQ Pro: one purchase, no subscription."
+        }
+      ]
+    },
+    "en-GB": {
+      "rtl": false,
+      "language": "en",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Swipe to sort.",
+            "Keep what matters."
+          ],
+          "subtitle": "Keep, trash or decide later."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Spot large files.",
+            "Find duplicates."
+          ],
+          "subtitle": "Review the copies before you decide."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Nothing deletes",
+            "without you."
+          ],
+          "subtitle": "Review your trash. iOS asks you to confirm."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Private photos.",
+            "Locked away."
+          ],
+          "subtitle": "An encrypted vault on your device."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Not sure yet?",
+            "Decide later."
+          ],
+          "subtitle": "Come back when you are ready."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Your photos,",
+            "month by month."
+          ],
+          "subtitle": "Pick a month. See your progress."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Find similar shots.",
+            "You decide."
+          ],
+          "subtitle": "Review suggested groups and choose what stays."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Make a collage",
+            "with your photos."
+          ],
+          "subtitle": "Choose a layout and a style."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Edit a look.",
+            "Keep the original."
+          ],
+          "subtitle": "Preview a look and save a separate copy."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Take a break.",
+            "Play a little."
+          ],
+          "subtitle": "With ads. GaleriQ Pro: one purchase, no subscription."
+        }
+      ]
+    },
+    "en-US": {
+      "rtl": false,
+      "language": "en",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Swipe to sort.",
+            "Keep what matters."
+          ],
+          "subtitle": "Keep, trash or decide later."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Spot large files.",
+            "Find duplicates."
+          ],
+          "subtitle": "Review the copies before you decide."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Nothing deletes",
+            "without you."
+          ],
+          "subtitle": "Review your trash. iOS asks you to confirm."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Private photos.",
+            "Locked away."
+          ],
+          "subtitle": "An encrypted vault on your device."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Not sure yet?",
+            "Decide later."
+          ],
+          "subtitle": "Come back when you are ready."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Your photos,",
+            "month by month."
+          ],
+          "subtitle": "Pick a month. See your progress."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Find similar shots.",
+            "You decide."
+          ],
+          "subtitle": "Review suggested groups and choose what stays."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Make a collage",
+            "with your photos."
+          ],
+          "subtitle": "Choose a layout and a style."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Edit a look.",
+            "Keep the original."
+          ],
+          "subtitle": "Preview a look and save a separate copy."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Take a break.",
+            "Play a little."
+          ],
+          "subtitle": "With ads. GaleriQ Pro: one purchase, no subscription."
+        }
+      ]
+    },
+    "fi": {
+      "rtl": false,
+      "language": "fi",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Pyyhkäise ja lajittele.",
+            "Säilytä tärkeät kuvat."
+          ],
+          "subtitle": "Säilytä, siirrä roskakoriin tai päätä myöhemmin."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Löydä suuret tiedostot.",
+            "Etsi kaksoiskappaleet."
+          ],
+          "subtitle": "Tarkista kopiot ennen päätöstä."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Mitään ei poisteta",
+            "ilman päätöstäsi."
+          ],
+          "subtitle": "Tarkista roskakori. iOS pyytää vahvistusta."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Yksityiset kuvat.",
+            "Lukittuina holvissa."
+          ],
+          "subtitle": "Laitteellasi salattu holvi."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Etkö ole varma?",
+            "Päätä myöhemmin."
+          ],
+          "subtitle": "Palaa asiaan, kun olet valmis."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Kuvasi kuukausi",
+            "kuukaudelta."
+          ],
+          "subtitle": "Valitse kuukausi. Näe edistymisesi."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Löydä samankaltaiset kuvat.",
+            "Päätös on sinun."
+          ],
+          "subtitle": "Tarkista ehdotetut ryhmät ja valitse, mitkä säilytät."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Tee kuvistasi",
+            "kollaasi."
+          ],
+          "subtitle": "Valitse asettelu ja tyyli."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Muokkaa kuvan ilmettä.",
+            "Säilytä alkuperäinen."
+          ],
+          "subtitle": "Esikatsele ilmettä ja tallenna erillinen kopio."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Pidä tauko.",
+            "Pelaa hetki."
+          ],
+          "subtitle": "Mainoksia. GaleriQ Pro: kertaosto, ei tilausta."
+        }
+      ]
+    },
+    "fr-FR": {
+      "rtl": false,
+      "language": "fr",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Glissez pour trier.",
+            "Gardez l’essentiel."
+          ],
+          "subtitle": "Gardez, mettez à la corbeille ou décidez plus tard."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Repérez les gros fichiers.",
+            "Trouvez les doublons."
+          ],
+          "subtitle": "Examinez les copies avant de décider."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Rien n’est supprimé",
+            "sans votre accord."
+          ],
+          "subtitle": "Vérifiez la corbeille. iOS demande confirmation."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Photos privées.",
+            "À l’abri dans le coffre-fort."
+          ],
+          "subtitle": "Un coffre-fort chiffré sur votre appareil."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Vous hésitez ?",
+            "Décidez plus tard."
+          ],
+          "subtitle": "Revenez-y quand vous serez prêt."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Vos photos,",
+            "mois après mois."
+          ],
+          "subtitle": "Choisissez un mois. Suivez votre progression."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Repérez les photos similaires.",
+            "À vous de décider."
+          ],
+          "subtitle": "Examinez les groupes proposés et choisissez quoi garder."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Créez un collage",
+            "avec vos photos."
+          ],
+          "subtitle": "Choisissez une mise en page et un style."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Changez le style.",
+            "Gardez l’original."
+          ],
+          "subtitle": "Prévisualisez le résultat et enregistrez une copie distincte."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Faites une pause.",
+            "Jouez un peu."
+          ],
+          "subtitle": "Avec publicité. GaleriQ Pro : achat unique, sans abonnement."
+        }
+      ]
+    },
+    "fr-CA": {
+      "rtl": false,
+      "language": "fr",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Glissez pour trier.",
+            "Gardez ce qui compte."
+          ],
+          "subtitle": "Gardez, envoyez à la corbeille ou décidez plus tard."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Repérez les gros fichiers.",
+            "Trouvez les doublons."
+          ],
+          "subtitle": "Passez les copies en revue avant de décider."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Rien n’est supprimé",
+            "sans votre accord."
+          ],
+          "subtitle": "Vérifiez la corbeille. iOS demande une confirmation."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Photos privées.",
+            "À l’abri dans le coffre-fort."
+          ],
+          "subtitle": "Un coffre-fort chiffré sur votre appareil."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Vous hésitez ?",
+            "Décidez plus tard."
+          ],
+          "subtitle": "Revenez-y quand vous serez prêt."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Vos photos,",
+            "mois après mois."
+          ],
+          "subtitle": "Choisissez un mois. Voyez votre progression."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Repérez les photos semblables.",
+            "À vous de décider."
+          ],
+          "subtitle": "Examinez les groupes proposés et choisissez quoi garder."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Créez un collage",
+            "avec vos photos."
+          ],
+          "subtitle": "Choisissez une mise en page et un style."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Changez le style.",
+            "Gardez l’original."
+          ],
+          "subtitle": "Prévisualisez le résultat et enregistrez une copie distincte."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Prenez une pause.",
+            "Jouez un peu."
+          ],
+          "subtitle": "Avec publicité. GaleriQ Pro : achat unique, sans abonnement."
+        }
+      ]
+    },
+    "de-DE": {
+      "rtl": false,
+      "language": "de",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Wische zum Sortieren.",
+            "Behalte, was dir wichtig ist."
+          ],
+          "subtitle": "Behalten, in den Papierkorb oder später entscheiden."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Große Dateien entdecken.",
+            "Duplikate finden."
+          ],
+          "subtitle": "Sieh dir die Kopien an, bevor du entscheidest."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Nichts wird gelöscht",
+            "ohne deine Bestätigung."
+          ],
+          "subtitle": "Prüfe den Papierkorb. iOS fragt noch einmal nach."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Private Fotos.",
+            "Im Tresor gesichert."
+          ],
+          "subtitle": "Ein verschlüsselter Tresor auf deinem Gerät."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Noch unsicher?",
+            "Entscheide später."
+          ],
+          "subtitle": "Komm zurück, wenn du bereit bist."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Deine Fotos,",
+            "Monat für Monat."
+          ],
+          "subtitle": "Wähle einen Monat. Sieh deinen Fortschritt."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Ähnliche Fotos finden.",
+            "Du entscheidest."
+          ],
+          "subtitle": "Prüfe vorgeschlagene Gruppen und wähle, was bleibt."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Erstelle eine Collage",
+            "aus deinen Fotos."
+          ],
+          "subtitle": "Wähle ein Layout und einen Stil."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Ändere den Bildlook.",
+            "Behalte das Original."
+          ],
+          "subtitle": "Sieh dir den Look an und speichere eine separate Kopie."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Mach eine Pause.",
+            "Spiel eine Runde."
+          ],
+          "subtitle": "Mit Werbung. GaleriQ Pro: einmaliger Kauf, kein Abo."
+        }
+      ]
+    },
+    "el": {
+      "rtl": false,
+      "language": "el",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Σύρε για να ταξινομήσεις.",
+            "Κράτα ό,τι μετράει."
+          ],
+          "subtitle": "Κράτα, βάλε στον κάδο ή αποφάσισε αργότερα."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Βρες μεγάλα αρχεία.",
+            "Εντόπισε διπλότυπα."
+          ],
+          "subtitle": "Δες τα αντίγραφα πριν αποφασίσεις."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Τίποτα δεν διαγράφεται",
+            "χωρίς τη δική σου έγκριση."
+          ],
+          "subtitle": "Έλεγξε τον κάδο. Το iOS ζητά επιβεβαίωση."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Ιδιωτικές φωτογραφίες.",
+            "Κλειδωμένες στο θησαυροφυλάκιο."
+          ],
+          "subtitle": "Κρυπτογραφημένο θησαυροφυλάκιο στη συσκευή σου."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Ακόμη το σκέφτεσαι;",
+            "Αποφάσισε αργότερα."
+          ],
+          "subtitle": "Γύρνα όταν νιώσεις έτοιμος."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Οι φωτογραφίες σου,",
+            "μήνα με τον μήνα."
+          ],
+          "subtitle": "Διάλεξε μήνα. Δες την πρόοδό σου."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Βρες παρόμοιες φωτογραφίες.",
+            "Εσύ αποφασίζεις."
+          ],
+          "subtitle": "Δες τις προτεινόμενες ομάδες και διάλεξε τι θα κρατήσεις."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Φτιάξε κολάζ",
+            "με τις φωτογραφίες σου."
+          ],
+          "subtitle": "Διάλεξε διάταξη και στιλ."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Άλλαξε το ύφος.",
+            "Κράτα το πρωτότυπο."
+          ],
+          "subtitle": "Δες το αποτέλεσμα και αποθήκευσε ξεχωριστό αντίγραφο."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Κάνε ένα διάλειμμα.",
+            "Παίξε για λίγο."
+          ],
+          "subtitle": "Με διαφημίσεις. GaleriQ Pro: εφάπαξ αγορά, χωρίς συνδρομή."
+        }
+      ]
+    },
+    "gu-IN": {
+      "rtl": false,
+      "language": "gu",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "સ્વાઇપ કરીને ગોઠવો.",
+            "જે મહત્વનું છે તે રાખો."
+          ],
+          "subtitle": "રાખો, ટ્રેશમાં ખસેડો અથવા પછી નક્કી કરો."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "મોટી ફાઇલો શોધો.",
+            "ડુપ્લિકેટ ઓળખો."
+          ],
+          "subtitle": "નક્કી કરતાં પહેલાં નકલો તપાસો."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "તમારી મંજૂરી વિના",
+            "કંઈ ડિલીટ થતું નથી."
+          ],
+          "subtitle": "ટ્રેશ તપાસો. iOS પુષ્ટિ માંગે છે."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "ખાનગી ફોટા.",
+            "વૉલ્ટમાં લૉક."
+          ],
+          "subtitle": "તમારા ઉપકરણ પર એન્ક્રિપ્ટ થયેલું વૉલ્ટ."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "હજી નક્કી નથી?",
+            "પછી નક્કી કરો."
+          ],
+          "subtitle": "તૈયાર હો ત્યારે પાછા આવો."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "તમારા ફોટા,",
+            "મહિને-મહિને."
+          ],
+          "subtitle": "મહિનો પસંદ કરો. તમારી પ્રગતિ જુઓ."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "મળતા આવતા ફોટા શોધો.",
+            "નિર્ણય તમારો."
+          ],
+          "subtitle": "સૂચવેલા જૂથો તપાસો અને શું રાખવું તે પસંદ કરો."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "તમારા ફોટાથી",
+            "કોલાજ બનાવો."
+          ],
+          "subtitle": "લેઆઉટ અને શૈલી પસંદ કરો."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "ફોટાનો લુક બદલો.",
+            "મૂળ ફોટો રાખો."
+          ],
+          "subtitle": "પહેલા લુક જુઓ અને અલગ નકલ સાચવો."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "થોડો વિરામ લો.",
+            "થોડું રમો."
+          ],
+          "subtitle": "જાહેરાતો સાથે. GaleriQ Pro: એક વખતની ખરીદી, સબ્સ્ક્રિપ્શન નહીં."
+        }
+      ]
+    },
+    "he": {
+      "rtl": true,
+      "language": "he",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "מחליקים כדי למיין.",
+            "שומרים את מה שחשוב."
+          ],
+          "subtitle": "שומרים, מעבירים לפח או מחליטים אחר כך."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "מזהים קבצים גדולים.",
+            "מוצאים כפילויות."
+          ],
+          "subtitle": "בודקים את העותקים לפני שמחליטים."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "שום דבר לא נמחק",
+            "בלי אישור שלך."
+          ],
+          "subtitle": "בודקים את הפח. iOS מבקשת אישור."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "תמונות פרטיות.",
+            "נעולות בכספת."
+          ],
+          "subtitle": "כספת מוצפנת במכשיר שלך."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "עוד לא בטוחים?",
+            "מחליטים אחר כך."
+          ],
+          "subtitle": "חוזרים כשמוכנים."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "התמונות שלך,",
+            "חודש אחר חודש."
+          ],
+          "subtitle": "בוחרים חודש ורואים את ההתקדמות."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "מוצאים תמונות דומות.",
+            "ההחלטה שלך."
+          ],
+          "subtitle": "בודקים קבוצות מוצעות ובוחרים מה נשאר."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "יוצרים קולאז׳",
+            "מהתמונות שלך."
+          ],
+          "subtitle": "בוחרים פריסה וסגנון."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "עורכים את המראה.",
+            "שומרים את המקור."
+          ],
+          "subtitle": "בודקים את המראה ושומרים עותק נפרד."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "לוקחים הפסקה.",
+            "משחקים קצת."
+          ],
+          "subtitle": "עם פרסומות. GaleriQ Pro: רכישה חד-פעמית, בלי מינוי."
+        }
+      ]
+    },
+    "hi": {
+      "rtl": false,
+      "language": "hi",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "स्वाइप करके छाँटें।",
+            "जो ज़रूरी है, उसे रखें।"
+          ],
+          "subtitle": "रखें, ट्रैश में भेजें या बाद में तय करें।"
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "बड़ी फ़ाइलें पहचानें।",
+            "डुप्लिकेट ढूँढें।"
+          ],
+          "subtitle": "फ़ैसला करने से पहले कॉपी जाँचें।"
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "आपके बिना कुछ भी",
+            "डिलीट नहीं होता।"
+          ],
+          "subtitle": "ट्रैश जाँचें। iOS आपकी पुष्टि माँगता है।"
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "निजी फ़ोटो।",
+            "सुरक्षित तिजोरी में।"
+          ],
+          "subtitle": "आपके डिवाइस पर एन्क्रिप्टेड तिजोरी।"
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "अभी तय नहीं कर पा रहे?",
+            "बाद में तय करें।"
+          ],
+          "subtitle": "जब तैयार हों, फिर देख लें।"
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "आपकी फ़ोटो,",
+            "महीने-दर-महीने।"
+          ],
+          "subtitle": "महीना चुनें। अपनी प्रगति देखें।"
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "मिलते-जुलते शॉट ढूँढें।",
+            "फ़ैसला आपका।"
+          ],
+          "subtitle": "सुझाए गए समूह जाँचें और तय करें क्या रखें।"
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "अपनी फ़ोटो से",
+            "कोलाज बनाएँ।"
+          ],
+          "subtitle": "लेआउट और स्टाइल चुनें।"
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "फ़ोटो को नया लुक दें।",
+            "मूल फ़ोटो रखें।"
+          ],
+          "subtitle": "पहले लुक देखें, फिर अलग कॉपी सेव करें।"
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "ज़रा रुकें।",
+            "थोड़ा खेलें।"
+          ],
+          "subtitle": "विज्ञापनों के साथ। GaleriQ Pro: एक बार खरीदें, सदस्यता नहीं।"
+        }
+      ]
+    },
+    "hu": {
+      "rtl": false,
+      "language": "hu",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Rendezz egy húzással.",
+            "Tartsd meg, ami számít."
+          ],
+          "subtitle": "Tartsd meg, tedd a kukába, vagy dönts később."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Lásd a nagy fájlokat.",
+            "Találd meg a duplikátumokat."
+          ],
+          "subtitle": "Nézd át a másolatokat, mielőtt döntesz."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Nélküled semmi",
+            "nem törlődik."
+          ],
+          "subtitle": "Nézd át a kukát. Az iOS megerősítést kér."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Privát fotók.",
+            "Széfbe zárva."
+          ],
+          "subtitle": "Titkosított széf a készülékeden."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Még nem vagy biztos benne?",
+            "Dönts később."
+          ],
+          "subtitle": "Térj vissza, ha készen állsz."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Fotóid,",
+            "hónapról hónapra."
+          ],
+          "subtitle": "Válassz egy hónapot. Lásd a haladást."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Keress hasonló képeket.",
+            "Te döntesz."
+          ],
+          "subtitle": "Nézd át a javasolt csoportokat, és válaszd ki, mi marad."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Készíts kollázst",
+            "a fotóidból."
+          ],
+          "subtitle": "Válassz elrendezést és stílust."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Adj új stílust a fotódnak.",
+            "Az eredeti megmarad."
+          ],
+          "subtitle": "Nézd meg a hatást, és mentsd külön másolatként."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Tarts szünetet.",
+            "Játssz egy kicsit."
+          ],
+          "subtitle": "Hirdetésekkel. GaleriQ Pro: egyszeri vásárlás, előfizetés nélkül."
+        }
+      ]
+    },
+    "id": {
+      "rtl": false,
+      "language": "id",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Geser untuk memilah.",
+            "Simpan yang penting."
+          ],
+          "subtitle": "Simpan, masukkan ke sampah, atau putuskan nanti."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Lihat file besar.",
+            "Temukan duplikat."
+          ],
+          "subtitle": "Tinjau salinannya sebelum memutuskan."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Tidak ada yang dihapus",
+            "tanpa persetujuanmu."
+          ],
+          "subtitle": "Tinjau sampah. iOS meminta konfirmasimu."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Foto pribadi.",
+            "Terkunci di brankas."
+          ],
+          "subtitle": "Brankas terenkripsi di perangkatmu."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Belum yakin?",
+            "Putuskan nanti."
+          ],
+          "subtitle": "Kembali saat kamu siap."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Foto-fotomu,",
+            "bulan demi bulan."
+          ],
+          "subtitle": "Pilih bulan. Lihat progresmu."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Temukan foto mirip.",
+            "Kamu yang menentukan."
+          ],
+          "subtitle": "Tinjau kelompok yang disarankan dan pilih yang disimpan."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Buat kolase",
+            "dari fotomu."
+          ],
+          "subtitle": "Pilih tata letak dan gaya."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Ubah tampilan foto.",
+            "Aslinya tetap utuh."
+          ],
+          "subtitle": "Pratinjau tampilannya, lalu simpan salinan terpisah."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Rehat sejenak.",
+            "Ayo bermain."
+          ],
+          "subtitle": "Dengan iklan. GaleriQ Pro: sekali beli, tanpa langganan."
+        }
+      ]
+    },
+    "it": {
+      "rtl": false,
+      "language": "it",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Scorri per scegliere.",
+            "Tieni ciò che conta."
+          ],
+          "subtitle": "Conserva, metti nel cestino o decidi dopo."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Scopri i file grandi.",
+            "Trova i duplicati."
+          ],
+          "subtitle": "Controlla le copie prima di decidere."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Nulla viene eliminato",
+            "senza il tuo consenso."
+          ],
+          "subtitle": "Controlla il cestino. iOS chiede conferma."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Foto private.",
+            "Protette in cassaforte."
+          ],
+          "subtitle": "Una cassaforte cifrata sul tuo dispositivo."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Hai ancora dubbi?",
+            "Decidi più tardi."
+          ],
+          "subtitle": "Torna quando te la senti."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Le tue foto,",
+            "mese dopo mese."
+          ],
+          "subtitle": "Scegli un mese. Segui i tuoi progressi."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Trova scatti simili.",
+            "Decidi tu."
+          ],
+          "subtitle": "Rivedi i gruppi suggeriti e scegli cosa tenere."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Crea un collage",
+            "con le tue foto."
+          ],
+          "subtitle": "Scegli un layout e uno stile."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Cambia look alle foto.",
+            "Conserva l'originale."
+          ],
+          "subtitle": "Prova il look e salva una copia separata."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Fai una pausa.",
+            "Gioca un po'."
+          ],
+          "subtitle": "Con pubblicità. GaleriQ Pro: acquisto unico, nessun abbonamento."
+        }
+      ]
+    },
+    "ja": {
+      "rtl": false,
+      "language": "ja",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "スワイプで整理。",
+            "大切な写真は残そう。"
+          ],
+          "subtitle": "残す、ゴミ箱へ、あとで決める。"
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "大きなファイルを見つける。",
+            "重複ファイルを探す。"
+          ],
+          "subtitle": "決める前にコピーを確認。"
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "あなたの確認なしに",
+            "削除されません。"
+          ],
+          "subtitle": "ゴミ箱を確認。iOSがあなたに確認を求めます。"
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "プライベートな写真を",
+            "鍵のかかる保管庫へ。"
+          ],
+          "subtitle": "デバイス上の暗号化された保管庫。"
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "まだ迷っているなら、",
+            "あとで決めよう。"
+          ],
+          "subtitle": "準備ができたら、また確認。"
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "写真を",
+            "月ごとに整理。"
+          ],
+          "subtitle": "月を選んで、進み具合を確認。"
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "似ている写真を探す。",
+            "残すかどうかは自分で。"
+          ],
+          "subtitle": "提案されたグループを見て、残す写真を選ぼう。"
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "自分の写真で",
+            "コラージュを作ろう。"
+          ],
+          "subtitle": "レイアウトとスタイルを選ぼう。"
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "写真の印象を変える。",
+            "元の写真はそのまま。"
+          ],
+          "subtitle": "仕上がりを確認して、別のコピーとして保存。"
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "ひと休みして、",
+            "少し遊ぼう。"
+          ],
+          "subtitle": "広告あり。GaleriQ Pro：買い切り、定期購入なし。"
+        }
+      ]
+    },
+    "kn-IN": {
+      "rtl": false,
+      "language": "kn",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "ಸ್ವೈಪ್ ಮಾಡಿ ವಿಂಗಡಿಸಿ.",
+            "ಮುಖ್ಯವಾದುದನ್ನು ಉಳಿಸಿ."
+          ],
+          "subtitle": "ಇರಿಸಿ, ಕಸದ ಬುಟ್ಟಿಗೆ ಹಾಕಿ ಅಥವಾ ನಂತರ ನಿರ್ಧರಿಸಿ."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "ದೊಡ್ಡ ಫೈಲ್‌ಗಳನ್ನು ಗುರುತಿಸಿ.",
+            "ನಕಲುಗಳನ್ನು ಹುಡುಕಿ."
+          ],
+          "subtitle": "ನಿರ್ಧರಿಸುವ ಮೊದಲು ನಕಲುಗಳನ್ನು ಪರಿಶೀಲಿಸಿ."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "ನಿಮ್ಮ ಒಪ್ಪಿಗೆಯಿಲ್ಲದೆ",
+            "ಏನೂ ಅಳಿಯುವುದಿಲ್ಲ."
+          ],
+          "subtitle": "ಕಸದ ಬುಟ್ಟಿಯನ್ನು ಪರಿಶೀಲಿಸಿ. iOS ದೃಢೀಕರಣ ಕೇಳುತ್ತದೆ."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "ಖಾಸಗಿ ಫೋಟೋಗಳು.",
+            "ವಾಲ್ಟ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತ."
+          ],
+          "subtitle": "ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿರುವ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ವಾಲ್ಟ್."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "ಇನ್ನೂ ಖಚಿತವಿಲ್ಲವೇ?",
+            "ನಂತರ ನಿರ್ಧರಿಸಿ."
+          ],
+          "subtitle": "ಸಿದ್ಧರಾದಾಗ ಮತ್ತೆ ನೋಡಿ."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "ನಿಮ್ಮ ಫೋಟೋಗಳು,",
+            "ತಿಂಗಳು ತಿಂಗಳಾಗಿ."
+          ],
+          "subtitle": "ಒಂದು ತಿಂಗಳು ಆರಿಸಿ. ನಿಮ್ಮ ಪ್ರಗತಿ ನೋಡಿ."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "ಹೋಲುವ ಫೋಟೋಗಳನ್ನು ಹುಡುಕಿ.",
+            "ನಿರ್ಧಾರ ನಿಮ್ಮದು."
+          ],
+          "subtitle": "ಸೂಚಿಸಿದ ಗುಂಪುಗಳನ್ನು ನೋಡಿ, ಯಾವುದನ್ನು ಇರಿಸಬೇಕೆಂದು ಆಯ್ಕೆ ಮಾಡಿ."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "ನಿಮ್ಮ ಫೋಟೋಗಳಿಂದ",
+            "ಕೊಲಾಜ್ ಮಾಡಿ."
+          ],
+          "subtitle": "ಲೇಔಟ್ ಮತ್ತು ಶೈಲಿಯನ್ನು ಆರಿಸಿ."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "ಫೋಟೋಗೆ ಹೊಸ ಲುಕ್ ನೀಡಿ.",
+            "ಮೂಲ ಫೋಟೋ ಉಳಿಸಿ."
+          ],
+          "subtitle": "ಲುಕ್ ಪೂರ್ವವೀಕ್ಷಿಸಿ, ಪ್ರತ್ಯೇಕ ನಕಲನ್ನು ಉಳಿಸಿ."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "ಸ್ವಲ್ಪ ವಿರಾಮ ತೆಗೆದುಕೊಳ್ಳಿ.",
+            "ಸ್ವಲ್ಪ ಆಟವಾಡಿ."
+          ],
+          "subtitle": "ಜಾಹೀರಾತುಗಳೊಂದಿಗೆ. GaleriQ Pro: ಒಂದು ಬಾರಿಯ ಖರೀದಿ, ಚಂದಾದಾರಿಕೆ ಇಲ್ಲ."
+        }
+      ]
+    },
+    "ko": {
+      "rtl": false,
+      "language": "ko",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "스와이프로 정리해요.",
+            "소중한 사진은 남겨요."
+          ],
+          "subtitle": "보관하거나 휴지통에 넣거나 나중에 결정하세요."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "큰 파일을 찾아요.",
+            "중복 사진도 찾아요."
+          ],
+          "subtitle": "결정하기 전에 중복 사진을 살펴보세요."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "확인 없이",
+            "삭제되지 않아요."
+          ],
+          "subtitle": "휴지통을 살펴보세요. iOS가 확인을 요청해요."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "개인 사진,",
+            "금고에 안전하게."
+          ],
+          "subtitle": "기기 안에 암호화된 금고."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "아직 망설여지나요?",
+            "나중에 결정해요."
+          ],
+          "subtitle": "준비가 되면 다시 확인하세요."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "내 사진을",
+            "한 달씩 살펴봐요."
+          ],
+          "subtitle": "달을 골라 진행 상황을 확인하세요."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "비슷한 사진을 찾아요.",
+            "결정은 직접 해요."
+          ],
+          "subtitle": "추천된 묶음을 보고 남길 사진을 선택하세요."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "내 사진으로",
+            "콜라주를 만들어요."
+          ],
+          "subtitle": "레이아웃과 스타일을 선택하세요."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "사진의 분위기를 바꿔요.",
+            "원본은 그대로."
+          ],
+          "subtitle": "새 분위기를 미리 보고 별도 사본으로 저장하세요."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "잠깐 쉬어요.",
+            "가볍게 즐겨요."
+          ],
+          "subtitle": "광고가 표시됩니다. GaleriQ Pro: 일회성 구매, 구독 없음."
+        }
+      ]
+    },
+    "ms": {
+      "rtl": false,
+      "language": "ms",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Leret untuk menyusun.",
+            "Simpan yang penting."
+          ],
+          "subtitle": "Simpan, alih ke sampah atau putuskan nanti."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Kenal pasti fail besar.",
+            "Cari foto pendua."
+          ],
+          "subtitle": "Semak salinannya sebelum membuat keputusan."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Tiada yang dipadam",
+            "tanpa persetujuan anda."
+          ],
+          "subtitle": "Semak sampah. iOS meminta pengesahan anda."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Foto peribadi.",
+            "Terkunci dalam peti besi."
+          ],
+          "subtitle": "Peti besi disulitkan pada peranti anda."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Belum pasti?",
+            "Putuskan nanti."
+          ],
+          "subtitle": "Kembali apabila anda bersedia."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Foto anda,",
+            "bulan demi bulan."
+          ],
+          "subtitle": "Pilih bulan. Lihat kemajuan anda."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Cari foto yang serupa.",
+            "Anda yang tentukan."
+          ],
+          "subtitle": "Semak kumpulan cadangan dan pilih yang kekal."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Hasilkan kolaj",
+            "daripada foto anda."
+          ],
+          "subtitle": "Pilih susun atur dan gaya."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Ubah gaya foto.",
+            "Foto asal tetap terpelihara."
+          ],
+          "subtitle": "Pratonton gaya dan simpan salinan berasingan."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Berehat sebentar.",
+            "Main seketika."
+          ],
+          "subtitle": "Dengan iklan. GaleriQ Pro: pembelian sekali sahaja, tanpa langganan."
+        }
+      ]
+    },
+    "ml-IN": {
+      "rtl": false,
+      "language": "ml",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "സ്വൈപ്പ് ചെയ്ത് തരംതിരിക്കൂ.",
+            "പ്രധാനപ്പെട്ടവ സൂക്ഷിക്കൂ."
+          ],
+          "subtitle": "സൂക്ഷിക്കുക, ട്രാഷിലേക്ക് മാറ്റുക, അല്ലെങ്കിൽ പിന്നീട് തീരുമാനിക്കുക."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "വലിയ ഫയലുകൾ കണ്ടെത്തൂ.",
+            "ഡ്യൂപ്ലിക്കേറ്റുകൾ തിരയൂ."
+          ],
+          "subtitle": "തീരുമാനിക്കും മുമ്പ് പകർപ്പുകൾ പരിശോധിക്കൂ."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "നിങ്ങളുടെ അനുമതിയില്ലാതെ",
+            "ഒന്നും ഡിലീറ്റ് ആകില്ല."
+          ],
+          "subtitle": "ട്രാഷ് പരിശോധിക്കൂ. iOS സ്ഥിരീകരണം ചോദിക്കും."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "സ്വകാര്യ ഫോട്ടോകൾ.",
+            "വോൾട്ടിൽ സുരക്ഷിതം."
+          ],
+          "subtitle": "നിങ്ങളുടെ ഉപകരണത്തിലുള്ള എൻക്രിപ്റ്റ് ചെയ്ത വോൾട്ട്."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "ഇനിയും ഉറപ്പില്ലേ?",
+            "പിന്നീട് തീരുമാനിക്കൂ."
+          ],
+          "subtitle": "തയ്യാറാകുമ്പോൾ തിരികെ വരൂ."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "നിങ്ങളുടെ ഫോട്ടോകൾ,",
+            "മാസം തോറും."
+          ],
+          "subtitle": "മാസം തിരഞ്ഞെടുക്കൂ. പുരോഗതി കാണൂ."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "സമാനമായ ഫോട്ടോകൾ കണ്ടെത്തൂ.",
+            "തീരുമാനം നിങ്ങളുടേത്."
+          ],
+          "subtitle": "നിർദ്ദേശിച്ച കൂട്ടങ്ങൾ പരിശോധിച്ച് നിലനിർത്തേണ്ടവ തിരഞ്ഞെടുക്കൂ."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "നിങ്ങളുടെ ഫോട്ടോകൾ കൊണ്ട്",
+            "കൊളാഷ് ഉണ്ടാക്കൂ."
+          ],
+          "subtitle": "ലേഔട്ടും ശൈലിയും തിരഞ്ഞെടുക്കൂ."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "ഫോട്ടോയ്ക്ക് പുതിയ ഭാവം നൽകൂ.",
+            "ഒറിജിനൽ സൂക്ഷിക്കൂ."
+          ],
+          "subtitle": "ഭാവം മുൻകൂട്ടി കണ്ട് വേറെ പകർപ്പായി സേവ് ചെയ്യൂ."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "ഒരു ഇടവേള എടുക്കൂ.",
+            "അൽപം കളിക്കൂ."
+          ],
+          "subtitle": "പരസ്യങ്ങളോടെ. GaleriQ Pro: ഒറ്റത്തവണ വാങ്ങൽ, സബ്‌സ്‌ക്രിപ്ഷൻ ഇല്ല."
+        }
+      ]
+    },
+    "mr-IN": {
+      "rtl": false,
+      "language": "mr",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "स्वाइप करून वर्गीकरण करा.",
+            "महत्त्वाचे फोटो ठेवा."
+          ],
+          "subtitle": "ठेवा, ट्रॅशमध्ये टाका किंवा नंतर ठरवा."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "मोठ्या फाइल्स शोधा.",
+            "डुप्लिकेट ओळखा."
+          ],
+          "subtitle": "ठरवण्यापूर्वी प्रती तपासा."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "तुमच्या संमतीशिवाय",
+            "काहीही डिलीट होत नाही."
+          ],
+          "subtitle": "ट्रॅश तपासा. iOS तुमची पुष्टी मागते."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "खाजगी फोटो.",
+            "व्हॉल्टमध्ये सुरक्षित."
+          ],
+          "subtitle": "तुमच्या डिव्हाइसवरील एन्क्रिप्टेड व्हॉल्ट."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "अजून खात्री नाही?",
+            "नंतर ठरवा."
+          ],
+          "subtitle": "तयार झाल्यावर परत या."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "तुमचे फोटो,",
+            "महिन्या-महिन्याने."
+          ],
+          "subtitle": "महिना निवडा. तुमची प्रगती पाहा."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "सारखे दिसणारे फोटो शोधा.",
+            "निर्णय तुमचा."
+          ],
+          "subtitle": "सुचवलेले गट तपासा आणि काय ठेवायचे ते निवडा."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "तुमच्या फोटोंचा",
+            "कोलाज बनवा."
+          ],
+          "subtitle": "लेआउट आणि शैली निवडा."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "फोटोला नवा लूक द्या.",
+            "मूळ फोटो तसाच ठेवा."
+          ],
+          "subtitle": "लूक आधी पाहा, मग वेगळी प्रत सेव्ह करा."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "थोडा ब्रेक घ्या.",
+            "थोडे खेळा."
+          ],
+          "subtitle": "जाहिरातींसह. GaleriQ Pro: एकदाच खरेदी, सबस्क्रिप्शन नाही."
+        }
+      ]
+    },
+    "no": {
+      "rtl": false,
+      "language": "nb",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Sveip for å sortere.",
+            "Behold det som betyr noe."
+          ],
+          "subtitle": "Behold, legg i papirkurven eller bestem senere."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Finn store filer.",
+            "Oppdag duplikater."
+          ],
+          "subtitle": "Se gjennom kopiene før du bestemmer deg."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Ingenting slettes",
+            "uten din bekreftelse."
+          ],
+          "subtitle": "Se gjennom papirkurven. iOS ber deg bekrefte."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Private bilder.",
+            "Låst i safen."
+          ],
+          "subtitle": "En kryptert safe på enheten din."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Usikker ennå?",
+            "Bestem deg senere."
+          ],
+          "subtitle": "Kom tilbake når du er klar."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Bildene dine,",
+            "måned for måned."
+          ],
+          "subtitle": "Velg en måned. Se fremgangen din."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Finn lignende bilder.",
+            "Du bestemmer."
+          ],
+          "subtitle": "Se gjennom foreslåtte grupper og velg hva som blir."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Lag en collage",
+            "med bildene dine."
+          ],
+          "subtitle": "Velg et oppsett og en stil."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Endre uttrykket.",
+            "Behold originalen."
+          ],
+          "subtitle": "Prøv et uttrykk og lagre en egen kopi."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Ta en pause.",
+            "Spill litt."
+          ],
+          "subtitle": "Med reklame. GaleriQ Pro: engangskjøp, ikke abonnement."
+        }
+      ]
+    },
+    "or-IN": {
+      "rtl": false,
+      "language": "or",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "ସ୍ୱାଇପ୍ କରି ସଜାନ୍ତୁ।",
+            "ଯାହା ଜରୁରୀ, ତାହା ରଖନ୍ତୁ।"
+          ],
+          "subtitle": "ରଖନ୍ତୁ, ଟ୍ରାସକୁ ପଠାନ୍ତୁ କିମ୍ବା ପରେ ସ୍ଥିର କରନ୍ତୁ।"
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "ବଡ଼ ଫାଇଲ୍ ଖୋଜନ୍ତୁ।",
+            "ଡୁପ୍ଲିକେଟ୍ ଚିହ୍ନନ୍ତୁ।"
+          ],
+          "subtitle": "ସ୍ଥିର କରିବା ପୂର୍ବରୁ କପିଗୁଡ଼ିକୁ ଦେଖନ୍ତୁ।"
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "ଆପଣଙ୍କ ବିନା",
+            "କିଛି ଡିଲିଟ୍ ହୁଏନି।"
+          ],
+          "subtitle": "ଟ୍ରାସ ଦେଖନ୍ତୁ। iOS ନିଶ୍ଚିତ କରିବାକୁ କହିବ।"
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "ନିଜସ୍ୱ ଫଟୋ।",
+            "ଭଲ୍ଟରେ ସୁରକ୍ଷିତ।"
+          ],
+          "subtitle": "ଆପଣଙ୍କ ଡିଭାଇସରେ ଏନକ୍ରିପ୍ଟ ହୋଇଥିବା ଭଲ୍ଟ।"
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "ଏବେ ନିଶ୍ଚିତ ନୁହନ୍ତି?",
+            "ପରେ ସ୍ଥିର କରନ୍ତୁ।"
+          ],
+          "subtitle": "ପ୍ରସ୍ତୁତ ହେଲେ ପୁଣି ଦେଖନ୍ତୁ।"
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "ଆପଣଙ୍କ ଫଟୋ,",
+            "ମାସ ପରେ ମାସ।"
+          ],
+          "subtitle": "ମାସ ବାଛନ୍ତୁ। ଅଗ୍ରଗତି ଦେଖନ୍ତୁ।"
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "ସମାନ ଫଟୋ ଖୋଜନ୍ତୁ।",
+            "ସ୍ଥିର କରନ୍ତୁ ଆପଣ।"
+          ],
+          "subtitle": "ପରାମର୍ଶିତ ଗ୍ରୁପ୍ ଦେଖି କ’ଣ ରହିବ ବାଛନ୍ତୁ।"
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "ନିଜ ଫଟୋରେ",
+            "କୋଲାଜ ତିଆରି କରନ୍ତୁ।"
+          ],
+          "subtitle": "ଲେଆଉଟ୍ ଓ ଷ୍ଟାଇଲ୍ ବାଛନ୍ତୁ।"
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "ଫଟୋକୁ ନୂଆ ରୂପ ଦିଅନ୍ତୁ।",
+            "ମୂଳ ଫଟୋକୁ ରଖନ୍ତୁ।"
+          ],
+          "subtitle": "ନୂଆ ରୂପ ଦେଖି ଅଲଗା କପି ସେଭ୍ କରନ୍ତୁ।"
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "ଟିକେ ବିରତି ନିଅନ୍ତୁ।",
+            "ଟିକେ ଖେଳନ୍ତୁ।"
+          ],
+          "subtitle": "ବିଜ୍ଞାପନ ସହିତ। GaleriQ Pro: ଏକଥର କ୍ରୟ, ସବସ୍କ୍ରିପସନ୍ ନୁହେଁ।"
+        }
+      ]
+    },
+    "pl": {
+      "rtl": false,
+      "language": "pl",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Przesuwaj i porządkuj.",
+            "Zachowaj to, co ważne."
+          ],
+          "subtitle": "Zachowaj, przenieś do kosza lub zdecyduj później."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Znajdź duże pliki.",
+            "Wykryj duplikaty."
+          ],
+          "subtitle": "Przejrzyj kopie, zanim zdecydujesz."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Nic się nie usuwa",
+            "bez Twojej zgody."
+          ],
+          "subtitle": "Przejrzyj kosz. iOS poprosi o potwierdzenie."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Prywatne zdjęcia.",
+            "Zamknięte w sejfie."
+          ],
+          "subtitle": "Szyfrowany sejf na Twoim urządzeniu."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Jeszcze nie wiesz?",
+            "Zdecyduj później."
+          ],
+          "subtitle": "Wróć do nich, gdy nadejdzie właściwy moment."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Twoje zdjęcia,",
+            "miesiąc po miesiącu."
+          ],
+          "subtitle": "Wybierz miesiąc. Sprawdź postępy."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Znajdź podobne ujęcia.",
+            "Ty decydujesz."
+          ],
+          "subtitle": "Przejrzyj sugerowane grupy i wybierz, co zostaje."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Twórz kolaże",
+            "z własnych zdjęć."
+          ],
+          "subtitle": "Wybierz układ i styl."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Zmień wygląd.",
+            "Zachowaj oryginał."
+          ],
+          "subtitle": "Sprawdź efekt i zapisz osobną kopię."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Zrób sobie przerwę.",
+            "Zagraj przez chwilę."
+          ],
+          "subtitle": "Z reklamami. GaleriQ Pro: jednorazowy zakup, bez subskrypcji."
+        }
+      ]
+    },
+    "pt-BR": {
+      "rtl": false,
+      "language": "pt-BR",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Deslize para organizar.",
+            "Guarde o que importa."
+          ],
+          "subtitle": "Mantenha, envie à lixeira ou decida depois."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Encontre arquivos grandes.",
+            "Ache fotos duplicadas."
+          ],
+          "subtitle": "Revise as cópias antes de decidir."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Nada é apagado",
+            "sem sua confirmação."
+          ],
+          "subtitle": "Revise a lixeira. O iOS pede sua confirmação."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Fotos privadas.",
+            "Trancadas no cofre."
+          ],
+          "subtitle": "Um cofre criptografado no seu dispositivo."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Ainda não decidiu?",
+            "Deixe para depois."
+          ],
+          "subtitle": "Volte quando quiser decidir."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Suas fotos,",
+            "mês a mês."
+          ],
+          "subtitle": "Escolha um mês. Veja seu progresso."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Ache fotos parecidas.",
+            "Você decide."
+          ],
+          "subtitle": "Revise os grupos sugeridos e escolha o que fica."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Crie colagens",
+            "com suas fotos."
+          ],
+          "subtitle": "Escolha um layout e um estilo."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Experimente um visual.",
+            "Preserve a foto original."
+          ],
+          "subtitle": "Veja o resultado e salve uma cópia separada."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Faça uma pausa.",
+            "Jogue um pouco."
+          ],
+          "subtitle": "Com anúncios. GaleriQ Pro: compra única, sem assinatura."
+        }
+      ]
+    },
+    "pt-PT": {
+      "rtl": false,
+      "language": "pt-PT",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Deslize para organizar.",
+            "Guarde o que importa."
+          ],
+          "subtitle": "Mantenha, coloque no lixo ou decida mais tarde."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Encontre ficheiros grandes.",
+            "Descubra duplicados."
+          ],
+          "subtitle": "Reveja as cópias antes de decidir."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Nada é apagado",
+            "sem a sua confirmação."
+          ],
+          "subtitle": "Reveja o lixo. O iOS pede confirmação."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Fotografias privadas.",
+            "Trancadas no cofre."
+          ],
+          "subtitle": "Um cofre encriptado no seu dispositivo."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Ainda não tem a certeza?",
+            "Decida mais tarde."
+          ],
+          "subtitle": "Volte quando quiser decidir."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "As suas fotografias,",
+            "mês a mês."
+          ],
+          "subtitle": "Escolha um mês. Veja o seu progresso."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Encontre fotografias semelhantes.",
+            "A decisão é sua."
+          ],
+          "subtitle": "Reveja os grupos sugeridos e escolha o que fica."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Crie uma colagem",
+            "com as suas fotografias."
+          ],
+          "subtitle": "Escolha um layout e um estilo."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Experimente um estilo.",
+            "Guarde o original."
+          ],
+          "subtitle": "Pré-visualize o efeito e guarde uma cópia à parte."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Faça uma pausa.",
+            "Jogue um pouco."
+          ],
+          "subtitle": "Com publicidade. GaleriQ Pro: compra única, sem subscrição."
+        }
+      ]
+    },
+    "pa-IN": {
+      "rtl": false,
+      "language": "pa",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "ਸਵਾਈਪ ਕਰਕੇ ਛਾਂਟੀ ਕਰੋ।",
+            "ਜੋ ਅਹਿਮ ਹੈ, ਉਹ ਰੱਖੋ।"
+          ],
+          "subtitle": "ਰੱਖੋ, ਰੱਦੀ ਵਿੱਚ ਪਾਓ ਜਾਂ ਬਾਅਦ ਵਿੱਚ ਫ਼ੈਸਲਾ ਕਰੋ।"
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "ਵੱਡੀਆਂ ਫ਼ਾਈਲਾਂ ਲੱਭੋ।",
+            "ਡੁਪਲੀਕੇਟ ਲੱਭੋ।"
+          ],
+          "subtitle": "ਫ਼ੈਸਲਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਕਾਪੀਆਂ ਦੇਖੋ।"
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "ਤੁਹਾਡੀ ਪੁਸ਼ਟੀ ਤੋਂ ਬਿਨਾਂ",
+            "ਕੁਝ ਨਹੀਂ ਮਿਟਦਾ।"
+          ],
+          "subtitle": "ਰੱਦੀ ਦੇਖੋ। iOS ਤੁਹਾਡੀ ਪੁਸ਼ਟੀ ਮੰਗਦਾ ਹੈ।"
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "ਨਿੱਜੀ ਫ਼ੋਟੋਆਂ।",
+            "ਵੌਲਟ ਵਿੱਚ ਸੁਰੱਖਿਅਤ।"
+          ],
+          "subtitle": "ਤੁਹਾਡੀ ਡਿਵਾਈਸ ਉੱਤੇ ਇਨਕ੍ਰਿਪਟਿਡ ਵੌਲਟ।"
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "ਅਜੇ ਪੱਕਾ ਨਹੀਂ?",
+            "ਬਾਅਦ ਵਿੱਚ ਫ਼ੈਸਲਾ ਕਰੋ।"
+          ],
+          "subtitle": "ਤਿਆਰ ਹੋਵੋ ਤਾਂ ਮੁੜ ਆਓ।"
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "ਤੁਹਾਡੀਆਂ ਫ਼ੋਟੋਆਂ,",
+            "ਮਹੀਨਾ-ਦਰ-ਮਹੀਨਾ।"
+          ],
+          "subtitle": "ਮਹੀਨਾ ਚੁਣੋ। ਆਪਣੀ ਪ੍ਰਗਤੀ ਦੇਖੋ।"
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "ਮਿਲਦੇ-ਜੁਲਦੇ ਸ਼ਾਟ ਲੱਭੋ।",
+            "ਫ਼ੈਸਲਾ ਤੁਹਾਡਾ।"
+          ],
+          "subtitle": "ਸੁਝਾਏ ਸਮੂਹ ਦੇਖੋ ਅਤੇ ਚੁਣੋ ਕਿ ਕੀ ਰੱਖਣਾ ਹੈ।"
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "ਆਪਣੀਆਂ ਫ਼ੋਟੋਆਂ ਨਾਲ",
+            "ਕੋਲਾਜ ਬਣਾਓ।"
+          ],
+          "subtitle": "ਲੇਆਉਟ ਅਤੇ ਸਟਾਈਲ ਚੁਣੋ।"
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "ਨਵੀਂ ਦਿੱਖ ਅਜ਼ਮਾਓ।",
+            "ਅਸਲੀ ਫ਼ੋਟੋ ਰੱਖੋ।"
+          ],
+          "subtitle": "ਦਿੱਖ ਦੇਖੋ ਅਤੇ ਵੱਖਰੀ ਕਾਪੀ ਸੰਭਾਲੋ।"
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "ਥੋੜ੍ਹਾ ਆਰਾਮ ਕਰੋ।",
+            "ਥੋੜ੍ਹੀ ਖੇਡ ਖੇਡੋ।"
+          ],
+          "subtitle": "ਇਸ਼ਤਿਹਾਰਾਂ ਨਾਲ। GaleriQ Pro: ਇੱਕ ਵਾਰ ਦੀ ਖ਼ਰੀਦ, ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਨਹੀਂ।"
+        }
+      ]
+    },
+    "ro": {
+      "rtl": false,
+      "language": "ro",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Glisează ca să sortezi.",
+            "Păstrează ce contează."
+          ],
+          "subtitle": "Păstrează, trimite în coș sau decide mai târziu."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Găsește fișiere mari.",
+            "Descoperă duplicatele."
+          ],
+          "subtitle": "Verifică copiile înainte de a decide."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Nimic nu se șterge",
+            "fără acordul tău."
+          ],
+          "subtitle": "Verifică coșul. iOS îți cere confirmarea."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Poze private.",
+            "Încuiate în seif."
+          ],
+          "subtitle": "Un seif criptat pe dispozitivul tău."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Nu te-ai hotărât?",
+            "Decide mai târziu."
+          ],
+          "subtitle": "Revino când ești gata."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Pozele tale,",
+            "lună de lună."
+          ],
+          "subtitle": "Alege o lună. Vezi-ți progresul."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Găsește poze asemănătoare.",
+            "Tu decizi."
+          ],
+          "subtitle": "Verifică grupurile sugerate și alege ce păstrezi."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Creează un colaj",
+            "din pozele tale."
+          ],
+          "subtitle": "Alege un aranjament și un stil."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Schimbă aspectul.",
+            "Păstrează originalul."
+          ],
+          "subtitle": "Previzualizează efectul și salvează o copie separată."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Ia o pauză.",
+            "Joacă-te puțin."
+          ],
+          "subtitle": "Cu reclame. GaleriQ Pro: achiziție unică, fără abonament."
+        }
+      ]
+    },
+    "ru": {
+      "rtl": false,
+      "language": "ru",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Смахивайте и сортируйте.",
+            "Оставьте важное."
+          ],
+          "subtitle": "Оставьте, отправьте в корзину или решите позже."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Найдите большие файлы.",
+            "Выявите дубликаты."
+          ],
+          "subtitle": "Просмотрите копии, прежде чем решать."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Ничего не удалится",
+            "без вашего согласия."
+          ],
+          "subtitle": "Проверьте корзину. iOS попросит подтверждение."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Личные фото.",
+            "Под замком в сейфе."
+          ],
+          "subtitle": "Зашифрованный сейф на вашем устройстве."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Пока не уверены?",
+            "Решите позже."
+          ],
+          "subtitle": "Вернитесь, когда будете готовы."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Ваши фото —",
+            "месяц за месяцем."
+          ],
+          "subtitle": "Выберите месяц. Следите за прогрессом."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Найдите похожие снимки.",
+            "Решать вам."
+          ],
+          "subtitle": "Просмотрите предложенные группы и выберите, что оставить."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Создавайте коллажи",
+            "из своих фото."
+          ],
+          "subtitle": "Выберите макет и стиль."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Создайте новый образ.",
+            "Сохраните оригинал."
+          ],
+          "subtitle": "Оцените эффект и сохраните отдельную копию."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Сделайте паузу.",
+            "Немного поиграйте."
+          ],
+          "subtitle": "С рекламой. GaleriQ Pro: разовая покупка, без подписки."
+        }
+      ]
+    },
+    "sk": {
+      "rtl": false,
+      "language": "sk",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Potiahnutím trieďte.",
+            "Ponechajte si, čo je dôležité."
+          ],
+          "subtitle": "Ponechajte, dajte do koša alebo sa rozhodnite neskôr."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Nájdite veľké súbory.",
+            "Objavte duplicity."
+          ],
+          "subtitle": "Prezrite si kópie, než sa rozhodnete."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Nič sa nevymaže",
+            "bez vášho potvrdenia."
+          ],
+          "subtitle": "Prezrite si kôš. iOS požiada o potvrdenie."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Súkromné fotky.",
+            "Zamknuté v trezore."
+          ],
+          "subtitle": "Šifrovaný trezor vo vašom zariadení."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Ešte si nie ste istí?",
+            "Rozhodnite sa neskôr."
+          ],
+          "subtitle": "Vráťte sa, keď budete pripravení."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Vaše fotky,",
+            "mesiac po mesiaci."
+          ],
+          "subtitle": "Vyberte mesiac. Sledujte svoj pokrok."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Nájdite podobné zábery.",
+            "Rozhodujete vy."
+          ],
+          "subtitle": "Prezrite si navrhnuté skupiny a zvoľte, čo zostane."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Vytvorte koláž",
+            "zo svojich fotiek."
+          ],
+          "subtitle": "Vyberte rozloženie a štýl."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Vyskúšajte nový vzhľad.",
+            "Originál si ponechajte."
+          ],
+          "subtitle": "Prezrite si úpravu a uložte samostatnú kópiu."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Dajte si pauzu.",
+            "Zahrajte sa."
+          ],
+          "subtitle": "S reklamami. GaleriQ Pro: jednorazový nákup, bez predplatného."
+        }
+      ]
+    },
+    "sl-SI": {
+      "rtl": false,
+      "language": "sl",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Podrsaj in razvrsti.",
+            "Obdrži, kar je pomembno."
+          ],
+          "subtitle": "Obdrži, daj v koš ali se odloči pozneje."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Poišči velike datoteke.",
+            "Najdi dvojnike."
+          ],
+          "subtitle": "Pred odločitvijo preglej kopije."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Nič se ne izbriše",
+            "brez tvoje potrditve."
+          ],
+          "subtitle": "Preglej koš. iOS te prosi za potrditev."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Zasebne fotografije.",
+            "Pod ključem v sefu."
+          ],
+          "subtitle": "Šifriran sef v tvoji napravi."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Se še odločaš?",
+            "Odloči se pozneje."
+          ],
+          "subtitle": "Vrni se, ko bo pravi čas."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Tvoje fotografije,",
+            "mesec za mesecem."
+          ],
+          "subtitle": "Izberi mesec. Spremljaj svoj napredek."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Najdi podobne posnetke.",
+            "Odločaš ti."
+          ],
+          "subtitle": "Preglej predlagane skupine in izberi, kaj ostane."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Ustvari kolaž",
+            "iz svojih fotografij."
+          ],
+          "subtitle": "Izberi postavitev in slog."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Spremeni videz.",
+            "Ohrani izvirnik."
+          ],
+          "subtitle": "Predoglej si učinek in shrani ločeno kopijo."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Vzemi si odmor.",
+            "Malo se poigraj."
+          ],
+          "subtitle": "Z oglasi. GaleriQ Pro: enkratni nakup, brez naročnine."
+        }
+      ]
+    },
+    "es-MX": {
+      "rtl": false,
+      "language": "es",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Desliza para ordenar.",
+            "Conserva lo importante."
+          ],
+          "subtitle": "Conserva, manda a la papelera o decide después."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Ubica archivos grandes.",
+            "Encuentra duplicados."
+          ],
+          "subtitle": "Revisa las copias antes de decidir."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Nada se borra",
+            "sin tu permiso."
+          ],
+          "subtitle": "Revisa la papelera. iOS te pide confirmar."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Fotos privadas.",
+            "Bajo llave."
+          ],
+          "subtitle": "Una caja fuerte cifrada en tu dispositivo."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "¿Aún no decides?",
+            "Hazlo después."
+          ],
+          "subtitle": "Vuelve cuando estés listo."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Tus fotos,",
+            "mes por mes."
+          ],
+          "subtitle": "Elige un mes y mira tu avance."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Encuentra fotos parecidas.",
+            "Tú decides."
+          ],
+          "subtitle": "Revisa los grupos sugeridos y elige qué conservar."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Crea un collage",
+            "con tus fotos."
+          ],
+          "subtitle": "Elige un diseño y un estilo."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Dale otro estilo.",
+            "Conserva el original."
+          ],
+          "subtitle": "Previsualiza el resultado y guarda una copia aparte."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Tómate un descanso.",
+            "Juega un poco."
+          ],
+          "subtitle": "Con anuncios. GaleriQ Pro: una sola compra, sin suscripción."
+        }
+      ]
+    },
+    "es-ES": {
+      "rtl": false,
+      "language": "es",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Desliza para ordenar.",
+            "Conserva lo importante."
+          ],
+          "subtitle": "Conserva, envía a la papelera o decide más tarde."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Localiza archivos grandes.",
+            "Encuentra duplicados."
+          ],
+          "subtitle": "Revisa las copias antes de decidir."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Nada se borra",
+            "sin tu confirmación."
+          ],
+          "subtitle": "Revisa la papelera. iOS te pide confirmarlo."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Fotos privadas.",
+            "A buen recaudo."
+          ],
+          "subtitle": "Una caja fuerte cifrada en tu dispositivo."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "¿Aún no lo tienes claro?",
+            "Decide más tarde."
+          ],
+          "subtitle": "Vuelve cuando estés preparado."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Tus fotos,",
+            "mes a mes."
+          ],
+          "subtitle": "Elige un mes. Mira cómo avanzas."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Busca fotos parecidas.",
+            "Tú decides."
+          ],
+          "subtitle": "Revisa los grupos sugeridos y elige qué conservar."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Crea un collage",
+            "con tus fotos."
+          ],
+          "subtitle": "Elige un diseño y un estilo."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Cambia el estilo.",
+            "Conserva el original."
+          ],
+          "subtitle": "Prueba cómo queda y guarda una copia aparte."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Haz una pausa.",
+            "Juega un rato."
+          ],
+          "subtitle": "Con publicidad. GaleriQ Pro: compra única, sin suscripción."
+        }
+      ]
+    },
+    "sv": {
+      "rtl": false,
+      "language": "sv",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Svep för att sortera.",
+            "Behåll det som betyder något."
+          ],
+          "subtitle": "Behåll, lägg i papperskorgen eller bestäm senare."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Hitta stora filer.",
+            "Upptäck dubbletter."
+          ],
+          "subtitle": "Granska kopiorna innan du bestämmer dig."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Inget raderas",
+            "utan ditt beslut."
+          ],
+          "subtitle": "Granska papperskorgen. iOS ber dig bekräfta."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Privata bilder.",
+            "Tryggt inlåsta."
+          ],
+          "subtitle": "Ett krypterat valv på din enhet."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Osäker?",
+            "Bestäm senare."
+          ],
+          "subtitle": "Kom tillbaka när du är redo."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Dina bilder,",
+            "månad för månad."
+          ],
+          "subtitle": "Välj en månad. Se hur långt du kommit."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Hitta liknande bilder.",
+            "Du bestämmer."
+          ],
+          "subtitle": "Granska föreslagna grupper och välj vad du vill behålla."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Gör ett kollage",
+            "med dina bilder."
+          ],
+          "subtitle": "Välj en layout och en stil."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Redigera stilen.",
+            "Behåll originalet."
+          ],
+          "subtitle": "Förhandsgranska och spara en separat kopia."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Ta en paus.",
+            "Spela en stund."
+          ],
+          "subtitle": "Med annonser. GaleriQ Pro: ett engångsköp, ingen prenumeration."
+        }
+      ]
+    },
+    "ta-IN": {
+      "rtl": false,
+      "language": "ta",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "ஸ்வைப் செய்து ஒழுங்குபடுத்துங்கள்.",
+            "முக்கியமானவற்றை வைத்திருங்கள்."
+          ],
+          "subtitle": "வைத்திருங்கள், குப்பைக்கு அனுப்புங்கள் அல்லது பின்னர் முடிவு செய்யுங்கள்."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "பெரிய கோப்புகளைக் கண்டறியுங்கள்.",
+            "நகல்களைக் கண்டுபிடியுங்கள்."
+          ],
+          "subtitle": "முடிவு செய்வதற்கு முன் நகல்களைப் பாருங்கள்."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "உங்கள் ஒப்புதலின்றி",
+            "எதுவும் நீக்கப்படாது."
+          ],
+          "subtitle": "குப்பையைப் பாருங்கள். உறுதிப்படுத்த iOS கேட்கும்."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "தனிப்பட்ட புகைப்படங்கள்.",
+            "பாதுகாப்பாகப் பூட்டப்பட்டவை."
+          ],
+          "subtitle": "உங்கள் சாதனத்தில் குறியாக்கம் செய்யப்பட்ட லாக்கர்."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "இன்னும் உறுதியாக இல்லையா?",
+            "பின்னர் முடிவு செய்யுங்கள்."
+          ],
+          "subtitle": "தயாரானதும் மீண்டும் வந்து பாருங்கள்."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "உங்கள் புகைப்படங்கள்,",
+            "மாதம் மாதமாக."
+          ],
+          "subtitle": "ஒரு மாதத்தைத் தேர்ந்தெடுத்து முன்னேற்றத்தைப் பாருங்கள்."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "ஒத்த படங்களைக் கண்டறியுங்கள்.",
+            "முடிவு உங்களுடையது."
+          ],
+          "subtitle": "பரிந்துரைக்கப்பட்ட குழுக்களைப் பார்த்து எதை வைத்திருக்க வேண்டும் என்று தேர்ந்தெடுங்கள்."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "உங்கள் புகைப்படங்களால்",
+            "கொலாஜ் உருவாக்குங்கள்."
+          ],
+          "subtitle": "அமைப்பையும் பாணியையும் தேர்ந்தெடுங்கள்."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "படத்தின் தோற்றத்தை மாற்றுங்கள்.",
+            "அசலை வைத்திருங்கள்."
+          ],
+          "subtitle": "முன்னோட்டம் பார்த்து தனி நகலாகச் சேமியுங்கள்."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "சிறிது ஓய்வெடுங்கள்.",
+            "கொஞ்சம் விளையாடுங்கள்."
+          ],
+          "subtitle": "விளம்பரங்களுடன். GaleriQ Pro: ஒருமுறை வாங்குதல், சந்தா இல்லை."
+        }
+      ]
+    },
+    "te-IN": {
+      "rtl": false,
+      "language": "te",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "స్వైప్ చేసి క్రమబద్ధీకరించండి.",
+            "ముఖ్యమైనవాటిని ఉంచండి."
+          ],
+          "subtitle": "ఉంచండి, ట్రాష్‌కి పంపండి లేదా తర్వాత నిర్ణయించండి."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "పెద్ద ఫైళ్లను గుర్తించండి.",
+            "నకళ్లను కనుగొనండి."
+          ],
+          "subtitle": "నిర్ణయించే ముందు నకళ్లను సమీక్షించండి."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "మీ అనుమతి లేకుండా",
+            "ఏదీ తొలగించబడదు."
+          ],
+          "subtitle": "ట్రాష్‌ను పరిశీలించండి. iOS నిర్ధారణ కోరుతుంది."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "ప్రైవేట్ ఫోటోలు.",
+            "తాళం వేసి భద్రంగా."
+          ],
+          "subtitle": "మీ పరికరంలో ఎన్‌క్రిప్ట్ అయిన వాల్ట్."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "ఇంకా నిర్ణయించుకోలేదా?",
+            "తర్వాత నిర్ణయించండి."
+          ],
+          "subtitle": "సిద్ధమైనప్పుడు మళ్లీ రండి."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "మీ ఫోటోలు,",
+            "నెల నెలా."
+          ],
+          "subtitle": "ఒక నెలను ఎంచుకుని మీ పురోగతిని చూడండి."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "పోలిక ఉన్న ఫోటోలను కనుగొనండి.",
+            "నిర్ణయం మీదే."
+          ],
+          "subtitle": "సూచించిన గ్రూప్‌లను పరిశీలించి ఏవి ఉంచాలో ఎంచుకోండి."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "మీ ఫోటోలతో",
+            "కొలాజ్ చేయండి."
+          ],
+          "subtitle": "లేఅవుట్, స్టైల్ ఎంచుకోండి."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "ఫోటో రూపాన్ని మార్చండి.",
+            "ఒరిజినల్‌ను ఉంచండి."
+          ],
+          "subtitle": "ముందుగా చూసి, ప్రత్యేక కాపీగా సేవ్ చేయండి."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "కాస్త విరామం తీసుకోండి.",
+            "కొద్దిసేపు ఆడండి."
+          ],
+          "subtitle": "ప్రకటనలతో. GaleriQ Pro: ఒకసారి కొనుగోలు, సబ్‌స్క్రిప్షన్ లేదు."
+        }
+      ]
+    },
+    "th": {
+      "rtl": false,
+      "language": "th",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "ปัดเพื่อจัดระเบียบ",
+            "เก็บสิ่งที่สำคัญไว้"
+          ],
+          "subtitle": "เก็บ ทิ้งลงถังขยะ หรือไว้ตัดสินใจทีหลัง"
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "มองหาไฟล์ขนาดใหญ่",
+            "ค้นหารายการซ้ำ"
+          ],
+          "subtitle": "ตรวจดูรายการที่ซ้ำก่อนตัดสินใจ"
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "ไม่มีอะไรถูกลบ",
+            "โดยที่คุณไม่ยืนยัน"
+          ],
+          "subtitle": "ตรวจดูถังขยะ แล้ว iOS จะขอให้คุณยืนยัน"
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "รูปส่วนตัว",
+            "ล็อกไว้อย่างปลอดภัย"
+          ],
+          "subtitle": "ตู้เซฟเข้ารหัสบนอุปกรณ์ของคุณ"
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "ยังไม่แน่ใจ?",
+            "ค่อยตัดสินใจทีหลัง"
+          ],
+          "subtitle": "กลับมาเมื่อคุณพร้อม"
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "รูปของคุณ",
+            "เรียงตามเดือน"
+          ],
+          "subtitle": "เลือกเดือน แล้วดูความคืบหน้าของคุณ"
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "ค้นหารูปที่คล้ายกัน",
+            "คุณเป็นคนตัดสินใจ"
+          ],
+          "subtitle": "ตรวจดูกลุ่มที่แนะนำ แล้วเลือกว่าจะเก็บรูปไหน"
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "ทำภาพตัดปะ",
+            "ด้วยรูปของคุณ"
+          ],
+          "subtitle": "เลือกเลย์เอาต์และสไตล์"
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "แต่งลุคใหม่",
+            "เก็บรูปต้นฉบับไว้"
+          ],
+          "subtitle": "ดูตัวอย่างก่อน แล้วบันทึกเป็นสำเนาแยกต่างหาก"
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "พักสักหน่อย",
+            "เล่นเกมสักนิด"
+          ],
+          "subtitle": "มีโฆษณา GaleriQ Pro: ซื้อครั้งเดียว ไม่ต้องสมัครสมาชิก"
+        }
+      ]
+    },
+    "tr": {
+      "rtl": false,
+      "language": "tr",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Kaydırarak düzenle.",
+            "Önemli olanı sakla."
+          ],
+          "subtitle": "Sakla, çöp kutusuna gönder veya sonra karar ver."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Büyük dosyaları gör.",
+            "Yinelenenleri bul."
+          ],
+          "subtitle": "Karar vermeden önce kopyaları gözden geçir."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Sen onaylamadan",
+            "hiçbir şey silinmez."
+          ],
+          "subtitle": "Çöp kutusunu gözden geçir. iOS onayını ister."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Özel fotoğrafların.",
+            "Kilit altında."
+          ],
+          "subtitle": "Cihazında şifreli bir kasa."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Henüz emin değil misin?",
+            "Sonra karar ver."
+          ],
+          "subtitle": "Hazır olduğunda geri dön."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Fotoğraflarını",
+            "ay ay incele."
+          ],
+          "subtitle": "Bir ay seç. İlerlemeni gör."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Benzer çekimleri bul.",
+            "Karar senin."
+          ],
+          "subtitle": "Önerilen grupları incele, hangilerinin kalacağını seç."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Fotoğraflarınla",
+            "kolaj oluştur."
+          ],
+          "subtitle": "Bir düzen ve tarz seç."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Fotoğrafa yeni bir görünüm ver.",
+            "Orijinali sakla."
+          ],
+          "subtitle": "Bir görünüm dene ve ayrı bir kopya kaydet."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Bir mola ver.",
+            "Biraz oyna."
+          ],
+          "subtitle": "Reklam içerir. GaleriQ Pro: tek seferlik satın alma, abonelik yok."
+        }
+      ]
+    },
+    "uk": {
+      "rtl": false,
+      "language": "uk",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Гортайте й упорядковуйте.",
+            "Залишайте важливе."
+          ],
+          "subtitle": "Залиште, відправте в кошик або вирішіть пізніше."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Знаходьте великі файли.",
+            "Шукайте дублікати."
+          ],
+          "subtitle": "Перегляньте копії, перш ніж вирішити."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Нічого не видаляється",
+            "без вашого рішення."
+          ],
+          "subtitle": "Перегляньте кошик. iOS попросить підтвердження."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Приватні фото.",
+            "Під замком."
+          ],
+          "subtitle": "Зашифрований сейф на вашому пристрої."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Ще не впевнені?",
+            "Вирішіть пізніше."
+          ],
+          "subtitle": "Повертайтеся, коли будете готові."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Ваші фото,",
+            "місяць за місяцем."
+          ],
+          "subtitle": "Оберіть місяць і перегляньте свій прогрес."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Знайдіть схожі знімки.",
+            "Вирішуйте самі."
+          ],
+          "subtitle": "Перегляньте запропоновані групи й оберіть, що залишити."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Створіть колаж",
+            "із власних фото."
+          ],
+          "subtitle": "Оберіть макет і стиль."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Змініть вигляд фото.",
+            "Збережіть оригінал."
+          ],
+          "subtitle": "Перегляньте результат і збережіть окрему копію."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Зробіть перерву.",
+            "Трохи пограйте."
+          ],
+          "subtitle": "З рекламою. GaleriQ Pro: одноразова покупка, без підписки."
+        }
+      ]
+    },
+    "ur-PK": {
+      "rtl": true,
+      "language": "ur",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "سوائپ سے ترتیب دیں۔",
+            "اہم تصاویر محفوظ رکھیں۔"
+          ],
+          "subtitle": "رکھیں، ردی میں ڈالیں یا بعد میں فیصلہ کریں۔"
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "بڑی فائلیں تلاش کریں۔",
+            "ڈپلیکیٹس پہچانیں۔"
+          ],
+          "subtitle": "فیصلے سے پہلے ڈپلیکیٹ تصاویر کا جائزہ لیں۔"
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "آپ کی تصدیق کے بغیر",
+            "کچھ حذف نہیں ہوتا۔"
+          ],
+          "subtitle": "ردی کا جائزہ لیں۔ iOS آپ سے تصدیق مانگے گا۔"
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "نجی تصاویر۔",
+            "تالا لگا کر محفوظ۔"
+          ],
+          "subtitle": "آپ کے آلے پر انکرپٹ کردہ والٹ۔"
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "ابھی یقین نہیں؟",
+            "بعد میں فیصلہ کریں۔"
+          ],
+          "subtitle": "جب تیار ہوں، واپس آ جائیں۔"
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "آپ کی تصاویر،",
+            "مہینہ بہ مہینہ۔"
+          ],
+          "subtitle": "ایک مہینہ چنیں اور اپنی پیش رفت دیکھیں۔"
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "ملتی جلتی تصاویر ڈھونڈیں۔",
+            "فیصلہ آپ کا ہے۔"
+          ],
+          "subtitle": "تجویز کردہ گروپس دیکھیں اور منتخب کریں کہ کیا رکھنا ہے۔"
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "اپنی تصاویر سے",
+            "کولاج بنائیں۔"
+          ],
+          "subtitle": "لے آؤٹ اور انداز منتخب کریں۔"
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "تصویر کو نیا انداز دیں۔",
+            "اصل برقرار رکھیں۔"
+          ],
+          "subtitle": "پہلے دیکھیں، پھر ایک الگ کاپی محفوظ کریں۔"
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "ذرا وقفہ لیں۔",
+            "تھوڑا کھیلیں۔"
+          ],
+          "subtitle": "اشتہارات کے ساتھ۔ GaleriQ Pro: ایک بار کی خریداری، سبسکرپشن نہیں۔"
+        }
+      ]
+    },
+    "vi": {
+      "rtl": false,
+      "language": "vi",
+      "slots": [
+        {
+          "file": "01-swipe.png",
+          "headline_lines": [
+            "Vuốt để sắp xếp.",
+            "Giữ lại điều quan trọng."
+          ],
+          "subtitle": "Giữ, cho vào thùng rác hoặc quyết định sau."
+        },
+        {
+          "file": "02-duplicates-large-files.png",
+          "headline_lines": [
+            "Tìm tệp lớn.",
+            "Phát hiện mục trùng lặp."
+          ],
+          "subtitle": "Xem lại các bản sao trước khi quyết định."
+        },
+        {
+          "file": "03-confirm-delete.png",
+          "headline_lines": [
+            "Không gì bị xóa",
+            "nếu bạn chưa xác nhận."
+          ],
+          "subtitle": "Xem lại thùng rác. iOS sẽ yêu cầu xác nhận."
+        },
+        {
+          "file": "04-vault.png",
+          "headline_lines": [
+            "Ảnh riêng tư.",
+            "Được khóa an toàn."
+          ],
+          "subtitle": "Két sắt mã hóa trên thiết bị của bạn."
+        },
+        {
+          "file": "05-later.png",
+          "headline_lines": [
+            "Chưa chắc chắn?",
+            "Quyết định sau."
+          ],
+          "subtitle": "Hãy quay lại khi bạn sẵn sàng."
+        },
+        {
+          "file": "06-months.png",
+          "headline_lines": [
+            "Ảnh của bạn,",
+            "theo từng tháng."
+          ],
+          "subtitle": "Chọn một tháng. Xem bạn đã làm được đến đâu."
+        },
+        {
+          "file": "07-analysis.png",
+          "headline_lines": [
+            "Tìm ảnh giống nhau.",
+            "Bạn quyết định."
+          ],
+          "subtitle": "Xem các nhóm được gợi ý và chọn ảnh cần giữ."
+        },
+        {
+          "file": "08-collage.png",
+          "headline_lines": [
+            "Tạo ảnh ghép",
+            "từ ảnh của bạn."
+          ],
+          "subtitle": "Chọn bố cục và phong cách."
+        },
+        {
+          "file": "09-editor.png",
+          "headline_lines": [
+            "Chỉnh phong cách ảnh.",
+            "Giữ nguyên ảnh gốc."
+          ],
+          "subtitle": "Xem trước rồi lưu thành một bản sao riêng."
+        },
+        {
+          "file": "10-games.png",
+          "headline_lines": [
+            "Nghỉ một chút.",
+            "Chơi một chút."
+          ],
+          "subtitle": "Có quảng cáo. GaleriQ Pro: mua một lần, không phải gói đăng ký."
+        }
+      ]
+    }
+  }
+}

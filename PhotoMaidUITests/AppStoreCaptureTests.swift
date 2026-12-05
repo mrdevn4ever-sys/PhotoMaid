@@ -11,6 +11,8 @@ final class AppStoreCaptureTests: XCTestCase {
     private var localized: Bundle!
     private var shots: [[String: String]] = []
     private var clip: String?
+    /// Konzept-A-Testdaten (CA_-Fixture) und direkte Konzept-A-Seiten in StoreCapture aktivieren.
+    private var conceptA = false
 
     override func setUp() async throws {
         guard let value = ProcessInfo.processInfo.environment["STORE_CAPTURE_LOCALE"] else {
@@ -86,6 +88,7 @@ final class AppStoreCaptureTests: XCTestCase {
         app = XCUIApplication()
         let locale = language == "en" ? "en_US" : language
         app.launchArguments = ["-store-capture", "-store-page", page, "-store-navigation", output.appendingPathComponent("navigation").path, "-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+            + (conceptA ? ["-store-concept-a"] : [])
         app.launch()
         if page != "introduction", XCUIApplication(bundleIdentifier:"com.apple.springboard").buttons["Allow Full Access"].exists { resolvePrivacyPrompts(in: app, prefix:"store-permissions", photos:true) }
         // Introduction can render before UIKit assigns the key window, so its
@@ -469,6 +472,66 @@ final class AppStoreCaptureTests: XCTestCase {
         tap(button("done"))
         tap(app.buttons["vault.workspace.more"]); tap(button("vault2_trash")); snap("vault-trash")
         tap(button("done"))
+    }
+
+    /// Konzept A, lokalisiert: die zehn Store-Szenen als echte App-Screens in der App-Sprache. Jede Seite wird über
+    /// StoreCapture direkt geöffnet (kein nachgespielter Weg dorthin); echte Gesten nur dort, wo das Bild sie zeigt
+    /// (Bild 1: Karte mitten im Wisch, Bild 5: Später-Pille). Die Systemsprache des Simulators bleibt Englisch –
+    /// kein lokalisiertes Bild zeigt einen iOS-Systemdialog (Bild 3 ist außerhalb von Englisch Variante 3b).
+    func test07ConceptALocalized() throws {
+        conceptA = true
+        // 1 + 5: echte Entscheidungen im Feed (2 × Papierkorb, 1 × Später, 1 × Behalten) – Grundlage für Papierkorb und Monate.
+        launch("concept-a-feed"); awaitStage()
+        try requestStill("warmup", delay: 0, warmup: true); try awaitStill("warmup")
+        try holdSwipe("left", still: "concept-a-swipe")
+        swipeFeed("left")
+        let beforeLater = feedPosition()
+        let stage = e("feed.stage")
+        let start = stage.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        start.press(forDuration: 0.12, thenDragTo: start.withOffset(CGVector(dx: 210, dy: 0)),
+                    withVelocity: XCUIGestureVelocity(rawValue: 320), thenHoldForDuration: 0.6)
+        pause(0.7) // die Pille „In 2 Tagen wieder · Ändern“ steht ~4 s – sofort aufnehmen, ohne weitere Abfragen davor
+        let laterShot = XCUIScreen.main.screenshot()
+        try laterShot.pngRepresentation.write(to: output.appendingPathComponent("screenshots/concept-a-later.png"), options: .atomic)
+        shots.append(["file": "concept-a-later.png", "language": language, "appearance": "dark", "status": "PASS"])
+        XCTAssertEqual(feedPosition(), beforeLater + 1, "Der echte Wisch nach rechts muss weiterschalten")
+        swipeFeed("up")
+        // 2 + 3: echte Ergebnisseiten
+        launch("concept-a-large-files"); pause(2); snap("concept-a-large-files")
+        launch("concept-a-duplicates"); pause(2); snap("concept-a-duplicates")
+        launch("concept-a-trash"); pause(2); snap("concept-a-trash")
+        // 6: Monate (mit den echten Entscheidungen oben)
+        launch("concept-a-months")
+        let monthsDone = button("tour_done")
+        if monthsDone.waitForExistence(timeout: 5) { tap(monthsDone) }
+        pause(1.5); snap("concept-a-months")
+        // 7: ähnliche Aufnahmen – echte Analyse auf dem Gerät (Apple Vision), bis sie fertig ist
+        launch("similar")
+        let begin = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@ OR label BEGINSWITH %@",
+                                                     t("ana2_start"), t("ana2_resume"))).firstMatch
+        if begin.waitForExistence(timeout: 20) { tap(begin) }
+        XCTAssertTrue(e("analysis.swipe").waitForExistence(timeout: 420), "Die Analyse muss ein Ergebnis zeigen")
+        pause(2); snap("concept-a-similar")
+        // 8 + 9: Studio
+        launch("concept-a-collage"); pause(3); snap("concept-a-collage")
+        launch("concept-a-editor")
+        XCTAssertTrue(e("editor.stage").waitForExistence(timeout: 30))
+        editorTool("filter")
+        let warm = button("edit_filter_warm")
+        tap(warm)
+        waitForEditorPreview()
+        snap("concept-a-editor")
+        // 4: Tresor über die echte Oberfläche (Originale bleiben; Systemdialog wird abgelehnt)
+        try captureVault(deleteOriginals: false)
+        // 10: Paare mit echten Fotos
+        try prepareMemoryForStore()
+        snap("concept-a-games")
+        for name in ["concept-a-swipe", "concept-a-later", "concept-a-large-files", "concept-a-duplicates", "concept-a-trash",
+                     "concept-a-months", "concept-a-similar", "concept-a-collage", "concept-a-editor", "vault-media",
+                     "concept-a-games"] {
+            XCTAssertTrue(FileManager.default.fileExists(atPath: output.appendingPathComponent("screenshots/\(name).png").path),
+                          "Aufnahme fehlt: \(name)")
+        }
     }
 
     /// Separate preview jobs use a fresh library too; the vault is populated through its real UI.

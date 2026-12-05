@@ -86,6 +86,10 @@ on:
         description: "Vorhandenes Belegartefakt für collect_run"
         type: string
         default: simulator-ui-evidence
+      concept_a_l10n:
+        description: "Konzept A lokalisiert: App-Sprachen (all oder Komma, z. B. de,ar,ja) – Aufnahmen + 50 Store-Bildsätze"
+        type: string
+        default: ""
       review_check:
         description: "Nur App-Review-Ablauf (Einführung, Foto-/Tracking-Abfrage, ohne Zugriff) auf iPad Air 11\" M3 und iPhone 17, mit Video"
         type: boolean
@@ -93,7 +97,7 @@ on:
 
 concurrency:
   # Keep evidence from the previous commit while validating a fix on the same branch.
-  group: ci-${{ github.ref }}-${{ github.sha }}-${{ inputs.store_locales }}-${{ inputs.store_devices }}-${{ inputs.review_check && 'review' || inputs.native_capture && 'native' || inputs.collect_run || inputs.ui_phase || 'all' }}-${{ inputs.ui_case || 'all' }}-${{ inputs.sim_runtime || 'latest' }}-${{ inputs.qa_case || 'all' }}
+  group: ci-${{ github.ref }}-${{ github.sha }}-${{ inputs.store_locales }}-${{ inputs.store_devices }}-${{ inputs.concept_a_l10n != '' && 'concept-a' || inputs.review_check && 'review' || inputs.native_capture && 'native' || inputs.collect_run || inputs.ui_phase || 'all' }}-${{ inputs.ui_case || 'all' }}-${{ inputs.sim_runtime || 'latest' }}-${{ inputs.qa_case || 'all' }}
   cancel-in-progress: true
 
 permissions:
@@ -152,7 +156,7 @@ jobs:
     with:
       sim_runtime: ${{ inputs.sim_runtime }}
   core:
-    if: inputs.collect_run == '' && !inputs.native_capture && !inputs.duo_probe && inputs.store_locales == '' && !inputs.review_check
+    if: inputs.collect_run == '' && !inputs.native_capture && !inputs.duo_probe && inputs.store_locales == '' && !inputs.review_check && inputs.concept_a_l10n == ''
     name: PhotoMaidCore (Linux, swift test)
     runs-on: ubuntu-24.04
     container: swift:6.4-noble
@@ -172,7 +176,7 @@ jobs:
           path: core-test.log
 
   ios:
-    if: inputs.collect_run == '' && !inputs.native_capture && !inputs.duo_probe && inputs.store_locales == '' && !inputs.review_check
+    if: inputs.collect_run == '' && !inputs.native_capture && !inputs.duo_probe && inputs.store_locales == '' && !inputs.review_check && inputs.concept_a_l10n == ''
     name: iOS App (xcodebuild build + test)
     runs-on: macos-26
     timeout-minutes: 160   # 31.10.2026: volle UI-Prüfung brauchte auf langsamen Runnern über 120 min (Lauf 255)
@@ -548,6 +552,130 @@ jobs:
           if-no-files-found: warn
       - name: Ergebnis
         run: test "$(cat "$OUT/test.exit")" = 0
+
+  # Konzept A lokalisiert (Nutzerauftrag 05.12.2026): echte App-Screens je App-Sprache über StoreCapture-Seiten,
+  # dann 50 Store-Bildsätze im freigegebenen r5-Layout. Kein Upload zu Apple, kein Signieren.
+  concept-a-plan:
+    if: inputs.concept_a_l10n != ''
+    runs-on: ubuntu-24.04
+    outputs:
+      batches: ${{ steps.plan.outputs.batches }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          REQUESTED: ${{ inputs.concept_a_l10n }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          copy = json.load(open("app-store/concepts/A/locales/r5-copy-50.json"))["locales"]
+          available = sorted({v["language"] for v in copy.values()} - {"en"})
+          req = os.environ["REQUESTED"].strip()
+          langs = available if req == "all" else [x.strip() for x in req.split(",") if x.strip()]
+          assert langs and all(l in available for l in langs), langs
+          size = 4
+          batches = [",".join(langs[i:i + size]) for i in range(0, len(langs), size)]
+          print("Sprachen:", len(langs), "Batches:", batches)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("batches=" + json.dumps(batches) + "\n")
+          PY
+
+  concept-a-capture:
+    needs: concept-a-plan
+    name: Konzept A – ${{ matrix.batch }}
+    runs-on: macos-26
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        batch: ${{ fromJSON(needs.concept-a-plan.outputs.batches) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode, Werkzeuge, Testbuild
+        run: |
+          set -euo pipefail
+          scripts/ci/select_xcode.sh
+          command -v xcodegen >/dev/null || brew install xcodegen
+          command -v ffmpeg >/dev/null || brew install ffmpeg
+          python3 -m venv "$RUNNER_TEMP/py" && "$RUNNER_TEMP/py/bin/pip" -q install pillow
+          xcodegen generate
+          xcodebuild -project PhotoMaid.xcodeproj -scheme PhotoMaid -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dd" -enableCodeCoverage NO \
+            CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=YES \
+            -skipPackagePluginValidation -skipMacroValidation build-for-testing > "$RUNNER_TEMP/build.log" 2>&1 \
+            || { tail -80 "$RUNNER_TEMP/build.log"; exit 1; }
+      - name: Testdaten (Fotos, Duplikate, Serie, große Videos)
+        run: |
+          "$RUNNER_TEMP/py/bin/python" scripts/store/build_concept_a_v4_fixture.py \
+            --sources app-store/concepts/A/v4-source-media \
+            --allowlist app-store/concepts/A/qa/v4-fixture-source-allowlist.json --output "$RUNNER_TEMP/fixture" | cut -c1-300
+      - name: Aufnahmen je Sprache
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          failed=""
+          for lang in ${BATCH//,/ }; do
+            echo "::group::$lang"
+            bash scripts/store/capture_concept_a_l10n.sh "$lang" "$RUNNER_TEMP/dd" "$RUNNER_TEMP/fixture" "$RUNNER_TEMP/raw/$lang" || failed="$failed $lang"
+            echo "::endgroup::"
+          done
+          echo "Fehlgeschlagen:${failed:- keine}"
+          # Nur die Rohscreens und Protokolle weitergeben
+          find "$RUNNER_TEMP/raw" -name '*.mov' -delete
+          [ -z "$failed" ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: concept-a-raw-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/raw
+          if-no-files-found: warn
+
+  concept-a-render:
+    needs: concept-a-capture
+    if: always() && inputs.concept_a_l10n != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Schriften und Pillow (RAQM)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-core fonts-noto-cjk fonts-noto-ui-core libraqm0 > /dev/null
+          python3 -m venv "$RUNNER_TEMP/py" && "$RUNNER_TEMP/py/bin/pip" -q install pillow fonttools
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: concept-a-raw-*
+          path: ${{ runner.temp }}/raw
+          merge-multiple: true
+      - name: Store-Bilder rendern und prüfen
+        run: |
+          set -euo pipefail
+          ls "$RUNNER_TEMP/raw"
+          "$RUNNER_TEMP/py/bin/python" scripts/store/render_concept_a_l10n.py --raw "$RUNNER_TEMP/raw" \
+            --out "$RUNNER_TEMP/store" --locales auto --sheets "$RUNNER_TEMP/sheets"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: concept-a-store-images
+          path: ${{ runner.temp }}/store
+          if-no-files-found: warn
+      - name: Kontaktbögen zur Sichtprüfung auf den Branch legen
+        if: always()
+        run: |
+          set -euo pipefail
+          [ -d "$RUNNER_TEMP/sheets" ] || exit 0
+          dest="docs/store-preview/concept-a-run-${{ github.run_id }}"
+          mkdir -p "$dest" && cp "$RUNNER_TEMP"/sheets/*.jpg "$dest"/
+          cp "$RUNNER_TEMP/store/render-report.json" "$dest"/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dest"
+          git commit -q -m "store: Konzept-A-Kontaktbögen (Lauf ${{ github.run_id }})"
+          for i in 1 2 3 4; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i*5)); done
 
   evidence:
     name: Vorhandene Simulatorbelege aufteilen

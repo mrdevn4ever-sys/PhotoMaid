@@ -1,0 +1,91 @@
+{
+  "schema": 2,
+  "locale": "en-US",
+  "canvas": [1320, 2868],
+  "language": "en",
+  "phone_box": [180, 700, 1140, 2787],
+  "phone_corner_radius": 94,
+  "text_edge": 96,
+  "headline_top": 255,
+  "subtitle_top": 528,
+  "slots": [
+    {
+      "file": "01-swipe.png",
+      "headline": "Swipe to sort. Keep what matters.",
+      "headline_lines": ["Swipe to sort.", "Keep what matters."],
+      "subtitle": "Keep, trash or decide later.",
+      "source": "concept-a-swipe.png"
+    },
+    {
+      "file": "02-duplicates-large-files.png",
+      "headline": "Spot large files. Find duplicates.",
+      "headline_lines": ["Spot large files.", "Find duplicates."],
+      "subtitle": "Review the copies before you decide.",
+      "source": "concept-a-large-files.png",
+      "details": [
+        {"source": "concept-a-large-files.png", "crop": [48, 850, 1158, 1662], "box": [120, 1110, 1200, 1900]},
+        {"source": "concept-a-duplicates.png", "crop": [48, 1616, 1158, 2085], "box": [120, 1900, 1200, 2356]}
+      ]
+    },
+    {
+      "file": "03-confirm-delete.png",
+      "headline": "Nothing deletes without you.",
+      "headline_lines": ["Nothing deletes", "without you."],
+      "subtitle": "Review your trash. iOS asks you to confirm.",
+      "source": "concept-a-trash.png",
+      "details": [
+        {"source": "concept-a-trash.png", "crop": [0, 330, 1206, 755], "box": [120, 925, 1200, 1306]},
+        {"source": "concept-a-delete-confirm.png", "crop": [123, 696, 1083, 2010], "box": [185, 1300, 1135, 2600], "system_dialog": true}
+      ]
+    },
+    {
+      "file": "04-vault.png",
+      "headline": "Private photos. Locked away.",
+      "headline_lines": ["Private photos.", "Locked away."],
+      "subtitle": "An encrypted vault on your device.",
+      "source": "concept-a-vault.png"
+    },
+    {
+      "file": "05-later.png",
+      "headline": "Not sure yet? Decide later.",
+      "headline_lines": ["Not sure yet?", "Decide later."],
+      "subtitle": "Come back when you are ready.",
+      "source": "concept-a-later.png"
+    },
+    {
+      "file": "06-months.png",
+      "headline": "Your photos, month by month.",
+      "headline_lines": ["Your photos,", "month by month."],
+      "subtitle": "Pick a month. See your progress.",
+      "source": "concept-a-v4-months.png"
+    },
+    {
+      "file": "07-analysis.png",
+      "headline": "Find similar shots. You decide.",
+      "headline_lines": ["Find similar shots.", "You decide."],
+      "subtitle": "Review suggested groups and choose what stays.",
+      "source": "concept-a-v4-smart-review.png"
+    },
+    {
+      "file": "08-collage.png",
+      "headline": "Make a collage with your photos.",
+      "headline_lines": ["Make a collage", "with your photos."],
+      "subtitle": "Choose a layout and a style.",
+      "source": "concept-a-collage.png"
+    },
+    {
+      "file": "09-editor.png",
+      "headline": "Edit a look. Keep the original.",
+      "headline_lines": ["Edit a look.", "Keep the original."],
+      "subtitle": "Preview a look and save a separate copy.",
+      "source": "concept-a-editor.png"
+    },
+    {
+      "file": "10-games.png",
+      "headline": "Take a break. Play a little.",
+      "headline_lines": ["Take a break.", "Play a little."],
+      "subtitle": "With ads. GaleriQ Pro: one purchase, no subscription.",
+      "source": "concept-a-games.png"
+    }
+  ]
+}
