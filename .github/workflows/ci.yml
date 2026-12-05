@@ -663,6 +663,16 @@ jobs:
           ls "$RUNNER_TEMP/raw"
           "$RUNNER_TEMP/py/bin/python" scripts/store/render_concept_a_l10n.py --raw "$RUNNER_TEMP/raw" \
             --out "$RUNNER_TEMP/store" --locales auto --sheets "$RUNNER_TEMP/sheets" --qa "de-DE,ar-SA,ja,he,hi,th"
+      - name: Vollständigen Satz bereitstellen und unabhängig prüfen (50 × 10)
+        id: stage
+        run: |
+          set -uo pipefail
+          n=$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$RUNNER_TEMP/store/render-report.json")
+          if [ "$n" != 50 ]; then echo "Nur $n/50 Locales gerendert – Release-Ordner bleibt unverändert"; exit 0; fi
+          "$RUNNER_TEMP/py/bin/python" scripts/store/release_concept_a_l10n.py stage --out "$RUNNER_TEMP/store" \
+            --raw "$RUNNER_TEMP/raw" --capture-run "${{ inputs.concept_a_render_from || github.run_id }}" \
+            --render-run "${{ github.run_id }}"
+          echo "audit=$?" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -681,8 +691,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$dest"
+          if [ -f docs/review/RELEASE_1_0_2_NATIVE_AUDIT.json ]; then
+            git add -A app-store/screenshots docs/review/RELEASE_1_0_2_INDEX.json docs/review/RELEASE_1_0_2_NATIVE_AUDIT.json \
+              docs/review/RELEASE_1_0_2_CONTACT_SHEET.jpg
+            git rm -q --cached --ignore-unmatch docs/review/RELEASE_1_0_2_FILE_AUDIT.json docs/review/RELEASE_1_0_2_VISUAL_REVIEW.json
+          fi
           git commit -q -m "store: Konzept-A-Kontaktbögen (Lauf ${{ github.run_id }})"
           for i in 1 2 3 4; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i*5)); done
+      - name: Unabhängiger Pixel-Audit muss PASS sein
+        if: steps.stage.outputs.audit != ''
+        run: '[ "${{ steps.stage.outputs.audit }}" = 0 ]'
 
   evidence:
     name: Vorhandene Simulatorbelege aufteilen

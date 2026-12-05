@@ -478,13 +478,16 @@ def render_locale(locale: str, spec: dict, raw: Path, master: Path, out: Path, l
         if locale in ENGLISH_MASTER:
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(master / slot["file"], target)
-            rows.append({"file": slot["file"], "source": "r5-master", "sha256": hashlib.sha256(target.read_bytes()).hexdigest()})
+            digest = hashlib.sha256(target.read_bytes()).hexdigest()
+            rows.append({"file": slot["file"], "source": "r5-master", "native_sha256": digest, "sha256": digest})
             continue
         if language == "en":  # en-AU: freigegebenes r5-Bild, nur das Textband neu gesetzt
             canvas = Image.open(master / slot["file"]).convert("RGB")
             canvas.paste(gradient().crop((0, 0, SIZE[0], TEXT_BAND)), (0, 0))
             layout = text_band(canvas, slot, language, rtl, logo, sizes)
-            rows.append({"file": slot["file"], "source": "r5-master+text", "layout": layout, "sha256": save(canvas, target)})
+            rows.append({"file": slot["file"], "source": "r5-master+text", "layout": layout,
+                         "native_sha256": hashlib.sha256((master / slot["file"]).read_bytes()).hexdigest(),
+                         "sha256": save(canvas, target)})
             continue
         folder = screens_dir(raw, language)
         canvas = gradient()
@@ -523,8 +526,10 @@ def render_locale(locale: str, spec: dict, raw: Path, master: Path, out: Path, l
             bbox = (bx, by, bx + w, by + h)
             paste_rounded(canvas, trash.crop(button), bbox, 30, border=5)
             details.append({"source": RAW[3], "crop": button, "box": bbox})
-        rows.append({"file": slot["file"], "source": RAW[index], "details": details, "layout": layout,
-                     "sha256": save(canvas, target)})
+        native = {name: hashlib.sha256((folder / name).read_bytes()).hexdigest()
+                  for name in [RAW[index]] + [d["source"] for d in details]}
+        rows.append({"file": slot["file"], "source": RAW[index], "native_sha256": native[RAW[index]],
+                     "native_sources": native, "details": details, "layout": layout, "sha256": save(canvas, target)})
     return rows
 
 
