@@ -512,7 +512,14 @@ final class AppStoreCaptureTests: XCTestCase {
         swipeFeed("up")
         // 2 + 3: echte Ergebnisseiten
         launch("concept-a-large-files"); pause(2); snap("concept-a-large-files")
-        launch("concept-a-duplicates"); pause(2); snap("concept-a-duplicates")
+        launch("concept-a-duplicates")
+        let findCopies = button("dup_start")
+        if findCopies.waitForExistence(timeout: 15) { tap(findCopies) }
+        // Fertig = „Erneut suchen“ erscheint (Ergebnis mit Gruppen hat keine eigene Kennung)
+        let again = app.buttons.matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", t("dup_again"), t("dup_again") + ", ")).firstMatch
+        XCTAssertTrue(again.waitForExistence(timeout: 240), "Die echte Duplikatsuche muss fertig werden")
+        XCTAssertFalse(e("duplicates.complete").exists, "Die Testdaten enthalten Duplikate – leeres Ergebnis wäre falsch")
+        pause(2); snap("concept-a-duplicates")
         launch("concept-a-trash"); pause(2); snap("concept-a-trash")
         // 6: Monate (mit den echten Entscheidungen oben)
         launch("concept-a-months")

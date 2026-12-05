@@ -313,6 +313,116 @@ def load_screen(path: Path) -> Image.Image:
     return im
 
 
+# ---------- Ausschnitte sprachunabhängig finden (Karten, Textblöcke, Lücken) ----------
+
+def _profiles(im: Image.Image):
+    """Je Zeile: Anteil Kartengrau, Anzahl heller Pixel (Text/Fotos), Anzahl bunter Pixel (Fotos), Anzahl Orange."""
+    small = im.resize((im.width // 3, im.height // 3), Image.Resampling.BOX)
+    px = small.load(); w, h = small.size
+    x0, x1 = 8, w - 8
+    card, bright, colorful, orange = [], [], [], []
+    for y in range(h):
+        c = b = col = o = 0
+        for x in range(x0, x1):
+            r, g, bl = px[x, y]
+            mx, mn = max(r, g, bl), min(r, g, bl)
+            if 18 <= mn and mx <= 48 and mx - mn <= 10:
+                c += 1
+            if mx > 110:
+                b += 1
+            if mx - mn > 60 and mx > 90:
+                col += 1
+            if r > 200 and 70 < g < 150 and bl < 110:
+                o += 1
+        n = x1 - x0
+        card.append(c / n); bright.append(b); colorful.append(col); orange.append(o / n)
+    return card, bright, colorful, orange
+
+
+def _segments(flags: list[bool], min_len: int = 2, bridge: int = 2) -> list[tuple[int, int]]:
+    segs, start, gap = [], None, 0
+    for y, f in enumerate(flags + [False] * (bridge + 1)):
+        if f:
+            if start is None:
+                start = y
+            gap = 0
+        elif start is not None:
+            gap += 1
+            if gap > bridge:
+                end = y - gap + 1
+                if end - start >= min_len:
+                    segs.append((start, end))
+                start, gap = None, 0
+    return segs
+
+
+def _text_above(bright: list[int], top: int, reach: int = 45) -> int:
+    """Oberkante eines Textblocks direkt über `top` (in 1/3-Auflösung); sonst `top`."""
+    y = top - 1; seen = None
+    while y > max(0, top - reach):
+        if bright[y] > 2:
+            seen = y
+        elif seen is not None and all(bright[k] <= 2 for k in range(max(0, y - 4), y + 1)):
+            break
+        y -= 1
+    return seen if seen is not None else top
+
+
+def _photo_rows(colorful: list[int], top: int, bottom: int, run: int = 15) -> bool:
+    """Echte Vorschaubilder: viele bunte Pixel über mindestens `run` Zeilen am Stück (bunter Text ist niedriger)."""
+    streak = 0
+    for y in range(top, bottom):
+        streak = streak + 1 if colorful[y] > 25 else 0
+        if streak >= run:
+            return True
+    return False
+
+
+def card_crop(im: Image.Image, want_photos: bool, start_y: int = 240) -> tuple[int, int, int, int]:
+    """Erste Karte unterhalb von `start_y` (Vollauflösung) – mit Fotos, falls verlangt –, plus Text direkt darüber."""
+    card, bright, colorful, _ = _profiles(im)
+    segs = [s for s in _segments([c > 0.55 for c in card], min_len=12, bridge=8) if s[0] * 3 >= start_y]
+    for top, bottom in segs:
+        if want_photos and not _photo_rows(colorful, top, bottom):
+            continue
+        head = _text_above(bright, top)
+        return (24, max(0, head * 3 - 18), SCREEN[0] - 24, min(SCREEN[1], bottom * 3 + 12))
+    fail("Keine passende Karte im Screenshot gefunden")
+
+
+def trash_header(im: Image.Image) -> tuple[int, int, int, int]:
+    """Großer orangefarbener Titel „Papierkorb“ samt Zähler und Beschreibung – bis vor die nächste Karte."""
+    card, bright, _, orange = _profiles(im)
+    rows = [y for y in range(30, 300) if orange[y] > 0.04]
+    if not rows:
+        fail("Papierkorb-Titel nicht gefunden")
+    top, title_end = rows[0], rows[-1]
+    nxt = [s for s in _segments([c > 0.55 for c in card], min_len=12, bridge=8) if s[0] > title_end]
+    limit = nxt[0][0] if nxt else min(len(bright), title_end + 120)
+    text = [y for y in range(title_end, limit) if bright[y] > 2]
+    last = text[-1] if text else title_end
+    return (0, max(0, top * 3 - 24), SCREEN[0], min(SCREEN[1], last * 3 + 27))
+
+
+def trash_lens(im: Image.Image) -> tuple[int, int, int, int]:
+    """Entfernen-Knopf samt allem zwischen Vorschaubildern und Knopf (Hinweis „iOS fragt …“, Auswahl)."""
+    _, bright, colorful, orange = _profiles(im)
+    rows = [y for y in range(400, len(orange)) if orange[y] > 0.5]
+    if not rows:
+        fail("Papierkorb: Entfernen-Knopf nicht gefunden")
+    btn_top, btn_bottom = rows[0], rows[-1]
+    photos = [y for y in range(300, btn_top) if colorful[y] > 25]
+    if not photos:
+        fail("Papierkorb: Vorschaubilder über dem Knopf nicht gefunden")
+    y, dark = photos[-1] + 1, 0
+    while y < btn_top and dark < 3:      # Rest der Vorschaubilder bis zur Lücke darunter
+        dark = dark + 1 if bright[y] <= 2 else 0
+        y += 1
+    text = [k for k in range(y, btn_top) if bright[k] > 2]
+    top = text[0] if text else btn_top
+    return (0, max(0, top * 3 - 24), SCREEN[0], min(SCREEN[1], btn_bottom * 3 + 20))
+
+
 def remove_button(trash: Image.Image) -> tuple[int, int, int, int]:
     """Orangefarbener „… entfernen“-Knopf im unteren Bereich des echten Papierkorbs."""
     px = trash.load()
@@ -383,16 +493,25 @@ def render_locale(locale: str, spec: dict, raw: Path, master: Path, out: Path, l
         paste_rounded(canvas, screen, PHONE_BOX, PHONE_RADIUS, border=8)
         details = []
         if index == 2:
-            for name, crop, box in DETAILS_2:
-                src = load_screen(folder / name).crop(crop)
-                paste_rounded(canvas, src, box, 26, border=5)
+            y = 1110
+            for name, photos in ((RAW[2], True), (DUPLICATES, True)):
+                shot = load_screen(folder / name)
+                crop = card_crop(shot, want_photos=photos)
+                w = 1080; h = round((crop[3] - crop[1]) * w / (crop[2] - crop[0]))
+                box = (120, y, 120 + w, y + h)
+                if box[3] > PHONE_BOX[3] - 30:
+                    fail(f"Bild 2 ({language}): Ausschnitte zu hoch ({box[3]})")
+                paste_rounded(canvas, shot.crop(crop), box, 26, border=5)
                 details.append({"source": name, "crop": crop, "box": box})
+                y = box[3] + 24
         if index == 3:
             trash = load_screen(folder / RAW[3])
-            crop, box = TRASH_HEAD
+            crop = trash_header(trash)
+            w = 1080; h = round((crop[3] - crop[1]) * w / (crop[2] - crop[0]))
+            box = (120, 925, 120 + w, 925 + h)
             paste_rounded(canvas, trash.crop(crop), box, 26, border=5)
             details.append({"source": RAW[3], "crop": crop, "box": box})
-            button = remove_button(trash)
+            button = trash_lens(trash)
             bw, bh = button[2] - button[0], button[3] - button[1]
             # Lupe direkt über dem echten Knopf (keine zweite Kopie an anderer Stelle): gleiche Mitte wie im iPhone.
             scale = (PHONE_BOX[2] - PHONE_BOX[0]) / SCREEN[0]
