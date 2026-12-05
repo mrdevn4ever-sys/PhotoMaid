@@ -23,6 +23,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import unicodedata
 from functools import lru_cache
 from pathlib import Path
@@ -77,9 +78,24 @@ def fail(message: str) -> None:
     raise SystemExit("FAIL: " + message)
 
 
+# Mitgelieferte Schriften statt fontconfig: Noto Sans Oriya 2.0 (Ubuntu fonts-noto-core) formt Reph + i-Matra
+# („ପରାମର୍ଶିତ“) und Ra-Phala mit i („ସ୍କ୍ରି“) falsch; 2.007 aus google/fonts (Herkunft: scripts/store/fonts/README.md).
+VENDORED = {"Noto Sans Oriya": ROOT / "scripts/store/fonts/NotoSansOriya[wdth,wght].ttf"}
+WEIGHT = {"Regular": 400, "Medium": 500, "Bold": 700}
+
+
 @lru_cache(None)
 def font_file(family: str, style: str) -> tuple[Path, int]:
     """Exakte Schriftdatei (+ Index in .ttc) über fontconfig; kein stiller Rückfall auf eine andere Familie."""
+    if family in VENDORED:
+        from fontTools.varLib import instancer
+        tag = hashlib.sha256(VENDORED[family].read_bytes()).hexdigest()[:12]
+        target = Path(tempfile.gettempdir()) / "concept-a-fonts" / f"{family.replace(' ', '')}-{style}-{tag}.ttf"
+        if not target.exists():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            instancer.instantiateVariableFont(TTFont(str(VENDORED[family])), {"wght": WEIGHT[style], "wdth": 100},
+                                              inplace=False).save(str(target))
+        return target, 0
     out = subprocess.run(["fc-match", "-f", "%{file}|%{index}|%{family}", f"{family}:style={style}"],
                          capture_output=True, text=True)
     file, index, families = (out.stdout.split("|") + ["", "", ""])[:3]
