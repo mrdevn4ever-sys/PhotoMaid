@@ -81,7 +81,7 @@ class LocaleContracts(unittest.TestCase):
         self.assertNotIn('build', data['jobs'])
         self.assertEqual(data['jobs']['english-call']['if'], "inputs.locales == 'en'")
         self.assertEqual(data['jobs']['english-call']['needs'], 'call-guard')
-        self.assertEqual(data['jobs']['plan']['if'], "inputs.locales != 'en' && inputs.locales != 'diagnostic' && inputs.locales != 'diagnostic-27' && inputs.locales != 'permission-resources' && inputs.locales != 'calendar-probe' && inputs.locales != 'permission-tcc-family'")
+        self.assertEqual(data['jobs']['plan']['if'], "inputs.locales != 'en' && inputs.locales != 'diagnostic' && inputs.locales != 'diagnostic-27' && inputs.locales != 'permission-resources' && inputs.locales != 'calendar-probe' && inputs.locales != 'permission-tcc-family' && inputs.locales != 'permission-resolution'")
         self.assertEqual(data['jobs']['call-guard']['if'], "inputs.locales == 'en'")
         self.assertEqual(data['jobs']['call-guard']['runs-on'], 'ubuntu-24.04')
         self.assertIn('Unsupported workflow_call', str(data['jobs']['call-guard']['steps']))

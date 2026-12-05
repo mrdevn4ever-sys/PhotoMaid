@@ -1,0 +1,34 @@
+# Standalone resource observation only; no GaleriQ/product target or Photos use.
+name: PermissionResourceResolution
+options:
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) QA_FIXTURES"
+    CODE_SIGNING_ALLOWED: YES
+    CODE_SIGN_IDENTITY: "-"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  PermissionResolutionHost:
+    type: application
+    platform: iOS
+    sources:
+      - PermissionResolutionHost.swift
+      - path: resolution-input.json
+        buildPhase: resources
+    info:
+      path: PermissionResolutionInfo.plist
+      properties:
+        CFBundleDisplayName: GaleriQ Resource QA
+        UILaunchScreen: {}
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.mrdevn4ever.galeriq.qapermissionresolution
+schemes:
+  PermissionResolutionHost:
+    build:
+      targets:
+        PermissionResolutionHost: all

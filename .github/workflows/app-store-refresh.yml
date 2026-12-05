@@ -274,6 +274,50 @@ jobs:
           path: ${{ runner.temp }}/calendar-probe
           if-no-files-found: warn
           retention-days: 7
+  permission-resolution-guard:
+    if: inputs.locales == 'permission-resolution'
+    runs-on: ubuntu-24.04
+    env:
+      REQUESTED_LOCALES: ${{ inputs.locales }}
+      REQUESTED_DEVICES: ${{ inputs.devices }}
+    steps:
+      - name: Restrict resource resolution to standalone manual simulator QA
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_EVENT_NAME" == workflow_dispatch &&
+             "$GITHUB_REF" == refs/heads/hermes/store-concept-a-en &&
+             "$GITHUB_WORKFLOW" == 'GaleriQ Concept A - localized native sources' &&
+             "$REQUESTED_LOCALES" == permission-resolution && "$REQUESTED_DEVICES" == iphone-medium ]]
+  permission-resolution:
+    if: inputs.locales == 'permission-resolution'
+    needs: permission-resolution-guard
+    name: Public iOS resource resolution only (no GaleriQ or permission input)
+    runs-on: macos-26
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Resolve exact installed Photos resource names with public iOS Bundle APIs
+        env:
+          REQUESTED_LOCALES: ${{ inputs.locales }}
+          REQUESTED_DEVICES: ${{ inputs.devices }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          scripts/ci/select_xcode.sh
+          command -v xcodegen >/dev/null || brew install xcodegen
+          python3 scripts/store/diagnostics/run_permission_resolution_probe.py
+      - name: Retain raw native JSON and runtime resources without authorizing a permission map
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: concept-a-permission-resolution-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/permission-resolution
+          if-no-files-found: warn
+          retention-days: 7
   call-guard:
     if: inputs.locales == 'en'
     runs-on: ubuntu-24.04
@@ -429,7 +473,7 @@ jobs:
           xcrun simctl shutdown "$UDID" || true
           xcrun simctl delete "$UDID"
   plan:
-    if: inputs.locales != 'en' && inputs.locales != 'diagnostic' && inputs.locales != 'diagnostic-27' && inputs.locales != 'permission-resources' && inputs.locales != 'calendar-probe' && inputs.locales != 'permission-tcc-family'
+    if: inputs.locales != 'en' && inputs.locales != 'diagnostic' && inputs.locales != 'diagnostic-27' && inputs.locales != 'permission-resources' && inputs.locales != 'calendar-probe' && inputs.locales != 'permission-tcc-family' && inputs.locales != 'permission-resolution'
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.locales.outputs.matrix }}
