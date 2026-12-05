@@ -42,7 +42,8 @@ class SwiftScopeContracts(unittest.TestCase):
         self.assertTrue(validate_rtl_routes(SWIFT))
         self.assertEqual(old.count('language == "ar"'), 2)
         old = old.replace('language == "ar"', '["ar", "he", "ur"].contains(language)')
-        before, after = methods(old), methods(SWIFT)
+        from test_concept_a_editor_rail import restore_legacy_editor_scope
+        before, after = methods(old), methods(restore_legacy_editor_scope(SWIFT))
         changed = {'conceptALocalizedReduceTransparency', 'captureConceptALocalizedSmartReview',
                    'test09ConceptALocalizedStoreScreenshots', 'holdSwipe'}
         self.assertGreater(len(before), 80)

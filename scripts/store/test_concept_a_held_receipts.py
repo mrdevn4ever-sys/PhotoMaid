@@ -188,11 +188,21 @@ class HeldIndependentAudit(unittest.TestCase):
             p = provenance(root)
             alias = json.loads((root / ('store-locale-provenance/' + store + '.json')).read_text(encoding='utf-8'))
             expected = {row['file'] for row in p['screens'] + p.get('detail_screens', [])}
-            self.assertEqual(len(final_audit.native_records(root, p, alias, store, expected)), 13)
-            with patch.object(independent, 'audit', side_effect=ValueError('UNIT mandatory held audit')) as called:
-                with self.assertRaisesRegex(ValueError, 'UNIT mandatory held audit'):
-                    final_audit.native_records(root, p, alias, store, expected)
-                called.assert_called_once()
+            # Historical sources have no new editor receipt: real production
+            # consumer must now reject them, never retroactively approve them.
+            with self.assertRaisesRegex(ValueError, 'Native gate not PASS: editor_rail'):
+                final_audit.native_records(root, p, alias, store, expected)
+            # UNIT ONLY in-memory adapter isolation, no sidecar writes or native
+            # approval. Exercise the original mandatory held-audit call chain
+            # without allowing the unrelated new editor gate to mask the test.
+            p['gates']['editor_rail'] = {'status': 'PASS'}
+            with patch.object(final_audit, 'independent_editor_rail', return_value={'UNIT_ONLY': True}) as editor:
+                self.assertEqual(len(final_audit.native_records(root, p, alias, store, expected)), 13)
+                editor.assert_called_once()
+                with patch.object(independent, 'audit', side_effect=ValueError('UNIT mandatory held audit')) as called:
+                    with self.assertRaisesRegex(ValueError, 'UNIT mandatory held audit'):
+                        final_audit.native_records(root, p, alias, store, expected)
+                    called.assert_called_once()
 
     def test_no_collector_renderer_or_shared_action_validator_import(self):
         tree = ast.parse(Path(independent.__file__).read_text(encoding='utf-8'))

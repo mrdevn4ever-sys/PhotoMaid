@@ -101,7 +101,7 @@ class LocalizedConceptAContract(unittest.TestCase):
                                          'passed': 1, 'failed': 0, 'skipped': 0},
              'gates': {key: {'status': 'PASS'} for key in (
                  'fixture', 'native_xctest', 'actual_photokit', 'source_pixels',
-                 'approved_scene_states', 'native_settings', 'ui_localization', 'app_and_device', 'image3_variant')},
+                 'approved_scene_states', 'native_settings', 'ui_localization', 'app_and_device', 'image3_variant', 'editor_rail')},
              'image3_variant': '3b-native-app-trash-no-dialog',
              'visual_qa': 'NOT RUN', 'native_dialog_language_and_appearance': 'NOT APPLICABLE'}
         p['gates']['image3_variant']['variant'] = '3b-native-app-trash-no-dialog'

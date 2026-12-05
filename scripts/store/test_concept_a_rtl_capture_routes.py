@@ -79,6 +79,21 @@ class RTLCaptureRoutes(unittest.TestCase):
         # navigation-only patch. Later intentional QA revisions must update the
         # binding instead of accidentally inheriting a native/visual PASS.
         self.assertEqual(baseline.count('language == "ar"'), 4)
+        # The subsequent localized-only rail capture is intentional. Remove only
+        # its exact additive helper and guarded call before the strict legacy
+        # comparison; all feed/legacy source bytes remain protected.
+        start = current.index('    /// Localized marketing capture only: ordinary rail scrolling, never product layout changes.\n')
+        end = current.index('    private func captureConceptACreativeTools(', start)
+        helper = current[start:end]
+        self.assertIn('try conceptAV4Require(isConceptALocalized,', helper)
+        current = current[:start] + current[end:]
+        call = '''        if isConceptALocalized {
+            try captureConceptALocalizedEditorRail(assetID: conceptAID("CA_30_pretty_08.jpg", in: initial))
+        } else {
+            snap("concept-a-editor")
+        }'''
+        self.assertEqual(current.count(call), 1)
+        current = current.replace(call, '        snap("concept-a-editor")', 1)
         self.assertEqual(current, baseline.replace('language == "ar"', '["ar", "he", "ur"].contains(language)'))
 
     def test_actual_saved_month_title_alignment_source_check_only(self):

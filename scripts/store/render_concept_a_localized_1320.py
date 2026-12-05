@@ -199,7 +199,7 @@ def validate_locale_binding(store: str, provenance: dict, alias: dict,
          {'status': 'PASS', 'test': TEST, 'passed': 1, 'failed': 0, 'skipped': 0},
          'Exactly one passing unskipped localized native test09 required')
     for gate in ('fixture', 'native_xctest', 'actual_photokit', 'source_pixels',
-                 'approved_scene_states', 'native_settings', 'ui_localization', 'app_and_device', 'image3_variant'):
+                 'approved_scene_states', 'native_settings', 'ui_localization', 'app_and_device', 'image3_variant', 'editor_rail'):
         need(provenance.get('gates', {}).get(gate, {}).get('status') == 'PASS',
              'Native capture gate not PASS: ' + gate)
     need(provenance['gates'].get('run_pins', {}).get('commit') == commit and

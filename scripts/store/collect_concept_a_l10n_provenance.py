@@ -26,6 +26,7 @@ import build_concept_a_v4_fixture as fixture_builder
 import collect_concept_a_v4_provenance as v4
 import concept_a_locales
 import concept_a_3b_contract as three_b
+import concept_a_editor_rail as editor_rail
 
 BRANCH = 'hermes/store-concept-a-en'
 TEST = 'AppStoreCaptureTests/test09ConceptALocalizedStoreScreenshots'
@@ -927,6 +928,7 @@ def collect(root, sources, allowlist, fixture_root, locale):
     pins = gate('run_pins', lambda: validate_pins(root, row))
     design = gate('approved_r5_source_set', approved_sources)
     gate('native_settings', lambda: validate_settings(root, row))
+    gate('editor_rail', lambda: editor_rail.audit(root, row, v4.load_evidence(root)))
     gate('image3_variant', lambda: three_b.validate(root, row, json.loads((concept_a_locales.ROOT / 'PhotoMaid/Resources/Localizable.xcstrings').read_text(encoding='utf-8'))['strings'])
          if row['language'] != 'en' else {'status': 'PASS', 'variant': three_b.variant('en'), 'visual_qa': 'NOT RUN'})
     manifest = gate('fixture', lambda: validate_fixture(root, sources, allowlist, fixture_root))

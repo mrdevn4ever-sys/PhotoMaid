@@ -3532,6 +3532,147 @@ final class AppStoreCaptureTests: XCTestCase {
         XCTAssertEqual(after["eventCount"] as? Int, before["eventCount"] as? Int)
     }
 
+    /// Localized marketing capture only: ordinary rail scrolling, never product layout changes.
+    /// StaticText rectangles include the label/icon layout; partial unselected capsule padding
+    /// is harmless, but a label crossing either edge is not an acceptable Store source.
+    private func captureConceptALocalizedEditorRail(assetID: String) throws {
+        try conceptAV4Require(isConceptALocalized, "Editor rail alignment is test09-only")
+        let names = ["crop", "adjust", "filter", "retouch", "markup", "frame", "resize"]
+        typealias Rail = (viewport: CGRect, content: CGRect, stage: CGRect, buttons: [CGRect], texts: [CGRect], proof: [String: Any])
+        func geometry() throws -> Rail {
+            let rows = app.scrollViews.matching(identifier: "editor.tools")
+            try conceptAV4Require(rows.count == 1, "Exactly one actual editor.tools ScrollView required")
+            let window = app.windows.firstMatch.frame
+            let viewport = rows.element.frame
+            let contents = rows.element.children(matching: .other)
+            try conceptAV4Require(contents.count == 1, "Exactly one actual rail content frame required")
+            let content = contents.element.frame
+            let stage = e("editor.stage").frame
+            try conceptAV4Require(!viewport.isEmpty && window.contains(viewport) && window.contains(stage),
+                                 "Actual editor viewport/stage must fit the native window")
+            try conceptAV4Require(!content.isEmpty && [content.minX, content.maxX, content.minY, content.maxY].allSatisfy { $0.isFinite }
+                && content.width >= viewport.width && content.minX <= viewport.minX + 0.1 && content.maxX >= viewport.maxX - 0.1
+                && abs(content.minY - viewport.minY) <= 0.1 && abs(content.maxY - viewport.maxY) <= 0.1,
+                "Actual settled scroll content must cover its viewport without overscroll")
+            var buttons: [CGRect] = [], texts: [CGRect] = [], controls: [[String: Any]] = []
+            for name in names {
+                let matches = rows.element.buttons.matching(identifier: "editor.tool." + name)
+                try conceptAV4Require(matches.count == 1, "Missing/duplicate actual tool Button: \(name)")
+                let control = matches.element
+                let leaves = control.staticTexts.matching(NSPredicate(format: "label == %@", control.label))
+                try conceptAV4Require(!control.label.isEmpty && leaves.count == 1,
+                                     "Every actual tool needs its unique native text-bearing leaf")
+                let text = leaves.element
+                let rects = [control.frame, text.frame]
+                try conceptAV4Require(rects.allSatisfy { rect in
+                    !rect.isEmpty && [rect.minX, rect.minY, rect.maxX, rect.maxY].allSatisfy { $0.isFinite }
+                } && control.frame.insetBy(dx: -0.1, dy: -0.1).contains(text.frame), "Finite native tool/label geometry required")
+                try conceptAV4Require(control.isSelected == (name == "filter"), "Only actual Filter may remain selected")
+                buttons.append(control.frame); texts.append(text.frame)
+                controls.append(["identifier": control.identifier, "label": control.label,
+                                 "buttonFrame": conceptAV4Rect(control.frame), "textFrame": conceptAV4Rect(text.frame),
+                                 "selected": control.isSelected])
+            }
+            return (viewport, content, stage, buttons, texts,
+                    ["window": conceptAV4Rect(window), "viewport": conceptAV4Rect(viewport),
+                     "content": conceptAV4Rect(content), "stage": conceptAV4Rect(stage), "controls": controls])
+        }
+        func fits(_ rail: Rail, delta: CGFloat = 0) -> Bool {
+            let filter = rail.buttons[2].offsetBy(dx: delta, dy: 0)
+            guard rail.viewport.contains(filter) else { return false }
+            return rail.texts.allSatisfy { frame in
+                let f = frame.offsetBy(dx: delta, dy: 0), v = rail.viewport
+                return f.minY >= v.minY && f.maxY <= v.maxY &&
+                    (f.maxX <= v.minX - 1 || f.minX >= v.maxX + 1 ||
+                     (f.minX >= v.minX + 1 && f.maxX <= v.maxX - 1))
+            }
+        }
+        func stillPair(_ name: String) throws -> (shot: XCUIScreenshot, record: [String: Any]) {
+            var previous = ""
+            for index in 0..<6 {
+                let before = try geometry()
+                let started = Date().timeIntervalSince1970
+                let shot = XCUIScreen.main.screenshot()
+                let finished = Date().timeIntervalSince1970
+                let image = try XCTUnwrap(shot.image.cgImage)
+                let file = try conceptAV4Still(name + "-\(index)", shot: shot)
+                let after = try geometry()
+                let hash = try conceptAV4PixelSHA(image, rect: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+                let stable = try conceptAV4JSON(before.proof) == conceptAV4JSON(after.proof)
+                if stable && hash == previous {
+                    let ax = String(file.dropLast(4)) + ".txt"
+                    let axData = try Data(contentsOf: output.appendingPathComponent(ax))
+                    return (shot, ["file": file, "sha256": conceptAV4SHA(shot.pngRepresentation), "axFile": ax,
+                                   "axSHA256": conceptAV4SHA(axData),
+                                   "geometry": after.proof, "captureStarted": started, "captureFinished": finished,
+                                   "previousFile": "stills/" + name + "-\(index - 1).png",
+                                   "stablePixelSHA256": hash])
+                }
+                previous = stable ? hash : ""
+                pause(0.2) // Bounded actual stability sampling, not an assumed completed scroll.
+            }
+            throw CocoaError(.featureUnsupported)
+        }
+        let beforeEditor = try conceptAV4EditorReady("l10n-editor-rail-before", assetID: assetID, identity: false, filter: "warm")
+        let before = try stillPair("editor-rail-before")
+        var attempts: [[String: Any]] = []
+        for index in 0..<4 {
+            let rail = try geometry()
+            if fits(rail) { break }
+            // Intersect actual label-edge intervals with the complete selected chip.
+            // Pick the widest valid band, not a fixed offset or a locale-direction guess.
+            let lo = max(rail.viewport.minX - rail.buttons[2].minX, -rail.viewport.width * 0.65,
+                         rail.viewport.maxX - rail.content.maxX)
+            let hi = min(rail.viewport.maxX - rail.buttons[2].maxX, rail.viewport.width * 0.65,
+                         rail.viewport.minX - rail.content.minX)
+            var edges = [lo, hi]
+            for text in rail.texts {
+                edges += [rail.viewport.minX - 1 - text.maxX, rail.viewport.minX + 1 - text.minX,
+                          rail.viewport.maxX - 1 - text.maxX, rail.viewport.maxX + 1 - text.minX]
+            }
+            edges = Array(Set(edges.filter { $0 >= lo && $0 <= hi })).sorted()
+            let bands = zip(edges, edges.dropFirst()).filter { pair in
+                pair.1 > pair.0 && fits(rail, delta: (pair.0 + pair.1) / 2)
+            }
+            let band = try XCTUnwrap(bands.sorted {
+                let a = $0.1 - $0.0, b = $1.1 - $1.0
+                return a == b ? abs($0.0 + $0.1) < abs($1.0 + $1.1) : a > b
+            }.first, "No honest whole-label rail pose preserves selected Filter")
+            let delta = (band.0 + band.1) / 2
+            let start = app.coordinate(withNormalizedOffset: .zero).withOffset(
+                CGVector(dx: rail.viewport.midX - delta / 2, dy: rail.viewport.midY))
+            let end = start.withOffset(CGVector(dx: delta, dy: 0))
+            let started = Date().timeIntervalSince1970
+            start.press(forDuration: 0.12, thenDragTo: end, withVelocity: XCUIGestureVelocity(rawValue: 120), thenHoldForDuration: 0.5)
+            let after = try stillPair("editor-rail-drag-\(index)")
+            let observed = try geometry()
+            attempts.append(["index": index, "beforeGeometry": rail.proof, "requestedDelta": Double(delta),
+                             "started": started, "finished": Date().timeIntervalSince1970, "after": after.record])
+            try conceptAV4Write(["schema": 1, "status": "PENDING_FINAL_READBACK", "attempts": attempts],
+                                 to: "localized-editor-rail.json")
+            try conceptAV4Require(observed.buttons[2].minX != rail.buttons[2].minX,
+                                 "Real horizontal rail input made no progress; do not repeat blindly")
+        }
+        let finalGeometry = try geometry()
+        try conceptAV4Require(fits(finalGeometry), "Every visible editor tool label must be whole after at most four real drags")
+        let final = try stillPair("editor-rail-final")
+        let afterEditor = try conceptAV4EditorReady("l10n-editor-rail-after", assetID: assetID, identity: false, filter: "warm")
+        try conceptAV4Require(try conceptAV4JSON(beforeEditor) == conceptAV4JSON(afterEditor),
+                             "Actual editor asset/recipe/publication/preview must remain unchanged by scrolling")
+        snap("concept-a-editor", settle: 0, captured: final.shot)
+        let source = "screenshots/concept-a-editor.png", ax = "screenshots/concept-a-editor.txt"
+        try conceptAV4Require(try conceptAV4JSON(finalGeometry.proof) == conceptAV4JSON(geometry().proof),
+                             "Native rail geometry drifted across final source acquisition")
+        try conceptAV4Write(["schema": 1, "status": "PASS", "language": language, "storeLocale": storeLocale,
+                              "appleLocale": appleLocale, "method": "ordinary horizontal scroll; observed whole labels; unchanged Warm publication",
+                              "source": source, "sourceSHA256": conceptAV4SHA(Data(contentsOf: output.appendingPathComponent(source))),
+                              "sourceAX": ax, "sourceAXSHA256": conceptAV4SHA(Data(contentsOf: output.appendingPathComponent(ax))),
+                              "before": before.record, "final": final.record, "attempts": attempts,
+                              "beforeCheckpoint": "l10n-editor-rail-before", "afterCheckpoint": "l10n-editor-rail-after",
+                              "editorBefore": beforeEditor, "editorAfter": afterEditor,
+                              "visualApproval": "NOT RUN"], to: "localized-editor-rail.json")
+    }
+
     private func captureConceptACreativeTools(initial: [String: Any]) throws {
         launch("concept-a-collage")
         let selected = try XCTUnwrap(try conceptAObserve("collage-real-sources")["selection"] as? [String: Any])
@@ -3568,7 +3709,11 @@ final class AppStoreCaptureTests: XCTestCase {
         XCTAssertTrue(e("editor.undo").isEnabled, "The real filter edit must be undoable")
         let editor = try XCTUnwrap(try conceptAObserve("editor-original-selected")["selection"] as? [String: Any])
         XCTAssertEqual(editor["assetIDs"] as? [String], [try conceptAID("CA_30_pretty_08.jpg", in: initial)])
-        snap("concept-a-editor")
+        if isConceptALocalized {
+            try captureConceptALocalizedEditorRail(assetID: conceptAID("CA_30_pretty_08.jpg", in: initial))
+        } else {
+            snap("concept-a-editor")
+        }
     }
 
     private func captureConceptAGames() throws {

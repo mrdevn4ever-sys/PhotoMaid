@@ -135,6 +135,8 @@ class Variant3bControls(unittest.TestCase):
         # regression rejects ar-only, missing/extra RTL sets and all other edits.
         from test_concept_a_rtl_capture_routes import validate as validate_rtl_routes
         self.assertTrue(validate_rtl_routes(new))
+        from test_concept_a_editor_rail import restore_legacy_editor_scope
+        new = restore_legacy_editor_scope(new)
         self.assertEqual(old.count('language == "ar"'), 4)
         old = old.replace('language == "ar"', '["ar", "he", "ur"].contains(language)')
         def methods(text):

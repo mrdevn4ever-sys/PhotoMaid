@@ -130,11 +130,12 @@ def native_records(root: Path, p: dict, alias: dict, store: str, expected: set[s
                                     'passed': 1, 'failed': 0, 'skipped': 0},
          'Native test09 not exactly one passed/no skips')
     for gate in ('fixture', 'native_xctest', 'source_pixels', 'approved_scene_states',
-                 'native_settings', 'ui_localization', 'actual_photokit', 'app_and_device', 'image3_variant'):
+                 'native_settings', 'ui_localization', 'actual_photokit', 'app_and_device', 'image3_variant', 'editor_rail'):
         need(p.get('gates', {}).get(gate, {}).get('status') == 'PASS', 'Native gate not PASS: ' + gate)
     # Recompute both actual physical gestures from raw observations and PNG/AX.
     # A collector's PASS or self-consistent receipt is not independent evidence.
     held_audit.audit(root, target['language'], p)
+    independent_editor_rail(root, target, p)
     need(p['gates'].get('run_pins', {}).get('commit') == run['commit'] and
          p['gates']['run_pins'].get('run_attempt') == run['run_attempt'] and
          p.get('visual_qa') == 'NOT RUN' and
@@ -189,6 +190,205 @@ def native_records(root: Path, p: dict, alias: dict, store: str, expected: set[s
              logo.getchannel('A').getextrema()[0] < 255, 'Transparent native dial absent')
     result[brand['file']] = brand['sha256']
     return result
+
+
+def independent_editor_rail(root: Path, target: dict, provenance: dict) -> dict:
+    """Recompute the saved editor pose/pixels without collector/renderer imports."""
+    receipt = root / 'localized-editor-rail.json'
+    r = load(receipt)
+    need(type(r.get('schema')) is int and r['schema'] == 1 and r.get('status') == 'PASS' and
+         r.get('language') == target['language'] and r.get('storeLocale') == provenance['locale']['store_locale'] and
+         r.get('appleLocale') == provenance['locale']['apple_locale'] and
+         r.get('visualApproval') == 'NOT RUN' and
+         r.get('method') == 'ordinary horizontal scroll; observed whole labels; unchanged Warm publication' and
+         sha(receipt) == provenance.get('gates', {}).get('editor_rail', {}).get('receipt_sha256'),
+         'Independent editor receipt/run-language binding failed')
+    def path(name):
+        need(type(name) is str and name and ':' not in name and '\\' not in name, 'Unsafe independent editor path')
+        p = root / name
+        need(p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(root.resolve()), 'Independent editor source absent')
+        return p
+    def frame(line):
+        m = re.search(r'\{\{\s*(-?[0-9.]+),\s*(-?[0-9.]+)\},\s*\{\s*([0-9.]+),\s*([0-9.]+)\}\}', line)
+        need(m is not None, 'Independent editor AX rectangle missing')
+        x, y, w, h = map(float, m.groups())
+        need(all(math.isfinite(v) for v in (x, y, w, h)) and w > 0 and h > 0, 'Independent editor finite nonempty rectangle')
+        return x, y, x + w, y + h
+    def geometry(name, check_labels):
+        lines = path(name).read_text(encoding='utf-8').split('Path to element:', 1)[0].splitlines()
+        def one(role, identifier=None):
+            values = [i for i, l in enumerate(lines) if l.lstrip().startswith(role + ',') and
+                      (identifier is None or "identifier: '" + identifier + "'" in l)]
+            need(len(values) == 1, 'Independent editor missing/duplicate AX ' + str(identifier or role))
+            return values[0]
+        window = frame(lines[one('Window (Main)')])
+        scroll = one('ScrollView', 'editor.tools')
+        viewport = frame(lines[scroll])
+        depth = len(lines[scroll]) - len(lines[scroll].lstrip())
+        contents = []
+        for line in lines[scroll + 1:]:
+            indent = len(line) - len(line.lstrip())
+            if line.strip() and indent <= depth: break
+            if line.lstrip().startswith('Other,') and indent == depth + 2: contents.append(frame(line))
+        need(len(contents) == 1, 'Independent editor content frame absent/ambiguous')
+        content = contents[0]
+        need(content[0] <= viewport[0] + .11 and content[2] >= viewport[2] - .11 and
+             content[2] - content[0] >= viewport[2] - viewport[0] and
+             abs(content[1] - viewport[1]) <= .11 and abs(content[3] - viewport[3]) <= .11,
+             'Independent editor content is not settled within real scroll limits')
+        stage = frame(lines[one('Other', 'editor.stage')])
+        need(window == (0, 0, 402, 874) and all(window[0] <= b[0] < b[2] <= window[2] and
+             window[1] <= b[1] < b[3] <= window[3] for b in (viewport, stage)), 'Independent editor viewport/stage outside phone')
+        controls = []
+        for tool in ('crop', 'adjust', 'filter', 'retouch', 'markup', 'frame', 'resize'):
+            i = one('Button', 'editor.tool.' + tool); line = lines[i]
+            b = frame(line)
+            selected = re.search(r', Selected(?:,|$)', line) is not None
+            need(selected is (tool == 'filter'), 'Independent editor selected tool changed')
+            label = re.search(r"\blabel: '((?:\\.|[^'\\])*)'", line)
+            need(label is not None and label[1], 'Independent editor label absent')
+            depth = len(line) - len(line.lstrip()); texts = []
+            for child in lines[i + 1:]:
+                if child.strip() and len(child) - len(child.lstrip()) <= depth: break
+                if child.lstrip().startswith('StaticText,') and "label: '" + label[1] + "'" in child:
+                    texts.append(frame(child))
+            need(len(texts) == 1, 'Independent editor needs one actual native text leaf')
+            t = texts[0]
+            need(b[0] - .11 <= t[0] < t[2] <= b[2] + .11 and b[1] - .11 <= t[1] < t[3] <= b[3] + .11,
+                 'Independent editor label not contained by native Button')
+            if check_labels:
+                need(viewport[1] <= t[1] < t[3] <= viewport[3] and
+                     (t[2] <= viewport[0] - .8 or t[0] >= viewport[2] + .8 or
+                      viewport[0] + .8 <= t[0] < t[2] <= viewport[2] - .8), 'Independent editor clipped label glyph region')
+                if selected:
+                    need(viewport[0] <= b[0] < b[2] <= viewport[2], 'Independent editor selected chip clipped')
+            controls.append({'identifier': 'editor.tool.' + tool,
+                             'label': re.sub(r'\\(.)', r'\1', label[1]), 'selected': selected,
+                             'buttonFrame': b, 'textFrame': t})
+        return {'window': window, 'viewport': viewport, 'content': content, 'stage': stage, 'controls': controls}
+    def compare(saved, actual):
+        need(type(saved) is dict and set(saved) == set(actual), 'Independent editor geometry schema differs')
+        def rect_equal(value, box):
+            need(type(value) is dict and set(value) == {'x', 'y', 'width', 'height'} and
+                 all(type(v) in (int, float) and math.isfinite(v) for v in value.values()) and
+                 value['width'] > 0 and value['height'] > 0, 'Independent editor receipt rectangle invalid')
+            observed = (value['x'], value['y'], value['x'] + value['width'], value['y'] + value['height'])
+            need(all(abs(a - b) <= .11 for a, b in zip(observed, box)), 'Independent editor saved rectangle differs from AX')
+        for key in ('window', 'viewport', 'content', 'stage'): rect_equal(saved[key], actual[key])
+        need(type(saved['controls']) is list and len(saved['controls']) == 7, 'Independent editor seven real controls required')
+        for s, a in zip(saved['controls'], actual['controls']):
+            need(type(s) is dict and set(s) == set(a) and s['identifier'] == a['identifier'] and
+                 s['label'] == a['label'] and s['selected'] is a['selected'], 'Independent editor saved controls differ')
+            for key in ('buttonFrame', 'textFrame'): rect_equal(s[key], a[key])
+    def desired_delta(g):
+        # The receipt's precise CGRects were independently compared with rounded
+        # saved AX immediately before this call. Never compute a 0.001-pt target
+        # from AX's 0.1-pt printed coordinates; do not relax the delta contract.
+        def box(value): return value['x'], value['y'], value['x'] + value['width'], value['y'] + value['height']
+        v, c, f = box(g['viewport']), box(g['content']), box(g['controls'][2]['buttonFrame'])
+        lo, hi = max(v[0] - f[0], -(v[2] - v[0]) * .65, v[2] - c[2]), min(
+            v[2] - f[2], (v[2] - v[0]) * .65, v[0] - c[0])
+        def whole(delta):
+            return v[0] <= f[0] + delta < f[2] + delta <= v[2] and all(
+                t[2] + delta <= v[0] - 1 or t[0] + delta >= v[2] + 1 or
+                v[0] + 1 <= t[0] + delta < t[2] + delta <= v[2] - 1
+                for t in (box(a['textFrame']) for a in g['controls']))
+        endpoints = {lo, hi}
+        for t in (box(a['textFrame']) for a in g['controls']):
+            endpoints.update((v[0] - 1 - t[2], v[0] + 1 - t[0], v[2] - 1 - t[2], v[2] + 1 - t[0]))
+        endpoints = sorted(x for x in endpoints if lo <= x <= hi)
+        bands = [(a, b) for a, b in zip(endpoints, endpoints[1:]) if b > a and whole((a + b) / 2)]
+        need(bands, 'Independent editor lacks a reachable whole-label band')
+        band = min(bands, key=lambda ab: (ab[0] - ab[1], abs(sum(ab))))
+        return sum(band) / 2
+    def sample(value, prefix, check_labels=False):
+        need(type(value) is dict, 'Independent editor actual sample object required')
+        match = re.fullmatch(r'stills/' + re.escape(prefix) + r'-([1-5])\.png', value.get('file', ''))
+        need(match is not None and value.get('previousFile') == f'stills/{prefix}-{int(match[1]) - 1}.png' and
+             value.get('axFile') == value['file'][:-4] + '.txt', 'Independent editor distinct consecutive bounded stills required')
+        need(value.get('sha256') == sha(path(value['file'])) and value.get('axSHA256') == sha(path(value['axFile'])) and
+             all(type(value.get(k)) in (int, float) and math.isfinite(value[k]) for k in ('captureStarted', 'captureFinished')) and
+             0 < value['captureStarted'] <= value['captureFinished'], 'Independent editor sample bytes/timing changed')
+        g = geometry(value['axFile'], check_labels)
+        compare(value.get('geometry'), g)
+        with Image.open(path(value['file'])) as a, Image.open(path(value['previousFile'])) as b:
+            need(a.size == b.size == (1206, 2622) and a.convert('RGB').tobytes() == b.convert('RGB').tobytes(),
+                 'Independent editor stable native pair changed')
+        return g
+    source, ax = 'screenshots/concept-a-editor.png', 'screenshots/concept-a-editor.txt'
+    need(r.get('source') == source and r.get('sourceAX') == ax and r.get('sourceSHA256') == sha(path(source)) and
+         r.get('sourceAXSHA256') == sha(path(ax)), 'Independent final editor bytes changed')
+    final_source = geometry(ax, True)
+    before = sample(r.get('before'), 'editor-rail-before')
+    final = sample(r.get('final'), 'editor-rail-final', True)
+    compare(r['final']['geometry'], final_source)
+    attempts = r.get('attempts')
+    need(type(attempts) is list and len(attempts) <= 4, 'Independent editor bounded input receipts absent')
+    previous, finished = before, r['before']['captureFinished']
+    for i, attempt in enumerate(attempts):
+        need(type(attempt) is dict and type(attempt.get('index')) is int and attempt['index'] == i,
+             'Independent editor input order invalid')
+        compare(attempt.get('beforeGeometry'), previous)
+        delta = attempt.get('requestedDelta')
+        need(type(delta) in (int, float) and math.isfinite(delta) and abs(delta - desired_delta(attempt['beforeGeometry'])) < .001,
+             'Independent editor input not in actual reachable widest safe band')
+        after = sample(attempt.get('after'), f'editor-rail-drag-{i}')
+        need(all(type(attempt.get(k)) in (int, float) and math.isfinite(attempt[k]) for k in ('started', 'finished')) and
+             finished <= attempt['started'] <= attempt['after']['captureStarted'] <= attempt['after']['captureFinished'] <= attempt['finished'] and
+             previous['controls'][2]['buttonFrame'][0] != after['controls'][2]['buttonFrame'][0],
+             'Independent editor actual drag timing/progress invalid')
+        previous, finished = after, attempt['finished']
+    compare(r['final']['geometry'], previous)
+    need(finished <= r['final']['captureStarted'], 'Independent editor final acquisition preceded the scroll')
+    need(path(r['final']['file']).read_bytes() == path(source).read_bytes(), 'Independent editor source is not stable native capture')
+    need(before['stage'] == final['stage'], 'Independent editor photo stage moved')
+    box = tuple(round(v * 3) for v in final['stage'])
+    with Image.open(path(r['before']['file'])) as a, Image.open(path(source)) as b:
+        need(a.convert('RGB').crop(box).tobytes() == b.convert('RGB').crop(box).tobytes(), 'Independent protected editor photo pixels changed')
+    observations = load_observations(root / 'concept-a-evidence.json',
+        provenance.get('gates', {}).get('actual_photokit', {}).get('native_observation_sha256'))
+    keys = ('assetID', 'loadState', 'originalReady', 'previewReady', 'rendering', 'requestedRecipeHash', 'publishedRecipeHash',
+            'renderGeneration', 'publishedRenderGeneration', 'publishedFilter', 'publishedFilterStrength', 'publishedIsIdentity',
+            'sourceOriginalPixelSHA256', 'publishedPreviewPixelSHA256')
+    def last(checkpoint):
+        matches = [(i, row['state']) for i, row in enumerate(observations) if row['checkpoint'] == checkpoint]
+        need(matches, 'Independent editor actual source checkpoint absent: ' + checkpoint)
+        return matches[-1]
+    initial_i, initial = last('l10n-initial-library')
+    photos = [a for a in initial.get('inventory', []) if a.get('filename') == 'CA_30_pretty_08.jpg']
+    need(len(photos) == 1 and type(photos[0].get('id')) is str and photos[0]['id'] and
+         photos[0].get('isScreenshot') is False and photos[0].get('isVideo') is False,
+         'Independent expected editor photo not in real PhotoKit inventory')
+    selected_i, selected = last('editor-original-selected')
+    selection = selected.get('selection', {})
+    need(initial_i < selected_i and selection.get('assetIDs') == [photos[0]['id']] and
+         selection.get('sourceFiles') == ['CA_30_pretty_08.jpg'] and selection.get('page') == 'concept-a-editor',
+         'Independent editor expected asset/selection disagree')
+    found = []
+    for key, checkpoint in [('editorBefore', 'l10n-editor-rail-before'), ('editorAfter', 'l10n-editor-rail-after')]:
+        need(r.get('beforeCheckpoint' if key == 'editorBefore' else 'afterCheckpoint') == checkpoint,
+             'Independent editor receipt checkpoint identity differs')
+        matches = [(i, row['state'].get('editorV4', {})) for i, row in enumerate(observations) if row['checkpoint'] == checkpoint]
+        need(matches, 'Independent actual editor publication checkpoint missing')
+        i, e = matches[-1]
+        core = {k: e.get(k) for k in keys}
+        need(selected_i < i and e.get('assetID') == photos[0]['id'] and
+             json.dumps(core, sort_keys=True) == json.dumps(r.get(key), sort_keys=True) and
+             e.get('tool') == 'filter' and e.get('publishedFilter') == 'warm' and e.get('publishedIsIdentity') is False and
+             e.get('loadState') == e.get('modelLoadState') == 'ready' and
+             all(e.get(k) is True for k in ('previewAssigned', 'publicationMatchesRequest', 'originalReady', 'previewReady')) and
+             all(e.get(k) is False for k in ('dirty', 'comparing', 'previewRendering', 'rendering')) and e.get('errors') == [] and
+             e.get('publicationOrigin') == 'renderAssignment' and type(e.get('publishedFilterStrength')) in (int, float) and
+             e['publishedFilterStrength'] == 1 and type(e.get('renderGeneration')) is int and e['renderGeneration'] > 0 and
+             e['renderGeneration'] == e.get('publishedRenderGeneration') and
+             e.get('requestedRecipeHash') == e.get('publishedRecipeHash') and
+             all(type(e.get(k)) is str and SHA.fullmatch(e[k]) for k in
+                 ('requestedRecipeHash', 'publishedRecipeHash', 'sourceOriginalPixelSHA256', 'publishedPreviewPixelSHA256')),
+             'Independent real Warm/asset/recipe/publication binding failed')
+        found.append((i, core))
+    need(found[0][0] < found[1][0] and json.dumps(found[0][1], sort_keys=True) == json.dumps(found[1][1], sort_keys=True),
+         'Independent actual editor state changed during rail alignment')
+    return {'status': 'PASS', 'receipt_sha256': sha(receipt), 'visual_approval': 'NOT RUN'}
 
 
 def independent_footer(footer: dict, tree: str, expected: str, button: dict) -> None:

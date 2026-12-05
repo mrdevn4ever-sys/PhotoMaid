@@ -93,6 +93,8 @@ class SwiftSourceContracts(unittest.TestCase):
         # owner-authorized ar/he/ur navigation patch; all other bytes stay bound.
         from test_concept_a_rtl_capture_routes import validate as validate_rtl_routes
         self.assertTrue(validate_rtl_routes(current))
+        from test_concept_a_editor_rail import restore_legacy_editor_scope
+        current = restore_legacy_editor_scope(current)
         self.assertEqual(old.count('language == "ar"'), 2)
         old = old.replace('language == "ar"', '["ar", "he", "ur"].contains(language)')
         # Exact bounded OCR-only addition to the existing localized branch.
