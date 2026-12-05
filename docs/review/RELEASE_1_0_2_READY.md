@@ -6,13 +6,13 @@
 
 | Gate | Status | Beleg |
 |---|---|---|
-| Release-Quellen, Version | PASS | `project.yml`: `MARKETING_VERSION: "1.0.2"`. Release-Branch `claude/galeriq-localization-1-0-1-bgpw9u`, Release-HEAD = der in der CI-Zeile genannte Commit. Der App-Produktionscode entspricht 1.0.1 (36): Seit dem Vorbereitungs-Commit `79092ed` kamen in `StoreCapture.swift`, `EditorModel.swift`, `FeedViewModel.swift`, `SeriesCompareView.swift` und `CollageView.swift` nur Aufnahme-Hooks hinzu, und zwar ausschließlich in `#if QA_FIXTURES && targetEnvironment(simulator)`. Ohne diese Blöcke sind die Dateien zeichengleich, geprüft am 05.12.2026. |
+| Release-Quellen, Version | PASS | `project.yml`: `MARKETING_VERSION: "1.0.2"`. Release-Branch `claude/galeriq-localization-1-0-1-bgpw9u`, Geprüfter Release-Stand `0b92b6a` (CI-Zeile); der Branch-Kopf ändert danach nur diese Startliste. Der App-Produktionscode entspricht 1.0.1 (36): Seit dem Vorbereitungs-Commit `79092ed` kamen in `StoreCapture.swift`, `EditorModel.swift`, `FeedViewModel.swift`, `SeriesCompareView.swift` und `CollageView.swift` nur Aufnahme-Hooks hinzu, und zwar ausschließlich in `#if QA_FIXTURES && targetEnvironment(simulator)`. Ohne diese Blöcke sind die Dateien zeichengleich, geprüft am 05.12.2026. |
 | Store-Texte | PASS (lokal) | `python3 scripts/store/metadata_texts.py --check` gegen exakt 50 deployverbundene Locales. Kein Apple-Readback. |
 | Pro-Texte | PASS (lokal) | 50 Locale-Einträge und Offline-Mocktest (`test_iap_texts.py`, `fastlane/test_iap_texts.rb`). Kein Apple-Readback. |
 | Neuerungen | PASS (lokal) | Nutzerbestätigter DE-/EN-Sinn (H3), sinngleich in 50 `release_notes.txt` und ihren Generatorquellen. |
 | Support-Seite | PASS (öffentlich) | `https://mrdevn4ever-sys.github.io/galeriq/`: DE-/EN-Kontakt und FAQ. Die ASC-Support-URL ist ungeprüft (ASC NOT RUN). |
 | Bilder (50 × 10) | PASS (offline) | 500 PNG in `app-store/screenshots/<locale>/01–10.png`, 1320 × 2868, 8-bit RGB ohne Alpha. Echte lokalisierte Simulator-Aufnahmen von 45 App-Sprachen, gerendert von Lauf `47545269810` (Renderer-Stand `b8423f7`). Belege: Native-Audit PASS (`RELEASE_1_0_2_NATIVE_AUDIT.json`), Sichtprüfung PASS 50/50 (`RELEASE_1_0_2_VISUAL_REVIEW.json`), Dateiaudit PASS (`RELEASE_1_0_2_FILE_AUDIT.json`, Commit `e209ac0`) und Ruby-/deliver-Preflight PASS, lokal und in CI. en-US/en-GB/en-CA sind byte-gleich mit dem freigegebenen r5-Master; en-AU stimmt unterhalb des Textbands pixelgenau mit r5 überein. |
-| CI | NOT RUN (gestartet) | `ci.yml` auf diesem Commit: Core (Linux) sowie iOS Build/Unit-Tests, Text-/Metadatenprüfung, Release-Bilder-Offlinetests und deliver-Preflight über die echten 500 Bilder. |
+| CI | PASS | `ci.yml` Lauf `47547604298` auf `0b92b6a66ecdb7ae4bf5c29c16553f1c472f27c7`: Core (Linux, `swift test`) PASS; iOS: Textprüfung (45 App-Sprachen, 50 Store-Locales), Release-Bilder-Offlinetests, `Screenshot-Upload offline PASS`, `Screenshot-Preflight PASS: 50 Locales × 10 PNG … deliver iPhone 6,9″`, Build und 33 Unit-Tests ohne Fehler. Der Vorlauf `47546999187` auf `f5e0852` scheiterte nur am deliver-Schritt: Der Sparse-Checkout des iOS-Jobs enthielt `docs/review` nicht. Korrektur `0b92b6a` (nur `ci.yml`). Danach wurde nur diese Datei geändert (Doku). |
 | App Store Connect | NOT RUN | Im aktuellen Auftrag ausdrücklich verboten. |
 
 ## Bildkette 1.0.2 (ausgeführt)
@@ -29,6 +29,7 @@
 | Renderer-Korrektur | `b8423f7` | Randsuche überspringt Kantenglättung, Papierkorb-Kopf mit 40 px Luft |
 | Render + Bereitstellung (final) | `47545269810` → `c84101a` | Native-Audit PASS; Sichtprüfung PASS 50/50 |
 | Finalisierung | `e209ac0` | `release_concept_a_l10n.py finalize`: VISUAL_REVIEW (schema 1) und FILE_AUDIT (schema 2) PASS |
+| CI | `47546999187` (FAIL, Sparse-Checkout ohne `docs/review`) → `0b92b6a` → `47547604298` | PASS: Core, iOS Build/Unit-Tests, deliver-Preflight über die 500 Bilder |
 
 ### Sichtprüfung – Methode
 
