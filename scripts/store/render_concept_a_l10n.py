@@ -378,6 +378,55 @@ def _photo_rows(colorful: list[int], top: int, bottom: int, run: int = 15) -> bo
     return False
 
 
+def _text_ink(p) -> bool:
+    return max(p) > 90
+
+
+def _orange_ink(p) -> bool:
+    """Orange Titelschrift einschließlich geglätteter Kanten auf dunklem Grund."""
+    return p[0] > 110 and p[0] - p[2] > 60 and p[0] - p[1] > 20
+
+
+def _row_has(im: Image.Image, y: int, test, margin: int = 24) -> bool:
+    px = im.load()
+    return any(test(px[x, y]) for x in range(margin, im.width - margin))
+
+
+def _row_uniform(im: Image.Image, y: int, margin: int = 24, tolerance: int = 16) -> bool:
+    extrema = im.crop((margin, y, im.width - margin, y + 1)).getextrema()
+    return max(hi for _, hi in extrema) - min(lo for lo, _ in extrema) <= tolerance
+
+
+def _ink_top(im: Image.Image, start: int, test, reach: int, gap: int) -> int:
+    """Oberste Tintenzeile über `start` (Vollauflösung): Akzente, Vokal-/Tonzeichen, Nastaliq-Oberlängen.
+
+    Das 1/3-Profil glättet dünne Striche weg; ohne diesen Schritt schneidet der Ausschnitt sie ab."""
+    top, miss, y = start, 0, start - 1
+    while y >= max(0, start - reach) and miss < gap:
+        if _row_has(im, y, test):
+            top, miss = y, 0
+        else:
+            miss += 1
+        y -= 1
+    return top
+
+
+def _margin_above(im: Image.Image, top: int, want: int) -> int:
+    """Bis zu `want` leere (einfarbige) Zeilen über `top` – nie in fremde Bedienelemente hinein."""
+    y = top
+    while y > max(0, top - want) and _row_uniform(im, y - 1):
+        y -= 1
+    return max(0, min(y, top - 2))
+
+
+def _margin_below(im: Image.Image, bottom: int, want: int) -> int:
+    """Unterkante (exklusiv): bis zu `want` Zeilen unter `bottom`, aber vor der nächsten Textzeile."""
+    y = bottom
+    while y < min(im.height, bottom + want) and not _row_has(im, y, _text_ink):
+        y += 1
+    return y
+
+
 def card_crop(im: Image.Image, want_photos: bool, start_y: int = 240) -> tuple[int, int, int, int]:
     """Erste Karte unterhalb von `start_y` (Vollauflösung) – mit Fotos, falls verlangt –, plus Text direkt darüber."""
     card, bright, colorful, _ = _profiles(im)
@@ -386,7 +435,11 @@ def card_crop(im: Image.Image, want_photos: bool, start_y: int = 240) -> tuple[i
         if want_photos and not _photo_rows(colorful, top, bottom):
             continue
         head = _text_above(bright, top)
-        return (24, max(0, head * 3 - 18), SCREEN[0] - 24, min(SCREEN[1], bottom * 3 + 12))
+        ink = _ink_top(im, head * 3, _text_ink, reach=36, gap=12) if head != top else head * 3
+        crop = (24, _margin_above(im, ink, 18), SCREEN[0] - 24, _margin_below(im, bottom * 3 + 3, 9))
+        if _row_has(im, crop[1], _text_ink) or _row_has(im, crop[3] - 1, _text_ink):
+            fail(f"Karten-Ausschnitt {crop} schneidet Text an")
+        return crop
     fail("Keine passende Karte im Screenshot gefunden")
 
 
@@ -401,7 +454,11 @@ def trash_header(im: Image.Image) -> tuple[int, int, int, int]:
     limit = nxt[0][0] if nxt else min(len(bright), title_end + 120)
     text = [y for y in range(title_end, limit) if bright[y] > 2]
     last = text[-1] if text else title_end
-    return (0, max(0, top * 3 - 24), SCREEN[0], min(SCREEN[1], last * 3 + 27))
+    ink = _ink_top(im, top * 3, _orange_ink, reach=90, gap=24)
+    crop = (0, _margin_above(im, ink, 24), SCREEN[0], min(SCREEN[1], last * 3 + 27))
+    if _row_has(im, crop[1], _orange_ink):
+        fail(f"Papierkorb-Kopf {crop}: Titel oben angeschnitten")
+    return crop
 
 
 def _row_extent(im: Image.Image, y0: int, y1: int) -> tuple[int, int] | None:
