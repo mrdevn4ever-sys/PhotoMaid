@@ -45,6 +45,23 @@ class CalendarUserSelectionTests(unittest.TestCase):
         # Header-only SYNTHETIC input tests the structural consumer, never pixels.
         return b'\x89PNG\r\n\x1a\n' + struct.pack('>I', 13) + b'IHDR' + struct.pack('>IIBB', 1206, 2622, 8, 6) + b'UNIT_ONLY'
 
+    def test_real_loader_to_consumer_has_plain_objects_and_rejects_duplicate_keys(self):
+        scratch = Path(os.environ.get('GALERIQ_RESOURCE_TEST_SCRATCH', os.environ.get('TMPDIR', tempfile.gettempdir())))
+        scratch.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=scratch, prefix='calendar-json-UNIT-') as temp:
+            path = Path(temp) / 'unit-only.json'
+            path.write_text(json.dumps(self.value(), ensure_ascii=False), encoding='utf-8')
+            value = probe.load(path)
+            self.assertIs(type(value), dict)
+            self.assertIs(type(value['sourceBinding']), dict)
+            self.assertIs(type(value['rows'][0]), dict)
+            self.assertTrue(probe.inspect_foundation(value, False, {'UNIT': 'ONLY'})['exact_ar_ar_SA'])
+            path.write_text(json.dumps(self.selection(), ensure_ascii=False), encoding='utf-8')
+            self.assertFalse(probe.inspect_selection(probe.load(path), 'after-selection', self.ax(), self.header())['observed_selection'])
+            for raw in ['{"schema":1,"schema":1}', '{"outer":{"x":1,"x":2}}', '{"x":NaN}']:
+                path.write_text(raw, encoding='utf-8')
+                with self.assertRaises(ValueError): probe.load(path)
+
     def test_actual_setting_may_be_ineffective_without_becoming_a_pass(self):
         for selected in [False, True]:
             result = probe.inspect_selection(self.selection(selected), 'after-selection', self.ax(selected), self.header())

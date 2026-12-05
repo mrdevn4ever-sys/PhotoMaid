@@ -37,7 +37,10 @@ def require(value, message):
 
 
 def load(path):
-    return json.loads(Path(path).read_bytes(), object_pairs_hook=strict.unique_pairs,
+    # Resource decoding uses a UniqueDict subclass. Native JSON consumers below
+    # deliberately require plain dictionaries; preserve duplicate-key rejection
+    # at every object boundary without leaking the resource-only container type.
+    return json.loads(Path(path).read_bytes(), object_pairs_hook=lambda pairs: dict(strict.unique_pairs(pairs)),
                       parse_constant=strict.reject_constant)
 
 
