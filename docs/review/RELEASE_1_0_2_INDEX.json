@@ -1,0 +1,4365 @@
+{
+  "schema": 1,
+  "status": "STAGED_VISUAL_NOT_RUN",
+  "master_sha256": "ab8f9d85dadfeeabd1a301f1c67aed5355644a86592eb94177911c96652a3ecf",
+  "copy_bundle_sha256": "9b7e42d973d9101413ae2e6765622e139a4142a517e0d23d9d60ce5a8aaa3a44",
+  "store_locale_count": 50,
+  "ui_language_count": 45,
+  "png_count": 500,
+  "capture_run": "47518998295,47519007230,47519147452,47521345779,47530830931,47537462847",
+  "render_run": "47539692017",
+  "commit": "1fa6aac91f87d651c7ff16e59228630b6ce388e3",
+  "contact_sheet_sha256": "1f216ea3a50790fa5a3db032321b77e5027cf1fdccf10198629c3d8f6b50f96d",
+  "locales": [
+    {
+      "locale": "ar-SA",
+      "language": "ar",
+      "rtl": true,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "42dc6c9224370c64638985c16c4fd74d178652077c5ebc6dcb83637028a84eb7",
+          "size_bytes": 1655391,
+          "native_source": "ar/concept-a-swipe.png",
+          "native_source_sha256": "49eae1e166d94909410ded277299f15b2571c2c7b126d2193ff52ae294a14c53"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "03b738dd79139b0c360d870184e379ca683191e36fb2f14ab542731833a36d88",
+          "size_bytes": 542295,
+          "native_source": "ar/concept-a-large-files.png",
+          "native_source_sha256": "602f258e0d40c4848f02e53913caf6b86f887c5ed7d2e4adf1093e083975b442"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "e3e7cf56cf35a07bc0dfe95e74799bbec95f2b57b3df18df446e029d715589fb",
+          "size_bytes": 775451,
+          "native_source": "ar/concept-a-trash.png",
+          "native_source_sha256": "6079e16b9a41af5c108b1ad9fdf56bdb60ab80942bab10b7164d6372ae1b8b26"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "1920573dc1796cb1bd3411e9cdc1ae281e2112c942249c5ba69c5a18f83ba0b7",
+          "size_bytes": 991219,
+          "native_source": "ar/vault-media.png",
+          "native_source_sha256": "d18fa3dc33adf366175adff337a517047365536742e79388539940e89e24a0ab"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "5cfdd0110e31bc6476ec16b0d7263f220588e5c2c6b5000eb34cac51a2d85122",
+          "size_bytes": 2986384,
+          "native_source": "ar/concept-a-later.png",
+          "native_source_sha256": "c3859f2844911b9ce511dd8f9abef14e8e77517a54a346497c95142bacb7efdb"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "f71cca3476f1828067be2177edcc77e4aec22ee4d09d986425da38aeb2d40202",
+          "size_bytes": 269505,
+          "native_source": "ar/concept-a-months.png",
+          "native_source_sha256": "69f84cf4c44e7bc4f821a9259f4f2856b86add585f769943755b3cf4f08bd944"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "c5cdb09d94468857f2b788dac6e6886a93adf5c3aaea77be78e220de8f34e036",
+          "size_bytes": 588692,
+          "native_source": "ar/concept-a-similar.png",
+          "native_source_sha256": "569749ded39bb87aa2c3e18e7f293181847eb892ca8b483450b12af736c42d52"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "2d269a21b77282d413822f219defa5ffd9c40cd8e8fa57bd9b0ffe49280b89a8",
+          "size_bytes": 1369972,
+          "native_source": "ar/concept-a-collage.png",
+          "native_source_sha256": "b3cca9d9e644742eff2241371de2e9ecd86006a42d631804ce36c6d1aeb3fe19"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "e1ab8aacfd555475e95dcfd62b691e31fa19a060fcbea37e3eb81e2bf7585e8d",
+          "size_bytes": 1779353,
+          "native_source": "ar/concept-a-editor.png",
+          "native_source_sha256": "925e51d090c0fb8b7855be870a301379d05b8add5076e5de57845c03baa5bb47"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "f2b56b88e8cb12f5fff0f2414cc0124e617e276c27722f7bb4c78fe8498a7b88",
+          "size_bytes": 701112,
+          "native_source": "ar/concept-a-games.png",
+          "native_source_sha256": "b42db2e3f5553ddafbb2be1fea3d249d672286db4d7dbbcdf0e3c6a4d0ec4fd0"
+        }
+      ]
+    },
+    {
+      "locale": "bn-BD",
+      "language": "bn",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "5a1f9ecb195cd80dcb91adce43cb8b4746ef178bbc03b0d31da992a8a01a8550",
+          "size_bytes": 1626624,
+          "native_source": "bn/concept-a-swipe.png",
+          "native_source_sha256": "c247a83879744986a4e6dc9fa4e6f32d91a7ff46b2df198fb6160ae09aa5e230"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "32a613040bed4ad2727b91fb91e8dd1fb259fee24160582dbd1cb057505a4bcf",
+          "size_bytes": 557501,
+          "native_source": "bn/concept-a-large-files.png",
+          "native_source_sha256": "14ed51acd4488c0ef65edd300252bec4095305d9b9b19666f874ac265b46aa4e"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "2a53c857d2f3d55084cb829b13de47fe59c3f187cc889467107e8b3f28cdca7d",
+          "size_bytes": 840643,
+          "native_source": "bn/concept-a-trash.png",
+          "native_source_sha256": "4202a0978e4526cfac5b8aeae6af7987c491c721faac1bcff0f30192c28a73e6"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "e8bc7ddc59c28ae8ef2ea2175e9549181fb7731419e7b88ddf681d1bd1bce26d",
+          "size_bytes": 1015413,
+          "native_source": "bn/vault-media.png",
+          "native_source_sha256": "f502d174e8e88137c237b42bb0ae1c0a6c34dab907c899cb2fb6e197a680efff"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "09c4df3a13703db374581b9003d4870dbd8e1f7c6dc6899a36913abe8b0d91b7",
+          "size_bytes": 2975975,
+          "native_source": "bn/concept-a-later.png",
+          "native_source_sha256": "22f567e84a437529e1441493d67fc492a99665df5d7d22148a54ac815348f3c8"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "8488a843cb187ca5c3748d8f46ebc2533bc156ec9aae1b13c1c8ef46e2ea4871",
+          "size_bytes": 340330,
+          "native_source": "bn/concept-a-months.png",
+          "native_source_sha256": "dac098170adfbd685664b779e30f5e1bbfabbc9e4cb2c2537464f95d7e9fc152"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "61d549e900d6e9195e395ee4e800c2ba315200058dcb26710aee787f30d5fa5a",
+          "size_bytes": 682731,
+          "native_source": "bn/concept-a-similar.png",
+          "native_source_sha256": "c819b6537441d1f7145bb4e7706ef78e4ae6a6bf678aa3951438936d918f57c9"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "79661c10448f546662c2d6b4fe8e1938a693ebdae8dfdfea7970f7e1543e306b",
+          "size_bytes": 1383064,
+          "native_source": "bn/concept-a-collage.png",
+          "native_source_sha256": "f3eaaa749b72e276e213d1d54c4c77dc0f09831c747f87270072f2d9eabfca10"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "09188138919eb536c93dc258ce154faf0bd0ea47913854bb3ed6e1203e68785d",
+          "size_bytes": 1778590,
+          "native_source": "bn/concept-a-editor.png",
+          "native_source_sha256": "d60d384f1cf7dec606768d033493e57843feb94f2ec347ea75ce57cc8ed1d439"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "434271248e2733e0ecc5a41a1a56c54e27e76c0420957e416ae0f372fdb9ffbd",
+          "size_bytes": 715168,
+          "native_source": "bn/concept-a-games.png",
+          "native_source_sha256": "79f1eb3ae5dffbd80ce4e96665f6071a9344f84a764dab285d7118ff99abdfe4"
+        }
+      ]
+    },
+    {
+      "locale": "ca",
+      "language": "ca",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "937c7c2ac4eb83d84d59d522ea2163b71640ccc5d7248f7e91420a24e2bb4dcc",
+          "size_bytes": 1621403,
+          "native_source": "ca/concept-a-swipe.png",
+          "native_source_sha256": "fb59d72c0e90e1a9715e4b73f9b8aa022d55256748c469f2571bb6d2cb6333b1"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "f91475ed1af4faf19025017fb8e8ed85e203d68d4f0bc637b92b1fbeb02204b5",
+          "size_bytes": 570502,
+          "native_source": "ca/concept-a-large-files.png",
+          "native_source_sha256": "00f54897e78fa7d9d03e779cfada6408865e584df032555a0ee483793dcb81fc"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "5861759ee055856243e636907c85f7f943af51d06073e269464293b303be068f",
+          "size_bytes": 826331,
+          "native_source": "ca/concept-a-trash.png",
+          "native_source_sha256": "6de757a8750e67b9ed58454486f6eecd7b5c41fa5accb8c2c3a89adb3013531b"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "5984e02b7ad21a27c3d91b3e64d3c41463da7af07360f07f32d6f26d9f9a3476",
+          "size_bytes": 1023845,
+          "native_source": "ca/vault-media.png",
+          "native_source_sha256": "65518373c6f766d52d5865c936ee076b574c4f0cf7fc38fe513b68c0e2c78b78"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "788309b20a097c1d7037c95fdec07214c69dceeb71f45a7144b85b8d636f3e82",
+          "size_bytes": 2877946,
+          "native_source": "ca/concept-a-later.png",
+          "native_source_sha256": "beed43be52ebd83222b7f4e4e5b40423b332ddf5b7a9a37a19bac9a62e3847ae"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "dec46e6e2039c8e9cffbd405d007f1547010ebbf135f2fe2462fe34994b822f9",
+          "size_bytes": 333429,
+          "native_source": "ca/concept-a-months.png",
+          "native_source_sha256": "299145dc688f4488b7d1443b7348e7dfb4d3271080abb2d593d7d65a4ce546e8"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "2a34aea6bfa62edcd1dff8f026effcec2c80c701fabbad1e39dba1b0955989d9",
+          "size_bytes": 650039,
+          "native_source": "ca/concept-a-similar.png",
+          "native_source_sha256": "e2a3a73dd6857966f41e9c1f21aaa6e98dcf2edb3fff212544113d648bd0259b"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "9ed382eb3054f446521cdd7d48db438641980686df10b8d550de20373f46e21d",
+          "size_bytes": 1372412,
+          "native_source": "ca/concept-a-collage.png",
+          "native_source_sha256": "26ed811d6f78bbcdf7471e8fc1774c4fe83701f0c22b1a985eff2a6fb2426d9d"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "de44390b557b7c3ab6119d3ad737a813d514f1ed21067cc3cdc8a1ccf38ab8bd",
+          "size_bytes": 1766596,
+          "native_source": "ca/concept-a-editor.png",
+          "native_source_sha256": "b5a898d15f67a0b64b6f486af1d27ecd96eb8731ce3d3ad291d83a2e747ac1bf"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "c02c320d91eab0987561b0788c607dbc0330181dda7e6e5462092cd7421c20d8",
+          "size_bytes": 687348,
+          "native_source": "ca/concept-a-games.png",
+          "native_source_sha256": "1273d2cb2e4ece7b498700c480fc2797972adb0b3f8488a5f9d81d7d4b6ecc96"
+        }
+      ]
+    },
+    {
+      "locale": "cs",
+      "language": "cs",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "fd1ae73e4af9ab2f6b6aee5bb07ba3eb01f1e41a9c3e980241c05cb8e8bcd9ca",
+          "size_bytes": 1611973,
+          "native_source": "cs/concept-a-swipe.png",
+          "native_source_sha256": "e814fc8d532ad2efce505ce5cd38cc4c11fed776f98d01a82f10f11df492e696"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "2fffda517ed1b216f1069c31965c5caa8d00b1553c13a030fd54b275c9e60cb9",
+          "size_bytes": 569138,
+          "native_source": "cs/concept-a-large-files.png",
+          "native_source_sha256": "fd2c5b6962b3b3951dd54ac10d99f00bdceaa0220b710b52740ff800b4ba41fb"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "92b764c7e6deb3d5e6023085b7599f503f72a52fde6c3ccc05d2471b92423ddc",
+          "size_bytes": 825624,
+          "native_source": "cs/concept-a-trash.png",
+          "native_source_sha256": "46d2c4cf5db286087c21732e7cc3f8ab7caa05ef83cd2743ef4faef5593f3ac7"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "6ca404d9d69c870e137d9cf5fa76e9275b1f7009fc1582c48fdabe6fdb5078f0",
+          "size_bytes": 1014661,
+          "native_source": "cs/vault-media.png",
+          "native_source_sha256": "c64c8ce5388aa42e8fd694a45b58fb122d164d313bd15e4b5767c2ea20c0e269"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "9c4f6941672a5221a408dd9360cc41b761f1d73f21390648b7b2b8c55ebd50bc",
+          "size_bytes": 2890034,
+          "native_source": "cs/concept-a-later.png",
+          "native_source_sha256": "86f7efaa43443ad4d4a295047adcb0760569793f102008593e45445096dc0445"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "8552aab6d31c84de367a7d4f8841e3dc44b9ff32baab9e3bdf4059dcd8e6fd01",
+          "size_bytes": 326077,
+          "native_source": "cs/concept-a-months.png",
+          "native_source_sha256": "287d8252f1fbefbe0cd1c4b97d627e110afde71bf52a203e97a60aab814cdb3d"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "6172ccd47c8007fd8dde3ceb70046ddb3eab0ec0f474208555e211cd00da566c",
+          "size_bytes": 671077,
+          "native_source": "cs/concept-a-similar.png",
+          "native_source_sha256": "e57237bd247cccf153020ac9c2b9ba4ce7d58345393ecb7a3629d3bd7122d156"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "690fce2ee635f1b05bb3bdbd961a369007fbbbfdda443454dbf664cc2477db4b",
+          "size_bytes": 1374989,
+          "native_source": "cs/concept-a-collage.png",
+          "native_source_sha256": "48741aff6eb924f732786fdd90e8480323ba477fe2994da4d66db9dca74b6d34"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "7490095ccd70ab7cec2874ab73e1cc095570785a740105b1ed1ec0d63d1197cf",
+          "size_bytes": 1774515,
+          "native_source": "cs/concept-a-editor.png",
+          "native_source_sha256": "7ec1ef60a7016997d3cfb05da23518e7e4b97c66a3430eec0cb2ea9705f5de1b"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "ccddcefc37c623044075d8fc1569f24218331bab4102bdd6f1ddfdca60a82828",
+          "size_bytes": 636058,
+          "native_source": "cs/concept-a-games.png",
+          "native_source_sha256": "45168f06a797b34e15996ae90062874baf5bcd8c13b30092c21e9ff4574886d7"
+        }
+      ]
+    },
+    {
+      "locale": "da",
+      "language": "da",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "cb8c4d7b34b25b5debe874c79d6de1ac178c3d7dfdc05603fc3f8d22646b7a7d",
+          "size_bytes": 1613110,
+          "native_source": "da/concept-a-swipe.png",
+          "native_source_sha256": "03c0cb7a65203f47049d658008aa4d4270b9b68d49306e9ab89ee5d049e8aac7"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "7a90ded5a2105a2c22ee67fd0801b3b0a8255651f061820453827bfa2f2f11dc",
+          "size_bytes": 540146,
+          "native_source": "da/concept-a-large-files.png",
+          "native_source_sha256": "23b912c35a1f023af236c9bb9998bb005f6107f3830603074ee259ceb5adbf4f"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "a2b6d59be9d78d9440a3428d0a287b9dd1e5f219601183b88a439cd46b51e461",
+          "size_bytes": 823164,
+          "native_source": "da/concept-a-trash.png",
+          "native_source_sha256": "d54755d448bd1f55f11b7540ddf472dc6f4e0e14146eee2a030ec5698e8473c5"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "1aea0a3c2ded2829401367293d81529bef77eed978670b4a5e2da7e56607418c",
+          "size_bytes": 990388,
+          "native_source": "da/vault-media.png",
+          "native_source_sha256": "1c37bd5d7a36df4788ed2f39dd3e665d1e249352f6fd14c946f30b144119cbfd"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "32b68a08471cbed185d3c00f2b55962750b9c6c83399157c34076cd60d5914d0",
+          "size_bytes": 2980402,
+          "native_source": "da/concept-a-later.png",
+          "native_source_sha256": "5481ae5ed7e316e44c38419c06984245ddf9f11305c1c4a54598ecc4b52211d0"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "87b799494b50930956a793281857a1091c910eafd2ecc9797c4a2b3a2e5fde56",
+          "size_bytes": 326413,
+          "native_source": "da/concept-a-months.png",
+          "native_source_sha256": "9ea97657f2cf3f765293a07093e8c48adfe8170a70778074a05a23831bb339fd"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "ab8739e7f5d84425f4e8be4e559bc6457f8d410152dd5a2a49ecc0ded8138185",
+          "size_bytes": 654299,
+          "native_source": "da/concept-a-similar.png",
+          "native_source_sha256": "7e7eb756f37a15edc3e718906a6045f32a427e566e36228f5905adb5657a914f"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "9c02b747ed737744ff83db7fb8430737acf1aeb524e4e0464762d94eb35e6d51",
+          "size_bytes": 1374330,
+          "native_source": "da/concept-a-collage.png",
+          "native_source_sha256": "3a66d380bf9ba39f068985188d5170bc44b8c0f7f9b3adb43435dddd050c973a"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "05fe574b2e85485768c6be6494090bc4104964fbe74e001b1e4dd050400ec982",
+          "size_bytes": 1765799,
+          "native_source": "da/concept-a-editor.png",
+          "native_source_sha256": "5f695f080ad4d43d9c02c6a8e8e78dbb1c2e6ac005e49d16780bbd8757e86b3a"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "00c03ab1159bd349a6934eed124ec0998e938bdbb60a278af22d2a0527c7b635",
+          "size_bytes": 642948,
+          "native_source": "da/concept-a-games.png",
+          "native_source_sha256": "6964954f8b646c83281fdbbdebf6d17c47d17dc452b57a04811e9a13e46ecc1e"
+        }
+      ]
+    },
+    {
+      "locale": "de-DE",
+      "language": "de",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "9234f62b2b55ce4042fdcfcd796ff8c694defc82d2ff4bb12af5ffea4d3b2388",
+          "size_bytes": 1623014,
+          "native_source": "de/concept-a-swipe.png",
+          "native_source_sha256": "d096c7d345891020c3b259fb57616eda81862148eb563e6cbf351ec07f3c3d28"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "134804b6ba1695a3b7b744e6e74b43f056349b5c5ad82f2782f687825f70879d",
+          "size_bytes": 569750,
+          "native_source": "de/concept-a-large-files.png",
+          "native_source_sha256": "7df4b567601e2bed4ed0c59f911e6339dab5c7f8c9d50397fb212352fa728882"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "3825c6e42a946daf0cc8fde45f946b99b265ac31c30bd01ff0dfdbd3dc8bbbb9",
+          "size_bytes": 832707,
+          "native_source": "de/concept-a-trash.png",
+          "native_source_sha256": "a84efad76ecc30cf3a709586721f284e63f9aaf01bc12dcf286b517f9b2e68ed"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "da376c5f781118bcc53746e8e72b1bee69f75e8afcb2ab9e6d35828122376aa8",
+          "size_bytes": 1012065,
+          "native_source": "de/vault-media.png",
+          "native_source_sha256": "96851e340e09c2ebf5d321d797fbd7ae8758f11644940f9295a8902e3761cdea"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "6267782050ca8498f7096f961d6c9cc7d89e1a0addb8a310a6d8f49b384e4e9d",
+          "size_bytes": 2982639,
+          "native_source": "de/concept-a-later.png",
+          "native_source_sha256": "b6b28e6e5a23ed6a7e2ed46105ce8c5610ce16c88c87e161d68d84e1ec06f86c"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "1e8a4a3dc065d1c4af89b270d1251c7799b60fa598fad80117d6029fd7cb1b96",
+          "size_bytes": 339918,
+          "native_source": "de/concept-a-months.png",
+          "native_source_sha256": "8d26ab3d1783bc1b28099d9327285e2927fe23704a6287fb7aeff8d7021fad61"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "fd8d9e05155aec1b2622059b5e5a344264861cab9ec46d22adf933eae8177891",
+          "size_bytes": 682961,
+          "native_source": "de/concept-a-similar.png",
+          "native_source_sha256": "c28b12a7d6083721272f1f6c7429aaf7dc2b395901bf6b6e3af659fb4c2b6441"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "0273a10b7a577f4838a46d833ee55460cafe65aae15873c54c3de0b939ce88b5",
+          "size_bytes": 1384209,
+          "native_source": "de/concept-a-collage.png",
+          "native_source_sha256": "91366e7bcf45c27511e7b30e9db8e2778de6b339fe912321d3c88e4221e2cad4"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "0788d96bd6ca9e145bc9dde45d926154de3e2a2d2c392135498bcd1c90925048",
+          "size_bytes": 1774250,
+          "native_source": "de/concept-a-editor.png",
+          "native_source_sha256": "48a0d5ac2f5364635b6b480ce8e3fceda21993b8a423dadb980775c5bd9e31fc"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "1bbca6faad139161b74d54481d18151b1e55917ac888319a8ad06a95452094cb",
+          "size_bytes": 703290,
+          "native_source": "de/concept-a-games.png",
+          "native_source_sha256": "e1dbf4460e62681f05e7276a68f46ba5517d150d65772c0d4a8a493cee7ca51a"
+        }
+      ]
+    },
+    {
+      "locale": "el",
+      "language": "el",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "c0d825ee31c1b71db00c5b7c2ccbbc738600784cabad2d769ed07d0e31df3ef6",
+          "size_bytes": 1618921,
+          "native_source": "el/concept-a-swipe.png",
+          "native_source_sha256": "aad31f32067b00f8f5560c219e3b7d41963777dc08b27b192826837906504df3"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "cd6fca5729811f3a55c4621757bd45d3e9267dc63100907ad76105fa5aed19d7",
+          "size_bytes": 580228,
+          "native_source": "el/concept-a-large-files.png",
+          "native_source_sha256": "63d1f098d136a9227d92681489dab951b352ae054eb3d37f339fecf8e55baa3d"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "79ecb256abe54f6f4567a6009c3c5b4431bebc117aa4e62ac10b72fa017bacc0",
+          "size_bytes": 826931,
+          "native_source": "el/concept-a-trash.png",
+          "native_source_sha256": "225c26b9f1f1cc18a040c9b9a97214bd52205e48475a35691feeba22afa971fc"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "8e8aa75ea1f87e688da1dbd431499740c30718fe6773d0aaa8f481863f61efc8",
+          "size_bytes": 1044007,
+          "native_source": "el/vault-media.png",
+          "native_source_sha256": "ebd7164fd180c679751b2ee255357922b9c7e81780d26c68a17fb2175b41c4da"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "202fd0c6de16a7f6eabaa79d16d61613f5681f22eada4941e5dc6feff8ae2844",
+          "size_bytes": 2885042,
+          "native_source": "el/concept-a-later.png",
+          "native_source_sha256": "17ce8722875282e41978debc8ef9c34922b22e2bbdae7aa49395fc661b5ed030"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "48fca047618b2892a9127d0c107dc231b16192563641dae64e13fae361528590",
+          "size_bytes": 363744,
+          "native_source": "el/concept-a-months.png",
+          "native_source_sha256": "affbc7b423efe9f31ce0fec6ed5119459cf224515a10e29b3249dea2625ce1f2"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "74f71130234f48ea0778aae618de051c59f9d553854ddd5bdda7d0b16d898750",
+          "size_bytes": 716019,
+          "native_source": "el/concept-a-similar.png",
+          "native_source_sha256": "3eb26c0adee7b1383117261ddf685474277e6efaa073ff339003f4f9b5474143"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "6e51e5e70cb0e518011a1392e5edf4c1cb62f30c4b8a1198c8174d9384658bba",
+          "size_bytes": 1380656,
+          "native_source": "el/concept-a-collage.png",
+          "native_source_sha256": "a89510894f2eb78339d98d380fe98b83f0f65d981c5ab59cadc96e154472f018"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "de2cbb1521e79de91ce290b45a4c67fc2ed25de1d45df5b80fb69e639ef01967",
+          "size_bytes": 1769099,
+          "native_source": "el/concept-a-editor.png",
+          "native_source_sha256": "7dd77b8f32f75a2fc31a5f2fbc7d0d698a14d8cee8ec3cadccade5489d51603f"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "a4a3dcf0ea75ddef138eb66a0b6919ce298c4f56ab7af7416681c4eb71db2402",
+          "size_bytes": 684215,
+          "native_source": "el/concept-a-games.png",
+          "native_source_sha256": "ad289f1249a26127d6a3949e41d1c18e51902c0ae7d2fcd09dcf06a663bede0a"
+        }
+      ]
+    },
+    {
+      "locale": "en-AU",
+      "language": "en",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "818ac5e69ac952223b37601cd36f04d93817eee7fafcbd84caa7fd80a6d05af6",
+          "size_bytes": 1416704,
+          "native_source": "r5/en-US/01-swipe.png",
+          "native_source_sha256": "900922828f0ebd520c738e0d1011b49465f8e9bf1000801ee793e42f1703b9e0"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "edec00aa29cb71211af508ebfda057d5e94b3031fe9224c46a1ed54b72f799ad",
+          "size_bytes": 578935,
+          "native_source": "r5/en-US/02-duplicates-large-files.png",
+          "native_source_sha256": "682541da01aeb020f04c65b9ec039295bb368e195465bcd2abf7b485426d0b18"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "7ebde7455aa369b78bb60541132358ccbe1327d0226dade884dffa13f024919f",
+          "size_bytes": 1457707,
+          "native_source": "r5/en-US/03-confirm-delete.png",
+          "native_source_sha256": "1d4ae5bf368d8126d951ec5bcf69bf24a037e5ece024443ca2b4a6666ac14144"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "ac6c8db2a7dbf5cf2fde80191ff4dc6b562c9048486dd99798333c40c849a905",
+          "size_bytes": 1000325,
+          "native_source": "r5/en-US/04-vault.png",
+          "native_source_sha256": "034086976e33b33314c973f86fc485b229079b989a8038591d81754c53960a1a"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "85d15b9520ddbae8e30324a3829a56000b071185910fdcf10de40c8e544bb350",
+          "size_bytes": 2892260,
+          "native_source": "r5/en-US/05-later.png",
+          "native_source_sha256": "50df852e936e7a474941c707dcb8ab974ae6c5f23734eba6184fea3ce0113c96"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "5df691fd836f4a3b0809fbe5f94e06e5cdd5e7095db548ad6b082e32eed73980",
+          "size_bytes": 308795,
+          "native_source": "r5/en-US/06-months.png",
+          "native_source_sha256": "6700add46b5dab4a19860a974c53ba0180ad76ce95997443d97e9f76269dc3b9"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "9993672c58c65349389f600b6a5dff4fa39a5138aca7628b178488b00d103304",
+          "size_bytes": 657267,
+          "native_source": "r5/en-US/07-analysis.png",
+          "native_source_sha256": "bd47ed099f47a0b59d2233bdeb6209b3c8136da23e1b1126afe3c255327a1d57"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "4b6f1041daa69e36f175a126076647d04807d74f473bce7cdef55625924152aa",
+          "size_bytes": 1379140,
+          "native_source": "r5/en-US/08-collage.png",
+          "native_source_sha256": "bf6465db9764167bac5517e47a26913d5f0bfbfc412704a713fc076eb105b98c"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "93ae3ab0d01c39b96396287866a377d33c503006b664894e487edfa048afcd81",
+          "size_bytes": 1773469,
+          "native_source": "r5/en-US/09-editor.png",
+          "native_source_sha256": "a070d4a629dc6ce6483f5dc4ba93c4ea1c1054249790b7102b529ea6bdc1ba38"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "073b2381b647826094602fa000a35280bfbb5362d661d68fda9a39520a5020b3",
+          "size_bytes": 692414,
+          "native_source": "r5/en-US/10-games.png",
+          "native_source_sha256": "87c900b527c32a6f35028d7adb864abea2d87bd0eb5295a16b2892b39393e727"
+        }
+      ]
+    },
+    {
+      "locale": "en-CA",
+      "language": "en",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "900922828f0ebd520c738e0d1011b49465f8e9bf1000801ee793e42f1703b9e0",
+          "size_bytes": 1410181,
+          "native_source": "r5/en-US/01-swipe.png",
+          "native_source_sha256": "900922828f0ebd520c738e0d1011b49465f8e9bf1000801ee793e42f1703b9e0"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "682541da01aeb020f04c65b9ec039295bb368e195465bcd2abf7b485426d0b18",
+          "size_bytes": 577885,
+          "native_source": "r5/en-US/02-duplicates-large-files.png",
+          "native_source_sha256": "682541da01aeb020f04c65b9ec039295bb368e195465bcd2abf7b485426d0b18"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "1d4ae5bf368d8126d951ec5bcf69bf24a037e5ece024443ca2b4a6666ac14144",
+          "size_bytes": 1449304,
+          "native_source": "r5/en-US/03-confirm-delete.png",
+          "native_source_sha256": "1d4ae5bf368d8126d951ec5bcf69bf24a037e5ece024443ca2b4a6666ac14144"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "034086976e33b33314c973f86fc485b229079b989a8038591d81754c53960a1a",
+          "size_bytes": 998318,
+          "native_source": "r5/en-US/04-vault.png",
+          "native_source_sha256": "034086976e33b33314c973f86fc485b229079b989a8038591d81754c53960a1a"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "50df852e936e7a474941c707dcb8ab974ae6c5f23734eba6184fea3ce0113c96",
+          "size_bytes": 2890530,
+          "native_source": "r5/en-US/05-later.png",
+          "native_source_sha256": "50df852e936e7a474941c707dcb8ab974ae6c5f23734eba6184fea3ce0113c96"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "6700add46b5dab4a19860a974c53ba0180ad76ce95997443d97e9f76269dc3b9",
+          "size_bytes": 309338,
+          "native_source": "r5/en-US/06-months.png",
+          "native_source_sha256": "6700add46b5dab4a19860a974c53ba0180ad76ce95997443d97e9f76269dc3b9"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "bd47ed099f47a0b59d2233bdeb6209b3c8136da23e1b1126afe3c255327a1d57",
+          "size_bytes": 651628,
+          "native_source": "r5/en-US/07-analysis.png",
+          "native_source_sha256": "bd47ed099f47a0b59d2233bdeb6209b3c8136da23e1b1126afe3c255327a1d57"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "bf6465db9764167bac5517e47a26913d5f0bfbfc412704a713fc076eb105b98c",
+          "size_bytes": 1376303,
+          "native_source": "r5/en-US/08-collage.png",
+          "native_source_sha256": "bf6465db9764167bac5517e47a26913d5f0bfbfc412704a713fc076eb105b98c"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "a070d4a629dc6ce6483f5dc4ba93c4ea1c1054249790b7102b529ea6bdc1ba38",
+          "size_bytes": 1767353,
+          "native_source": "r5/en-US/09-editor.png",
+          "native_source_sha256": "a070d4a629dc6ce6483f5dc4ba93c4ea1c1054249790b7102b529ea6bdc1ba38"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "87c900b527c32a6f35028d7adb864abea2d87bd0eb5295a16b2892b39393e727",
+          "size_bytes": 685440,
+          "native_source": "r5/en-US/10-games.png",
+          "native_source_sha256": "87c900b527c32a6f35028d7adb864abea2d87bd0eb5295a16b2892b39393e727"
+        }
+      ]
+    },
+    {
+      "locale": "en-GB",
+      "language": "en",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "900922828f0ebd520c738e0d1011b49465f8e9bf1000801ee793e42f1703b9e0",
+          "size_bytes": 1410181,
+          "native_source": "r5/en-US/01-swipe.png",
+          "native_source_sha256": "900922828f0ebd520c738e0d1011b49465f8e9bf1000801ee793e42f1703b9e0"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "682541da01aeb020f04c65b9ec039295bb368e195465bcd2abf7b485426d0b18",
+          "size_bytes": 577885,
+          "native_source": "r5/en-US/02-duplicates-large-files.png",
+          "native_source_sha256": "682541da01aeb020f04c65b9ec039295bb368e195465bcd2abf7b485426d0b18"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "1d4ae5bf368d8126d951ec5bcf69bf24a037e5ece024443ca2b4a6666ac14144",
+          "size_bytes": 1449304,
+          "native_source": "r5/en-US/03-confirm-delete.png",
+          "native_source_sha256": "1d4ae5bf368d8126d951ec5bcf69bf24a037e5ece024443ca2b4a6666ac14144"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "034086976e33b33314c973f86fc485b229079b989a8038591d81754c53960a1a",
+          "size_bytes": 998318,
+          "native_source": "r5/en-US/04-vault.png",
+          "native_source_sha256": "034086976e33b33314c973f86fc485b229079b989a8038591d81754c53960a1a"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "50df852e936e7a474941c707dcb8ab974ae6c5f23734eba6184fea3ce0113c96",
+          "size_bytes": 2890530,
+          "native_source": "r5/en-US/05-later.png",
+          "native_source_sha256": "50df852e936e7a474941c707dcb8ab974ae6c5f23734eba6184fea3ce0113c96"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "6700add46b5dab4a19860a974c53ba0180ad76ce95997443d97e9f76269dc3b9",
+          "size_bytes": 309338,
+          "native_source": "r5/en-US/06-months.png",
+          "native_source_sha256": "6700add46b5dab4a19860a974c53ba0180ad76ce95997443d97e9f76269dc3b9"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "bd47ed099f47a0b59d2233bdeb6209b3c8136da23e1b1126afe3c255327a1d57",
+          "size_bytes": 651628,
+          "native_source": "r5/en-US/07-analysis.png",
+          "native_source_sha256": "bd47ed099f47a0b59d2233bdeb6209b3c8136da23e1b1126afe3c255327a1d57"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "bf6465db9764167bac5517e47a26913d5f0bfbfc412704a713fc076eb105b98c",
+          "size_bytes": 1376303,
+          "native_source": "r5/en-US/08-collage.png",
+          "native_source_sha256": "bf6465db9764167bac5517e47a26913d5f0bfbfc412704a713fc076eb105b98c"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "a070d4a629dc6ce6483f5dc4ba93c4ea1c1054249790b7102b529ea6bdc1ba38",
+          "size_bytes": 1767353,
+          "native_source": "r5/en-US/09-editor.png",
+          "native_source_sha256": "a070d4a629dc6ce6483f5dc4ba93c4ea1c1054249790b7102b529ea6bdc1ba38"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "87c900b527c32a6f35028d7adb864abea2d87bd0eb5295a16b2892b39393e727",
+          "size_bytes": 685440,
+          "native_source": "r5/en-US/10-games.png",
+          "native_source_sha256": "87c900b527c32a6f35028d7adb864abea2d87bd0eb5295a16b2892b39393e727"
+        }
+      ]
+    },
+    {
+      "locale": "en-US",
+      "language": "en",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "900922828f0ebd520c738e0d1011b49465f8e9bf1000801ee793e42f1703b9e0",
+          "size_bytes": 1410181,
+          "native_source": "r5/en-US/01-swipe.png",
+          "native_source_sha256": "900922828f0ebd520c738e0d1011b49465f8e9bf1000801ee793e42f1703b9e0"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "682541da01aeb020f04c65b9ec039295bb368e195465bcd2abf7b485426d0b18",
+          "size_bytes": 577885,
+          "native_source": "r5/en-US/02-duplicates-large-files.png",
+          "native_source_sha256": "682541da01aeb020f04c65b9ec039295bb368e195465bcd2abf7b485426d0b18"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "1d4ae5bf368d8126d951ec5bcf69bf24a037e5ece024443ca2b4a6666ac14144",
+          "size_bytes": 1449304,
+          "native_source": "r5/en-US/03-confirm-delete.png",
+          "native_source_sha256": "1d4ae5bf368d8126d951ec5bcf69bf24a037e5ece024443ca2b4a6666ac14144"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "034086976e33b33314c973f86fc485b229079b989a8038591d81754c53960a1a",
+          "size_bytes": 998318,
+          "native_source": "r5/en-US/04-vault.png",
+          "native_source_sha256": "034086976e33b33314c973f86fc485b229079b989a8038591d81754c53960a1a"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "50df852e936e7a474941c707dcb8ab974ae6c5f23734eba6184fea3ce0113c96",
+          "size_bytes": 2890530,
+          "native_source": "r5/en-US/05-later.png",
+          "native_source_sha256": "50df852e936e7a474941c707dcb8ab974ae6c5f23734eba6184fea3ce0113c96"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "6700add46b5dab4a19860a974c53ba0180ad76ce95997443d97e9f76269dc3b9",
+          "size_bytes": 309338,
+          "native_source": "r5/en-US/06-months.png",
+          "native_source_sha256": "6700add46b5dab4a19860a974c53ba0180ad76ce95997443d97e9f76269dc3b9"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "bd47ed099f47a0b59d2233bdeb6209b3c8136da23e1b1126afe3c255327a1d57",
+          "size_bytes": 651628,
+          "native_source": "r5/en-US/07-analysis.png",
+          "native_source_sha256": "bd47ed099f47a0b59d2233bdeb6209b3c8136da23e1b1126afe3c255327a1d57"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "bf6465db9764167bac5517e47a26913d5f0bfbfc412704a713fc076eb105b98c",
+          "size_bytes": 1376303,
+          "native_source": "r5/en-US/08-collage.png",
+          "native_source_sha256": "bf6465db9764167bac5517e47a26913d5f0bfbfc412704a713fc076eb105b98c"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "a070d4a629dc6ce6483f5dc4ba93c4ea1c1054249790b7102b529ea6bdc1ba38",
+          "size_bytes": 1767353,
+          "native_source": "r5/en-US/09-editor.png",
+          "native_source_sha256": "a070d4a629dc6ce6483f5dc4ba93c4ea1c1054249790b7102b529ea6bdc1ba38"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "87c900b527c32a6f35028d7adb864abea2d87bd0eb5295a16b2892b39393e727",
+          "size_bytes": 685440,
+          "native_source": "r5/en-US/10-games.png",
+          "native_source_sha256": "87c900b527c32a6f35028d7adb864abea2d87bd0eb5295a16b2892b39393e727"
+        }
+      ]
+    },
+    {
+      "locale": "es-ES",
+      "language": "es",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "b3a90d16cd17244dd428802f1c1981777b5bf1ec274958091d567982babfb11c",
+          "size_bytes": 1618763,
+          "native_source": "es/concept-a-swipe.png",
+          "native_source_sha256": "7077349bc3a3241f35096623c0e52eeb8a3c3505fa107328d42ca12f5a54c577"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "8e6f1a420f1f3bc08029f216bf251a437487bea1a2c185960932d350fed60118",
+          "size_bytes": 578497,
+          "native_source": "es/concept-a-large-files.png",
+          "native_source_sha256": "9a956f5ec1a2fd6713f629007506f58f5dd969c4fc7fecfec971bf204ffba394"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "b87740a631df6d258b1c100f4cb081834e373ff2c970976f18e5924288eff352",
+          "size_bytes": 824801,
+          "native_source": "es/concept-a-trash.png",
+          "native_source_sha256": "9bbe4a579b046e4a2ead920d5912c2b1f6fbc1f8cd77157e8a316feffbb1a916"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "fc8a22d270cddae2170d9364c5d1dce7b80e6950c409df279316ee7cfd10fdee",
+          "size_bytes": 1025290,
+          "native_source": "es/vault-media.png",
+          "native_source_sha256": "c37d691839edaf106b53a0020b4d61c7ffd39784d916f055c8a9a785ed48a460"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "5246e97b5976b835b3636c9ede6f9501db8806b5b577361a6b0647a1173346ac",
+          "size_bytes": 2875867,
+          "native_source": "es/concept-a-later.png",
+          "native_source_sha256": "b6b4ab5348a3a34b8c61c1d1bbadd138c11fb2edf809a2beebf87a86bfe9a860"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "69fe11f9a0eeeee097862208b1b1fdcb92683ee86ac49d7f8c1945a358f9450c",
+          "size_bytes": 328610,
+          "native_source": "es/concept-a-months.png",
+          "native_source_sha256": "c53c159d9b3baee7f858d9360347bc51035b94a5af03a8f65efde08065fef50c"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "d46660fafd44a36a88061ef81b755e54932cc28efe792c5732d40a8879ea07f3",
+          "size_bytes": 668562,
+          "native_source": "es/concept-a-similar.png",
+          "native_source_sha256": "ff3a2be78ec07553c84ce19af61e21959d56bfaf1846cef2c4548671ca44699e"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "f3e9c4268347782f01ac41d2e69c95d0673a635be6a59decfe3b8f23ea4675cf",
+          "size_bytes": 1376892,
+          "native_source": "es/concept-a-collage.png",
+          "native_source_sha256": "6a4a00649debcd0710a5a394100d3691daf31f453c0060141314f547c71a9f6e"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "8226afe0112c60860b48b503002b783885f2bae27a6560039af6b39ce0d9dec3",
+          "size_bytes": 1772332,
+          "native_source": "es/concept-a-editor.png",
+          "native_source_sha256": "0bec05735209941cdc3e23b5deba1e0c41918f0429fa093cd8a622bec28d5110"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "ed910f1347937e64094061f3691f252c1724c04a7b0bc8281376a3fdb6d16891",
+          "size_bytes": 683238,
+          "native_source": "es/concept-a-games.png",
+          "native_source_sha256": "6a3b2857b154f0b33e1c53efee3a5b985c0c5155c8fbd086f1e0d2d3a4e24801"
+        }
+      ]
+    },
+    {
+      "locale": "es-MX",
+      "language": "es",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "ba501e42eecc92fdcaa3b6f40888e22a0904c472531601b09d5e5491227cabbb",
+          "size_bytes": 1618141,
+          "native_source": "es/concept-a-swipe.png",
+          "native_source_sha256": "7077349bc3a3241f35096623c0e52eeb8a3c3505fa107328d42ca12f5a54c577"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "7b209258af49725c169f1920e9247b885b9601fd456b1ca7228f3a7474283fc7",
+          "size_bytes": 578694,
+          "native_source": "es/concept-a-large-files.png",
+          "native_source_sha256": "9a956f5ec1a2fd6713f629007506f58f5dd969c4fc7fecfec971bf204ffba394"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "ad8ac2485beb0f62dc0f6330d163c0e4b108f40b0c0ce525fb66a73715a9eb0d",
+          "size_bytes": 822757,
+          "native_source": "es/concept-a-trash.png",
+          "native_source_sha256": "9bbe4a579b046e4a2ead920d5912c2b1f6fbc1f8cd77157e8a316feffbb1a916"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "59c6bec82bc3724e8baf1f42af3ca2e3e37da6b6d33a6f8694c6305ed5e87845",
+          "size_bytes": 1020146,
+          "native_source": "es/vault-media.png",
+          "native_source_sha256": "c37d691839edaf106b53a0020b4d61c7ffd39784d916f055c8a9a785ed48a460"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "702ee5347903d2776a272b1fdf63597dd1d155ec07e2834a4031f0b0ccc78d0c",
+          "size_bytes": 2872097,
+          "native_source": "es/concept-a-later.png",
+          "native_source_sha256": "b6b4ab5348a3a34b8c61c1d1bbadd138c11fb2edf809a2beebf87a86bfe9a860"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "99c4e4d3901cac12d9d599f9fdef710ccce9dd135415028f030c4118b71c5bff",
+          "size_bytes": 329061,
+          "native_source": "es/concept-a-months.png",
+          "native_source_sha256": "c53c159d9b3baee7f858d9360347bc51035b94a5af03a8f65efde08065fef50c"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "705a1cf29ac52adc1959af6a4bdeba8ede7cf118542dd4f2f4d40deeb4acfb2a",
+          "size_bytes": 667566,
+          "native_source": "es/concept-a-similar.png",
+          "native_source_sha256": "ff3a2be78ec07553c84ce19af61e21959d56bfaf1846cef2c4548671ca44699e"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "81cba2ceb85d0fe376626fcc358790b31130bf0e7dec3d8d39a51332d0ab2e59",
+          "size_bytes": 1376554,
+          "native_source": "es/concept-a-collage.png",
+          "native_source_sha256": "6a4a00649debcd0710a5a394100d3691daf31f453c0060141314f547c71a9f6e"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "d5547496c62c489742e7d4471fd1a05058dfc2bbfef76e23238a7e625fd1c172",
+          "size_bytes": 1769146,
+          "native_source": "es/concept-a-editor.png",
+          "native_source_sha256": "0bec05735209941cdc3e23b5deba1e0c41918f0429fa093cd8a622bec28d5110"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "a69d7061dc2fcc240c092c10575201895651c18cb55765ed4242c85eb87dbc86",
+          "size_bytes": 689970,
+          "native_source": "es/concept-a-games.png",
+          "native_source_sha256": "6a3b2857b154f0b33e1c53efee3a5b985c0c5155c8fbd086f1e0d2d3a4e24801"
+        }
+      ]
+    },
+    {
+      "locale": "fi",
+      "language": "fi",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "d7365a540cf8998c45b3f5b096a3eb70e8e99a55f93bbe44245c9710e5a7f02f",
+          "size_bytes": 1616810,
+          "native_source": "fi/concept-a-swipe.png",
+          "native_source_sha256": "3112a1665ebc63073b06f9f2cddceda521f8870fe81bb3364daf83b20b0222d4"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "b903132e4ae9591bde268d7869fb5f19cc3116e400ab08b2e4af893f03cb15c4",
+          "size_bytes": 561511,
+          "native_source": "fi/concept-a-large-files.png",
+          "native_source_sha256": "0adcfd02d997fbb181ebbbf26a7554b067f2c596bb5120d3c99a831c8466aa9a"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "07ac79bb9471b2b38f3ae21dc4945fac51ceb5162792f0dd60b6e80cd735e7f4",
+          "size_bytes": 842272,
+          "native_source": "fi/concept-a-trash.png",
+          "native_source_sha256": "1624f3c74db56200d3dec8838cdc93dcbe145ee30f383e1bc158597558c5bfc0"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "e695ab632202a0c7da5959f04d582bde5f2a41084fad6e300f441eb01e243164",
+          "size_bytes": 1004097,
+          "native_source": "fi/vault-media.png",
+          "native_source_sha256": "7d32fbe29e7ed86d2b10ffb1fec184cf875d554629eae4d6d86fe7c07fde7c39"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "8bfd7ab2991604cfa111bc0f61ff388c5ac45b1a0ba6dcb499b425b21623b0da",
+          "size_bytes": 2861668,
+          "native_source": "fi/concept-a-later.png",
+          "native_source_sha256": "b3508ee9a071423510702e7ec025459bb983935acbdbd9ef6ba965efa57272ea"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "ff57c2d0633071bcdbdbe09929218cd542dfc95e6312a275b30029bdd5b9cd84",
+          "size_bytes": 327783,
+          "native_source": "fi/concept-a-months.png",
+          "native_source_sha256": "bc9d6f6eeb4851fcdc7909b065221a49fa9072d6f0c523ae1b7e2b6cf43ea93f"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "f0522fc76a588de526845df266382ae41784092cb53bb52395b55f5c1c5ca4a4",
+          "size_bytes": 662005,
+          "native_source": "fi/concept-a-similar.png",
+          "native_source_sha256": "cb1ad2652806119ea3db6525c20cbd643e3db19a04f8a87b304b57787648b719"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "70cac4b683f4b0f7d27105c1c24919d242ba592dfbebaad0508baa8a70fac4fc",
+          "size_bytes": 1366133,
+          "native_source": "fi/concept-a-collage.png",
+          "native_source_sha256": "d91bb97dbcca1efe572c823a507ea4462a2375fce0c61bd4960f5b4701edfd98"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "5c345c8f3340ad4f5c680da5b749267b0d30f78585eac1aabc9ea6eb2efc3107",
+          "size_bytes": 1771993,
+          "native_source": "fi/concept-a-editor.png",
+          "native_source_sha256": "cd10563fd5c2518acf282e258ff7d57b2c93d4784dff2af886113ea56fa9d516"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "a9e5d546bece85aeed29c89bbf3d4dc84ab162c6a741c99df4b22704898a6f32",
+          "size_bytes": 627966,
+          "native_source": "fi/concept-a-games.png",
+          "native_source_sha256": "9ebaddc15aeef53ac917abb88422e635d7aaa8271ae6c8fafdf2d3ef2dbada48"
+        }
+      ]
+    },
+    {
+      "locale": "fr-CA",
+      "language": "fr",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "cc2f03064b350ceb293a5cd8b6265397b0e0f41b856d92a5f11fa19eecc73789",
+          "size_bytes": 1612096,
+          "native_source": "fr/concept-a-swipe.png",
+          "native_source_sha256": "5f09988e3c465aec875267947e74a1d9870f5aeb8cfc73ceafeec1bc5ebc2622"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "75f664fe2da46eb3416a8a0fc4235b9f6cacf5ab0a533c206add179f6fa74968",
+          "size_bytes": 561478,
+          "native_source": "fr/concept-a-large-files.png",
+          "native_source_sha256": "9e5b1cd79c625b763cd51e71d3a9565fe9e2ad1ec7f755b3766fd773b016d233"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "a20779e200e0314ca71a097a0bb186628a8fff134fa279d1423316cffa3eab45",
+          "size_bytes": 838444,
+          "native_source": "fr/concept-a-trash.png",
+          "native_source_sha256": "1c30b70ed861ad9bfc46f9068b5eaafc71fac4c682c0f32c1bd71b34949c3cd1"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "c5bfcdd8dbd0c44f91d25250dbf1240638305aa57249139ba5b85dcc902c5a11",
+          "size_bytes": 1015928,
+          "native_source": "fr/vault-media.png",
+          "native_source_sha256": "88e9a4bd8167a72e15b99710e7140aaf103092ad599e97eea60ea78fec145659"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "e8c77def0ee3b19099d736953fe4e3e1bc9267b2fe5257c7b107a3ec0830727c",
+          "size_bytes": 2963212,
+          "native_source": "fr/concept-a-later.png",
+          "native_source_sha256": "24c0b843788dd194a60909c34158c9246775852356ea67fd5c117f8f7150668c"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "a7278b8172f3b4d9d35ecef2da7196500810460c77387e1380a5cf707a7c120c",
+          "size_bytes": 333318,
+          "native_source": "fr/concept-a-months.png",
+          "native_source_sha256": "2fc4493de5ffdd659ac83a8b7b21e70a806e2e224a1981761175c7b937bb3b22"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "4a67f7f717ea2990547e444acf065a7592d65ff04a18ff05e0b9c76f3a21b95b",
+          "size_bytes": 675868,
+          "native_source": "fr/concept-a-similar.png",
+          "native_source_sha256": "5d48c95996ee818aa73d153654ef69cf4507799ca7cc36343cad3e8bee06a35b"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "7609df8b62eb428bbff254407d705d5d75e765d68b2d5230d89b136057306196",
+          "size_bytes": 1377530,
+          "native_source": "fr/concept-a-collage.png",
+          "native_source_sha256": "f2b6689fa3136a0e9dd4a82e2a7671998bd140412dd99eab950f3fb7c577c4d8"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "6b2901f839069037cd06932bb6da4fc92bf13bf85be538dfb4ce71cacb736a44",
+          "size_bytes": 1769835,
+          "native_source": "fr/concept-a-editor.png",
+          "native_source_sha256": "145df2c42ce467d9427171a1ff2dd3940497419f345fc877f953d97869523775"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "11a3792f8f032d3276243119c4111b711121233362475260c36d6d84b8525521",
+          "size_bytes": 644193,
+          "native_source": "fr/concept-a-games.png",
+          "native_source_sha256": "a2e9223b2a4bceb5bdf513c022c6a6a66bf155bbb9e91c268dae762e10bb641e"
+        }
+      ]
+    },
+    {
+      "locale": "fr-FR",
+      "language": "fr",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "30732d51f9fb6280ffd3d31454e320728be21a8394cca748f3ed834d85685c3a",
+          "size_bytes": 1608313,
+          "native_source": "fr/concept-a-swipe.png",
+          "native_source_sha256": "5f09988e3c465aec875267947e74a1d9870f5aeb8cfc73ceafeec1bc5ebc2622"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "f35dbdd5e87dc0d017d7ff0d045b69c65271026294aa224fc50a317ec4defade",
+          "size_bytes": 563010,
+          "native_source": "fr/concept-a-large-files.png",
+          "native_source_sha256": "9e5b1cd79c625b763cd51e71d3a9565fe9e2ad1ec7f755b3766fd773b016d233"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "b9c2f8f468a04173a27c50cf7afdc8cd1ca149311b9f764a86f5def47e614ad5",
+          "size_bytes": 839308,
+          "native_source": "fr/concept-a-trash.png",
+          "native_source_sha256": "1c30b70ed861ad9bfc46f9068b5eaafc71fac4c682c0f32c1bd71b34949c3cd1"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "713f7caf0a620fefbe31f5f7d212a21d926a0aa70f468b087d3b4caab3e2f08f",
+          "size_bytes": 1016913,
+          "native_source": "fr/vault-media.png",
+          "native_source_sha256": "88e9a4bd8167a72e15b99710e7140aaf103092ad599e97eea60ea78fec145659"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "c9044c32a5cccf118ee7541de3e69c052d141b75bd7d978e142f5aa8a4479dd9",
+          "size_bytes": 2964254,
+          "native_source": "fr/concept-a-later.png",
+          "native_source_sha256": "24c0b843788dd194a60909c34158c9246775852356ea67fd5c117f8f7150668c"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "055e7ec21c64e175f8e8dbccf300d3065923e7afbc9ebfbf2727d84a84f9ecb4",
+          "size_bytes": 333332,
+          "native_source": "fr/concept-a-months.png",
+          "native_source_sha256": "2fc4493de5ffdd659ac83a8b7b21e70a806e2e224a1981761175c7b937bb3b22"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "0260da3c0c44c1c843002b81b1466313b356d0d6041bf88f96a8d6135817abf3",
+          "size_bytes": 676457,
+          "native_source": "fr/concept-a-similar.png",
+          "native_source_sha256": "5d48c95996ee818aa73d153654ef69cf4507799ca7cc36343cad3e8bee06a35b"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "57de3ee087a4a0cad0a7f93c7b3def07fa8618b39462116e28acf3bc9da0a284",
+          "size_bytes": 1378897,
+          "native_source": "fr/concept-a-collage.png",
+          "native_source_sha256": "f2b6689fa3136a0e9dd4a82e2a7671998bd140412dd99eab950f3fb7c577c4d8"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "293411612ad4e6a2de150e8ff83b9207ca1fc4d2030d109711f95c4f2209f539",
+          "size_bytes": 1771212,
+          "native_source": "fr/concept-a-editor.png",
+          "native_source_sha256": "145df2c42ce467d9427171a1ff2dd3940497419f345fc877f953d97869523775"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "15af4a0c08cf50c675d037e114f007bda29c033ba6fd39ec11a6c0955a74deda",
+          "size_bytes": 644230,
+          "native_source": "fr/concept-a-games.png",
+          "native_source_sha256": "a2e9223b2a4bceb5bdf513c022c6a6a66bf155bbb9e91c268dae762e10bb641e"
+        }
+      ]
+    },
+    {
+      "locale": "gu-IN",
+      "language": "gu",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "c2744c2d480f0bae7120d21ea37b0e63300879214a4ee09ad16565bbcc532ab9",
+          "size_bytes": 1620008,
+          "native_source": "gu/concept-a-swipe.png",
+          "native_source_sha256": "aa13cc724fd39e1c1eca0f0c9687bd5d0e3fa85a3ecb16f81a3ea8e874e29239"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "8bdbd8e29871bb009a62d0604dfa52f5056401d060fc2c7c681bff81a95073ed",
+          "size_bytes": 546841,
+          "native_source": "gu/concept-a-large-files.png",
+          "native_source_sha256": "1c8b87abdf4a11ae8db095649684bdf914e58fbeb31281aa138eea90dd9dcb27"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "cb181aa4254d11f82afff2c2e9ac07bb6df154be63e6d700ae0ddeebefd7652d",
+          "size_bytes": 804997,
+          "native_source": "gu/concept-a-trash.png",
+          "native_source_sha256": "aa07a8773ea4b246b89bf6d42fe623d1c5d84f493ed382cbb10475b250b8b701"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "e6be23b492e03a05182de4976c36e0f3c9a68507bae287f3a4b3dd20dcd66848",
+          "size_bytes": 996538,
+          "native_source": "gu/vault-media.png",
+          "native_source_sha256": "8d92eec82fcad53be4e7d29f28b8392aed1d4ba18e6a581d1da5d32ecbb4aba8"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "8dc164578704fb42b5ae7c5540062a442617d4cadac5e78fc88c475f1a28c609",
+          "size_bytes": 3001697,
+          "native_source": "gu/concept-a-later.png",
+          "native_source_sha256": "78cf8f015cb7b95050f98dcaeaa44dbf999f3f4c7ef06b1f79f474aa320a1f21"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "22bfd6d7b539db502cd715083ec18f957dd926ded22b7c3ef066cab92bbdbd16",
+          "size_bytes": 291995,
+          "native_source": "gu/concept-a-months.png",
+          "native_source_sha256": "5d1e07a324da6bda47805e7631cf0a21d151a6d39b157a01210ce5da27b3df75"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "4045ab45cbb951543426cf9bc9002b71bd3337e231cc0594b2e90802e959200d",
+          "size_bytes": 639360,
+          "native_source": "gu/concept-a-similar.png",
+          "native_source_sha256": "ee377c487d2ba973a5f6a4fb14ca4887f7974478b0a8ccf55e83aa8e60a87d1a"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "a37750b541c53f03bf8dcd201db86f7557fcb1c20d9f422bb69b5980140e69bd",
+          "size_bytes": 1375861,
+          "native_source": "gu/concept-a-collage.png",
+          "native_source_sha256": "b2a41a144a4a15ccdf12b495997b03f8ef508f7c65ad0b6ee071034aba57a94c"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "27a9bef5e836a84bcffbefcd7f8ec98ad32de3e617a3d66f2fa3c08bbf327e0b",
+          "size_bytes": 1772955,
+          "native_source": "gu/concept-a-editor.png",
+          "native_source_sha256": "7f875c890ccf27c4e307f964eab45aa265e1cd3fcc0133b5c046803cd0439049"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "1dac4b1e90142a7a93a4c7295422f66f88b5bcfaf5a8fd9c445ee48d45988275",
+          "size_bytes": 675690,
+          "native_source": "gu/concept-a-games.png",
+          "native_source_sha256": "110dc62c0a44e2e3d025c2183d1518665b0000abf79f1e9fcafba88cfc1a054e"
+        }
+      ]
+    },
+    {
+      "locale": "he",
+      "language": "he",
+      "rtl": true,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "0006c57d200fe34335243bdbad32d8986d464487b46b3069d33ef991b50af9e6",
+          "size_bytes": 1567238,
+          "native_source": "he/concept-a-swipe.png",
+          "native_source_sha256": "bc367a3591bdbb5f82ced1c2b194914a667c9b7054eb4a01a8263382e4762c00"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "60db7338fe95be5d956718fd23c916e1f5cd1d7ad274b997d08691c8ba376896",
+          "size_bytes": 504209,
+          "native_source": "he/concept-a-large-files.png",
+          "native_source_sha256": "0ebce4ac0a594206573c4407f40bc7d0e9663e63bc7fc509f46d8c00d1052157"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "c30a0d53ef2c952a063d614664fdb23ce5ee32624c0284a98e9af47ba324608a",
+          "size_bytes": 712541,
+          "native_source": "he/concept-a-trash.png",
+          "native_source_sha256": "c54a7b09c28584a5254c2dd24133af2663c184691875c673b2bd861d781ae12e"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "49bb22962311e92d98f653a883ce21d5db56395adaf1b76d97eb37f1fe4982e9",
+          "size_bytes": 971981,
+          "native_source": "he/vault-media.png",
+          "native_source_sha256": "95e9435cbaf04b30e8ccc0e457db7325710d51b622a03d4c728446742549a105"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "7d12f639aded531f1e84e750b04fe8f4b2fcfd959bb95dd8596f1242880b25d5",
+          "size_bytes": 2981096,
+          "native_source": "he/concept-a-later.png",
+          "native_source_sha256": "8c1fefa189cc647134cb43072aca0347cd27917613d26db581bb16c1b50025fa"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "67e9de641009e0543ef3ecfc820295bb3f22ea9d18aa8896c6da91d0c9a84922",
+          "size_bytes": 254984,
+          "native_source": "he/concept-a-months.png",
+          "native_source_sha256": "ffcc7ed10d9f52a3c65698aa3084fabd3685b014679ea89b9e1e0c08341b7024"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "79d1d40bc8c589a8dc9f6c540fa61a0e8a261809131264b467f27f5bcada93d4",
+          "size_bytes": 555386,
+          "native_source": "he/concept-a-similar.png",
+          "native_source_sha256": "07196217ce88f3ea2b464d049456234704c3af38402c13e243dbafdfbc1dd121"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "af8dcdfb594985551baedc4b10c6bdbc688be1617c6b7c5ff739db1737dfbfdb",
+          "size_bytes": 1356829,
+          "native_source": "he/concept-a-collage.png",
+          "native_source_sha256": "e2945eb67bd4a2f25a096cb87b425b934ab1900b3e8c53c076e942a05bcea561"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "000442b724076fbc4a47226fbb7cb9a949d316faa91396bac5ae67ea2ee6a0bf",
+          "size_bytes": 1750804,
+          "native_source": "he/concept-a-editor.png",
+          "native_source_sha256": "4deb1c17ffae5412db17944fd8e841bd036d814a5f581f6599359dd4628d6101"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "ec9fbb4f733986390d3654b4d92d50560c63af2c0bcce9d4afb95cf9eb3c77e6",
+          "size_bytes": 690558,
+          "native_source": "he/concept-a-games.png",
+          "native_source_sha256": "915c44edb7b0aaa87ba1c900b5f993d843048994a019241e5e54d4675377f673"
+        }
+      ]
+    },
+    {
+      "locale": "hi",
+      "language": "hi",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "327115605dd9d92bb2ca36a6b2d3fbfda34a34baf505763c49baab58cf987479",
+          "size_bytes": 1671327,
+          "native_source": "hi/concept-a-swipe.png",
+          "native_source_sha256": "59b80799cb410102d5df66b4a48ba635a3fafa7a23b539b574e5cb88a8952bfe"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "c34e9b84427fdf2e27f6b20d3b7ff145b596a0328ab708b441c0d3856bc37e5f",
+          "size_bytes": 535786,
+          "native_source": "hi/concept-a-large-files.png",
+          "native_source_sha256": "584b0d5839744d8e17415b50216eb0bf9272747d0c81b16df8ddbf1bbdafa666"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "ea84dd6827e939c9b622d6684f0a8773209a451766db91fc410c691805929913",
+          "size_bytes": 801487,
+          "native_source": "hi/concept-a-trash.png",
+          "native_source_sha256": "66846d651dc6b4da6ad042e63a155250b8d91efae3016c374a62b5233696c009"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "7dd2acea729ca331eebcffa50052631c62964b64aa4246a9b2388fb347680835",
+          "size_bytes": 990516,
+          "native_source": "hi/vault-media.png",
+          "native_source_sha256": "75d117f35ff6d80c88c0d4317060b9e86a1049419d664ce5767c40f0b2c97617"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "f1264624bc1994fe4fe7a03c9f7c4181f6aed6930a11c163813dfa9496b88fe0",
+          "size_bytes": 3004556,
+          "native_source": "hi/concept-a-later.png",
+          "native_source_sha256": "fd8070c8516068bbd47dfa1902c075c919d0e2e02bd74bee2d5e46b03eb58cfe"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "710765a41ec84e4c86652696ca0c27726f209332f1d33cb5e2529b2a30207161",
+          "size_bytes": 286765,
+          "native_source": "hi/concept-a-months.png",
+          "native_source_sha256": "88d85500963ca4f826c3d16c6ca1e804da07fca06c3cabf08feef5f44053938c"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "ce4d7926c4ae7d96cddb53b3142a53f535e8d6199804611974cd283a1a53b551",
+          "size_bytes": 632500,
+          "native_source": "hi/concept-a-similar.png",
+          "native_source_sha256": "725f9a3d5f1a1a3c8591639ae20b3f25a75979862e9340be7e0830931760eb76"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "797af9322aff73eb9290f9c077d0afee9babeb9b74385b943ea18577eef5fa2a",
+          "size_bytes": 1365467,
+          "native_source": "hi/concept-a-collage.png",
+          "native_source_sha256": "78dc5414befcbf009193577f983161b8aec521e82057416c6f74e473e805db08"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "2d1bb963720915c6a314807eb92c63c91de006da927438cf0d0a8b9a34f39a0a",
+          "size_bytes": 1763752,
+          "native_source": "hi/concept-a-editor.png",
+          "native_source_sha256": "607d165405c2b67ae03e757766456b6d13c9c8bb5ee337da87577a761a47a3d4"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "d83cebb9202b5893e53a7a106ff4fafd76df9fcbdd209c04089e98c25d500861",
+          "size_bytes": 620305,
+          "native_source": "hi/concept-a-games.png",
+          "native_source_sha256": "5e4ac09f59b0b1fb5b0618ef438f97a98bd0b3980f3347a2454aa0c80aa8caa1"
+        }
+      ]
+    },
+    {
+      "locale": "hr",
+      "language": "hr",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "34d5060f5389babf21e859396fc3f1301d38547283a862bc30fd7b139b433e16",
+          "size_bytes": 1618876,
+          "native_source": "hr/concept-a-swipe.png",
+          "native_source_sha256": "d5fe99eedfdbea687ceee27d15a918bae55869e644c8a9f5c1e515013bd95db4"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "498f8f98bc353c37a961e0de3fb60fd90804534e1798cfd525cce80a89ea1cfd",
+          "size_bytes": 576161,
+          "native_source": "hr/concept-a-large-files.png",
+          "native_source_sha256": "80d758bf93d82d01c5aa9d78518646c92c19d1694014ee3ccc05c69aad9be949"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "de57def863fac1eca2c0154dd7f3a15114a151fd0ce2407b479aef88daf21f8d",
+          "size_bytes": 847270,
+          "native_source": "hr/concept-a-trash.png",
+          "native_source_sha256": "f82f85a97e32906ca7689eedfa3c2db290d0bd4adb8f3f259924e4a9d64e2675"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "0000b64f02a00c6b0a890d31266cc7cc9e89e436ff4e8f50bdfc7786bf65e71f",
+          "size_bytes": 1008968,
+          "native_source": "hr/vault-media.png",
+          "native_source_sha256": "1210e511059a67d996c117102a173782e192815f4c315b5937348d7071ab15ec"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "9a0352fcba7bfc55072769283257c1ed7785f968d16db5f7d2f5b0fa1c61fdca",
+          "size_bytes": 2879280,
+          "native_source": "hr/concept-a-later.png",
+          "native_source_sha256": "ebb3275281d4d2d25b1f4f1834d7d4bdf1ed3b532ada5ecb07f5bd89c711b480"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "8b7aed383193ef977313450afd70ce4b9c0f5f3f81153a2e9b543f0e5612d822",
+          "size_bytes": 342726,
+          "native_source": "hr/concept-a-months.png",
+          "native_source_sha256": "65a71dd07549a2d018c0294069432be3789cf27651c80760c2f0ffc33fc5bc49"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "d1b6a01204bc0c006f93f173b27db3221cd77b7cbe09c6c9425acfef872cc8e2",
+          "size_bytes": 647196,
+          "native_source": "hr/concept-a-similar.png",
+          "native_source_sha256": "807de3e65c43bfb8aca02fd9c2d2907f1a40ce499acdebf0ec616638632f19ff"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "db0aca042d963e468387ca371c34df5fc44064f7258a63e2d8f9a7e9aac8be7b",
+          "size_bytes": 1371214,
+          "native_source": "hr/concept-a-collage.png",
+          "native_source_sha256": "812b789352a07ffce2b93ab1ee3135882f2cc522904e608dfe4e66ff6404c493"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "0fbb6424944b1f72b366695dcaf8db75fb9fbecd85d4d88d7aa418253eb5b615",
+          "size_bytes": 1769638,
+          "native_source": "hr/concept-a-editor.png",
+          "native_source_sha256": "6bef3418a34e80db372cbd9e715fda2f4387c8d9cd234afac7e57775665ba840"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "7acb152c6f0ea7a66635aceee8e4092981f35068189f5c8ab44c782a50fe2c54",
+          "size_bytes": 612056,
+          "native_source": "hr/concept-a-games.png",
+          "native_source_sha256": "ea25cca44979952bd50ac2bf01cad750abaaaeb9e8ec70a6e5a13af51a43e6f0"
+        }
+      ]
+    },
+    {
+      "locale": "hu",
+      "language": "hu",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "cd2c652d7c3a29357e55727bee86ebe473c22d2d6fdfb816ba27c59eabdf39ae",
+          "size_bytes": 1610609,
+          "native_source": "hu/concept-a-swipe.png",
+          "native_source_sha256": "927bbf051be52a3ddf672f17e4c333c925719b1e6254defe81f4b015c6b073f7"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "eefcfa6df292ab43605f53aeb73f4ec3ad027e5a99c9741118177a8c533a4abc",
+          "size_bytes": 557953,
+          "native_source": "hu/concept-a-large-files.png",
+          "native_source_sha256": "e3bbf58b79edbb398ce8282c93322d4d11ec8677b78d1f2f207d5c88e2ad2e3b"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "1f560cd78afc3e007c5167263ce05a7aa47530f8562a8d22ed83d7736987b993",
+          "size_bytes": 836705,
+          "native_source": "hu/concept-a-trash.png",
+          "native_source_sha256": "8ef4ae919f7f7200c9c4ae42841808f4d13b3c43597f6f0b7fa5d74e506cade9"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "d76bf27d6f60a4f6f8d0aef6ee5b2dd8ecf991f9af3a25c7e3cc3e4d39d1af4f",
+          "size_bytes": 1004424,
+          "native_source": "hu/vault-media.png",
+          "native_source_sha256": "65b4a0e30853efa446f36bf120e56238032171bb80d1b2e734f909bfa82cc6d3"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "2cbb4a0db89d5950e49482ce7fec38e096f9fe88a3b0a0f29d7070dfc018fd23",
+          "size_bytes": 2877743,
+          "native_source": "hu/concept-a-later.png",
+          "native_source_sha256": "e57b4b5d48f24950a9dd8e33f4e9d9baf9b54cbe47ba40ec66f8d788560d06bd"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "71f06affb24d7e40f3b5dabac3a828f9122fd8d3cf726b8a90fa569913b94af9",
+          "size_bytes": 320217,
+          "native_source": "hu/concept-a-months.png",
+          "native_source_sha256": "ea659b7e8345884e9332b986174c7b41d7da10713ceb24e6bca3f95ecd33a1c5"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "16c665386cb00cb6b36370122bed6fea34a113a33a59be523cf12494abd450db",
+          "size_bytes": 671696,
+          "native_source": "hu/concept-a-similar.png",
+          "native_source_sha256": "9c82943afb17721741d6d89830900f6f1f168df69ad86e9ad9d712a9be2b828d"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "3dd7ad2cb5de420c7aaa00aae9cb563994657d727347dec4800d8105c36233a7",
+          "size_bytes": 1370306,
+          "native_source": "hu/concept-a-collage.png",
+          "native_source_sha256": "bcad6838eb551e020c11a603591c06f135d44a6c0c888173cd6f67810a72e4e5"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "756b3cccd8f46c3090ae4d2bda35b7d271b558b0d9da149b8c03bba74473005d",
+          "size_bytes": 1769208,
+          "native_source": "hu/concept-a-editor.png",
+          "native_source_sha256": "f585a6165f70c334c602cad1e70df4175088042902ee568fac729b850197a51a"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "2bfbec3d2ab4cb3bc8bb078073bfbc9ea61525caf77afcaaf60de477390ee889",
+          "size_bytes": 719033,
+          "native_source": "hu/concept-a-games.png",
+          "native_source_sha256": "846241494d3caff4511954d233ef010c1e84186853a029c100f92e636925a362"
+        }
+      ]
+    },
+    {
+      "locale": "id",
+      "language": "id",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "534573e85cb0f9b68b398107c1780bed83fc6ae99d408883e9077a3f2cc64812",
+          "size_bytes": 1613680,
+          "native_source": "id/concept-a-swipe.png",
+          "native_source_sha256": "d0fda18feaed12433d6927f071137dd6cb13b3feb2c27cf9342a840aa924062c"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "b014aa22af90937484343afb9a4144e3e946bc0fa2012e333097867d58adc245",
+          "size_bytes": 538657,
+          "native_source": "id/concept-a-large-files.png",
+          "native_source_sha256": "dcefa47435089673202eb56b98e9ba6096098151a09001cb505c92b0d8824edb"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "44fdc153cde4d618a4181f303d435d2b53d36e8f04f13a50d9c27e50db7d5880",
+          "size_bytes": 825395,
+          "native_source": "id/concept-a-trash.png",
+          "native_source_sha256": "1dc267985ed39e7fc5d2e8eed181287f53f3528a8b646d344437ece21773a9ea"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "9abff04debfa75130dd22057f0189d86ec68ab46cfe6b6591b5cfb8037c90c6d",
+          "size_bytes": 1005799,
+          "native_source": "id/vault-media.png",
+          "native_source_sha256": "e7dd7e80304fbeff3475cca8d9ee83cccc9613a70afb07ba3c1bd99706654895"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "dadd47296d575634186b5ea63cf380047c9f2051cdbedbf698cfff2a76ace353",
+          "size_bytes": 2981106,
+          "native_source": "id/concept-a-later.png",
+          "native_source_sha256": "0aeaadac9ea23802287b30066fc36d9b5d48fd0b637a6feccb6a5287c3b3d795"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "eb24eb900f5eaa440eeab736019731391888d40ee349326f518307cc8835c58c",
+          "size_bytes": 304646,
+          "native_source": "id/concept-a-months.png",
+          "native_source_sha256": "8b148d235ee2bd661483c3edc4b9d157fc3ef2979ba5851062a7d35b29115dfb"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "d41d67d8d5695ab397a0f5a42ff3617a81285188090b733967eab699fb6e5c19",
+          "size_bytes": 664775,
+          "native_source": "id/concept-a-similar.png",
+          "native_source_sha256": "9a463a7f66c31f836915d2b404ca113a70c6e7e2d13a1c41f132a77e3bd244f1"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "0847bea496cce0c49f6f766fb8c8b2ba6b07145c95c9b3d28c03f2f3ee3418b0",
+          "size_bytes": 1368555,
+          "native_source": "id/concept-a-collage.png",
+          "native_source_sha256": "e3cf50f03c08848892994df8b130fb33f62221f935f97c4c460b1fafbc63659d"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "58bf4c4cb3a5ce95ee4f15d64b29c97c7bcda0d563ad6f067a335ebb5877e7d5",
+          "size_bytes": 1767426,
+          "native_source": "id/concept-a-editor.png",
+          "native_source_sha256": "d2fd88e1e14855184d6641cbe1d9225a71a6889859b163bae46db9d219f27dbd"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "2ae4c52be23a67c7b32eac2ce154395196cb0d893a70c72a0e98d2d561a14aff",
+          "size_bytes": 646655,
+          "native_source": "id/concept-a-games.png",
+          "native_source_sha256": "dd46f2c340ade5bce9d0edfb180cb98b8cc4baeaebd47ba627f704723849e238"
+        }
+      ]
+    },
+    {
+      "locale": "it",
+      "language": "it",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "a7ba0fecab6ec512a363557cafb7ac48d56aec1cc179dc723ee5392eb15348e0",
+          "size_bytes": 1614677,
+          "native_source": "it/concept-a-swipe.png",
+          "native_source_sha256": "f5b7455772a7d66874a249bed62081da796b2f9f03f608cfb383e30903693726"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "5e3756ce75ecdfbb6404048ed08761d5a93772353c8bb293c3889e0a536328d6",
+          "size_bytes": 553860,
+          "native_source": "it/concept-a-large-files.png",
+          "native_source_sha256": "df7cd9c164c93b29dacc185a0651f6b13ccec827a12dfa0f6e9731488171e7bd"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "fe50a2de42418e366ddef51345cfc2b3004e0f1a0e378534b1d99403ac0cf7d4",
+          "size_bytes": 829587,
+          "native_source": "it/concept-a-trash.png",
+          "native_source_sha256": "8086673cf3cc66783b8b94467aa2e0c42f59dd7c87cab0cc31e53976abb445d2"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "be8c2c4fd5a96a04395ea174fda2ac70dd7a05f63fae1bc2d13ce0515717caef",
+          "size_bytes": 1021574,
+          "native_source": "it/vault-media.png",
+          "native_source_sha256": "38d61e3930b25da28a98487861b720be71fcac29e37a48db3862c3eff4aebdd9"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "9df0ec1848e55629b619b1c467decf6725229bfa756210c97abe6a32051f69e1",
+          "size_bytes": 2880332,
+          "native_source": "it/concept-a-later.png",
+          "native_source_sha256": "fee6756652f8b491eb3d534fb6fe531e8332d044af0a79d9ed5a1b12206274f1"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "3096b753aa5a785e3b5ab5777e1e01c3fdd44050e546c7e4640acf096db18123",
+          "size_bytes": 304589,
+          "native_source": "it/concept-a-months.png",
+          "native_source_sha256": "23cb6021c8171b926803e4568386a584959428418d532e401930b36752f26a06"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "036ea2d70c8b619de99c0e700cf11b1c831a16f74294f3bc76cda138668314fe",
+          "size_bytes": 641892,
+          "native_source": "it/concept-a-similar.png",
+          "native_source_sha256": "36fc20b8f02fdaa9025f46fc17510a4d340b8997d60ae2c5f8bcd2eaa8bc81ae"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "7ddb2e1b29d66bb605f3acaef312e83a7f6313a9966bf19090d015eedffa4c46",
+          "size_bytes": 1377276,
+          "native_source": "it/concept-a-collage.png",
+          "native_source_sha256": "3751d493b06c0d6978dc3f118564e17d1950e1c33b270cc532bcee73dfdb5c95"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "43422c44df45afa0846f34ec6abeedeaf7bc9270895dc65719d1fe9c54cfd493",
+          "size_bytes": 1775415,
+          "native_source": "it/concept-a-editor.png",
+          "native_source_sha256": "c91416a4f70a3b34e0bacc5d28b401710c17df217195fd16ba3f51bf530d8e9a"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "5099433b1a73e8c3df005b3e1a90027f3987f6decf8a655fe669e0f243b0c7db",
+          "size_bytes": 640203,
+          "native_source": "it/concept-a-games.png",
+          "native_source_sha256": "6d2c716648d9a50532b8440286cbe3e2ede1a9ff43095408123292247365f02a"
+        }
+      ]
+    },
+    {
+      "locale": "ja",
+      "language": "ja",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "258304f7e7ecd54635709b3f6c71e12850eef7783c9a07db1ef036b6611a584c",
+          "size_bytes": 1628230,
+          "native_source": "ja/concept-a-swipe.png",
+          "native_source_sha256": "b99dcf2b9e1c9e18b73a3eab9296b4dd1bce51aedd0acb9befb137b239c75c76"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "ba7ce38518d2a9e8bbd9f6ac8357bd560148bc5abbc339f34d5e654c39f73a65",
+          "size_bytes": 581066,
+          "native_source": "ja/concept-a-large-files.png",
+          "native_source_sha256": "6c094099822d68614d74b3225c7aa77a5212bc96fbafab98ee55d91928a42b8f"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "5f6be8cd8062251cb4da371340a9dec80eccdd5382027e8f34d6bda0de750a6d",
+          "size_bytes": 890193,
+          "native_source": "ja/concept-a-trash.png",
+          "native_source_sha256": "0e6cb2d717ba102005dd797e5651c1ebf40049b2156e1190b475b32f2fd25de5"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "e4cff1af53082baf791eef6ed6b4ab94b79ae3928bdcc806e9b32e9cd87fba2a",
+          "size_bytes": 1030540,
+          "native_source": "ja/vault-media.png",
+          "native_source_sha256": "2026a7b96346cec024efcf253d0ad4191f86c0aa2539db021e4853b78dbdb241"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "23c9e97ee19b10a7824f0954fe01af2e9fca9f223bd03ba56ee8f27d8bb63a48",
+          "size_bytes": 2917914,
+          "native_source": "ja/concept-a-later.png",
+          "native_source_sha256": "da0a87d442d8b24906f5e55d07a88f395533cf223ce69fc4e4d3ee060a45cb8e"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "72dab5cd6fc7d8b86b284ba7f717b92355d878a008b7ee54ac8c7632c9906bbb",
+          "size_bytes": 304720,
+          "native_source": "ja/concept-a-months.png",
+          "native_source_sha256": "5334a8d25c1c026f05d3426ebe7bfabacfc478fbd93264895993a54cda8c438f"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "17cbccb22065894781dcd62c05b0dd0a1763aff118faf6f8d6be5d069239a00d",
+          "size_bytes": 708967,
+          "native_source": "ja/concept-a-similar.png",
+          "native_source_sha256": "37f8e77069ec30f6dcdfcb16b781f428ecc8b0043011a186fd3486bfe151d46b"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "76aadf7ce905b654a14f66db6ed0493d872fb6f9e010b81b13b1581be6e066f9",
+          "size_bytes": 1385431,
+          "native_source": "ja/concept-a-collage.png",
+          "native_source_sha256": "8b66197b6c5f393217afef54de21d822ed89a32f0b2238f161b302be182be866"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "628be3828463fa335f7e6523cefb6aba09a10dc79529991468df431b49ad6a24",
+          "size_bytes": 1792850,
+          "native_source": "ja/concept-a-editor.png",
+          "native_source_sha256": "89686fa92424348cfe93ff100e4af889a11014a3550bb916734db03c44d517cd"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "182944e393b41c470b737f63dee34476ba589ea871acb579d3fda280ae84de6d",
+          "size_bytes": 679661,
+          "native_source": "ja/concept-a-games.png",
+          "native_source_sha256": "2344232f2a6c6fb7b079c7fb8119c53080819f84da6dd75c879a3a581c07d51c"
+        }
+      ]
+    },
+    {
+      "locale": "kn-IN",
+      "language": "kn",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "8e669eecbd5acfd16e1edb2aca242b41dfb9e807f7edb31f88321da3bf5a20f1",
+          "size_bytes": 1651484,
+          "native_source": "kn/concept-a-swipe.png",
+          "native_source_sha256": "3c418808b8d0c9f7d71a23f1c6c984431e381920478c2a385f0698147af2cc5e"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "a8430b60609b5b2499d0e2ee7e0d4bc4571b3b4d00a4e9890b76a4e3bcdbeee8",
+          "size_bytes": 644803,
+          "native_source": "kn/concept-a-large-files.png",
+          "native_source_sha256": "7d8af6a4282f586f6b987b454abbfafb0e4e52952c9be7fb9718a7f0d3669923"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "eedf0812dcffe196cff227b7221596ce737b848476539d791b6df1889d139b85",
+          "size_bytes": 995996,
+          "native_source": "kn/concept-a-trash.png",
+          "native_source_sha256": "083cec3c9de78cc3633153b868041b988bd05a76b122961760daed6e37adfca4"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "3ca343cb2abc43296b54197813d3c15069f1c408bb32176562f0538d5bf703a8",
+          "size_bytes": 1066797,
+          "native_source": "kn/vault-media.png",
+          "native_source_sha256": "d9552ceb4d0153546343c45b1af4a56040b1034b9ab9196e6e9b45ac69b73a1d"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "01d6375deb2c8d7727cc4525f9ad26f2b7872358021896c0a50380ed998a26b1",
+          "size_bytes": 2906553,
+          "native_source": "kn/concept-a-later.png",
+          "native_source_sha256": "30e6a57bc856e1cfdce1b94f01d72a498835ed4c4f3c8f27630b02a0581f585d"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "c62fdb675a23f94aad1a9edb351ebff51216f3dbec3008a08762505ce86fd787",
+          "size_bytes": 422113,
+          "native_source": "kn/concept-a-months.png",
+          "native_source_sha256": "f84f642733cbab8df71e7bfad65c1ab6cabbf6deb3b48c8f3bfb502ff1426e17"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "b4a3ec891e89dc1e231e26bc2f6a72a842d2745dc9b5240f4ac548119bf7c07f",
+          "size_bytes": 850775,
+          "native_source": "kn/concept-a-similar.png",
+          "native_source_sha256": "fe018a93060ee702d819e22b2ce23959b3aeaece46891464c2cbc119ece61cd2"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "0148a190168a771202b7bb2ff7b88d07de6193c716b4d5fcd2841719d88a4873",
+          "size_bytes": 1410968,
+          "native_source": "kn/concept-a-collage.png",
+          "native_source_sha256": "dafde4cad3360b9380d1cfc6b65b862739d9fccee63d765cc515bb11d51e299a"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "600d70e26814d060cac83348bf5e3511b40b281726146feaf46ef4aed19c2195",
+          "size_bytes": 1803893,
+          "native_source": "kn/concept-a-editor.png",
+          "native_source_sha256": "b72cb71320532eaf479eb2fdf06278331e0af90fbe926ced7893d9edbfc65d72"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "1ba25e9ccaf80a13e3b884a43dcfa7d2a2b619b67899a58087c4ac3b02a98d61",
+          "size_bytes": 773359,
+          "native_source": "kn/concept-a-games.png",
+          "native_source_sha256": "447b84cccd68f91559f0ca0006e732e0c2d9942ee83cdcb770959aafb7865bf0"
+        }
+      ]
+    },
+    {
+      "locale": "ko",
+      "language": "ko",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "13fe7677c44ace8a2fca4aa53afc64ca15f2f82b832e4642f846dd86f59844fd",
+          "size_bytes": 1675604,
+          "native_source": "ko/concept-a-swipe.png",
+          "native_source_sha256": "700ba43b4b2cc3cda039b70dbf0a714fc6f0c83728bd6da95509ed08345549b2"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "d9d1c0897d94e974fcc02fa448ff39ee395868435699748a3e10060e38e27adb",
+          "size_bytes": 528135,
+          "native_source": "ko/concept-a-large-files.png",
+          "native_source_sha256": "034802fcef3ebe9d34264621538396dfce6a84811fb8616a2eb2b6877dc03161"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "c5e59e0e9f26044178df1c98bd13761d2c3153e946934730e4fee85eaf34f8d1",
+          "size_bytes": 754083,
+          "native_source": "ko/concept-a-trash.png",
+          "native_source_sha256": "20e43186c8107c9042babf005dabcde08d36a30782bdcf9848ac852a36004fd6"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "0fa40e080eacc5ca6cf62e7146727b3beec8451ce57786aa92626552bd638249",
+          "size_bytes": 968806,
+          "native_source": "ko/vault-media.png",
+          "native_source_sha256": "1a083e4908bd98a575554c39729ef76e3f07eafd88f1df2168646f7f82ee02b6"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "de3b54de6007b57156f8777e420b489119a932428e1980e8f20f3a807c746602",
+          "size_bytes": 2900969,
+          "native_source": "ko/concept-a-later.png",
+          "native_source_sha256": "67f2c6a7d117a4a877bfed6a0e856e105fbf5d8e80faac9157ec406149fa6067"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "dbc2f8aa8872d323ca9d309b0ac5a846d46d9091aac767df844141b716d35636",
+          "size_bytes": 266997,
+          "native_source": "ko/concept-a-months.png",
+          "native_source_sha256": "5f1e9df47b980bf29fdddbd7f7f74c0e2fa59ca69980cf910eedd012a76b8bee"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "c5a024bb07407d2e8dddfa61374e5021b391744fa4e834b50f1e2f26a802b046",
+          "size_bytes": 590910,
+          "native_source": "ko/concept-a-similar.png",
+          "native_source_sha256": "926a1daa2da759a0859c900dcda073af67b5ba347ff1fa5ec10f6b47f4509748"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "8af6ca671fee40363d5886545c42151fbf7439e985b33c19d45b307d14b1c50b",
+          "size_bytes": 1363216,
+          "native_source": "ko/concept-a-collage.png",
+          "native_source_sha256": "9b114e2326283e4921fd8f3d9250f8b4a05c583d245e8ab15b567702efe71f37"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "5f99a800beddb67127beea064e269d1942ccf25326c4b1e8578a314c133a5f97",
+          "size_bytes": 1760336,
+          "native_source": "ko/concept-a-editor.png",
+          "native_source_sha256": "45e7e2a6b73f0022f86c445c6a3c095a3bd4a881b41cc7ef4c4110bcb284d4cf"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "2f68e8ca6f81a5faacd986d717b91d5bfcde432977f3749eb4aa4305f2393351",
+          "size_bytes": 671033,
+          "native_source": "ko/concept-a-games.png",
+          "native_source_sha256": "4fd7c96113a8bd0a65f1fa37f2424774ce7017dcc3dc6729732d4c76f5e89696"
+        }
+      ]
+    },
+    {
+      "locale": "ml-IN",
+      "language": "ml",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "019ed72648e9386cdc25bd49b006356654c295e6bc5febd05e58355eac86bc00",
+          "size_bytes": 1648683,
+          "native_source": "ml/concept-a-swipe.png",
+          "native_source_sha256": "e3090113e05513154f9a513c7fa662d7db94b8dd824e7daba19884b1162676d2"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "25b768974ed419338520f855f580b0a93b4a63188f6ef7aafb04cce01b50f070",
+          "size_bytes": 627162,
+          "native_source": "ml/concept-a-large-files.png",
+          "native_source_sha256": "0b8dfba9c962d3a3e5d452b065a5845f4c290207bb8363a1cd69661c66e8557f"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "6d4e8c3a14047dd14c96f4a4b46a03d3a34f6687f37e1698e49ee4eb12b94003",
+          "size_bytes": 959029,
+          "native_source": "ml/concept-a-trash.png",
+          "native_source_sha256": "a67ca4cb65c9e7e35e96218ca710a3665b163fa93eb6595c358dea20b9aa637e"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "48799d2e567a56314eaed57adfaabf1ac2abb90d9b622ffcb11366f3c62e1ebd",
+          "size_bytes": 1072973,
+          "native_source": "ml/vault-media.png",
+          "native_source_sha256": "d3bd9da425416c0efb35def8036391fe2f8661b496827b499960514096409923"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "7c1aed9eac55ead6b4f66cccb9925355db0e8f0bffe67730f2cc830dd44bcb81",
+          "size_bytes": 2881492,
+          "native_source": "ml/concept-a-later.png",
+          "native_source_sha256": "9a077752d826c6f77d6d618f3297d8957c59417784993da0f4c1d9fc1e4f7d19"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "76f72314df18143f9bc407bb2f25569279579e0eadc780c456c2cb1777b131af",
+          "size_bytes": 395542,
+          "native_source": "ml/concept-a-months.png",
+          "native_source_sha256": "efc06dd6e99267d0bfa8944a5d104446d243c5ddb548bc6d574763c4e05bfc88"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "49c77e9b4b74d4724ca4359d93015224afcfec20e400038263b0fdb33d39142a",
+          "size_bytes": 816543,
+          "native_source": "ml/concept-a-similar.png",
+          "native_source_sha256": "c140b44b7ffdb28b8dd17936bece08da401aaad54fd05c4bf341759431c75669"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "4142f179facd824dc993d9baa285b3b66d9d274264caf5d6a0fe5ed07c7e1dec",
+          "size_bytes": 1412412,
+          "native_source": "ml/concept-a-collage.png",
+          "native_source_sha256": "0e06828851b84b536c34b7c5de56f11a984b43e52cd6931339885407e3568103"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "127a8030689b3e0f633c2f2d5d82b105bfc9e04298d7a18c136e5340bc045b7c",
+          "size_bytes": 1803183,
+          "native_source": "ml/concept-a-editor.png",
+          "native_source_sha256": "5ae2d827db7411b98042a0dff895d09ac74fe95dee31886461d8dfd5e4edb089"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "b878f23f3f08dcf0fb6ea2c871ea3c47dc9b6a478f197e1191efa9c8350a9441",
+          "size_bytes": 720660,
+          "native_source": "ml/concept-a-games.png",
+          "native_source_sha256": "01768a03aa77c733f84315c4e0eb45a1394244795acb156c907f2bf81c862491"
+        }
+      ]
+    },
+    {
+      "locale": "mr-IN",
+      "language": "mr",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "acf665952f474d9cc61239a2722e6d5b5530a47935dc9afb28bfbd7cdd07b2da",
+          "size_bytes": 1600267,
+          "native_source": "mr/concept-a-swipe.png",
+          "native_source_sha256": "4efb725bf42dfceb9b8dc3100e31c0c9e26883d94737c7e36804b862a7fd670f"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "a20a6b549c9a60d4e18210cce4ba35ca60f3d00dd50bcdde0e0af16e8c41b6f3",
+          "size_bytes": 546118,
+          "native_source": "mr/concept-a-large-files.png",
+          "native_source_sha256": "5fad8518faff8d749b75f783bed70a23ef52fe74720c37cc5fab090ce4a26819"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "08c45fe70032d90e3c003bfca8084262fa60dd9bf8f36bcc98d26426e0fd711a",
+          "size_bytes": 790012,
+          "native_source": "mr/concept-a-trash.png",
+          "native_source_sha256": "1b92a22dbe42c4bb2067743bd296c362a19ed43d6dcd4c3f8af038ffc382649d"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "b58e6e62d0de5637f97aa4ddcc93cca5d20df044a4a16c3aee6b3bf2099ebe13",
+          "size_bytes": 1001809,
+          "native_source": "mr/vault-media.png",
+          "native_source_sha256": "d98d7d20ba7320d054796f85c83028e327fe208f9092b9c10f402846d1e1987b"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "0b8d4c62dda5406da7be0b6fe92a1803195d0e6bdcef1dec7253cde924094089",
+          "size_bytes": 2983375,
+          "native_source": "mr/concept-a-later.png",
+          "native_source_sha256": "4b3a5b549935beb326d38a4554bdc982b60c8ee168c1e4596fd123945cb905c0"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "688932f1e82709d446ca2e2ec7a5c2b16345be5321065052a5bc26fad87c4cc3",
+          "size_bytes": 287798,
+          "native_source": "mr/concept-a-months.png",
+          "native_source_sha256": "a01efb35a8d735d53e0fa10074de8c3aae1bac73043fc23bdd3cdba87cc1b7ef"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "f28210b3584e47a8ef86fe3a0bb22de34199ce45c677d3ad24e736053c26663a",
+          "size_bytes": 615486,
+          "native_source": "mr/concept-a-similar.png",
+          "native_source_sha256": "c5b40b3d5fdd0db8c274b4b4505951c22c85ffbc0bb8231d85c89c78da02a4cb"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "c71a56602b3b8f44fd2002b6bbc8c21adcb287906770f458c08701ef045bb17d",
+          "size_bytes": 1365714,
+          "native_source": "mr/concept-a-collage.png",
+          "native_source_sha256": "d3f6944e644faea85da2eaa38a2026228e8bfdbb3c5c0a96340e4044f0bfb63d"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "31b3adb598d0903b706182fadf0d3f41eeca3c7f851309960b8670d159c3e618",
+          "size_bytes": 1767585,
+          "native_source": "mr/concept-a-editor.png",
+          "native_source_sha256": "aeca4edff91901e6d200b390dc25479a1e1387049a56c294659461b1afc2a075"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "43933e587eecffa4fee3e47d2ecd85eb0ad457d5f827e1951611e40e788845ef",
+          "size_bytes": 659420,
+          "native_source": "mr/concept-a-games.png",
+          "native_source_sha256": "08dba7c20be29c61c11f0351a400b145f1d5c160bb2f1e9447eebfaf74b7a120"
+        }
+      ]
+    },
+    {
+      "locale": "ms",
+      "language": "ms",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "e0d8c126b774c0103195d02c3e95002cf96a4224015d6d5f2c28f86347ec8051",
+          "size_bytes": 1611885,
+          "native_source": "ms/concept-a-swipe.png",
+          "native_source_sha256": "ed96d18dc3912a7615ddb6494e16f4417d3cb9066bb2d04a81832a588e60286b"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "6a1b292359e1f4d793717e2c28d476eb98aea48eefb42ebc3aeece137481d5ee",
+          "size_bytes": 546264,
+          "native_source": "ms/concept-a-large-files.png",
+          "native_source_sha256": "1940136a9df9fef1d7f4437c6f953d0fead7201bd22953a0c93431f069f4c1e0"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "c80342685d72a60bcafc9fd04f0ea864604ccea55618ce1a37f7a56712f4cab3",
+          "size_bytes": 832743,
+          "native_source": "ms/concept-a-trash.png",
+          "native_source_sha256": "bcf682f3fb55338941d22fc3934cd33ebac54291962d120a16e28336ed6e4620"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "d396aa6ca35122a44a026f5c45cf6835b721a60bf61dba07334f3222c7f4a6c7",
+          "size_bytes": 1006373,
+          "native_source": "ms/vault-media.png",
+          "native_source_sha256": "5e30057351929b447f1a8899c4713f9bc398490237d475c8e73bf736434b3bd0"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "452ac23261aaacb474fa4ca53065a4add0437c6a3c6161a9beb8382e6ae7c9ad",
+          "size_bytes": 2972354,
+          "native_source": "ms/concept-a-later.png",
+          "native_source_sha256": "5fe4a99f2fc55103a1af4248a2e1ef684d263898a3ba6e166900b94067d1449a"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "5882bbc80fe5f3c49ddcfbe20d208c2f2938f7b2f46f96f073b8a4df2f36f4a6",
+          "size_bytes": 324832,
+          "native_source": "ms/concept-a-months.png",
+          "native_source_sha256": "96f3c20fd0f92f270ac10b61c4ea14c1ccb55a9f17032cd636cebc8a2daf409f"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "12da74a9578e58ae7f339c7903eef6c9db802ac9d9bd690b6174ecfeedd4e056",
+          "size_bytes": 676728,
+          "native_source": "ms/concept-a-similar.png",
+          "native_source_sha256": "843a5167f8d12aa8f0f051e47260123664bfd7ab535dd4d05caa1b9223feb2ea"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "65fef53354087cfe77efc2315036e7ed04f72250a003d1367a08aaaf834b0434",
+          "size_bytes": 1364451,
+          "native_source": "ms/concept-a-collage.png",
+          "native_source_sha256": "58bea40fd02d11b423c0d544e1022a1c229960d4569447b9d0a08b97c36c0aac"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "bbc5f07530a3c8ec4a7805673746e3c0029b51ea840d43b53671b44567a7fe53",
+          "size_bytes": 1766306,
+          "native_source": "ms/concept-a-editor.png",
+          "native_source_sha256": "b266bfd2e82abdbc1cdbcb2cf11dd660afe099fb7fed23022985aaea68d2d77f"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "eab00133bb5091852fc9012944d012d598569f4430f668bfc3ad8976fcd555dc",
+          "size_bytes": 633030,
+          "native_source": "ms/concept-a-games.png",
+          "native_source_sha256": "ec7a645f5ce6b721a1bf65f4ad42be42c30d598726725b8c2e29637b65b430a0"
+        }
+      ]
+    },
+    {
+      "locale": "nl-NL",
+      "language": "nl",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "a431e39661dad084936ed0dad010d26d520afe83036db98fd4bf0c470120860c",
+          "size_bytes": 1607246,
+          "native_source": "nl/concept-a-swipe.png",
+          "native_source_sha256": "f68609f6f796775e8a14f67cbf7f3483780844d94086391ef4c3f7bcf47687b9"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "0282772cd0de780dcec0fff25e2fd0413d69e63391146908b69e4f7092b78704",
+          "size_bytes": 575972,
+          "native_source": "nl/concept-a-large-files.png",
+          "native_source_sha256": "b9f35ede8283c74ce920b5321425fdcd34d834f3fc9465b0a5bacd9cd1441599"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "cdf7892b486eaf49b87fd23e97ce955b97f93317f9650b5ec1d9bce8eb8ed074",
+          "size_bytes": 835813,
+          "native_source": "nl/concept-a-trash.png",
+          "native_source_sha256": "9b51cb341c9cf231b74c2d4c0c469efe3dd31eac7ef02edbab3e9ed689c6ce48"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "fcbe9d26fbded04057f37c71b997ea7256e27741fe1a22ecfc04dfbf28d94238",
+          "size_bytes": 1006610,
+          "native_source": "nl/vault-media.png",
+          "native_source_sha256": "85d5dba816c47082bbbb0cb1eec332b154b75e04f6f87d59527d7b6e9f9b3a34"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "156aff7b73a2efb29f86842ed0dd1c71dd0d28189ae37ad66792b4c37e6d622f",
+          "size_bytes": 2954875,
+          "native_source": "nl/concept-a-later.png",
+          "native_source_sha256": "2474a754f074bba8345acc4636717f1aca562bd12c1971c5f5951242710631bc"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "66df8237bafd6c5d31fed6ef966db8de912c914b857e9e92e64926f36dc83bcb",
+          "size_bytes": 311625,
+          "native_source": "nl/concept-a-months.png",
+          "native_source_sha256": "84731a71c05de4619d506c704a288c275899568c7455206a1ddc4e217545f22b"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "5be0086e47598da467fea61f64e7f9cc8df458400cc3298c24425674ffab54cb",
+          "size_bytes": 662378,
+          "native_source": "nl/concept-a-similar.png",
+          "native_source_sha256": "b8bbb93b799298e0c10a09a2a004cb42806baf56abf51457ecf595199cf7c53e"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "e5f947c4d7740de9257bcfb01d936aa16f86f831fb4a2a690e2527a337c48a75",
+          "size_bytes": 1378077,
+          "native_source": "nl/concept-a-collage.png",
+          "native_source_sha256": "47346fab06bab045d51ee2d0a8bf9132313203cdd28a4ce7804ce75bdb37e1e9"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "37eaf19b401b9c071f70de29535b18413615c35ca2167e956866a7d833b60360",
+          "size_bytes": 1770974,
+          "native_source": "nl/concept-a-editor.png",
+          "native_source_sha256": "7118f829f27d7174f8876ca59a101a423ad93734e103c5e3adc2d4c3a597941b"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "05e4062355ff88543359121f52ad2426b37ad7abc19216941833db0e863dd210",
+          "size_bytes": 659979,
+          "native_source": "nl/concept-a-games.png",
+          "native_source_sha256": "a68dacb685b6404e3ce55349ba1825b5e99d8c48d0434c06f7634b5e259177e0"
+        }
+      ]
+    },
+    {
+      "locale": "no",
+      "language": "nb",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "c5b8b2b47ec0eb9779cc9168b4e6800132ea6365e9d63ddfdb80eb6b6c84b2da",
+          "size_bytes": 1616054,
+          "native_source": "nb/concept-a-swipe.png",
+          "native_source_sha256": "9461656cc4e2f262b9aba99d27f8a0cd0a969aa8d30ec635ee95c02f62e342a9"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "950318bff6c6aa972778b930d7fe9535d14c18240f20fb68a7c297f17ca9f4dd",
+          "size_bytes": 541802,
+          "native_source": "nb/concept-a-large-files.png",
+          "native_source_sha256": "b380ac985b80bf6c316642f1a2f8388c5e4faefa79c729d8e093ba612ed96e34"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "a632c02fcdfc312018feba48f996784d9b3c0d4d5a5406ebcb8a7b65f8b3e12b",
+          "size_bytes": 818338,
+          "native_source": "nb/concept-a-trash.png",
+          "native_source_sha256": "c66425c8bd9f33bb24789e03034d7bc87ae16e9605829a49600529df96374d61"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "501518e02e1e5e720825fc6cff3437057613c46681c6c6778d6cbd9db703e534",
+          "size_bytes": 992476,
+          "native_source": "nb/vault-media.png",
+          "native_source_sha256": "0ae453e1f9bf8d0712c07f21aa5b5d5c953ee6e344f1ee67cd6ad45019f5414b"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "6a8fce80ebee7caf5f40da152c833de192cea1ff4868df3bf6a24246bc0a0362",
+          "size_bytes": 2982805,
+          "native_source": "nb/concept-a-later.png",
+          "native_source_sha256": "6491e683a29ec1a99a9a47ebaa89ddb497df3f032f233b2ed2cd0df5944a5dbc"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "f012a1881d2960295e96a3b5741a46c24a6ff09a001b7fb3f0301c0dc525113e",
+          "size_bytes": 326487,
+          "native_source": "nb/concept-a-months.png",
+          "native_source_sha256": "fc304f730a8a0a6c158f54b12a1423c1745545786ea7101118bc0d444e27903f"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "3ef7e84c60340c063b9e8a2f3afb484edfae5dfd7b0397b902e5a3dc45637897",
+          "size_bytes": 653057,
+          "native_source": "nb/concept-a-similar.png",
+          "native_source_sha256": "6e5113aaabf7c8809ef1c303b167bd22b0ab6d3dc514e4a832b25338f2e9b136"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "66850133d743d7050534ca889c7f11915bbddc33a4edae6c3db08e59831674d1",
+          "size_bytes": 1368833,
+          "native_source": "nb/concept-a-collage.png",
+          "native_source_sha256": "a19c9217559867c9794e3f0c0672d557c0aa2c2a0d3f5ccd3802a08a14d04d9c"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "17195bae9ec25866819ef7130832dd988fb3c87fd1321518829fe41fc1a79de2",
+          "size_bytes": 1762312,
+          "native_source": "nb/concept-a-editor.png",
+          "native_source_sha256": "1b4a349a53da469b24e68d4d5a67d2fa4790a3c450147a454cc5a91f504bb926"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "13a76a58416abaa175c0fd4bfc37027b9022244693a38b48ec7ef11e676568d2",
+          "size_bytes": 632654,
+          "native_source": "nb/concept-a-games.png",
+          "native_source_sha256": "a6379969831353f37bd495af06ec5e3bc7d5353d05b45bc53bc89591a11dab05"
+        }
+      ]
+    },
+    {
+      "locale": "or-IN",
+      "language": "or",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "f0c2023de9f05b3763ff5ad36f51cf4e91cd6141c3330145b4bf72640480eff9",
+          "size_bytes": 1633470,
+          "native_source": "or/concept-a-swipe.png",
+          "native_source_sha256": "6e83fdebd1cf0b7adf2032dcfefee12d4bf999a5e89b7181a52e331ea0f252f4"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "82a3d34d2fd9e19766cffd54d436da3defa2aede6ad8aa5030fabfa3e9f383c6",
+          "size_bytes": 597181,
+          "native_source": "or/concept-a-large-files.png",
+          "native_source_sha256": "cd8c526b6ff3924f058a94a29e360e43f35c87b6f2952b09da08cd6c7d8fd07f"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "bf792c6e4b394a97d52dd755e598510fb891f8a61839d935f1cf1f0d3504a8d2",
+          "size_bytes": 895159,
+          "native_source": "or/concept-a-trash.png",
+          "native_source_sha256": "55a3656c6d4278d1cc196f5b4969ba3b20b49ec36fe95e9f21bbcbb76d2aa5a2"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "7217d665cd0a7e4e7d62b2731ede1a0477e46a6e2a6d363739c7e3403cf7018c",
+          "size_bytes": 1045075,
+          "native_source": "or/vault-media.png",
+          "native_source_sha256": "4df13eea179dda242c89436637a2b9566e0451bd3680c1d85ae65a81ceba6522"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "9571f945b64120a82c3c3d7e0aee306d706c9fe5d699bb20456e1a9c80b877e0",
+          "size_bytes": 3018547,
+          "native_source": "or/concept-a-later.png",
+          "native_source_sha256": "364a87157ae93f716169a81f3eb754f283a96ac8fbc5841c924c61caff58a2fa"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "6581d9f50521c6cf364275795ec4e4b86910fea482808b0348f265fc89a86ca5",
+          "size_bytes": 377988,
+          "native_source": "or/concept-a-months.png",
+          "native_source_sha256": "65bd3b8536e7af7e0e9c2dc91ad9417fa35766be7981bf40bb2b6e15eb86b18d"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "d71cfd464353bafe14317d97c7fc121c56d1b00bde95ea29373f0bb30e485659",
+          "size_bytes": 749971,
+          "native_source": "or/concept-a-similar.png",
+          "native_source_sha256": "2d4c71edf3660f7664c7621951ef36b79a2cf20f749d1598a8c0f88b2abd7711"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "88dee5cf777967a0f76b4c625009f53e6ea283b556c90061c6565c2153bca10d",
+          "size_bytes": 1402795,
+          "native_source": "or/concept-a-collage.png",
+          "native_source_sha256": "90b29560ebb8fbd22f95bc23cfc0b92ac97b401aff1f18117c687a3d5f35086f"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "abf77fa4e06fc4a402f9ca31adff37fac195780c751331d2ff52188c1436ea22",
+          "size_bytes": 1805115,
+          "native_source": "or/concept-a-editor.png",
+          "native_source_sha256": "22d5334271f990d93d1a0f948c07b49e9a6e2b57d70f4ab4e51652473117d8e2"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "5d608faa35c4e7ab894457acc06a04a8b3c6654405c9240392555de0960fa4d1",
+          "size_bytes": 758048,
+          "native_source": "or/concept-a-games.png",
+          "native_source_sha256": "dd3452adcc4947dd320d8bbcea4967b4ebaff2747c71032c210c87fbb22faa1c"
+        }
+      ]
+    },
+    {
+      "locale": "pa-IN",
+      "language": "pa",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "c4e9c3ec9c968d1d75095614934980689447dab85a63963d4fc3ed261118be27",
+          "size_bytes": 1668385,
+          "native_source": "pa/concept-a-swipe.png",
+          "native_source_sha256": "5757a303c3971d5e03fa6c196cbddf558220a68bf3d3c435d8bf0a6d2e533d4f"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "5d906f0750f13b4a619553e30e08bd0103a3423d662ae57945f0190ebecc8f55",
+          "size_bytes": 541182,
+          "native_source": "pa/concept-a-large-files.png",
+          "native_source_sha256": "340d2f176624f175f5ca07b7b186fe6c69fa5c84a3d4773f14d649d957efa60d"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "51a924e8b7bf01ead09863c816540a01b66e9380c155074a86626302a9164ff4",
+          "size_bytes": 801141,
+          "native_source": "pa/concept-a-trash.png",
+          "native_source_sha256": "35a2158d8fbb9d7fe0e81cadf2b6e9d5dddd011422c9cc95cb363f8f40c14e2f"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "5eddddcf7fee33b403d3ca5a1728bf201da432921e2b05ddbf7eaae493d81ab0",
+          "size_bytes": 996386,
+          "native_source": "pa/vault-media.png",
+          "native_source_sha256": "8f401f9ce049259abb80a4469e12bcc16332109b5cb2b7e243cddeebdd587b20"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "278ef925e095125e667fd83749886fe6b252ec2466b269f885ab1d96ece98267",
+          "size_bytes": 2992291,
+          "native_source": "pa/concept-a-later.png",
+          "native_source_sha256": "1cef8ccdd5da496d90b2bf3cc44ddabddc76cc0830bd0784653827f8cff47970"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "5a1a1c38b9fb45664ec8ea828bd323f72065a7191e8776280983b2fbd886e40b",
+          "size_bytes": 317583,
+          "native_source": "pa/concept-a-months.png",
+          "native_source_sha256": "17d1d19898947c2af7af49f0f0bc7b6f03f89cf75952730a32a9bf3d9e6420ac"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "d8c99ede2d0e614de9fc98477bd326d25de55ddd75dbd9c724a03ec495e11e3a",
+          "size_bytes": 637460,
+          "native_source": "pa/concept-a-similar.png",
+          "native_source_sha256": "7b19fbaa8e9d13d7793fe5df21c0ed709eae3ef5fec84d013b52d091dbdadff4"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "14351ddd0788c1e77c96ad40dfd45e27fa9f5445b636cc5298cbf9a52246edf4",
+          "size_bytes": 1370203,
+          "native_source": "pa/concept-a-collage.png",
+          "native_source_sha256": "9724f19971fbc8d50e5a77ae135dc6224ef43c03749d71722f33a8ceac9b2b61"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "c34a2f618a946cd09497f0fa622b7b30fd2851f6cc1bdb60e08f68311e8f9c24",
+          "size_bytes": 1764479,
+          "native_source": "pa/concept-a-editor.png",
+          "native_source_sha256": "16c0a4de47a2260af74b67e225a4351dd5a5194b79592719e0797aa17364f583"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "18452a9fdc83de99618b6170c5722356d17b3f74fdd350f41179e1f3a7a7c676",
+          "size_bytes": 702570,
+          "native_source": "pa/concept-a-games.png",
+          "native_source_sha256": "3c365e771960afe1d80d54cf463e993580968daf8e94cfc5ff1ebb246e09b26d"
+        }
+      ]
+    },
+    {
+      "locale": "pl",
+      "language": "pl",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "3ffcf9b75c2d6beffb181be5fbab3cfa1a9a17e3cc87bec231a5f22655cb2c2c",
+          "size_bytes": 1623027,
+          "native_source": "pl/concept-a-swipe.png",
+          "native_source_sha256": "a6fb37b6abc6685950ff083b8307b31684bd13288c9826c51559db9b1baba9b9"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "d634baba7840737bbfa5dbb7418065aa638ffa61d459566f3681ffd11be7e806",
+          "size_bytes": 552266,
+          "native_source": "pl/concept-a-large-files.png",
+          "native_source_sha256": "6a8da3b8bffa38de6303f3d353f740f107eb81c18ccc75caf55332db1859ee80"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "3bba538cfd62ffc857f3a5f57ea45525c5d681429121e797d289c9da8f3725d9",
+          "size_bytes": 838940,
+          "native_source": "pl/concept-a-trash.png",
+          "native_source_sha256": "426e4b8e3957cdaa1350640c745ca305913d27427ccc0bb01ad0c7b759a043ee"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "b23a4aabb66d33d704fcb2586646198a510782c408b4537a71178ccea56363b3",
+          "size_bytes": 1025172,
+          "native_source": "pl/vault-media.png",
+          "native_source_sha256": "572487434286d4e3a115c6e86b167ced51a3da30b3056e9b1d68f84389f6c158"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "7e56035db7259120f9703b9dcc85e5f1b92eb9081b4f3923682c655ee5652deb",
+          "size_bytes": 2889765,
+          "native_source": "pl/concept-a-later.png",
+          "native_source_sha256": "a8924ba8f65549e467debeadb6adefe8c838cc09b866fc0991691e7d85d410bd"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "cc4fbc2c54c41982788420897ea2a8ba6c0855dc63079e1e2abb17918db0d0e0",
+          "size_bytes": 347917,
+          "native_source": "pl/concept-a-months.png",
+          "native_source_sha256": "8999d89dc72a7a60e2758e0e663a13384404a985514a9607b66c36c66733d0d8"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "38a75ae8b6d48c463e7e1182e74c669daf4c5d3ac5f42b00a0dd431ea729921a",
+          "size_bytes": 671067,
+          "native_source": "pl/concept-a-similar.png",
+          "native_source_sha256": "406637a383ed2983b426641d1f0395339f208cf0cb761127f9e971885bf0b959"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "7c5af3c7a6947a3c2e63507f98ff483398d6584f1f871ce9a9906530e848e156",
+          "size_bytes": 1379641,
+          "native_source": "pl/concept-a-collage.png",
+          "native_source_sha256": "d40d4de03e6414ea17a4e92f0220732380229ea8386f1db5f2edd16761c9907a"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "795a09c5ffcee9a4e275c26fd8b54e00b345e9daa7a12e2eeb6e1fa35b3b2cb8",
+          "size_bytes": 1778945,
+          "native_source": "pl/concept-a-editor.png",
+          "native_source_sha256": "1178c6baf9d4d55c0c044e3a2b485ec11998d7c46d14aa9a3679894533a2b120"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "18e39430c6c1f2d0a08b7d6854f4e4e1c3c8080f4342dfd4bfae9c36fececcce",
+          "size_bytes": 689787,
+          "native_source": "pl/concept-a-games.png",
+          "native_source_sha256": "035fe222dccd396bda8c4b4fd6eb375cef44a0b2709b0c5e97739c685f11a527"
+        }
+      ]
+    },
+    {
+      "locale": "pt-BR",
+      "language": "pt-BR",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "b0c3946edc77d705efe370d4009cd8c459355e99761dfc63f8800fa8a2f7ff80",
+          "size_bytes": 1613864,
+          "native_source": "pt-BR/concept-a-swipe.png",
+          "native_source_sha256": "3ee0da4ff18ee5fde51d66e4d0c730b8c6a977b0b9a0c5176d567df6e3c23c92"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "e48847493dfdf420362b8b7d80f18022da2cc40587198c1175774707f46046ea",
+          "size_bytes": 582564,
+          "native_source": "pt-BR/concept-a-large-files.png",
+          "native_source_sha256": "6b0adc0489a70059b58802a1d9c5074a7ed9bf73026bd70adc7ca2a26b49ecfd"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "eb8e6be96af3752f51d441db61c5f9a119face42a9f786525297629f990b5544",
+          "size_bytes": 839501,
+          "native_source": "pt-BR/concept-a-trash.png",
+          "native_source_sha256": "ea2f0a401d94973d4851d7aecbf099207a45c40c2173d3227d4eb5c1cb031d55"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "b614e657117e40f5d7b28d720671ac42a45330d5a29b2dbe5ba07a20958131dc",
+          "size_bytes": 1010833,
+          "native_source": "pt-BR/vault-media.png",
+          "native_source_sha256": "7579e0005702b024e558d2c23498fb5b88570530cf79fa53d2cfded7c58950d6"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "241a3fa689bf72fc08e747be1bed032502524dd821c0118f470e2a74209263fe",
+          "size_bytes": 2882162,
+          "native_source": "pt-BR/concept-a-later.png",
+          "native_source_sha256": "70aeb914d30098cd3c7737bac7aeb5bf6b639ba323462c2435b884c949de5cc7"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "f332084770fca46c454fc52b1b4fe07e0885c1abf9852875b6944e8de3a6874a",
+          "size_bytes": 333208,
+          "native_source": "pt-BR/concept-a-months.png",
+          "native_source_sha256": "269fde3134449caf276135e2aff9c5d138638c22fa46ea55a8fa7a931b38ef79"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "17e214c50da4c2631f2eedc1d51ec3f721fa755e0de2140a8918388d3a83c780",
+          "size_bytes": 671124,
+          "native_source": "pt-BR/concept-a-similar.png",
+          "native_source_sha256": "5bd26a7ae9a302b7aa3f27171f86019eb0be2ec6597ec314d28b34c1b6f8df09"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "02d0f21d9bbb3918a4f519788db51a63b1eb5b4d5e5fb4e45b0419d2eea5cbae",
+          "size_bytes": 1378887,
+          "native_source": "pt-BR/concept-a-collage.png",
+          "native_source_sha256": "99097ede53f30475cae980d32835a4e9bb705aef565af68f9362a66e4cacd6cd"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "99bc0dac626fbbe6e932cba1778aeb4adbbb5059a5d848b2a636e4a0781c8cd0",
+          "size_bytes": 1771052,
+          "native_source": "pt-BR/concept-a-editor.png",
+          "native_source_sha256": "80549151258a1fde86c3070eec4b3bd1d5457acbc483a343a9c765181e99d8d7"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "d724c761ffc43641d1f6a65ccc8e410f60875bfc2ca4e9eecb0fb46fa6e299de",
+          "size_bytes": 669743,
+          "native_source": "pt-BR/concept-a-games.png",
+          "native_source_sha256": "5f81e94e3e7af8da0134e75c50ef5a284d8156337859d02c4ec2dc864f7100c0"
+        }
+      ]
+    },
+    {
+      "locale": "pt-PT",
+      "language": "pt-PT",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "a34c27df56f1d9e0b60b2c67a81485ca80da82d328e7e6f7118dba75c27babb2",
+          "size_bytes": 1606368,
+          "native_source": "pt-PT/concept-a-swipe.png",
+          "native_source_sha256": "8d1e118398bf4162f71f89d0b7255626677205205b31e806025fab1b3a9a6155"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "f2a1d621fbf9022252f1f61436f973378c2de4984f5c72c4f3547cd34197b523",
+          "size_bytes": 570690,
+          "native_source": "pt-PT/concept-a-large-files.png",
+          "native_source_sha256": "30620e9ba8296482e0cb198c74bd1f09b64dba5e4d4b77f7afe29eae8730e1a8"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "b3bfdad7437c22934fec9d24b89b9ff44474c99ef7e55fcd349c69d249107d3d",
+          "size_bytes": 818562,
+          "native_source": "pt-PT/concept-a-trash.png",
+          "native_source_sha256": "287dc9e7d357f69b3d3028aac8ced3513675390344107c623099f6313d0963b5"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "cde7902fe552ce13e680f2f64594d8b2e19a9656e059d00e8a63f4334ce71fb9",
+          "size_bytes": 1008318,
+          "native_source": "pt-PT/vault-media.png",
+          "native_source_sha256": "b71afa3f7b6bf4b831d6ff9dea2dbb2b426241b3b9dbd3fb06f5dc637af18177"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "90d927dc8e23c6f2796def3d549fc09c5c6895371a830bb6875a23d09901d765",
+          "size_bytes": 2872565,
+          "native_source": "pt-PT/concept-a-later.png",
+          "native_source_sha256": "5452ed7358a3dfd412980f4c4b4bc3c4b889cfbad17c968bb7e85cc557f28d5f"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "b35f75f73a3d6041f6177eed879fd808e6145dc859f7ec0805e4ef161dd75c12",
+          "size_bytes": 321754,
+          "native_source": "pt-PT/concept-a-months.png",
+          "native_source_sha256": "3249f0fff88e3738bd0a9a3a3450dfc6d60bb58257875783ae6795761f136217"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "99a60174ab4e8478e29ac8c31f16bdeb6649de47a1d1350959cf03926fda3218",
+          "size_bytes": 683489,
+          "native_source": "pt-PT/concept-a-similar.png",
+          "native_source_sha256": "fb9db8d4abc180c44136e84b76b0e1c6f227aa414c9cf7e6474361f06d50971d"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "d14c4942cdc6c9969c2978e90c74cd05f0ceaec0c9932556053d286f98015126",
+          "size_bytes": 1377116,
+          "native_source": "pt-PT/concept-a-collage.png",
+          "native_source_sha256": "04ad6dffca24a3cce30a078bc65d6285a89295e54e543493ddb3b6de9ed8469a"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "40a34e01b49e5a6385c12e79adb60a238fce48adf7ae774dcad755eef25ac365",
+          "size_bytes": 1764552,
+          "native_source": "pt-PT/concept-a-editor.png",
+          "native_source_sha256": "327c435bffd851ae28fe768a971b0e8e9fb676f7a04519361287fee81852c390"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "7032c2925ee69316d57338722ca94774a67f1296081c4412e02a7ab4530c0344",
+          "size_bytes": 670727,
+          "native_source": "pt-PT/concept-a-games.png",
+          "native_source_sha256": "4b0c383b5820779724bc2260120172f84d75ceefe7d56d5c5f52b72b4d38a3b1"
+        }
+      ]
+    },
+    {
+      "locale": "ro",
+      "language": "ro",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "910726520e4a4c78a3d49dfd5bb65357ebd96cdaec30d873313b85980f12911c",
+          "size_bytes": 1613273,
+          "native_source": "ro/concept-a-swipe.png",
+          "native_source_sha256": "7c6b50868651f553a97249a5431f165d76df59ba9ffa3741daacfde6c9142f62"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "61571b2952459c00a9692ce2ecbf06e9e76328010e5e581bfdfe69a50c541265",
+          "size_bytes": 558096,
+          "native_source": "ro/concept-a-large-files.png",
+          "native_source_sha256": "f5bae3444ee66a59f76571f6a58575a3fc0afe09a1a148e3c690143580368965"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "5dd39124aa29337a4e573dd2bb16976a3ddb8a5e6eda7ad67461864bc03eefdd",
+          "size_bytes": 834799,
+          "native_source": "ro/concept-a-trash.png",
+          "native_source_sha256": "73e0f2fa8bb0f33cb3d4b609cf0206b39e666b2c141479ebfc0dd1dcc6b2d648"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "d3c869304bd33dc0349a5c19b46ca4384961a96882a87b9c37e5c0fddcd877cf",
+          "size_bytes": 1000983,
+          "native_source": "ro/vault-media.png",
+          "native_source_sha256": "f6db31228fef55070b9afe3431fb4b21781c8e252145505e0c1d74e9b506f6d2"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "eb061ee84f7f18a79c6e0868f3de7627c5802e513104be68e7c389879f975eb5",
+          "size_bytes": 2872803,
+          "native_source": "ro/concept-a-later.png",
+          "native_source_sha256": "e8b95b62bca76c6fe592121ad791d13f1fcee0f1af8b23266772fc0456696279"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "acf80e305297d5b72d252d99bc3c956d112dcb4ffbd29b4497985efd65e9dd6b",
+          "size_bytes": 298676,
+          "native_source": "ro/concept-a-months.png",
+          "native_source_sha256": "fb4eb7cfa89575649575856a69c11e9fce81343ef490d5c9c0593c905dcefa29"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "54afce8425e683e3eb5c2e8143cc369e6c2953069bc0231a75f65823f64ae713",
+          "size_bytes": 658792,
+          "native_source": "ro/concept-a-similar.png",
+          "native_source_sha256": "f3cd454013b2b5d70a021c1a4726977b3110fd1c209c0f3b27e4d4bae5701303"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "531f84f06c3cafae85b26f2ff71f1c22e1ded9565452b6790f47d48e955574ff",
+          "size_bytes": 1375758,
+          "native_source": "ro/concept-a-collage.png",
+          "native_source_sha256": "61ffb377180bf0c0681818c6a028a61b8c183fa35795e7acf38ac451687b645c"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "bf22a4787cddc5a47d0e245c38e93bf2358a9a1798407a1f997669b2eeb77431",
+          "size_bytes": 1775907,
+          "native_source": "ro/concept-a-editor.png",
+          "native_source_sha256": "b88805ec9164276c32a71d1f0e044eebd40b5f0adbe3727d4109c868225c7cca"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "bef57b3891fe11ceaa4345f765bb5416584d43dce6bd10da086fdd7458bc75c6",
+          "size_bytes": 658407,
+          "native_source": "ro/concept-a-games.png",
+          "native_source_sha256": "9bdf1056e142f301375e986cd5791d2b91af55ecd3af7f120943a4f1825facfa"
+        }
+      ]
+    },
+    {
+      "locale": "ru",
+      "language": "ru",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "7a54717f39390b11c3e0199e763a403d3209fe18543bfd36c9ea6425bdad5795",
+          "size_bytes": 1614114,
+          "native_source": "ru/concept-a-swipe.png",
+          "native_source_sha256": "ee7b08203825c8dd8609627c02dcd450499f61997fc04dbce5f5dc844caabe71"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "174dc1bd137cd2c3b17a1b2c4f53b16cddc82a9fab039c655d6c5ea5dc37589b",
+          "size_bytes": 562619,
+          "native_source": "ru/concept-a-large-files.png",
+          "native_source_sha256": "88be103f2135abcd795b2b45f74539e987fb501d260930fe5511f832a05732e4"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "397ace72c2d85f7b4cc52e14ab7ec6f49f0b33c126d7867ed42ab622f85d6d1f",
+          "size_bytes": 792851,
+          "native_source": "ru/concept-a-trash.png",
+          "native_source_sha256": "e557941dbca06e9e9da448dc6dc9de9553ed43b50057e8161326c5428f614838"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "f604fd4211931c44c2247ceee9e47012ac5eba446976ff316ae8cb58883befc2",
+          "size_bytes": 1007767,
+          "native_source": "ru/vault-media.png",
+          "native_source_sha256": "67ef01ab7fb955a1f7f6a1f23ad1a2c3f6e2a8940fbf762efb84184d4d9df849"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "0ad74c2825eb54895b770af77e43fc85bf01a5c0882bfbf4d70c41e1ad7bae3d",
+          "size_bytes": 2858811,
+          "native_source": "ru/concept-a-later.png",
+          "native_source_sha256": "b66591f4efa2f239ad54e274ea203d83039b4a228d862e2c9fb7d17b3b9a1c48"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "4069c2df303d5a0257ddd796db2659c47602cf0188c4ac6ab0c7952ba0c3f498",
+          "size_bytes": 317300,
+          "native_source": "ru/concept-a-months.png",
+          "native_source_sha256": "cbd1d6a1aa54a115125866a086493f3428a4e0935cacff3846ec979903527624"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "fc7920ec7b2eb9e61ca085ddb949f13bf9363b5ca18f8a4facbd58edd54ec1b9",
+          "size_bytes": 662036,
+          "native_source": "ru/concept-a-similar.png",
+          "native_source_sha256": "3c6f191862ad7bc2f623cd3b5252e9b6fe4ba7aec03e3f670a376bf636528a16"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "df217c7927e0dd1f6ad13e9200a103067388378c425b6637febe47502218e8c5",
+          "size_bytes": 1380747,
+          "native_source": "ru/concept-a-collage.png",
+          "native_source_sha256": "af82d76af3a50de1dc713120bb96dcedc328dd719b5b10b3d54c4d0fd162528f"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "7496e25c47aa9fc584acd1c956d3605ed534335042fbd768a1040f0fe9a49cfd",
+          "size_bytes": 1771218,
+          "native_source": "ru/concept-a-editor.png",
+          "native_source_sha256": "78d9402823c166bb3cfdbc5e178e31ff72051604ef2087e1e2c33d7a76c3c52d"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "5743142086640dd1e55738aed0b23f16822c76f6636f23e7716c2b91137b2fc8",
+          "size_bytes": 692107,
+          "native_source": "ru/concept-a-games.png",
+          "native_source_sha256": "8127ecc4ce38555656776b9d299ab9490fd1ba63ecb06732ed71905ba36bfbbd"
+        }
+      ]
+    },
+    {
+      "locale": "sk",
+      "language": "sk",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "242e755a8e0ce2f6721c7ff77306352f6b8539803e22117e3ea7621d23cf2fec",
+          "size_bytes": 1612325,
+          "native_source": "sk/concept-a-swipe.png",
+          "native_source_sha256": "ae1c17e141b4349ee20704993a533ef4d115eb2e623695c120518f39bde9037d"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "437df6d94d5c0cc411bbae8f6dd9f4227d4b9d91b19bd84a0fc8063925851ecb",
+          "size_bytes": 568377,
+          "native_source": "sk/concept-a-large-files.png",
+          "native_source_sha256": "35f6aa0beb6e03491db7cc70001a2f2734c04ca6a54fbd24749219a4ccb94ea7"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "4666a1767d1a83e539150cd2e75aadb61a85bf4a3f2aee63a777a1ab7be21347",
+          "size_bytes": 826922,
+          "native_source": "sk/concept-a-trash.png",
+          "native_source_sha256": "7dbf9e55887304d2aa7312b5c377fd5fdc0bf72eeaffb44e1ef61c00a9fce3e7"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "866297a394c4fc1f6d1907bb0e78f180efbdf60ba779c36f3795b43dac148657",
+          "size_bytes": 1013988,
+          "native_source": "sk/vault-media.png",
+          "native_source_sha256": "9a735f844689b799715c2821a4c94d046e886de75145b59b2735a7c446cd4e35"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "b3ce730d9c63fd7a882234d8f3a376b3e33913122262e642da20143ed9713e01",
+          "size_bytes": 2888924,
+          "native_source": "sk/concept-a-later.png",
+          "native_source_sha256": "19fd943163a3be43e138c10cfe252937b88b3d07bfbea4b7e61de70742c83317"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "b17fe9d4138e2f4e7255bf21ff310bb86ef34d630d1270d7073127532918c5bf",
+          "size_bytes": 328791,
+          "native_source": "sk/concept-a-months.png",
+          "native_source_sha256": "6e219889488909531ae51d35ef540b8affe1f9abb914bb83b5c6a9d06c0c2fea"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "1bcb8e5673a4ea6b218f171edcc410c002a69a1487149acaf97563fad03b40ba",
+          "size_bytes": 668748,
+          "native_source": "sk/concept-a-similar.png",
+          "native_source_sha256": "398dc7087269f4a8872b1ab2f56a518f8d552ccad72e793d94482b861277a86c"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "43bd5f950732072da128c83176057b48303ab1e51681ddc4646140c2347d4c19",
+          "size_bytes": 1373991,
+          "native_source": "sk/concept-a-collage.png",
+          "native_source_sha256": "ef00a53c80ac6f0cad139359a8ef9f2c944fd915d5cbf9971e98891453b4f858"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "78f47fa42ca1f50d29a0304051a10b7b52235d0ca8db04d44cad4f1bb573a99b",
+          "size_bytes": 1773992,
+          "native_source": "sk/concept-a-editor.png",
+          "native_source_sha256": "5038fa25b44681e116f00859ccd281eb1f9448d7b16ab15f863d556978cb8a67"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "ef9cc2a72759aaeec1d73b81a8ae42c7f52d0a6f5d4f5c86bd4e3fdbd99b27b7",
+          "size_bytes": 601962,
+          "native_source": "sk/concept-a-games.png",
+          "native_source_sha256": "9c5e69e8cf54a5e18b635b867c739220a4a3021e7df867c91a1080b8c2527cf6"
+        }
+      ]
+    },
+    {
+      "locale": "sl-SI",
+      "language": "sl",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "510d67be9905302fe6b1b8d7042c76bb43c112513de952e5ac9956534833dd0c",
+          "size_bytes": 1617950,
+          "native_source": "sl/concept-a-swipe.png",
+          "native_source_sha256": "d22d61d1f7954598341f0116b51d513d7895ffbd4c29d5a41ac8bd4b09668411"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "31284410023f49eeb3475c83aac21bd119780c3835390e37f1c5edba7e72104e",
+          "size_bytes": 556082,
+          "native_source": "sl/concept-a-large-files.png",
+          "native_source_sha256": "198745628767c387b5432645f0da1c272b5712b8e169cd88adafd1d4cda39dcc"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "201d4c7b39edd97f67ec5fbdfd56987d35d7a7b0981c99fbb2cd4608ef8a6b64",
+          "size_bytes": 834149,
+          "native_source": "sl/concept-a-trash.png",
+          "native_source_sha256": "ac3292ccfea63988818f6288eaca67425a615bd042be69f9795c4b5bc5a13a09"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "43de35b1f9ec1ef787abe51d9d5d867ccab85c01b543701c576a5009f162a103",
+          "size_bytes": 1006522,
+          "native_source": "sl/vault-media.png",
+          "native_source_sha256": "e3ba2ef3f895ab75b52bf4cb6bad76530055251a7d113daa8bdb652c4efffa66"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "65fb5dba6db8c17da34c90b0aa9355f8d505042f4c75dee007b4f967a162a3f0",
+          "size_bytes": 2880292,
+          "native_source": "sl/concept-a-later.png",
+          "native_source_sha256": "f27964f5f02211164701ce55e7aa7b646548bc967d8be78d0786f0959bfa4353"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "ff00d8af0b882333236ac7b000a24c0d14e09c717ef6f5233d1169a5a59de14c",
+          "size_bytes": 331466,
+          "native_source": "sl/concept-a-months.png",
+          "native_source_sha256": "276621535abbc8d49c9152bd6248858dc24e6a172301a240981ba5e9a2008c60"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "6204117abc19db727105c7e4ec3384af89594c3ca3f72d00810f49cd88cf4352",
+          "size_bytes": 647041,
+          "native_source": "sl/concept-a-similar.png",
+          "native_source_sha256": "1120ca76a452ac664f10e8f83959f1273a665d52c6682410a8aa6236ee198255"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "86c04b030f33a7bdea6a0ed921c68ddadaec8e4d075ed139017b593dc5943544",
+          "size_bytes": 1375247,
+          "native_source": "sl/concept-a-collage.png",
+          "native_source_sha256": "0bcef2c3be78d29c098e01b23001c15aa26411e8382b762db2e85a5e32d428ca"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "9e76d00468a9f6c50e60c7e20a709b99e02a4615c867047e2f36dfa04d4dc122",
+          "size_bytes": 1762612,
+          "native_source": "sl/concept-a-editor.png",
+          "native_source_sha256": "d6a39ef0e085725c51ad68d7e46ef1370846a7da99fe2258c3ae87508b154ff9"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "550859c5921e27b55093b7bd2412d82533d0e9aa81a2a06382cdcdc4493d69fe",
+          "size_bytes": 706269,
+          "native_source": "sl/concept-a-games.png",
+          "native_source_sha256": "05aa39b0fc7f17b99266724605f3a0b51cd5a58d8fbc03a5703d5262f656e24c"
+        }
+      ]
+    },
+    {
+      "locale": "sv",
+      "language": "sv",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "a94e51283c2e93d9424309bcf1b656439164c740eb331c3232ca0c1f574fd28b",
+          "size_bytes": 1683605,
+          "native_source": "sv/concept-a-swipe.png",
+          "native_source_sha256": "ad5b82876162afedf015ff834df0c4e5d1268224b55b5a2d7d818ca4221c8126"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "baa86751a89dcade847d7bc6b20cf93b2e5dff6b212ec09667dbd1a5575ff8e7",
+          "size_bytes": 534684,
+          "native_source": "sv/concept-a-large-files.png",
+          "native_source_sha256": "d4bade58c9233cbabe294317e4464f50a7029b4b671ce3e0e309dc04f23b1df9"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "ef7a255004486be522e4ffcf0594e6f09654fe5a53e904a61c7200f29e1b39ee",
+          "size_bytes": 828307,
+          "native_source": "sv/concept-a-trash.png",
+          "native_source_sha256": "58b6223e67de6d90526dd78092015f426a8ae2c185ebad5e953f4094bd9ead9e"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "8c7fe4dd34769099c3df8b74a928f1c0e1ea62c982627eccc07463d31ff28672",
+          "size_bytes": 995380,
+          "native_source": "sv/vault-media.png",
+          "native_source_sha256": "cc8fcb5034818f00e8bafa21d9c69a6bc1c2d992d7156fc507142f7694d0ffd6"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "4e5248b0912773a723d90063e38c9f308f525e017901c769e97e3b38948e5449",
+          "size_bytes": 2981546,
+          "native_source": "sv/concept-a-later.png",
+          "native_source_sha256": "b8cea33716fb7d9b76c48efb75638fbe73dc7c4c1d12667c9751d37575fd6dec"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "003da22678ad43e6eb9e3b3f82557b49844277f227b58b3138894eed79d68b00",
+          "size_bytes": 330174,
+          "native_source": "sv/concept-a-months.png",
+          "native_source_sha256": "c911277137cc876211eb9c4c81626ecc2cff893e1aa668735020096948ac938e"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "6b1f7927b7e6c85ef4f5c31b045661908fd9d4d6fa9aadeb88c2c84c3402fc39",
+          "size_bytes": 641417,
+          "native_source": "sv/concept-a-similar.png",
+          "native_source_sha256": "10070166a04725e268862ff7ee355aebc2d8b0c557cba3992c242f9fb8743cec"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "6cac910ca795fdaa55a619742a4d993c98f681e73c0477ea62faf3c6fe59a6f5",
+          "size_bytes": 1372164,
+          "native_source": "sv/concept-a-collage.png",
+          "native_source_sha256": "197282262b8f8f7ddec705426d3f825a5d56b45626a6b405309cd965cd4b5f10"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "2f464fc3c3f27a29f419c2dd22cebccd648dd78da54127666f4803bcbef0c527",
+          "size_bytes": 1761067,
+          "native_source": "sv/concept-a-editor.png",
+          "native_source_sha256": "b028de6980835e6a2fb5b8c1efbd6d980e6edcd54515b306a4e0dc39091c5a03"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "b6638cb0242c668c6ec0963ec211495ec9b07dcb3267ca4c97480b4937068d28",
+          "size_bytes": 608002,
+          "native_source": "sv/concept-a-games.png",
+          "native_source_sha256": "8d009c2584ada81a642e7b2e970102ab74e440e348c0f91ac045cb1e1db6d889"
+        }
+      ]
+    },
+    {
+      "locale": "ta-IN",
+      "language": "ta",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "181a130f06a9a1767cfea00ac269c287e4e8632062c4ae0f4f2588dfc7fae339",
+          "size_bytes": 1642833,
+          "native_source": "ta/concept-a-swipe.png",
+          "native_source_sha256": "c931dd5cc5d2b4001fbacce11ca57e71e5b8647e2b7f2f73068c4d54f26d88a4"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "21a35bd0b531374aef81ea594dbc4c2cfca55315ced7f12b40f4ed952f3cc5cb",
+          "size_bytes": 586968,
+          "native_source": "ta/concept-a-large-files.png",
+          "native_source_sha256": "a771e40d7e3a54e41c0d1d901123f4057203539d53a44feefad1d651f33d466a"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "568384931be6198c1ffdfc9bd8ea982fa9fd06afb650c6c427f1a6ef1422d391",
+          "size_bytes": 852198,
+          "native_source": "ta/concept-a-trash.png",
+          "native_source_sha256": "7cc1e6850d60c40088182bc0ccd7c911a7c544dd5a4922f50926123a0ed1282f"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "38f5fc1ea655c4c28a0edbf97fda9cd8770b00603d4f3ea30fe301623fe8f0ce",
+          "size_bytes": 1015412,
+          "native_source": "ta/vault-media.png",
+          "native_source_sha256": "46292f57f22accd866fe816bfd31d40f8b52e8898bee76a26bb385fbcf8ed96a"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "ce3e0fd571f2a7588454dd52fcd66d9a7882cb19541785b6aa4cff00b411f3eb",
+          "size_bytes": 2893339,
+          "native_source": "ta/concept-a-later.png",
+          "native_source_sha256": "e3eaf364ac7ae97b0b7a40049074dc187e260277e4171d68091354c23dd40e1f"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "8905f50d77cabf0d1074b2e3a564dfc9c4901be262a2c37c19e3a9b25d802e54",
+          "size_bytes": 369552,
+          "native_source": "ta/concept-a-months.png",
+          "native_source_sha256": "ffabe9810f4f3806c0350bc9dea68c5d0583320295b75ac5dceb4de4b05e7592"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "45ea325c954ae6a10cfb3d656157c5355a5b3bbf34119abe2231d100cecc0a40",
+          "size_bytes": 770738,
+          "native_source": "ta/concept-a-similar.png",
+          "native_source_sha256": "8c65c5da2ed8bbd56c5ba9773a122da2222e97f3139b4e6f9d1db518493c0270"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "b542b06b3b9a793ba01552fa51f3d4ce0d589345f74dc1fcef909ba52a3f91a6",
+          "size_bytes": 1386062,
+          "native_source": "ta/concept-a-collage.png",
+          "native_source_sha256": "864efb7f54f482fccf1d0ec2890c5e055d00b43b6d3038751967d8e990282ea3"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "f760a5c5476b648a0147c891ecba76d58e2b05eb462c2404f5db5b5e49bc12fd",
+          "size_bytes": 1774374,
+          "native_source": "ta/concept-a-editor.png",
+          "native_source_sha256": "df31465a432bf848e0e7b200a96e511f3b8f858e056aaba2afb74e21491c53ab"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "221b5d136b29b29f64748235c8820c1d0143a9de565e48ae043be7b6a4e1053b",
+          "size_bytes": 768011,
+          "native_source": "ta/concept-a-games.png",
+          "native_source_sha256": "411dddf3a8d91efea020b86702d384ec200d04c89aa494db60299c9e4df5670b"
+        }
+      ]
+    },
+    {
+      "locale": "te-IN",
+      "language": "te",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "23ca7dc7b0f441595e4db1f4943c7e7de0689ca3864554ab04287f74ee780c8c",
+          "size_bytes": 1655037,
+          "native_source": "te/concept-a-swipe.png",
+          "native_source_sha256": "894f57e5d1dc0b6190659b09eec007065d2036dc0024e4320de07cb3d71d05ba"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "b2b0ef4bd655a19ed83a1feb6bc7ab8c63a09a5a06034d3e968b1fc4caff407a",
+          "size_bytes": 619002,
+          "native_source": "te/concept-a-large-files.png",
+          "native_source_sha256": "397a0a47d190e1c77439750349457a8356e4eecf53d540b159f1b9b5bfae29c1"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "1cfe6ff071400f2099ef2255881b0805c82ea1ecb6320c3d4dd6dd2f2a57dc89",
+          "size_bytes": 948696,
+          "native_source": "te/concept-a-trash.png",
+          "native_source_sha256": "5eef1560fb589209de34b4cdd3dd4bdc90b3aa8e04c741fde2d1f57a7dd94c02"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "feb7a9e77fe3fe7de30ac6756af2815b0fba24c157b6c8ee11a3ff58c938bee8",
+          "size_bytes": 1053949,
+          "native_source": "te/vault-media.png",
+          "native_source_sha256": "a5400b151bdf2ac60c26c636230f28c15e436e7350b79a5846d6b26d3b9d0b40"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "056f007dc6164883f2dde83122a99ab77ac8f5fe9685b06d28cbc749739611cc",
+          "size_bytes": 3029635,
+          "native_source": "te/concept-a-later.png",
+          "native_source_sha256": "647370ce9a9eb116dd430962682251a948840e509243647d061ec2affc69bf8f"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "581753965108149c6477855f2f630b2b866318bd72794675eb18030e011425bd",
+          "size_bytes": 396640,
+          "native_source": "te/concept-a-months.png",
+          "native_source_sha256": "16008f3561283159acecbff012cd31e20c06abffdb805b6990110b1bd57a4b4d"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "219dcbeb9228078f543425bdd177191706bafc867e0e4329809a8d0b86190438",
+          "size_bytes": 825344,
+          "native_source": "te/concept-a-similar.png",
+          "native_source_sha256": "ee3bedc32c70fbf14db59a89cd5caeb2fdcf43c0e6b2251c5687b00307d99668"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "d1d934c3652dfd2a8afd3bcb276495ac67f457bec88f4e4284914210d6537dec",
+          "size_bytes": 1403832,
+          "native_source": "te/concept-a-collage.png",
+          "native_source_sha256": "2ce9fbd550ad02dd479791a031c3ed58c40e4d45a7975115feedbea3a5e20983"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "b70cd94ca2f54f9dfdbe79ccf544a214468f39bb79d63bd67fb4903f82a94c6d",
+          "size_bytes": 1804927,
+          "native_source": "te/concept-a-editor.png",
+          "native_source_sha256": "ea7754fe8534ba3767c6e0f9721b2cecbf2217548448f3f5297e5e7710d06685"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "b6f755171edfb9311d46cfa2b2a42c711679956189829bab1aa553a2acd5848e",
+          "size_bytes": 752975,
+          "native_source": "te/concept-a-games.png",
+          "native_source_sha256": "0b161b662d3aa83827f2186363791dfa3e8fd0867a269d67061aa6420221bd14"
+        }
+      ]
+    },
+    {
+      "locale": "th",
+      "language": "th",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "6e175ca6f7193e4b52d44ab90e7a396167c716749691dcc8b2f3696b2be42505",
+          "size_bytes": 1614261,
+          "native_source": "th/concept-a-swipe.png",
+          "native_source_sha256": "26c9fe1d0356d7e559e8b9458dbfb3d5469a37b4d1524e31ed1390b5a83e1745"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "793828a617bb0bf252f2159335619438f6f88b91f3c67d66563c8ad6f1cea043",
+          "size_bytes": 554607,
+          "native_source": "th/concept-a-large-files.png",
+          "native_source_sha256": "17abe86f1fb09f26c92d229ba5c8c4d7da23335de2f3408bb4dfadfc965104b5"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "d39826b8304fe95de5f0b4244c4f5dbe9e05b140a43d6cf07248ecd329542d11",
+          "size_bytes": 806830,
+          "native_source": "th/concept-a-trash.png",
+          "native_source_sha256": "b5f6c08d048cdc38c8df6ce7d8d4277e4671d717490219bfbfeeefabff7fa67d"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "2afcaad96c42427bb31641ebf1bc94200c6d5bdf5f1eeaaedfa6778cc8e27874",
+          "size_bytes": 1004325,
+          "native_source": "th/vault-media.png",
+          "native_source_sha256": "d8a2f30b956bba5f4b814f7d51ac534ba887c4437d4e7a593553b146b8ba5b15"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "51f0813096c50a01d31f7ab92879e2cb99d9a0f9435b543d8a57755cff677153",
+          "size_bytes": 2901723,
+          "native_source": "th/concept-a-later.png",
+          "native_source_sha256": "37f7a0d928069c6c96709ab8f7f1d33ba459ab4c3813f58fca25f641684ae892"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "ddfae6c89106edc0042ca6db660a9c394a89b4d3a90c0393a132f5f144b0a4c7",
+          "size_bytes": 325355,
+          "native_source": "th/concept-a-months.png",
+          "native_source_sha256": "65731aa2d2b18ae0ecf8e03dab16f2c977a3c8d993275fc5035cd91d7e5f9383"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "d7e18b0b088144863c664e6b35b936c6a490c0bbc27515e8c8622456d38214bf",
+          "size_bytes": 648528,
+          "native_source": "th/concept-a-similar.png",
+          "native_source_sha256": "53069d3555b00ea0b030c80bdf3ef45a07a8f814e98096f8d97f16f22d92874f"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "fc61999fceeee1fdd29df8a63ab6c401fc14826cda83b2af865b97e299b0fb99",
+          "size_bytes": 1375635,
+          "native_source": "th/concept-a-collage.png",
+          "native_source_sha256": "1199ebcb5690ff002f09d1896fc35d02eb0929f00d7955564a188b4d4662fab9"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "27f4e8197cc8ce1a8d77d6bf0888d2f27749142f9babc6b4271fc353641ce26a",
+          "size_bytes": 1765836,
+          "native_source": "th/concept-a-editor.png",
+          "native_source_sha256": "59df077fc4de36fc86b8f4f59a8d841744b3d0bcf5192a1a83b9608e2f72fe18"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "12e4de15df81917ce29eb585d411b94829bc4abf0d0b03c0a2f6009cb87256d1",
+          "size_bytes": 700149,
+          "native_source": "th/concept-a-games.png",
+          "native_source_sha256": "b6f05f67b63fd4d76e2ed7084ff5696f95cf1c38da598597a386cea3295b82ee"
+        }
+      ]
+    },
+    {
+      "locale": "tr",
+      "language": "tr",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "7bf528e0a34a87b5fcf1591c3374fcd0391e3353d6314d029e96fd8e1e71903d",
+          "size_bytes": 1610795,
+          "native_source": "tr/concept-a-swipe.png",
+          "native_source_sha256": "b69ba5a74d4ab0598d76995410d1513a213b4efc9d1e6b5b558e3fb19cea81b3"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "43d21576a10fc18c9d984f00e824caf8d1bfa7d80981075bf2142c20dbb30a35",
+          "size_bytes": 549132,
+          "native_source": "tr/concept-a-large-files.png",
+          "native_source_sha256": "3a60a5f1b0486b7d50e8201e556fedf4752f11ed6e27508e2e4ec56976ff923e"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "fcffb9da1061b2786230ccac51ec9110e652da375bd2f0665268d45b59555d88",
+          "size_bytes": 841462,
+          "native_source": "tr/concept-a-trash.png",
+          "native_source_sha256": "ec3cc1b22bb54a6a7780e12fb53f6560d070e27979449d06e0d6c3043ab7ab6f"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "d6da4ffe152825888523e3b02e7d95fb35f999e6dc9fa4a2fa7a8236a5eba4ef",
+          "size_bytes": 986779,
+          "native_source": "tr/vault-media.png",
+          "native_source_sha256": "349e91a0eb69f25fe9a65f7fac683459a1810d66741b3a205e77cc927b1c275f"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "62ece1407ecfc89170b9e4857dd0f562f5c363b3e4af871d12de68bfb6ef0974",
+          "size_bytes": 2868105,
+          "native_source": "tr/concept-a-later.png",
+          "native_source_sha256": "5c2c183f095f849942afdd65ea574eabea97fc3e8786ad6eb0638b1a05ebe407"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "4fa11ff8ee264b6db9941cddac1d7f44aae648b56084a16d69acf0047ee34697",
+          "size_bytes": 323250,
+          "native_source": "tr/concept-a-months.png",
+          "native_source_sha256": "a80907e65e3f96cc6f3147d180fb2298588061f5a2e7ec1e1b0240563522072a"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "331afe46cedb59564146e1cca2b7644bc20a3453386a788d5e03ff8f2a88909a",
+          "size_bytes": 659272,
+          "native_source": "tr/concept-a-similar.png",
+          "native_source_sha256": "cfa6a36e312e41aa6f90e73b7b5c5c95d57ed272b44cdf8ec47b8cc195c65f3a"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "793768447bccbb7c45f2c8e7d1c3e8e510ed2e4d76c487968f0cea4f58ca009f",
+          "size_bytes": 1365034,
+          "native_source": "tr/concept-a-collage.png",
+          "native_source_sha256": "9f2b2d88f818acbacfa94db19e39a37f0858739f082cdccc3ac2837e413eb9b7"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "45065a0c01fda84c9651b65486411a16108792d8a0764e0fd48d5b501c564f1d",
+          "size_bytes": 1769449,
+          "native_source": "tr/concept-a-editor.png",
+          "native_source_sha256": "e77106590bb6732f4736c358f100b760c5ecfac93891b34e9e5fd141a643bbe7"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "318dd81f19593c53c7699382864b5409b653689598d38e4369c88fcaf8bed088",
+          "size_bytes": 691301,
+          "native_source": "tr/concept-a-games.png",
+          "native_source_sha256": "62a235535115d5012476b39236e4219c2a1a27b419a6c76560a1d4d812e3c149"
+        }
+      ]
+    },
+    {
+      "locale": "uk",
+      "language": "uk",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "fc962196d6e101005f9e429aea920d8fd703031d8f7d29656765da21116d2dbb",
+          "size_bytes": 1603752,
+          "native_source": "uk/concept-a-swipe.png",
+          "native_source_sha256": "01a17742665fde0b481bb2909a97d672279fffbea00340181c654f76063f02da"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "ee588d390e33124e48c4f12a064843b6029e9b8b7b554f242d62be0615bd25ca",
+          "size_bytes": 556620,
+          "native_source": "uk/concept-a-large-files.png",
+          "native_source_sha256": "dbc6dfd6c64c794340b62f0fc499a08b3685f9a6d48bd01754fe0dd08aec786a"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "40639e0ca8519d21afc3d07937886904e4c2b442b7388672249998f6893722c4",
+          "size_bytes": 776710,
+          "native_source": "uk/concept-a-trash.png",
+          "native_source_sha256": "501a36ea97498db7d334709e4a86607e43cd773f3569c49e1d43a8151fbf6190"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "52cbdfa83749ad937cc45439fa9085aa34bec465657c4b3e60907aecb5d2c5e8",
+          "size_bytes": 1006838,
+          "native_source": "uk/vault-media.png",
+          "native_source_sha256": "0c8fe8deb68dbaec95ad3f67d7ebb002e614bb600a9c8f68c3afa491d9699891"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "34ab5d1caa554368b11ccf95f08510177814e60729a10a8678ead653c56e2d30",
+          "size_bytes": 2857668,
+          "native_source": "uk/concept-a-later.png",
+          "native_source_sha256": "1e80c92d6c077863075b254abfa45a0b8c5371ef08aba4616f70fc3fe2ba471c"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "3bd8a2f093558ebdb5d931d6ccde05d5040d395035c490640794fa9ac373ae39",
+          "size_bytes": 325572,
+          "native_source": "uk/concept-a-months.png",
+          "native_source_sha256": "2f8210b62a6745d5a862f18f2781237e114b3e0ba285a88e13ae31d15f7b74e2"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "8cb77e2ca9bc0e3191c86de622a4bd57b1fb97b32f3cdfeae56213da3cf26aaf",
+          "size_bytes": 655730,
+          "native_source": "uk/concept-a-similar.png",
+          "native_source_sha256": "a10a1fa2836efdb0149f8fc830ccc7298aaaba071745053923ea0ead4d06d4c3"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "cf3cbf5d0ca264dfb475e098e850c47c0bab8c9d8ebaf65e04755fd576b5dc8a",
+          "size_bytes": 1377234,
+          "native_source": "uk/concept-a-collage.png",
+          "native_source_sha256": "a77058f8fb47a4f0086b1497d4dc1c31cc699aff4a99af9748f21f83359b03d7"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "66c60cd7ff70201e6d911e056023008114f60b4948260b1d6f74819d560bca27",
+          "size_bytes": 1766427,
+          "native_source": "uk/concept-a-editor.png",
+          "native_source_sha256": "6ca34c8c7ebc977747978deb53694056c9076996714e62b1d02159bf9516b736"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "f25886f71b4fc31807878831a3bd0bee94f34160a6c9ea76500688753483d092",
+          "size_bytes": 613960,
+          "native_source": "uk/concept-a-games.png",
+          "native_source_sha256": "18356546921d9b740fc221b4643cef7e789f0e83c7ee0e5283845f414d49fefe"
+        }
+      ]
+    },
+    {
+      "locale": "ur-PK",
+      "language": "ur",
+      "rtl": true,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "493a47ee67adfc1e3a49715bea93c0cb15477433e046415eb5abe5331bd06abb",
+          "size_bytes": 1657031,
+          "native_source": "ur/concept-a-swipe.png",
+          "native_source_sha256": "bb8a324e532e60ffeb9c310ce85754bb6db9d8fd8085570bd72245be9ba0ea6e"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "60afae428ae52764f332db209868adf0c594f5fb6b6d45bafc3c38c177ed07b8",
+          "size_bytes": 553967,
+          "native_source": "ur/concept-a-large-files.png",
+          "native_source_sha256": "c36d674e7939520a016fd4a3bdc2cc316caa91dff570f53916bd2c7c8f4fea61"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "75b14798350d786df0c46501ac18151d9bef43f6fa56f104a0a8f83c85c91e02",
+          "size_bytes": 840110,
+          "native_source": "ur/concept-a-trash.png",
+          "native_source_sha256": "0e1a0a8b19ccc329773c63718408b580fe5a38b826b3a87ff5ae602602c370c5"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "a9ec31431554de89e11aa0b1e7ef39f097fd9f4b8682f3ce2186beffa46845ac",
+          "size_bytes": 1001484,
+          "native_source": "ur/vault-media.png",
+          "native_source_sha256": "5c5fe5e4efcd27d0d16befdd7f390eb9bfb9d14ca611961310bbaec34222bef4"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "dd31a33cf51e943479b54f1cdd95b70712752f76b86fa3cdf8ede913430e09c0",
+          "size_bytes": 2987667,
+          "native_source": "ur/concept-a-later.png",
+          "native_source_sha256": "f6500318e7b23597d70bf23658544edb6b7fe1342bee2171e72cd15cb19fe122"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "48bd21773eb3cdcdc9f15f39e144cdc517706a7ac399cab68a157dbecd46d986",
+          "size_bytes": 311567,
+          "native_source": "ur/concept-a-months.png",
+          "native_source_sha256": "a58510baa4a2295ddb5702cab7e3556ec347f7a005fc26b87ca5dd338f1574dc"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "ddf2978ea32494815c3afb7a1dd395c0b3918f65ffb311983ff9a4b9e9a49c00",
+          "size_bytes": 660513,
+          "native_source": "ur/concept-a-similar.png",
+          "native_source_sha256": "09c6235b434d245dc18a93f316eaf02697c26d0d0833459b3df1db8f16d33236"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "fdc05e13be45b700bbcac7c2950d8e26619cc3c1f1110477b2680b214d22c6ae",
+          "size_bytes": 1378623,
+          "native_source": "ur/concept-a-collage.png",
+          "native_source_sha256": "f2c329ed72c614eddb10f86e63275a7a738c50a511abf96a496219ca95758318"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "95fbad55a2fcfa4193e138a822e14da47309011f1278d9ed80d62d52a15e7681",
+          "size_bytes": 1775078,
+          "native_source": "ur/concept-a-editor.png",
+          "native_source_sha256": "5d3e948da48d59a5408346992238b18ac10b122219e36500072da39f5be39372"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "bf1b8b8c7ff976e3506223a27c4df66e8f26f73798371ad6a3edec503c7f7809",
+          "size_bytes": 735612,
+          "native_source": "ur/concept-a-games.png",
+          "native_source_sha256": "07f3bbc60b27ff1b1f412b913b070a3eef33c05e0c26672acdc9350b07fd89fd"
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "language": "vi",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "15190374104a3aa7b8b3b42495a11321a390ae7540ff8c0c3bcef2b3af0b7945",
+          "size_bytes": 1626617,
+          "native_source": "vi/concept-a-swipe.png",
+          "native_source_sha256": "d38baf6f3f91327b17d4ed8849327f94ba1fd2be74296fc02c5b9775ba760153"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "863011f7c37752857d34921cf45473e15f6db44c8d622b843e3a82c038a11fd3",
+          "size_bytes": 562249,
+          "native_source": "vi/concept-a-large-files.png",
+          "native_source_sha256": "edec78eefc1e6471790f1a794bdb190749e7dccd868dff6e7e3acbb5d77f72b1"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "e35f185ba8aa1078000404231aa6d902c8e219d001e47ab86e83c7ade1d20226",
+          "size_bytes": 833205,
+          "native_source": "vi/concept-a-trash.png",
+          "native_source_sha256": "a8f6e5794f2bc227157aba2da77efa72f663fbeabb1f158e318c2a87f66c0a5d"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "a806d3f54531aee6220dc6562a96521ea890980d9a4948c732b39e1773be30d1",
+          "size_bytes": 1008237,
+          "native_source": "vi/vault-media.png",
+          "native_source_sha256": "4e685285c62b74ceee33d4b7fd0b858c46682b356b6be88b91d89d229ad543a9"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "07d07e334ac4c1df265bd87145cb52011d90c64b697dea6e44e7f312642f12ae",
+          "size_bytes": 2881376,
+          "native_source": "vi/concept-a-later.png",
+          "native_source_sha256": "215b836fedc1bfaf0f5585936aad8f1da4c00da15562235a628844da09a3871f"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "97da0e361116aef78ad82cbc0cc85536096d20bca5092d061183e18695747291",
+          "size_bytes": 338440,
+          "native_source": "vi/concept-a-months.png",
+          "native_source_sha256": "7d673eab96cabc1bdbac14cffce32da1832333998879cbab2572c43848aae14b"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "05f3d84cb43bfb07f67a19230f42e2cb140cb79c26075cc35cee58440ff12619",
+          "size_bytes": 644855,
+          "native_source": "vi/concept-a-similar.png",
+          "native_source_sha256": "5b7f7920874bc76ca4dcddddf09683210b3470c4fb1bd601569673cd32a3e80b"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "63bb1ba0da38e0b72e322e97fbb792d7de0804680b744f6ed4bfbf951836b6f8",
+          "size_bytes": 1371481,
+          "native_source": "vi/concept-a-collage.png",
+          "native_source_sha256": "cf7d6e272f9ffcda7703ad68e69d0da8a02bd22f77d50051132727fe662ac7d4"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "823a684c6c308499e85ff6ff16af5ebcb1f1d4b20eb991ac19c22a3716667263",
+          "size_bytes": 1776649,
+          "native_source": "vi/concept-a-editor.png",
+          "native_source_sha256": "df651f6114d49720dd58c17cdc5336444f2ad3e7b2a62362d7b5a6fb9fbc996e"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "93af4ff0c1753acce18e8bd39be663123379d3f7f664c066f3eea75749767d94",
+          "size_bytes": 714913,
+          "native_source": "vi/concept-a-games.png",
+          "native_source_sha256": "212b92b01de7823b4b3f754efea0a576340ca7274bd4c8c827be3573bb40742a"
+        }
+      ]
+    },
+    {
+      "locale": "zh-Hans",
+      "language": "zh-Hans",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "ada8299100a0118b4a1703062fad016286373aa5ad9cc031cc03b70535f2ea78",
+          "size_bytes": 1622112,
+          "native_source": "zh-Hans/concept-a-swipe.png",
+          "native_source_sha256": "d40b8c1cc5d3b6794872b434c050bf59565fa8100f98d1153d85f4d53470accc"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "c171e7a99f072da1f0d7a2d0e34ac99d330b6907bf44f16e754caa4fe66e3c59",
+          "size_bytes": 547401,
+          "native_source": "zh-Hans/concept-a-large-files.png",
+          "native_source_sha256": "3bcff7dde896a455ec6c37c2498ab6e99cf548961f8ba7b0e1615e990301419f"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "c984b677da69d8820b19db1eebb67c3b948ef1a8bac749f1da8d7feedeb1f5fd",
+          "size_bytes": 823879,
+          "native_source": "zh-Hans/concept-a-trash.png",
+          "native_source_sha256": "52d92b6be657cdd90f2ec4a2ce9b8392bd9eda5c619f07b71655b2ee1b88e37f"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "f1753c2c7b4535864228a5dcde3e7e1c09d2f38a8782c90e3eb3bd529d023e24",
+          "size_bytes": 1027539,
+          "native_source": "zh-Hans/vault-media.png",
+          "native_source_sha256": "9eb4c82bab6cde43a718cef65f03cb597fb4eaca0c6b5ab61c6f2a63612383e2"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "e1539b0d07f135fb685d5feaaccdcab7d889ee8e4bfb97f5b369403eeb7ac85a",
+          "size_bytes": 2916586,
+          "native_source": "zh-Hans/concept-a-later.png",
+          "native_source_sha256": "8c28b611281e7d8c7e4aa05538b9275b13d1a22737d56079e2222613874f0bf1"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "b8663bc10d15d5d03a3ca490998b010eaedda0257a0f2c1634725165baca36f2",
+          "size_bytes": 284041,
+          "native_source": "zh-Hans/concept-a-months.png",
+          "native_source_sha256": "dcad644a8f15a85bc64ddbc7ac0a0b718877962c6bf291b4f403bf45f45f4910"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "603a40cf5e73176f6ecc075d63e5339c1b9a7427fdf14bae72d5ead0acf3d1af",
+          "size_bytes": 626456,
+          "native_source": "zh-Hans/concept-a-similar.png",
+          "native_source_sha256": "15bd52ee46489db0c76c7640f2440e4d389d947fc71110f098466c14d74fc313"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "cdad95b9d37e116acbcfa976b12de6b2167c622f5b266ff1f561af104d81e777",
+          "size_bytes": 1372848,
+          "native_source": "zh-Hans/concept-a-collage.png",
+          "native_source_sha256": "684e88d140f4e645d178427e317ac1973771c7dcf5dc8851cba12f8db83b2429"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "6076293b465714163f6e3f85ec11d0d441ca1a37e31afaf05c34190dd9e8d8cf",
+          "size_bytes": 1786597,
+          "native_source": "zh-Hans/concept-a-editor.png",
+          "native_source_sha256": "b72c57341a4071f9be6461848acb364eaf2bc02a30ac51464e6358530bb7ef98"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "d1f097ce540face093a9bbd5f15878ed80f67d597840b813d25dc1facb198533",
+          "size_bytes": 661335,
+          "native_source": "zh-Hans/concept-a-games.png",
+          "native_source_sha256": "5aff1037d0a3e14c6c4fec36c76e8cadfadaa1c51ae897c1ad09da244e7a9a40"
+        }
+      ]
+    },
+    {
+      "locale": "zh-Hant",
+      "language": "zh-Hant",
+      "rtl": false,
+      "files": [
+        {
+          "file": "01.png",
+          "slot": "01-swipe.png",
+          "sha256": "8805589194e9507a1e4f3c94b6a6d696d085538f07183b612df5ea1f2bb158ac",
+          "size_bytes": 1633546,
+          "native_source": "zh-Hant/concept-a-swipe.png",
+          "native_source_sha256": "fd87b4c491949f9bdf09c5df6bf4a0c55c32eb269f7cbf6d4c1eb42a73ae5cc0"
+        },
+        {
+          "file": "02.png",
+          "slot": "02-duplicates-large-files.png",
+          "sha256": "17f87e4bc9b066193529ec3bbbab97b498fa1e10e6cd9fdfc2ec85a2aabefb40",
+          "size_bytes": 549912,
+          "native_source": "zh-Hant/concept-a-large-files.png",
+          "native_source_sha256": "31115bc74dfd31ad6faa67c3f8a732e0823a2b368d3cc1bffe0c28bb0f60f1e2"
+        },
+        {
+          "file": "03.png",
+          "slot": "03-confirm-delete.png",
+          "sha256": "0490d97a11267c43b03d96b81f9c9ce00886565d731664e80b07ae90a2785288",
+          "size_bytes": 834148,
+          "native_source": "zh-Hant/concept-a-trash.png",
+          "native_source_sha256": "61fc28850ae68fe053d94ac6118ae30da31f144145b4ad5c8ebdfd5f524d94ef"
+        },
+        {
+          "file": "04.png",
+          "slot": "04-vault.png",
+          "sha256": "782f190a80c4583d1b3c93d189fce73b29141882c012f936fd0ddf09fe6704a5",
+          "size_bytes": 1022515,
+          "native_source": "zh-Hant/vault-media.png",
+          "native_source_sha256": "1b996dfcf32c64cd301882a1a8af28ad430002cf22dfb07992b529b1d526b3bc"
+        },
+        {
+          "file": "05.png",
+          "slot": "05-later.png",
+          "sha256": "e5814d66c0034d1f77c2b500d9d12c83a79328d04cdd4daccae79447cd9aa315",
+          "size_bytes": 2929984,
+          "native_source": "zh-Hant/concept-a-later.png",
+          "native_source_sha256": "0c3dc5213d2aeedf58b34eac1b33239a1619dd20c4dde28c96d447200828d8e1"
+        },
+        {
+          "file": "06.png",
+          "slot": "06-months.png",
+          "sha256": "ac8955ab70aadc62ef649693640826e5d8fd8b0c844d019f9194f1c3c3dcadfd",
+          "size_bytes": 304567,
+          "native_source": "zh-Hant/concept-a-months.png",
+          "native_source_sha256": "fec6a38effa6398fa5b802a9407d43fa4332676986e3d3476ada58d852b982d0"
+        },
+        {
+          "file": "07.png",
+          "slot": "07-analysis.png",
+          "sha256": "e2115d0a904f39b522f880ee6b8c4d56b269841e2e92e5148c59a2aeadcdf4c4",
+          "size_bytes": 633301,
+          "native_source": "zh-Hant/concept-a-similar.png",
+          "native_source_sha256": "5ede051df6bad53c4c52c35ed731108ed1259d5683996b80c103f5d93b6974f4"
+        },
+        {
+          "file": "08.png",
+          "slot": "08-collage.png",
+          "sha256": "2740eb2417be4b9d2e135ccf4014c3dee6eb9471791a5ef9ac97e4ba18021d80",
+          "size_bytes": 1375425,
+          "native_source": "zh-Hant/concept-a-collage.png",
+          "native_source_sha256": "28e3aa879d2642919872e6a15dd971e0dda0d7ce8d4a6ddf4232ee7f113d3baf"
+        },
+        {
+          "file": "09.png",
+          "slot": "09-editor.png",
+          "sha256": "151ce6903503c70fed7711dd92e8df1f1836e115989dbbd565115f570a16ce19",
+          "size_bytes": 1781508,
+          "native_source": "zh-Hant/concept-a-editor.png",
+          "native_source_sha256": "5ad3cacfb17d8c991209d248750a4e76fc92a0e1b10601600b7c7b50259d8b64"
+        },
+        {
+          "file": "10.png",
+          "slot": "10-games.png",
+          "sha256": "ba72a1894496a4364bf967dc1528a1af872d6bbe94db6f3460da63d019f10f70",
+          "size_bytes": 695040,
+          "native_source": "zh-Hant/concept-a-games.png",
+          "native_source_sha256": "cbf8bbe4307f7069a84a1a7e3b889273fa83fd1ecf9603b047989d7aae8a7af5"
+        }
+      ]
+    }
+  ]
+}

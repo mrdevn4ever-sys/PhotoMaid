@@ -1,0 +1,4017 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "auditor_result": "LOCALIZED_TECHNICAL_PASS 50 Store locales, 45 UI languages, 500 PNG native-pixel/ICC/hash-bound checks; VISUAL_NOT_RUN",
+  "auditor": "scripts/store/release_concept_a_l10n.py",
+  "auditor_commit": "1fa6aac91f87d651c7ff16e59228630b6ce388e3",
+  "auditor_sha256": "53ab4152d7914cdd3537cec8823cf7757afd9abcfa4a91e0f6d2d69fd236a242",
+  "source_index_sha256": "09a9bb68ab41c05d7b7699b10d8bdacfc3701b4a6cd1e2d8b4f2abb82d350273",
+  "store_locale_count": 50,
+  "ui_language_count": 45,
+  "png_count": 500,
+  "visual_qa": "NOT RUN",
+  "method": "PNG-Header/ICC/Größe je Datei; Telefonbild gegen die echte App-Aufnahme (Bildschirmzeilen 165–240, mittlere Abweichung ≤ 6.0); englische Master byte-gleich, en-AU unterhalb des Textbands pixelgleich; Textband nicht leer; Bildtexte ohne Preis-/Gratiswörter und ohne alten Namen; keine Doppelungen.",
+  "failures": [],
+  "checks": [
+    {
+      "locale": "ar-SA",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1815,
+      "problems": []
+    },
+    {
+      "locale": "ar-SA",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2205,
+      "problems": []
+    },
+    {
+      "locale": "ar-SA",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1371,
+      "problems": []
+    },
+    {
+      "locale": "ar-SA",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1617,
+      "problems": []
+    },
+    {
+      "locale": "ar-SA",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1427,
+      "problems": []
+    },
+    {
+      "locale": "ar-SA",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1022,
+      "problems": []
+    },
+    {
+      "locale": "ar-SA",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2226,
+      "problems": []
+    },
+    {
+      "locale": "ar-SA",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1104,
+      "problems": []
+    },
+    {
+      "locale": "ar-SA",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1797,
+      "problems": []
+    },
+    {
+      "locale": "ar-SA",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1847,
+      "problems": []
+    },
+    {
+      "locale": "bn-BD",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3370,
+      "problems": []
+    },
+    {
+      "locale": "bn-BD",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2536,
+      "problems": []
+    },
+    {
+      "locale": "bn-BD",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2983,
+      "problems": []
+    },
+    {
+      "locale": "bn-BD",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2194,
+      "problems": []
+    },
+    {
+      "locale": "bn-BD",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2469,
+      "problems": []
+    },
+    {
+      "locale": "bn-BD",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1909,
+      "problems": []
+    },
+    {
+      "locale": "bn-BD",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3227,
+      "problems": []
+    },
+    {
+      "locale": "bn-BD",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2427,
+      "problems": []
+    },
+    {
+      "locale": "bn-BD",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3109,
+      "problems": []
+    },
+    {
+      "locale": "bn-BD",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2576,
+      "problems": []
+    },
+    {
+      "locale": "ca",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2911,
+      "problems": []
+    },
+    {
+      "locale": "ca",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2469,
+      "problems": []
+    },
+    {
+      "locale": "ca",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2825,
+      "problems": []
+    },
+    {
+      "locale": "ca",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2617,
+      "problems": []
+    },
+    {
+      "locale": "ca",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2617,
+      "problems": []
+    },
+    {
+      "locale": "ca",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1669,
+      "problems": []
+    },
+    {
+      "locale": "ca",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2558,
+      "problems": []
+    },
+    {
+      "locale": "ca",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2159,
+      "problems": []
+    },
+    {
+      "locale": "ca",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2923,
+      "problems": []
+    },
+    {
+      "locale": "ca",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2170,
+      "problems": []
+    },
+    {
+      "locale": "cs",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3257,
+      "problems": []
+    },
+    {
+      "locale": "cs",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3001,
+      "problems": []
+    },
+    {
+      "locale": "cs",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2643,
+      "problems": []
+    },
+    {
+      "locale": "cs",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2789,
+      "problems": []
+    },
+    {
+      "locale": "cs",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2754,
+      "problems": []
+    },
+    {
+      "locale": "cs",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2005,
+      "problems": []
+    },
+    {
+      "locale": "cs",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3412,
+      "problems": []
+    },
+    {
+      "locale": "cs",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1965,
+      "problems": []
+    },
+    {
+      "locale": "cs",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3118,
+      "problems": []
+    },
+    {
+      "locale": "cs",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2390,
+      "problems": []
+    },
+    {
+      "locale": "da",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2464,
+      "problems": []
+    },
+    {
+      "locale": "da",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1740,
+      "problems": []
+    },
+    {
+      "locale": "da",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1958,
+      "problems": []
+    },
+    {
+      "locale": "da",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1587,
+      "problems": []
+    },
+    {
+      "locale": "da",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1207,
+      "problems": []
+    },
+    {
+      "locale": "da",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1562,
+      "problems": []
+    },
+    {
+      "locale": "da",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1987,
+      "problems": []
+    },
+    {
+      "locale": "da",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1714,
+      "problems": []
+    },
+    {
+      "locale": "da",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2226,
+      "problems": []
+    },
+    {
+      "locale": "da",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1393,
+      "problems": []
+    },
+    {
+      "locale": "de-DE",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3207,
+      "problems": []
+    },
+    {
+      "locale": "de-DE",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2917,
+      "problems": []
+    },
+    {
+      "locale": "de-DE",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3006,
+      "problems": []
+    },
+    {
+      "locale": "de-DE",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2191,
+      "problems": []
+    },
+    {
+      "locale": "de-DE",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2251,
+      "problems": []
+    },
+    {
+      "locale": "de-DE",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2057,
+      "problems": []
+    },
+    {
+      "locale": "de-DE",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2781,
+      "problems": []
+    },
+    {
+      "locale": "de-DE",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2424,
+      "problems": []
+    },
+    {
+      "locale": "de-DE",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2938,
+      "problems": []
+    },
+    {
+      "locale": "de-DE",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2412,
+      "problems": []
+    },
+    {
+      "locale": "el",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1512,
+      "problems": []
+    },
+    {
+      "locale": "el",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1437,
+      "problems": []
+    },
+    {
+      "locale": "el",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1720,
+      "problems": []
+    },
+    {
+      "locale": "el",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2076,
+      "problems": []
+    },
+    {
+      "locale": "el",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1429,
+      "problems": []
+    },
+    {
+      "locale": "el",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1290,
+      "problems": []
+    },
+    {
+      "locale": "el",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1685,
+      "problems": []
+    },
+    {
+      "locale": "el",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1282,
+      "problems": []
+    },
+    {
+      "locale": "el",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1348,
+      "problems": []
+    },
+    {
+      "locale": "el",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1236,
+      "problems": []
+    },
+    {
+      "locale": "en-AU",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3132,
+      "problems": []
+    },
+    {
+      "locale": "en-AU",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3250,
+      "problems": []
+    },
+    {
+      "locale": "en-AU",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 4178,
+      "problems": []
+    },
+    {
+      "locale": "en-AU",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2876,
+      "problems": []
+    },
+    {
+      "locale": "en-AU",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2642,
+      "problems": []
+    },
+    {
+      "locale": "en-AU",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2988,
+      "problems": []
+    },
+    {
+      "locale": "en-AU",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3675,
+      "problems": []
+    },
+    {
+      "locale": "en-AU",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3230,
+      "problems": []
+    },
+    {
+      "locale": "en-AU",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3248,
+      "problems": []
+    },
+    {
+      "locale": "en-AU",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2812,
+      "problems": []
+    },
+    {
+      "locale": "en-CA",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-CA",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-CA",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-CA",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-CA",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-CA",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-CA",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-CA",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-CA",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-CA",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-GB",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-GB",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-GB",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-GB",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-GB",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-GB",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-GB",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-GB",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-GB",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-GB",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-US",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-US",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-US",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-US",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-US",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-US",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-US",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-US",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-US",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "en-US",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": null,
+      "problems": []
+    },
+    {
+      "locale": "es-ES",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2992,
+      "problems": []
+    },
+    {
+      "locale": "es-ES",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3156,
+      "problems": []
+    },
+    {
+      "locale": "es-ES",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2341,
+      "problems": []
+    },
+    {
+      "locale": "es-ES",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2092,
+      "problems": []
+    },
+    {
+      "locale": "es-ES",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2712,
+      "problems": []
+    },
+    {
+      "locale": "es-ES",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1407,
+      "problems": []
+    },
+    {
+      "locale": "es-ES",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2389,
+      "problems": []
+    },
+    {
+      "locale": "es-ES",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1874,
+      "problems": []
+    },
+    {
+      "locale": "es-ES",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2501,
+      "problems": []
+    },
+    {
+      "locale": "es-ES",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2011,
+      "problems": []
+    },
+    {
+      "locale": "es-MX",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2963,
+      "problems": []
+    },
+    {
+      "locale": "es-MX",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2987,
+      "problems": []
+    },
+    {
+      "locale": "es-MX",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1904,
+      "problems": []
+    },
+    {
+      "locale": "es-MX",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1770,
+      "problems": []
+    },
+    {
+      "locale": "es-MX",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2036,
+      "problems": []
+    },
+    {
+      "locale": "es-MX",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1462,
+      "problems": []
+    },
+    {
+      "locale": "es-MX",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2574,
+      "problems": []
+    },
+    {
+      "locale": "es-MX",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1787,
+      "problems": []
+    },
+    {
+      "locale": "es-MX",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2461,
+      "problems": []
+    },
+    {
+      "locale": "es-MX",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2351,
+      "problems": []
+    },
+    {
+      "locale": "fi",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2852,
+      "problems": []
+    },
+    {
+      "locale": "fi",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2793,
+      "problems": []
+    },
+    {
+      "locale": "fi",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2399,
+      "problems": []
+    },
+    {
+      "locale": "fi",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2132,
+      "problems": []
+    },
+    {
+      "locale": "fi",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2165,
+      "problems": []
+    },
+    {
+      "locale": "fi",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1961,
+      "problems": []
+    },
+    {
+      "locale": "fi",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2913,
+      "problems": []
+    },
+    {
+      "locale": "fi",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1378,
+      "problems": []
+    },
+    {
+      "locale": "fi",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2962,
+      "problems": []
+    },
+    {
+      "locale": "fi",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1735,
+      "problems": []
+    },
+    {
+      "locale": "fr-CA",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1886,
+      "problems": []
+    },
+    {
+      "locale": "fr-CA",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2211,
+      "problems": []
+    },
+    {
+      "locale": "fr-CA",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1864,
+      "problems": []
+    },
+    {
+      "locale": "fr-CA",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1948,
+      "problems": []
+    },
+    {
+      "locale": "fr-CA",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1569,
+      "problems": []
+    },
+    {
+      "locale": "fr-CA",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1468,
+      "problems": []
+    },
+    {
+      "locale": "fr-CA",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2472,
+      "problems": []
+    },
+    {
+      "locale": "fr-CA",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1604,
+      "problems": []
+    },
+    {
+      "locale": "fr-CA",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1832,
+      "problems": []
+    },
+    {
+      "locale": "fr-CA",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1679,
+      "problems": []
+    },
+    {
+      "locale": "fr-FR",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1961,
+      "problems": []
+    },
+    {
+      "locale": "fr-FR",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2397,
+      "problems": []
+    },
+    {
+      "locale": "fr-FR",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2012,
+      "problems": []
+    },
+    {
+      "locale": "fr-FR",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2128,
+      "problems": []
+    },
+    {
+      "locale": "fr-FR",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1706,
+      "problems": []
+    },
+    {
+      "locale": "fr-FR",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1605,
+      "problems": []
+    },
+    {
+      "locale": "fr-FR",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2603,
+      "problems": []
+    },
+    {
+      "locale": "fr-FR",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1757,
+      "problems": []
+    },
+    {
+      "locale": "fr-FR",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1962,
+      "problems": []
+    },
+    {
+      "locale": "fr-FR",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1675,
+      "problems": []
+    },
+    {
+      "locale": "gu-IN",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2417,
+      "problems": []
+    },
+    {
+      "locale": "gu-IN",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2227,
+      "problems": []
+    },
+    {
+      "locale": "gu-IN",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2341,
+      "problems": []
+    },
+    {
+      "locale": "gu-IN",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1558,
+      "problems": []
+    },
+    {
+      "locale": "gu-IN",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1909,
+      "problems": []
+    },
+    {
+      "locale": "gu-IN",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1533,
+      "problems": []
+    },
+    {
+      "locale": "gu-IN",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2318,
+      "problems": []
+    },
+    {
+      "locale": "gu-IN",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1760,
+      "problems": []
+    },
+    {
+      "locale": "gu-IN",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1993,
+      "problems": []
+    },
+    {
+      "locale": "gu-IN",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1685,
+      "problems": []
+    },
+    {
+      "locale": "he",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3685,
+      "problems": []
+    },
+    {
+      "locale": "he",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3373,
+      "problems": []
+    },
+    {
+      "locale": "he",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2839,
+      "problems": []
+    },
+    {
+      "locale": "he",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2786,
+      "problems": []
+    },
+    {
+      "locale": "he",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2769,
+      "problems": []
+    },
+    {
+      "locale": "he",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2709,
+      "problems": []
+    },
+    {
+      "locale": "he",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3360,
+      "problems": []
+    },
+    {
+      "locale": "he",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2532,
+      "problems": []
+    },
+    {
+      "locale": "he",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3316,
+      "problems": []
+    },
+    {
+      "locale": "he",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3020,
+      "problems": []
+    },
+    {
+      "locale": "hi",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2889,
+      "problems": []
+    },
+    {
+      "locale": "hi",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2903,
+      "problems": []
+    },
+    {
+      "locale": "hi",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2972,
+      "problems": []
+    },
+    {
+      "locale": "hi",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2577,
+      "problems": []
+    },
+    {
+      "locale": "hi",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2633,
+      "problems": []
+    },
+    {
+      "locale": "hi",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2304,
+      "problems": []
+    },
+    {
+      "locale": "hi",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3079,
+      "problems": []
+    },
+    {
+      "locale": "hi",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2152,
+      "problems": []
+    },
+    {
+      "locale": "hi",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2817,
+      "problems": []
+    },
+    {
+      "locale": "hi",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1936,
+      "problems": []
+    },
+    {
+      "locale": "hr",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3023,
+      "problems": []
+    },
+    {
+      "locale": "hr",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2927,
+      "problems": []
+    },
+    {
+      "locale": "hr",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2609,
+      "problems": []
+    },
+    {
+      "locale": "hr",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2959,
+      "problems": []
+    },
+    {
+      "locale": "hr",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2060,
+      "problems": []
+    },
+    {
+      "locale": "hr",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2677,
+      "problems": []
+    },
+    {
+      "locale": "hr",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2721,
+      "problems": []
+    },
+    {
+      "locale": "hr",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2390,
+      "problems": []
+    },
+    {
+      "locale": "hr",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3055,
+      "problems": []
+    },
+    {
+      "locale": "hr",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1977,
+      "problems": []
+    },
+    {
+      "locale": "hu",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2646,
+      "problems": []
+    },
+    {
+      "locale": "hu",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2863,
+      "problems": []
+    },
+    {
+      "locale": "hu",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1825,
+      "problems": []
+    },
+    {
+      "locale": "hu",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1507,
+      "problems": []
+    },
+    {
+      "locale": "hu",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2360,
+      "problems": []
+    },
+    {
+      "locale": "hu",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1558,
+      "problems": []
+    },
+    {
+      "locale": "hu",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2182,
+      "problems": []
+    },
+    {
+      "locale": "hu",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1573,
+      "problems": []
+    },
+    {
+      "locale": "hu",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2705,
+      "problems": []
+    },
+    {
+      "locale": "hu",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2016,
+      "problems": []
+    },
+    {
+      "locale": "id",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3413,
+      "problems": []
+    },
+    {
+      "locale": "id",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2679,
+      "problems": []
+    },
+    {
+      "locale": "id",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3513,
+      "problems": []
+    },
+    {
+      "locale": "id",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2510,
+      "problems": []
+    },
+    {
+      "locale": "id",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2181,
+      "problems": []
+    },
+    {
+      "locale": "id",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2340,
+      "problems": []
+    },
+    {
+      "locale": "id",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3505,
+      "problems": []
+    },
+    {
+      "locale": "id",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1899,
+      "problems": []
+    },
+    {
+      "locale": "id",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3057,
+      "problems": []
+    },
+    {
+      "locale": "id",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2382,
+      "problems": []
+    },
+    {
+      "locale": "it",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3386,
+      "problems": []
+    },
+    {
+      "locale": "it",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3109,
+      "problems": []
+    },
+    {
+      "locale": "it",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3744,
+      "problems": []
+    },
+    {
+      "locale": "it",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3114,
+      "problems": []
+    },
+    {
+      "locale": "it",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3010,
+      "problems": []
+    },
+    {
+      "locale": "it",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2489,
+      "problems": []
+    },
+    {
+      "locale": "it",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2490,
+      "problems": []
+    },
+    {
+      "locale": "it",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2578,
+      "problems": []
+    },
+    {
+      "locale": "it",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3714,
+      "problems": []
+    },
+    {
+      "locale": "it",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2470,
+      "problems": []
+    },
+    {
+      "locale": "ja",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2557,
+      "problems": []
+    },
+    {
+      "locale": "ja",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2879,
+      "problems": []
+    },
+    {
+      "locale": "ja",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2699,
+      "problems": []
+    },
+    {
+      "locale": "ja",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2827,
+      "problems": []
+    },
+    {
+      "locale": "ja",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2222,
+      "problems": []
+    },
+    {
+      "locale": "ja",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1622,
+      "problems": []
+    },
+    {
+      "locale": "ja",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3009,
+      "problems": []
+    },
+    {
+      "locale": "ja",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2082,
+      "problems": []
+    },
+    {
+      "locale": "ja",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3144,
+      "problems": []
+    },
+    {
+      "locale": "ja",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1787,
+      "problems": []
+    },
+    {
+      "locale": "kn-IN",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2354,
+      "problems": []
+    },
+    {
+      "locale": "kn-IN",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2401,
+      "problems": []
+    },
+    {
+      "locale": "kn-IN",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2108,
+      "problems": []
+    },
+    {
+      "locale": "kn-IN",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2120,
+      "problems": []
+    },
+    {
+      "locale": "kn-IN",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1745,
+      "problems": []
+    },
+    {
+      "locale": "kn-IN",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1867,
+      "problems": []
+    },
+    {
+      "locale": "kn-IN",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2624,
+      "problems": []
+    },
+    {
+      "locale": "kn-IN",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1968,
+      "problems": []
+    },
+    {
+      "locale": "kn-IN",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2595,
+      "problems": []
+    },
+    {
+      "locale": "kn-IN",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2188,
+      "problems": []
+    },
+    {
+      "locale": "ko",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 4290,
+      "problems": []
+    },
+    {
+      "locale": "ko",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3684,
+      "problems": []
+    },
+    {
+      "locale": "ko",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2802,
+      "problems": []
+    },
+    {
+      "locale": "ko",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2586,
+      "problems": []
+    },
+    {
+      "locale": "ko",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3658,
+      "problems": []
+    },
+    {
+      "locale": "ko",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2785,
+      "problems": []
+    },
+    {
+      "locale": "ko",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3895,
+      "problems": []
+    },
+    {
+      "locale": "ko",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3079,
+      "problems": []
+    },
+    {
+      "locale": "ko",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3894,
+      "problems": []
+    },
+    {
+      "locale": "ko",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2920,
+      "problems": []
+    },
+    {
+      "locale": "ml-IN",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1946,
+      "problems": []
+    },
+    {
+      "locale": "ml-IN",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1897,
+      "problems": []
+    },
+    {
+      "locale": "ml-IN",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1830,
+      "problems": []
+    },
+    {
+      "locale": "ml-IN",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1566,
+      "problems": []
+    },
+    {
+      "locale": "ml-IN",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1334,
+      "problems": []
+    },
+    {
+      "locale": "ml-IN",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1260,
+      "problems": []
+    },
+    {
+      "locale": "ml-IN",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2021,
+      "problems": []
+    },
+    {
+      "locale": "ml-IN",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1658,
+      "problems": []
+    },
+    {
+      "locale": "ml-IN",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1920,
+      "problems": []
+    },
+    {
+      "locale": "ml-IN",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1428,
+      "problems": []
+    },
+    {
+      "locale": "mr-IN",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3553,
+      "problems": []
+    },
+    {
+      "locale": "mr-IN",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2916,
+      "problems": []
+    },
+    {
+      "locale": "mr-IN",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3720,
+      "problems": []
+    },
+    {
+      "locale": "mr-IN",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2644,
+      "problems": []
+    },
+    {
+      "locale": "mr-IN",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2073,
+      "problems": []
+    },
+    {
+      "locale": "mr-IN",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2433,
+      "problems": []
+    },
+    {
+      "locale": "mr-IN",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3186,
+      "problems": []
+    },
+    {
+      "locale": "mr-IN",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2295,
+      "problems": []
+    },
+    {
+      "locale": "mr-IN",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3208,
+      "problems": []
+    },
+    {
+      "locale": "mr-IN",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2202,
+      "problems": []
+    },
+    {
+      "locale": "ms",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2966,
+      "problems": []
+    },
+    {
+      "locale": "ms",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2714,
+      "problems": []
+    },
+    {
+      "locale": "ms",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3096,
+      "problems": []
+    },
+    {
+      "locale": "ms",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2664,
+      "problems": []
+    },
+    {
+      "locale": "ms",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1989,
+      "problems": []
+    },
+    {
+      "locale": "ms",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1888,
+      "problems": []
+    },
+    {
+      "locale": "ms",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2960,
+      "problems": []
+    },
+    {
+      "locale": "ms",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2279,
+      "problems": []
+    },
+    {
+      "locale": "ms",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2923,
+      "problems": []
+    },
+    {
+      "locale": "ms",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2526,
+      "problems": []
+    },
+    {
+      "locale": "nl-NL",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2268,
+      "problems": []
+    },
+    {
+      "locale": "nl-NL",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2520,
+      "problems": []
+    },
+    {
+      "locale": "nl-NL",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2995,
+      "problems": []
+    },
+    {
+      "locale": "nl-NL",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1710,
+      "problems": []
+    },
+    {
+      "locale": "nl-NL",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1648,
+      "problems": []
+    },
+    {
+      "locale": "nl-NL",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1626,
+      "problems": []
+    },
+    {
+      "locale": "nl-NL",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2257,
+      "problems": []
+    },
+    {
+      "locale": "nl-NL",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2095,
+      "problems": []
+    },
+    {
+      "locale": "nl-NL",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2951,
+      "problems": []
+    },
+    {
+      "locale": "nl-NL",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2540,
+      "problems": []
+    },
+    {
+      "locale": "no",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3072,
+      "problems": []
+    },
+    {
+      "locale": "no",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2472,
+      "problems": []
+    },
+    {
+      "locale": "no",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2691,
+      "problems": []
+    },
+    {
+      "locale": "no",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1746,
+      "problems": []
+    },
+    {
+      "locale": "no",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2308,
+      "problems": []
+    },
+    {
+      "locale": "no",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2131,
+      "problems": []
+    },
+    {
+      "locale": "no",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2554,
+      "problems": []
+    },
+    {
+      "locale": "no",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2173,
+      "problems": []
+    },
+    {
+      "locale": "no",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2510,
+      "problems": []
+    },
+    {
+      "locale": "no",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1727,
+      "problems": []
+    },
+    {
+      "locale": "or-IN",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3601,
+      "problems": []
+    },
+    {
+      "locale": "or-IN",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3102,
+      "problems": []
+    },
+    {
+      "locale": "or-IN",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2654,
+      "problems": []
+    },
+    {
+      "locale": "or-IN",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2644,
+      "problems": []
+    },
+    {
+      "locale": "or-IN",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2931,
+      "problems": []
+    },
+    {
+      "locale": "or-IN",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2460,
+      "problems": []
+    },
+    {
+      "locale": "or-IN",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3269,
+      "problems": []
+    },
+    {
+      "locale": "or-IN",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2925,
+      "problems": []
+    },
+    {
+      "locale": "or-IN",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3700,
+      "problems": []
+    },
+    {
+      "locale": "or-IN",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2954,
+      "problems": []
+    },
+    {
+      "locale": "pa-IN",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2962,
+      "problems": []
+    },
+    {
+      "locale": "pa-IN",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2477,
+      "problems": []
+    },
+    {
+      "locale": "pa-IN",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2492,
+      "problems": []
+    },
+    {
+      "locale": "pa-IN",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2435,
+      "problems": []
+    },
+    {
+      "locale": "pa-IN",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2338,
+      "problems": []
+    },
+    {
+      "locale": "pa-IN",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2304,
+      "problems": []
+    },
+    {
+      "locale": "pa-IN",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2441,
+      "problems": []
+    },
+    {
+      "locale": "pa-IN",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2252,
+      "problems": []
+    },
+    {
+      "locale": "pa-IN",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2341,
+      "problems": []
+    },
+    {
+      "locale": "pa-IN",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2264,
+      "problems": []
+    },
+    {
+      "locale": "pl",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 4174,
+      "problems": []
+    },
+    {
+      "locale": "pl",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3334,
+      "problems": []
+    },
+    {
+      "locale": "pl",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3280,
+      "problems": []
+    },
+    {
+      "locale": "pl",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3398,
+      "problems": []
+    },
+    {
+      "locale": "pl",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3373,
+      "problems": []
+    },
+    {
+      "locale": "pl",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3152,
+      "problems": []
+    },
+    {
+      "locale": "pl",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3503,
+      "problems": []
+    },
+    {
+      "locale": "pl",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2642,
+      "problems": []
+    },
+    {
+      "locale": "pl",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3147,
+      "problems": []
+    },
+    {
+      "locale": "pl",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3720,
+      "problems": []
+    },
+    {
+      "locale": "pt-BR",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2718,
+      "problems": []
+    },
+    {
+      "locale": "pt-BR",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3051,
+      "problems": []
+    },
+    {
+      "locale": "pt-BR",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2451,
+      "problems": []
+    },
+    {
+      "locale": "pt-BR",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2187,
+      "problems": []
+    },
+    {
+      "locale": "pt-BR",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2254,
+      "problems": []
+    },
+    {
+      "locale": "pt-BR",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1492,
+      "problems": []
+    },
+    {
+      "locale": "pt-BR",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2265,
+      "problems": []
+    },
+    {
+      "locale": "pt-BR",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1780,
+      "problems": []
+    },
+    {
+      "locale": "pt-BR",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2856,
+      "problems": []
+    },
+    {
+      "locale": "pt-BR",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2185,
+      "problems": []
+    },
+    {
+      "locale": "pt-PT",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1808,
+      "problems": []
+    },
+    {
+      "locale": "pt-PT",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1879,
+      "problems": []
+    },
+    {
+      "locale": "pt-PT",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1591,
+      "problems": []
+    },
+    {
+      "locale": "pt-PT",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1620,
+      "problems": []
+    },
+    {
+      "locale": "pt-PT",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1592,
+      "problems": []
+    },
+    {
+      "locale": "pt-PT",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1242,
+      "problems": []
+    },
+    {
+      "locale": "pt-PT",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2022,
+      "problems": []
+    },
+    {
+      "locale": "pt-PT",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1582,
+      "problems": []
+    },
+    {
+      "locale": "pt-PT",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1672,
+      "problems": []
+    },
+    {
+      "locale": "pt-PT",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1496,
+      "problems": []
+    },
+    {
+      "locale": "ro",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2651,
+      "problems": []
+    },
+    {
+      "locale": "ro",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2561,
+      "problems": []
+    },
+    {
+      "locale": "ro",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2042,
+      "problems": []
+    },
+    {
+      "locale": "ro",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1649,
+      "problems": []
+    },
+    {
+      "locale": "ro",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1907,
+      "problems": []
+    },
+    {
+      "locale": "ro",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1419,
+      "problems": []
+    },
+    {
+      "locale": "ro",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2319,
+      "problems": []
+    },
+    {
+      "locale": "ro",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1804,
+      "problems": []
+    },
+    {
+      "locale": "ro",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2498,
+      "problems": []
+    },
+    {
+      "locale": "ro",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1705,
+      "problems": []
+    },
+    {
+      "locale": "ru",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2648,
+      "problems": []
+    },
+    {
+      "locale": "ru",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2882,
+      "problems": []
+    },
+    {
+      "locale": "ru",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2367,
+      "problems": []
+    },
+    {
+      "locale": "ru",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2099,
+      "problems": []
+    },
+    {
+      "locale": "ru",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1852,
+      "problems": []
+    },
+    {
+      "locale": "ru",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1854,
+      "problems": []
+    },
+    {
+      "locale": "ru",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2354,
+      "problems": []
+    },
+    {
+      "locale": "ru",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2058,
+      "problems": []
+    },
+    {
+      "locale": "ru",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2714,
+      "problems": []
+    },
+    {
+      "locale": "ru",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2292,
+      "problems": []
+    },
+    {
+      "locale": "sk",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2921,
+      "problems": []
+    },
+    {
+      "locale": "sk",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2405,
+      "problems": []
+    },
+    {
+      "locale": "sk",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2333,
+      "problems": []
+    },
+    {
+      "locale": "sk",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2090,
+      "problems": []
+    },
+    {
+      "locale": "sk",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2322,
+      "problems": []
+    },
+    {
+      "locale": "sk",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1814,
+      "problems": []
+    },
+    {
+      "locale": "sk",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2562,
+      "problems": []
+    },
+    {
+      "locale": "sk",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1818,
+      "problems": []
+    },
+    {
+      "locale": "sk",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2823,
+      "problems": []
+    },
+    {
+      "locale": "sk",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1790,
+      "problems": []
+    },
+    {
+      "locale": "sl-SI",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3141,
+      "problems": []
+    },
+    {
+      "locale": "sl-SI",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2803,
+      "problems": []
+    },
+    {
+      "locale": "sl-SI",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2674,
+      "problems": []
+    },
+    {
+      "locale": "sl-SI",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2790,
+      "problems": []
+    },
+    {
+      "locale": "sl-SI",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2345,
+      "problems": []
+    },
+    {
+      "locale": "sl-SI",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2692,
+      "problems": []
+    },
+    {
+      "locale": "sl-SI",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2834,
+      "problems": []
+    },
+    {
+      "locale": "sl-SI",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2332,
+      "problems": []
+    },
+    {
+      "locale": "sl-SI",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2370,
+      "problems": []
+    },
+    {
+      "locale": "sl-SI",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2481,
+      "problems": []
+    },
+    {
+      "locale": "sv",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2612,
+      "problems": []
+    },
+    {
+      "locale": "sv",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1880,
+      "problems": []
+    },
+    {
+      "locale": "sv",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1567,
+      "problems": []
+    },
+    {
+      "locale": "sv",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1454,
+      "problems": []
+    },
+    {
+      "locale": "sv",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1227,
+      "problems": []
+    },
+    {
+      "locale": "sv",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1529,
+      "problems": []
+    },
+    {
+      "locale": "sv",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1989,
+      "problems": []
+    },
+    {
+      "locale": "sv",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1528,
+      "problems": []
+    },
+    {
+      "locale": "sv",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1727,
+      "problems": []
+    },
+    {
+      "locale": "sv",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1551,
+      "problems": []
+    },
+    {
+      "locale": "ta-IN",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2404,
+      "problems": []
+    },
+    {
+      "locale": "ta-IN",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2058,
+      "problems": []
+    },
+    {
+      "locale": "ta-IN",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1369,
+      "problems": []
+    },
+    {
+      "locale": "ta-IN",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1518,
+      "problems": []
+    },
+    {
+      "locale": "ta-IN",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1776,
+      "problems": []
+    },
+    {
+      "locale": "ta-IN",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1333,
+      "problems": []
+    },
+    {
+      "locale": "ta-IN",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2002,
+      "problems": []
+    },
+    {
+      "locale": "ta-IN",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1584,
+      "problems": []
+    },
+    {
+      "locale": "ta-IN",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1935,
+      "problems": []
+    },
+    {
+      "locale": "ta-IN",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1721,
+      "problems": []
+    },
+    {
+      "locale": "te-IN",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2991,
+      "problems": []
+    },
+    {
+      "locale": "te-IN",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2281,
+      "problems": []
+    },
+    {
+      "locale": "te-IN",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2190,
+      "problems": []
+    },
+    {
+      "locale": "te-IN",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1941,
+      "problems": []
+    },
+    {
+      "locale": "te-IN",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2315,
+      "problems": []
+    },
+    {
+      "locale": "te-IN",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1187,
+      "problems": []
+    },
+    {
+      "locale": "te-IN",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2681,
+      "problems": []
+    },
+    {
+      "locale": "te-IN",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1554,
+      "problems": []
+    },
+    {
+      "locale": "te-IN",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2475,
+      "problems": []
+    },
+    {
+      "locale": "te-IN",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2346,
+      "problems": []
+    },
+    {
+      "locale": "th",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2576,
+      "problems": []
+    },
+    {
+      "locale": "th",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2478,
+      "problems": []
+    },
+    {
+      "locale": "th",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2424,
+      "problems": []
+    },
+    {
+      "locale": "th",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2216,
+      "problems": []
+    },
+    {
+      "locale": "th",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2086,
+      "problems": []
+    },
+    {
+      "locale": "th",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1848,
+      "problems": []
+    },
+    {
+      "locale": "th",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2767,
+      "problems": []
+    },
+    {
+      "locale": "th",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1770,
+      "problems": []
+    },
+    {
+      "locale": "th",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2089,
+      "problems": []
+    },
+    {
+      "locale": "th",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2082,
+      "problems": []
+    },
+    {
+      "locale": "tr",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2024,
+      "problems": []
+    },
+    {
+      "locale": "tr",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1972,
+      "problems": []
+    },
+    {
+      "locale": "tr",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1941,
+      "problems": []
+    },
+    {
+      "locale": "tr",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1501,
+      "problems": []
+    },
+    {
+      "locale": "tr",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1834,
+      "problems": []
+    },
+    {
+      "locale": "tr",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1289,
+      "problems": []
+    },
+    {
+      "locale": "tr",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1616,
+      "problems": []
+    },
+    {
+      "locale": "tr",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1388,
+      "problems": []
+    },
+    {
+      "locale": "tr",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2248,
+      "problems": []
+    },
+    {
+      "locale": "tr",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1415,
+      "problems": []
+    },
+    {
+      "locale": "uk",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2708,
+      "problems": []
+    },
+    {
+      "locale": "uk",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2539,
+      "problems": []
+    },
+    {
+      "locale": "uk",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2472,
+      "problems": []
+    },
+    {
+      "locale": "uk",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1632,
+      "problems": []
+    },
+    {
+      "locale": "uk",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1901,
+      "problems": []
+    },
+    {
+      "locale": "uk",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1685,
+      "problems": []
+    },
+    {
+      "locale": "uk",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2214,
+      "problems": []
+    },
+    {
+      "locale": "uk",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1697,
+      "problems": []
+    },
+    {
+      "locale": "uk",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2348,
+      "problems": []
+    },
+    {
+      "locale": "uk",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1960,
+      "problems": []
+    },
+    {
+      "locale": "ur-PK",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1056,
+      "problems": []
+    },
+    {
+      "locale": "ur-PK",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1079,
+      "problems": []
+    },
+    {
+      "locale": "ur-PK",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1085,
+      "problems": []
+    },
+    {
+      "locale": "ur-PK",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 661,
+      "problems": []
+    },
+    {
+      "locale": "ur-PK",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 817,
+      "problems": []
+    },
+    {
+      "locale": "ur-PK",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 707,
+      "problems": []
+    },
+    {
+      "locale": "ur-PK",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 1092,
+      "problems": []
+    },
+    {
+      "locale": "ur-PK",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 638,
+      "problems": []
+    },
+    {
+      "locale": "ur-PK",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 876,
+      "problems": []
+    },
+    {
+      "locale": "ur-PK",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 764,
+      "problems": []
+    },
+    {
+      "locale": "vi",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3013,
+      "problems": []
+    },
+    {
+      "locale": "vi",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2803,
+      "problems": []
+    },
+    {
+      "locale": "vi",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2977,
+      "problems": []
+    },
+    {
+      "locale": "vi",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2457,
+      "problems": []
+    },
+    {
+      "locale": "vi",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2391,
+      "problems": []
+    },
+    {
+      "locale": "vi",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2426,
+      "problems": []
+    },
+    {
+      "locale": "vi",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2791,
+      "problems": []
+    },
+    {
+      "locale": "vi",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2129,
+      "problems": []
+    },
+    {
+      "locale": "vi",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3225,
+      "problems": []
+    },
+    {
+      "locale": "vi",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2490,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hans",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3558,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hans",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3438,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hans",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 4056,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hans",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3502,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hans",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2934,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hans",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2710,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hans",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3977,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hans",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3130,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hans",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3463,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hans",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2088,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hant",
+      "file": "01.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3718,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hant",
+      "file": "02.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3940,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hant",
+      "file": "03.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 4197,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hant",
+      "file": "04.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3047,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hant",
+      "file": "05.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3039,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hant",
+      "file": "06.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2735,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hant",
+      "file": "07.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3961,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hant",
+      "file": "08.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3062,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hant",
+      "file": "09.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 3505,
+      "problems": []
+    },
+    {
+      "locale": "zh-Hant",
+      "file": "10.png",
+      "status": "PASS",
+      "screen_mean_diff": 0.0,
+      "text_band_ink": 2269,
+      "problems": []
+    }
+  ]
+}
