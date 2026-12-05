@@ -404,22 +404,47 @@ def trash_header(im: Image.Image) -> tuple[int, int, int, int]:
     return (0, max(0, top * 3 - 24), SCREEN[0], min(SCREEN[1], last * 3 + 27))
 
 
+def _row_extent(im: Image.Image, y0: int, y1: int) -> tuple[int, int] | None:
+    """Waagerechte Ausdehnung heller Pixel (Text) in den Zeilen y0..y1 (1/3-Auflösung)."""
+    small = im.resize((im.width // 3, im.height // 3), Image.Resampling.BOX)
+    px = small.load(); xs = []
+    for y in range(y0, y1):
+        for x in range(8, small.width - 8):
+            if max(px[x, y]) > 110:
+                xs.append(x)
+    return (min(xs), max(xs)) if xs else None
+
+
 def trash_lens(im: Image.Image) -> tuple[int, int, int, int]:
-    """Entfernen-Knopf samt allem zwischen Vorschaubildern und Knopf (Hinweis „iOS fragt …“, Auswahl)."""
+    """Fußleiste des Papierkorbs: Entfernen-Knopf plus die zentrierte Zeile direkt darüber („Auswahl: 3 MB“).
+
+    Der Hinweistext darüber läuft in der App unter der festen Fußleiste weiter (angeschnitten) und gehört
+    deshalb nicht in die Lupe."""
     _, bright, colorful, orange = _profiles(im)
     rows = [y for y in range(400, len(orange)) if orange[y] > 0.5]
     if not rows:
         fail("Papierkorb: Entfernen-Knopf nicht gefunden")
     btn_top, btn_bottom = rows[0], rows[-1]
-    photos = [y for y in range(300, btn_top) if colorful[y] > 25]
-    if not photos:
-        fail("Papierkorb: Vorschaubilder über dem Knopf nicht gefunden")
-    y, dark = photos[-1] + 1, 0
-    while y < btn_top and dark < 3:      # Rest der Vorschaubilder bis zur Lücke darunter
-        dark = dark + 1 if bright[y] <= 2 else 0
-        y += 1
-    text = [k for k in range(y, btn_top) if bright[k] > 2]
-    top = text[0] if text else btn_top
+    width = im.width // 3
+    top, y = btn_top, btn_top - 1
+    while y > btn_top - 80:
+        while y > btn_top - 80 and bright[y] <= 2:     # Lücke überspringen
+            y -= 1
+        end = y + 1; empty = 0
+        while y > btn_top - 80 and empty < 3:
+            empty = empty + 1 if bright[y] <= 2 else 0
+            if colorful[y] > 25:
+                break
+            y -= 1
+        start = y + empty + 1
+        if start >= end:
+            break
+        extent = _row_extent(im, start, end)
+        centred = extent is not None and abs((extent[0] + extent[1]) / 2 - width / 2) < 0.08 * width \
+            and extent[1] - extent[0] < 0.6 * width
+        if not centred:
+            break
+        top = start
     return (0, max(0, top * 3 - 24), SCREEN[0], min(SCREEN[1], btn_bottom * 3 + 20))
 
 
@@ -511,7 +536,10 @@ def render_locale(locale: str, spec: dict, raw: Path, master: Path, out: Path, l
             trash = load_screen(folder / RAW[3])
             crop = trash_header(trash)
             w = 1080; h = round((crop[3] - crop[1]) * w / (crop[2] - crop[0]))
-            box = (120, 925, 120 + w, 925 + h)
+            # Mittig über dem eigenen Bereich im iPhone: die größere Lupe verdeckt das Original vollständig.
+            scale = (PHONE_BOX[2] - PHONE_BOX[0]) / SCREEN[0]
+            top = round(PHONE_BOX[1] + (crop[1] + crop[3]) / 2 * scale - h / 2)
+            box = (120, max(PHONE_BOX[1] + 160, top), 120 + w, max(PHONE_BOX[1] + 160, top) + h)
             paste_rounded(canvas, trash.crop(crop), box, 26, border=5)
             details.append({"source": RAW[3], "crop": crop, "box": box})
             button = trash_lens(trash)
