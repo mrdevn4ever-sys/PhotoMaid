@@ -152,6 +152,57 @@ class DiscoveryTests(unittest.TestCase):
         self.assertFalse((output/first['resource']).exists())
         self.assertFalse(manifest['capture_use_authorized'])
 
+    def test_retention_rejects_resource_rows_mistaken_for_groups(self):
+        self.lproj()
+        report = scan.discover(self.root, ANCHORS)
+        report['groups'] = report['groups'][0]['actual_resource_values']
+        report['anchor_hit_groups'] = []
+        output = self.root / 'wrong-shape'
+        with self.assertRaisesRegex(ValueError, 'group shape'):
+            scan.retain_resources(report, self.root, output)
+        self.assertFalse(output.exists())
+
+    def test_retention_rejects_malformed_containers_before_writing(self):
+        from copy import deepcopy
+        self.lproj()
+        original = scan.discover(self.root, ANCHORS)
+        for key in ('groups', 'anchor_hit_groups', 'parse_errors'):
+            for value in (None, {}, 'not-an-array', [None]):
+                report = deepcopy(original)
+                report[key] = value
+                output = self.root / 'malformed'
+                with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                    scan.retain_resources(report, self.root, output)
+                self.assertFalse(output.exists())
+
+    def test_retention_rejects_bad_rows_bindings_and_hashes(self):
+        from copy import deepcopy
+        self.lproj()
+        original = scan.discover(self.root, ANCHORS)
+        mutations = [
+            lambda r: r['groups'][0].update(actual_resource_values={}),
+            lambda r: r['groups'][0].update(actual_resource_values=[None]),
+            lambda r: r['groups'][0].update(anchor_bindings=[]),
+            lambda r: r['groups'][0].update(anchor_bindings={'ar': {}}),
+            lambda r: r['groups'][0]['actual_resource_values'][0].update(resource=7),
+            lambda r: r['groups'][0]['actual_resource_values'][0].update(resource_sha256='A' * 64),
+            lambda r: r['groups'][0]['actual_resource_values'][0].pop('resource_sha256'),
+        ]
+        for mutation in mutations:
+            report = deepcopy(original)
+            mutation(report)
+            output = self.root / 'bad-row'
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                scan.retain_resources(report, self.root, output)
+            self.assertFalse(output.exists())
+
+    def test_empty_retention_is_not_complete_evidence(self):
+        report = {'groups': [], 'anchor_hit_groups': [], 'parse_errors': []}
+        output = self.root / 'empty'
+        with self.assertRaisesRegex(ValueError, 'No actual resource'):
+            scan.retain_resources(report, self.root, output)
+        self.assertFalse(output.exists())
+
     def test_resource_path_escape_rejected(self):
         self.lproj()
         report=scan.discover(self.root,ANCHORS)

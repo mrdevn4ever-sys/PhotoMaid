@@ -12,6 +12,7 @@ import hashlib
 import json
 from pathlib import Path
 import plistlib
+import re
 import subprocess
 import time
 from xml.parsers.expat import ExpatError
@@ -187,17 +188,39 @@ def retain_resources(report, runtime_root, output, max_seconds=300):
         raise ValueError('Bounded positive retention duration required')
     if output.exists():
         raise ValueError('Retained resource output must be a new immutable directory')
+    # A row array is not a group array. Silently defaulting missing fields to
+    # [] used to turn that real adapter mistake into COMPLETE with zero files.
+    if not isinstance(report, dict) or any(type(report.get(key)) is not list
+            for key in ('groups', 'anchor_hit_groups', 'parse_errors')):
+        raise ValueError('Retention report requires group/error arrays')
     expected = {}
     for group in report['groups'] + report['anchor_hit_groups']:
-        rows = list(group.get('actual_resource_values', []))
-        rows += [row for values in group.get('anchor_bindings', {}).values() for row in values]
+        if not isinstance(group, dict) or not (
+                'actual_resource_values' in group or 'anchor_bindings' in group) or \
+                'resource' in group or 'resource_sha256' in group:
+            raise ValueError('Invalid retention group shape; wrap actual resource rows in a group')
+        rows = group.get('actual_resource_values', [])
+        bindings = group.get('anchor_bindings', {})
+        if type(rows) is not list or not isinstance(bindings, dict) or any(
+                type(key) is not str or not key or type(values) is not list
+                for key, values in bindings.items()):
+            raise ValueError('Invalid retention group rows or anchor bindings')
+        rows = rows + [row for values in bindings.values() for row in values]
         for row in rows:
+            if not isinstance(row, dict) or type(row.get('resource')) is not str or \
+                    type(row.get('resource_sha256')) is not str or not re.fullmatch(
+                        r'[0-9a-f]{64}', row['resource_sha256']):
+                raise ValueError('Invalid actual resource row/hash')
             relative, digest = row['resource'], row['resource_sha256']
             if relative in expected and expected[relative] != digest:
                 raise ValueError('One runtime resource changed between observations')
             expected[relative] = digest
     for error in report['parse_errors']:
+        if not isinstance(error, dict) or type(error.get('resource')) is not str:
+            raise ValueError('Invalid retention parse-error resource')
         expected.setdefault(error['resource'], None)
+    if not expected:
+        raise ValueError('No actual resource bytes requested; empty retention is not COMPLETE evidence')
     for relative in expected:
         rel = Path(relative)
         if relative != rel.as_posix() or rel.is_absolute() or '..' in rel.parts or not rel.parts or \
