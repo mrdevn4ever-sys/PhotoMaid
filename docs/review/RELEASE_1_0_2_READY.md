@@ -1,32 +1,66 @@
 # GaleriQ 1.0.2 – offline vorbereitete Startliste
 
-**Geltungsbereich:** Dieser Auftrag endet vor App Store Connect. Die folgenden Apple-Schritte sind ausschließlich eine Startliste für einen späteren, neu autorisierten Auftrag. Nichts davon wurde hier ausgeführt. Kein Upload, keine Einreichung, keine Veröffentlichung und keine externe TestFlight-Verteilung. Veröffentlichung später ausschließlich **manuell**.
+**Geltungsbereich:** Dieser Auftrag endet vor App Store Connect. Die Apple-Schritte unten sind ausschließlich eine Startliste für einen späteren, neu autorisierten Auftrag. Nichts davon wurde hier ausgeführt: kein Upload, keine Einreichung, keine Veröffentlichung und keine externe TestFlight-Verteilung. Veröffentlichung später ausschließlich **manuell**.
 
 ## Vorbereitung und Belege
 
 | Gate | Status | Beleg |
 |---|---|---|
-| Release-Quellen, Version | PASS | `project.yml`: `MARKETING_VERSION: "1.0.2"`; App-Produktionscode bleibt Stand 1.0.1 (36). Release-Branch `claude/galeriq-localization-1-0-1-bgpw9u`, Vorbereitungs-Commit `79092eddbdd928a642817a47d85927449fa210c9`. |
-| Store-Texte | PASS (lokal) | `python scripts/store/metadata_texts.py --check` gegen exakt 50 deployverbundene Locales. Kein Apple-Readback. |
-| Pro-Texte | PASS (lokal) | 50 Locale-Einträge und Offline-Mocktest; kein Apple-Readback. |
-| Neuerungen | PASS (lokal) | Nutzerbestätigter DE-/EN-Sinn, sinngleich in 50 `release_notes.txt` und ihren Generatorquellen. |
-| Support-Seite | PASS (öffentlich) | `https://mrdevn4ever-sys.github.io/galeriq/`: DE-/EN-Kontakt und FAQ; ASC-Support-URL ist ungeprüft. |
-| Bilder | FAIL (Smoke 1–4) / BLOCKED (weiterer Smoke) / NOT RUN (finale Assets) | Smoke `47284235560`: DE-Wisch, JA-Footer. Smoke `47301613789`: DE/AR/JA-Testdatenfeld. Smoke `47313572651`: echter DE-Footerbeschnitt; AR/JA native Tests bestanden. Letzter freigegebener Smoke `47328752685`/1 auf `02814ea8194eb8c2bfd2423b3bddfad963a8fbf5` scheiterte: DE-`simctl`-Readback `extra-Small` wurde mit `extra-small` case-sensitiv verglichen, bevor eine App-Aufnahme möglich war; AR blieb nach dem *ersten* RTL-Illustrationswisch bei Feed-Position 1 statt 2; JA-Test 1 PASS/0 FAIL/0 SKIP, aber der rote Gesamtlauf bleibt Diagnosematerial. Die AR-Szene ist nicht der zweimal reparierte zweite Trash-Wisch; H4 ist damit nicht belegt. **4/4 Starts verbraucht; kein fünfter Smoke ohne neue Freigabe.** 45-Sprachen-Matrix, 500 finale PNGs, unabhängiger Pixel-Audit und Sichtprüfung stehen aus. |
-| CI | PASS (Vorbereitung) / NOT RUN (Bild-Endstand) | `47320664301` auf `3aac82ed086a375bfb18bb8ee69d400d3ba29360` erfolgreich: Text-/Build-/Unit- und synthetische Transferprüfungen. Der echte Deliver-Klassifikator und die native Bildaufnahme waren ohne finale Bilder übersprungen. Nach Bildtransfer und jeder weiteren Änderung CI auf dem dann exakten Release-HEAD wiederholen. |
+| Release-Quellen, Version | PASS | `project.yml`: `MARKETING_VERSION: "1.0.2"`. Release-Branch `claude/galeriq-localization-1-0-1-bgpw9u`, Release-HEAD = der in der CI-Zeile genannte Commit. Der App-Produktionscode entspricht 1.0.1 (36): Seit dem Vorbereitungs-Commit `79092ed` kamen in `StoreCapture.swift`, `EditorModel.swift`, `FeedViewModel.swift`, `SeriesCompareView.swift` und `CollageView.swift` nur Aufnahme-Hooks hinzu, und zwar ausschließlich in `#if QA_FIXTURES && targetEnvironment(simulator)`. Ohne diese Blöcke sind die Dateien zeichengleich, geprüft am 05.12.2026. |
+| Store-Texte | PASS (lokal) | `python3 scripts/store/metadata_texts.py --check` gegen exakt 50 deployverbundene Locales. Kein Apple-Readback. |
+| Pro-Texte | PASS (lokal) | 50 Locale-Einträge und Offline-Mocktest (`test_iap_texts.py`, `fastlane/test_iap_texts.rb`). Kein Apple-Readback. |
+| Neuerungen | PASS (lokal) | Nutzerbestätigter DE-/EN-Sinn (H3), sinngleich in 50 `release_notes.txt` und ihren Generatorquellen. |
+| Support-Seite | PASS (öffentlich) | `https://mrdevn4ever-sys.github.io/galeriq/`: DE-/EN-Kontakt und FAQ. Die ASC-Support-URL ist ungeprüft (ASC NOT RUN). |
+| Bilder (50 × 10) | PASS (offline) | 500 PNG in `app-store/screenshots/<locale>/01–10.png`, 1320 × 2868, 8-bit RGB ohne Alpha. Echte lokalisierte Simulator-Aufnahmen von 45 App-Sprachen, gerendert von Lauf `47545269810` (Renderer-Stand `b8423f7`). Belege: Native-Audit PASS (`RELEASE_1_0_2_NATIVE_AUDIT.json`), Sichtprüfung PASS 50/50 (`RELEASE_1_0_2_VISUAL_REVIEW.json`), Dateiaudit PASS (`RELEASE_1_0_2_FILE_AUDIT.json`, Commit `e209ac0`) und Ruby-/deliver-Preflight PASS, lokal und in CI. en-US/en-GB/en-CA sind byte-gleich mit dem freigegebenen r5-Master; en-AU stimmt unterhalb des Textbands pixelgenau mit r5 überein. |
+| CI | NOT RUN (gestartet) | `ci.yml` auf diesem Commit: Core (Linux) sowie iOS Build/Unit-Tests, Text-/Metadatenprüfung, Release-Bilder-Offlinetests und deliver-Preflight über die echten 500 Bilder. |
 | App Store Connect | NOT RUN | Im aktuellen Auftrag ausdrücklich verboten. |
 
-Die finale Dateiprüfung gehört in `docs/review/RELEASE_1_0_2_FILE_AUDIT.json`: **ein eigener Status, SHA-256, Bildgeometrie und Farbmodus für jedes der 500 PNGs** sowie zugehörige Locale-/Aufnahme-Run-/Attempt-Bindung. Der Bericht darf erst nach tatsächlichem Rendern, Übertragen und unabhängiger Sichtprüfung als PASS bezeichnet werden. Finale Commit- und Run-IDs hier nachtragen; diese Zwischenstände sind keine Freigabe.
+## Bildkette 1.0.2 (ausgeführt)
 
-### Abschließende Offline-Freigabekette – NOT RUN
+| Schritt | Lauf / Commit | Ergebnis |
+|---|---|---|
+| Native Aufnahmen (`ci.yml`, `concept_a_l10n`) | `47518998295`, `47519007230`, `47519147452`, `47521345779`, `47530830931`, `47537462847`; Aufnahme-Test `3e9e263` | PASS: 45 App-Sprachen, je 10 Szenen aus der echten App (QA-Fixture, Simulator) |
+| Render + Bereitstellung | `47539692017` → `73ff7cf` | Sichtprüfung FAIL: Ausschnitte in Bild 2/3 schnitten Zeichen an. Die Odia-Schrift (Ubuntu Noto Sans Oriya 2.0) formte Bild 7/10 falsch. |
+| Renderer-Korrekturen | `8e97faa`, `cb35f46` | Ausschnittkanten über Tinten-/Glättungserkennung; Noto Sans Oriya 2.007 (OFL) mitgeliefert |
+| Render | `47542244122` | Abgebrochen und ersetzt, nichts bereitgestellt |
+| Render | `47542581096` | FAIL im Renderer selbst: ur-PK, Nastaliq-Oberlängen an Karte 2. Der Renderer bricht absichtlich ab, nichts bereitgestellt. |
+| Renderer-Korrektur | `476aad0` | Karte 2 endet vor den Oberlängen der Folgezeile |
+| Render + Bereitstellung | `47543676993` → `5a888e1` | Sichtprüfung FAIL: Kopfzeilen in Bild 2/3 saßen bei 20 Locales 2 px unter der Ausschnittkante |
+| Renderer-Korrektur | `b8423f7` | Randsuche überspringt Kantenglättung, Papierkorb-Kopf mit 40 px Luft |
+| Render + Bereitstellung (final) | `47545269810` → `c84101a` | Native-Audit PASS; Sichtprüfung PASS 50/50 |
+| Finalisierung | `e209ac0` | `release_concept_a_l10n.py finalize`: VISUAL_REVIEW (schema 1) und FILE_AUDIT (schema 2) PASS |
 
-Nach grünem 45-Sprachen-Capture, hashgebundenem Quellen-Review und Render/Audit auf dem Bilder-Branch: `python scripts/store/stage_concept_a_release.py --source <vollstaendiger-render-output>`. Der Stager schreibt 50×10 Dateien nach `app-store/screenshots`, den Kontaktbogen und einen Dateiaudit mit **NOT RUN** für unabhängigen Audit/Sicht/Deliver. `python scripts/store/prepare_concept_a_visual_review.py --source <vollstaendiger-render-output> --output <scratch/visual-review.json>` erzeugt außerhalb des Repos eine hashgebundene **NOT RUN**-Checkliste für jeden der 500 Slots; sie kann den Finalizer nicht freischalten. Erst nach echter Betrachtung jedes finalen PNGs in voller und Suchgröße jeden Befund einzeln festhalten: `schema: 1`, `status: PASS`, `source_index_sha256`, `contact_sheet_sha256`, `method: actual final pixels reviewed full-size and search-size`, 50 geordnete Locales mit je zehn geordneten `{file, sha256, status, full_size, search_size, native_ui_language, not_clipped, policy_copy, rtl_if_applicable}`-Einträgen; jeder Prüfstatus nur nach tatsächlichem PASS. Danach:
+### Sichtprüfung – Methode
+
+Geprüft wurden die tatsächlichen finalen PNGs aus `app-store/screenshots`, nicht die Vorschauen:
+
+- je Locale alle 10 Bilder in App-Store-Suchgröße (396 × 860);
+- alle Textbänder nahezu 1 : 1;
+- Bild 2/3 im Telefonrahmen und als Nahansicht jeder Ausschnittkante.
+
+Dazu kommen Messungen: Abstand Kopfzeile ↔ Ausschnittkante in Bild 3, Tinte an jeder Kartenkante in Bild 2/3 und Textbreite gegen die Textbox. Ein Pixelvergleich gegen den vorherigen Stand belegt, dass sich nur die korrigierten Bilder geändert haben. Je Locale gilt: muttersprachliche App-Oberfläche ohne englischen Systemtext (Ausnahme: en-*), nichts beschnitten, kein Preis- oder „gratis“-Wort, kein „PhotoMaid“, RTL korrekt (ar-SA, he, ur-PK). Bild 3 zeigt in en-US/en-GB/en-AU/en-CA den r5-Dialog, in allen übrigen Locales Variante 3b (Nutzerentscheidung).
+
+### Für 1.1.x notiert – echte App-Darstellung, kein Bildfehler
+
+- **RTL-Feed (#19, `docs/RELEASE_BLOCKERS.md`):** In ar-SA, he und ur-PK bewegt sich die Feed-Karte in Bild 1/5 beim Links-Wisch sichtbar nach rechts. Entscheidung und Beschriftung stimmen.
+- **fr-FR/fr-CA:** Einzelne App-Texte duzen („Où tu en es…“, „Touche un aperçu…“), die Store-Texte siezen.
+- **th:** Bild 6 zeigt den Abschnittskopf „2026“ neben buddhistischen Jahreszahlen („พฤศจิกายน 2569“).
+- Die App kürzt lange Videozeilen in Bild 2 selbst (ca, es, pt-BR, hr …). In Bild 3 verdeckt die Lupe den angehefteten Fußhinweis teilweise (Gestaltung 3b).
+
+## Offline-Freigabekette (so ausgeführt; reproduzierbar)
 
 ```sh
-python scripts/store/finalize_concept_a_release.py --source <vollstaendiger-render-output> --native-root <45-sprachen-quellenwurzel> --concept-repo F:/GaleriQ-102-concept --auditor-python <python-mit-Pillow-und-HarfBuzz> --visual-review <gepruefte-visual-review.json>
-ruby fastlane/store_screenshots.rb  # mit installiertem Fastlane; echter Deliver-Classifier für alle 500
+# 1. Rendern + Bereitstellen aus vorhandenen Aufnahmen (CI, keine Apple-Verbindung):
+#    ci.yml workflow_dispatch, concept_a_render_from=47518998295,47519007230,47519147452,47521345779,47530830931,47537462847
+#    → render_concept_a_l10n.py + release_concept_a_l10n.py stage: 500 PNG, INDEX, NATIVE_AUDIT, Kontaktbogen
+# 2. Sichtprüfung der finalen PNGs → Review-JSON {reviewer, method_details, locales{status, notes}}
+python3 scripts/store/release_concept_a_l10n.py finalize --review <review.json>
+# 3. Preflight (liest Audit/Sichtbefund/Hashes zurück, scheitert vor jeder Apple-Anmeldung)
+ruby fastlane/test_store_screenshots.rb
+ruby fastlane/store_screenshots.rb   # deliver-Gerätezuordnung iPhone 6,9″ für alle 500
 ```
 
-Der Finalizer führt den unabhängigen nativen Pixel-Auditor erneut aus und bindet dessen Code/Commit, Index, 500 Dateien und manuelle Sichtbefunde an den Release-Audit. Der Ruby-Preflight liest Audit/Quellenprüfung/Sichtbefund zurück und scheitert vor jeglicher Apple-Anmeldung, sobald ein Gate oder ein Hash fehlt. Die aktuellen synthetischen Tests sind **kein** Ersatz für diese reale Kette. Erst dann die 500 Dateien, die beiden Evidenzdateien und den Audit scoped committen, erneut `ci.yml` auf dem exakten Release-HEAD ausführen und CI-/Capture-IDs sowie jeden Locale-/Dateistatus hier ergänzen.
+Die ältere Kette (`stage_concept_a_release.py` / `finalize_concept_a_release.py` / `prepare_concept_a_visual_review.py`) bleibt nur als Offline-Testvertrag in CI. Die 500 Release-Bilder stammen aus der Kette oben. Jede Änderung an Bildern, Index, Kontaktbogen oder Sichtbefund macht den Ruby-Preflight rot. Danach müssen Render, Sichtprüfung und Finalisierung neu laufen.
 
 ## Späterer Ablauf – derzeit strikt NOT RUN
 
