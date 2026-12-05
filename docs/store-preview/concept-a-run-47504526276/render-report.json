@@ -1,0 +1,1262 @@
+{
+  "ar-SA": [
+    {
+      "file": "01-swipe.png",
+      "source": "concept-a-swipe.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "مرّر لترتيب صورك.",
+            "واحتفظ بما يهمك."
+          ],
+          "size": 83,
+          "font": "NotoSansArabic-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "احتفظ بها، أو انقلها إلى السلة، أو قرّر لاحقًا."
+          ],
+          "size": 53,
+          "font": "NotoSansArabic-Regular.ttf"
+        }
+      },
+      "sha256": "2ed2a4076ef3a2b96387fb5ab030a19d77cfb37baa67fa57f56092aac7445936"
+    },
+    {
+      "file": "02-duplicates-large-files.png",
+      "source": "concept-a-large-files.png",
+      "details": [
+        {
+          "source": "concept-a-large-files.png",
+          "crop": [
+            48,
+            850,
+            1158,
+            1662
+          ],
+          "box": [
+            120,
+            1110,
+            1200,
+            1900
+          ]
+        },
+        {
+          "source": "concept-a-duplicates.png",
+          "crop": [
+            48,
+            1616,
+            1158,
+            2085
+          ],
+          "box": [
+            120,
+            1900,
+            1200,
+            2356
+          ]
+        }
+      ],
+      "layout": {
+        "headline": {
+          "lines": [
+            "اكتشف الملفات الكبيرة.",
+            "واعثر على النسخ المكررة."
+          ],
+          "size": 83,
+          "font": "NotoSansArabic-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "راجع النسخ قبل أن تقرّر."
+          ],
+          "size": 53,
+          "font": "NotoSansArabic-Regular.ttf"
+        }
+      },
+      "sha256": "3cc3a5230adbc15b62b4c8080f08ae8357abc224812188fb6a6ef6be4cbd19a9"
+    },
+    {
+      "file": "03-confirm-delete.png",
+      "source": "concept-a-trash.png",
+      "details": [
+        {
+          "source": "concept-a-trash.png",
+          "crop": [
+            0,
+            330,
+            1206,
+            755
+          ],
+          "box": [
+            120,
+            925,
+            1200,
+            1306
+          ]
+        },
+        {
+          "source": "concept-a-trash.png",
+          "crop": [
+            38,
+            1534,
+            1168,
+            2520
+          ],
+          "box": [
+            120,
+            1805,
+            1200,
+            2747
+          ]
+        }
+      ],
+      "layout": {
+        "headline": {
+          "lines": [
+            "لا يُحذف شيء",
+            "دون تأكيدك."
+          ],
+          "size": 83,
+          "font": "NotoSansArabic-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "راجع سلة المهملات. يطلب iOS تأكيدك."
+          ],
+          "size": 53,
+          "font": "NotoSansArabic-Regular.ttf"
+        }
+      },
+      "sha256": "40beeb9134078b2ced6c7c61c73d069d2c65b9b676c9a3aba6d94f18710c16ae"
+    },
+    {
+      "file": "04-vault.png",
+      "source": "vault-media.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "صورك الخاصة،",
+            "داخل خزنة مقفلة."
+          ],
+          "size": 83,
+          "font": "NotoSansArabic-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "خزنة مشفّرة على جهازك."
+          ],
+          "size": 53,
+          "font": "NotoSansArabic-Regular.ttf"
+        }
+      },
+      "sha256": "9c6cf2ef362e2cb0dfaad4bcf09105f1f0a587c6d555982784c5764d30881278"
+    },
+    {
+      "file": "05-later.png",
+      "source": "concept-a-later.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "لم تحسم أمرك بعد؟",
+            "قرّر لاحقًا."
+          ],
+          "size": 83,
+          "font": "NotoSansArabic-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "عُد إليها حين تكون مستعدًا."
+          ],
+          "size": 53,
+          "font": "NotoSansArabic-Regular.ttf"
+        }
+      },
+      "sha256": "96bbf352e4483fe5cf9e8326a2c968f33787773600b958b8b3f5ddc42cf2eddb"
+    },
+    {
+      "file": "06-months.png",
+      "source": "concept-a-months.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "صورك،",
+            "شهرًا بشهر."
+          ],
+          "size": 83,
+          "font": "NotoSansArabic-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "اختر شهرًا وتابع تقدّمك."
+          ],
+          "size": 53,
+          "font": "NotoSansArabic-Regular.ttf"
+        }
+      },
+      "sha256": "bc82b94096214d667de99ffed121eee70c699fe130110d8cc7b83391a7a3d2ef"
+    },
+    {
+      "file": "07-analysis.png",
+      "source": "concept-a-similar.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "اعثر على لقطات متشابهة.",
+            "وأنت صاحب القرار."
+          ],
+          "size": 83,
+          "font": "NotoSansArabic-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "راجع المجموعات المقترحة واختر ما تحتفظ به."
+          ],
+          "size": 53,
+          "font": "NotoSansArabic-Regular.ttf"
+        }
+      },
+      "sha256": "6c57b74d707df98d179958778e8631430b8ab590ecf89ad0e37ef39382b0a004"
+    },
+    {
+      "file": "08-collage.png",
+      "source": "concept-a-collage.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "أنشئ كولاجًا",
+            "من صورك."
+          ],
+          "size": 83,
+          "font": "NotoSansArabic-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "اختر تخطيطًا ونمطًا."
+          ],
+          "size": 53,
+          "font": "NotoSansArabic-Regular.ttf"
+        }
+      },
+      "sha256": "ac7fcbf80646da9aacf4fe144ef706203641328e35b6292466444d843534187c"
+    },
+    {
+      "file": "09-editor.png",
+      "source": "concept-a-editor.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "عدّل مظهر الصورة.",
+            "واحتفظ بالأصل."
+          ],
+          "size": 83,
+          "font": "NotoSansArabic-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "عاين المظهر واحفظ نسخة منفصلة."
+          ],
+          "size": 53,
+          "font": "NotoSansArabic-Regular.ttf"
+        }
+      },
+      "sha256": "fa14cb10954274fa56e5c8b84fa58bd4f49eaf6d6d96efa032ad49731223e117"
+    },
+    {
+      "file": "10-games.png",
+      "source": "concept-a-games.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "خذ استراحة.",
+            "واستمتع بلعبة قصيرة."
+          ],
+          "size": 83,
+          "font": "NotoSansArabic-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "مع إعلانات. GaleriQ Pro: شراء لمرة واحدة، بلا اشتراك."
+          ],
+          "size": 53,
+          "font": "NotoSansArabic-Regular.ttf"
+        }
+      },
+      "sha256": "abc561d5f79a329545e7953ffe31fbfd22522980c92381ce0ef594bec8ceb12d"
+    }
+  ],
+  "de-DE": [
+    {
+      "file": "01-swipe.png",
+      "source": "concept-a-swipe.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "Wische zum Sortieren.",
+            "Behalte, was dir wichtig ist."
+          ],
+          "size": 88,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "Behalten, in den Papierkorb oder später entscheiden."
+          ],
+          "size": 46,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "84440bf79cd9fb06b042dddc1fba2b4fa6bdf6bd39a0948145d1208a374b6ac8"
+    },
+    {
+      "file": "02-duplicates-large-files.png",
+      "source": "concept-a-large-files.png",
+      "details": [
+        {
+          "source": "concept-a-large-files.png",
+          "crop": [
+            48,
+            850,
+            1158,
+            1662
+          ],
+          "box": [
+            120,
+            1110,
+            1200,
+            1900
+          ]
+        },
+        {
+          "source": "concept-a-duplicates.png",
+          "crop": [
+            48,
+            1616,
+            1158,
+            2085
+          ],
+          "box": [
+            120,
+            1900,
+            1200,
+            2356
+          ]
+        }
+      ],
+      "layout": {
+        "headline": {
+          "lines": [
+            "Große Dateien entdecken.",
+            "Duplikate finden."
+          ],
+          "size": 88,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "Sieh dir die Kopien an, bevor du entscheidest."
+          ],
+          "size": 46,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "ee6b78ca34dc2a49e6818a726f92c4a8a65b139c8ec04b9ce6911224eefd6e03"
+    },
+    {
+      "file": "03-confirm-delete.png",
+      "source": "concept-a-trash.png",
+      "details": [
+        {
+          "source": "concept-a-trash.png",
+          "crop": [
+            0,
+            330,
+            1206,
+            755
+          ],
+          "box": [
+            120,
+            925,
+            1200,
+            1306
+          ]
+        },
+        {
+          "source": "concept-a-trash.png",
+          "crop": [
+            38,
+            1642,
+            1168,
+            2520
+          ],
+          "box": [
+            120,
+            1908,
+            1200,
+            2747
+          ]
+        }
+      ],
+      "layout": {
+        "headline": {
+          "lines": [
+            "Nichts wird gelöscht",
+            "ohne deine Bestätigung."
+          ],
+          "size": 88,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "Prüfe den Papierkorb. iOS fragt noch einmal nach."
+          ],
+          "size": 46,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "412961b38df1380d0988ba58f05ca4bb6ab3086a4597caed2d1025c8fcc18f60"
+    },
+    {
+      "file": "04-vault.png",
+      "source": "vault-media.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "Private Fotos.",
+            "Im Tresor gesichert."
+          ],
+          "size": 88,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "Ein verschlüsselter Tresor auf deinem Gerät."
+          ],
+          "size": 46,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "48fb359205d7b9257c0862db7905c431a83fb82992312d39648186f3230677ed"
+    },
+    {
+      "file": "05-later.png",
+      "source": "concept-a-later.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "Noch unsicher?",
+            "Entscheide später."
+          ],
+          "size": 88,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "Komm zurück, wenn du bereit bist."
+          ],
+          "size": 46,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "c6172896278595e5cdd0c4a2befc3b2226ae3b235863f2ea8d50f7f9d68df8be"
+    },
+    {
+      "file": "06-months.png",
+      "source": "concept-a-months.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "Deine Fotos,",
+            "Monat für Monat."
+          ],
+          "size": 88,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "Wähle einen Monat. Sieh deinen Fortschritt."
+          ],
+          "size": 46,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "cc3cf62c7182fac73d2d19b37cadb4d66fa5c7ef0ae53886c74217df0a45ce4e"
+    },
+    {
+      "file": "07-analysis.png",
+      "source": "concept-a-similar.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "Ähnliche Fotos finden.",
+            "Du entscheidest."
+          ],
+          "size": 88,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "Prüfe vorgeschlagene Gruppen und wähle, was bleibt."
+          ],
+          "size": 46,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "19f4ba5966a328fd34bc72f425065bef185b9dea3c5f974a13707323bb38c546"
+    },
+    {
+      "file": "08-collage.png",
+      "source": "concept-a-collage.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "Erstelle eine Collage",
+            "aus deinen Fotos."
+          ],
+          "size": 88,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "Wähle ein Layout und einen Stil."
+          ],
+          "size": 46,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "e961d92f91f969e936598b0a39ac8859dc9e96542ad60b87e5e66fa53d6c5a1a"
+    },
+    {
+      "file": "09-editor.png",
+      "source": "concept-a-editor.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "Ändere den Bildlook.",
+            "Behalte das Original."
+          ],
+          "size": 88,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "Sieh dir den Look an und speichere eine separate Kopie."
+          ],
+          "size": 46,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "19df5f8042f4872b88b5767e3eb9973349edeb1e53af89479e8d083b1cd6ae72"
+    },
+    {
+      "file": "10-games.png",
+      "source": "concept-a-games.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "Mach eine Pause.",
+            "Spiel eine Runde."
+          ],
+          "size": 88,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "Mit Werbung. GaleriQ Pro: einmaliger Kauf, kein Abo."
+          ],
+          "size": 46,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "a64a9093d5462453d612e8415aefb1f5f8aca11dddf5493e6d89db287e86c5ac"
+    }
+  ],
+  "en-AU": [
+    {
+      "file": "01-swipe.png",
+      "source": "r5-master+text",
+      "layout": {
+        "headline": {
+          "lines": [
+            "Swipe to sort.",
+            "Keep what counts."
+          ],
+          "size": 110,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "Keep, move to trash or decide later."
+          ],
+          "size": 48,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "6187d9102c484956ee04e64c8d3e73d339e1e3b5caa20cd6e4717ae3a54ac64c"
+    },
+    {
+      "file": "02-duplicates-large-files.png",
+      "source": "r5-master+text",
+      "layout": {
+        "headline": {
+          "lines": [
+            "Spot large files.",
+            "Find duplicates."
+          ],
+          "size": 110,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "Check the copies before you decide."
+          ],
+          "size": 48,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "f75c8d0f775e56d32857e6f4cf3c2fd6e1b0327f5f66f33f14c5a0ff2463cdcc"
+    },
+    {
+      "file": "03-confirm-delete.png",
+      "source": "r5-master+text",
+      "layout": {
+        "headline": {
+          "lines": [
+            "Nothing gets deleted",
+            "without your say-so."
+          ],
+          "size": 110,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "Review your trash. iOS asks you to confirm."
+          ],
+          "size": 48,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "3487d9d7f6e43f2b7eab81da4910d3180d1858769e8c384e1faa76e5a0efc0f1"
+    },
+    {
+      "file": "04-vault.png",
+      "source": "r5-master+text",
+      "layout": {
+        "headline": {
+          "lines": [
+            "Private photos.",
+            "Locked away."
+          ],
+          "size": 110,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "An encrypted vault on your device."
+          ],
+          "size": 48,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "7d51c72a15758d592a52e7aefa45f00154b6f3011f0e166ffa7846b6e9b77246"
+    },
+    {
+      "file": "05-later.png",
+      "source": "r5-master+text",
+      "layout": {
+        "headline": {
+          "lines": [
+            "Not sure yet?",
+            "Decide later."
+          ],
+          "size": 110,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "Come back when you're ready."
+          ],
+          "size": 48,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "01dcede43f0232f15167f674e2abc88b02004242bd616f0c17e89420cd5446f2"
+    },
+    {
+      "file": "06-months.png",
+      "source": "r5-master+text",
+      "layout": {
+        "headline": {
+          "lines": [
+            "Your photos,",
+            "month by month."
+          ],
+          "size": 110,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "Pick a month and see your progress."
+          ],
+          "size": 48,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "b838fcdd58bb5e36105a0be6992749559ea425329021bfb02056716c25e0e875"
+    },
+    {
+      "file": "07-analysis.png",
+      "source": "r5-master+text",
+      "layout": {
+        "headline": {
+          "lines": [
+            "Find similar shots.",
+            "You make the call."
+          ],
+          "size": 110,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "Review suggested groups and choose what stays."
+          ],
+          "size": 48,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "9ad69e0852271eafc302eecb6431212b72a1c4273aa1963d62be00d39f931593"
+    },
+    {
+      "file": "08-collage.png",
+      "source": "r5-master+text",
+      "layout": {
+        "headline": {
+          "lines": [
+            "Make a collage",
+            "with your photos."
+          ],
+          "size": 110,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "Choose a layout and a style."
+          ],
+          "size": 48,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "744bc6635d038e017f6ea1a7d2b44b6bd6d70d1f0130f25bcc65d084f9b5a573"
+    },
+    {
+      "file": "09-editor.png",
+      "source": "r5-master+text",
+      "layout": {
+        "headline": {
+          "lines": [
+            "Try a new look.",
+            "Keep the original."
+          ],
+          "size": 110,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "Preview the look and save a separate copy."
+          ],
+          "size": 48,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "cb222d0b65fdde9a2a859228b190e64b438bb063054876151cf8bf7dc4fe9226"
+    },
+    {
+      "file": "10-games.png",
+      "source": "r5-master+text",
+      "layout": {
+        "headline": {
+          "lines": [
+            "Take a break.",
+            "Play for a bit."
+          ],
+          "size": 110,
+          "font": "PMDisplay-Bold.ttf"
+        },
+        "subtitle": {
+          "lines": [
+            "With ads. GaleriQ Pro: one purchase, no subscription."
+          ],
+          "size": 48,
+          "font": "PMText-Medium.ttf"
+        }
+      },
+      "sha256": "9fca5ca6720226ba2fe4b6a6189eef3d214c774473baf845cdfe84cdbf8b7ad3"
+    }
+  ],
+  "en-CA": [
+    {
+      "file": "01-swipe.png",
+      "source": "r5-master",
+      "sha256": "900922828f0ebd520c738e0d1011b49465f8e9bf1000801ee793e42f1703b9e0"
+    },
+    {
+      "file": "02-duplicates-large-files.png",
+      "source": "r5-master",
+      "sha256": "682541da01aeb020f04c65b9ec039295bb368e195465bcd2abf7b485426d0b18"
+    },
+    {
+      "file": "03-confirm-delete.png",
+      "source": "r5-master",
+      "sha256": "1d4ae5bf368d8126d951ec5bcf69bf24a037e5ece024443ca2b4a6666ac14144"
+    },
+    {
+      "file": "04-vault.png",
+      "source": "r5-master",
+      "sha256": "034086976e33b33314c973f86fc485b229079b989a8038591d81754c53960a1a"
+    },
+    {
+      "file": "05-later.png",
+      "source": "r5-master",
+      "sha256": "50df852e936e7a474941c707dcb8ab974ae6c5f23734eba6184fea3ce0113c96"
+    },
+    {
+      "file": "06-months.png",
+      "source": "r5-master",
+      "sha256": "6700add46b5dab4a19860a974c53ba0180ad76ce95997443d97e9f76269dc3b9"
+    },
+    {
+      "file": "07-analysis.png",
+      "source": "r5-master",
+      "sha256": "bd47ed099f47a0b59d2233bdeb6209b3c8136da23e1b1126afe3c255327a1d57"
+    },
+    {
+      "file": "08-collage.png",
+      "source": "r5-master",
+      "sha256": "bf6465db9764167bac5517e47a26913d5f0bfbfc412704a713fc076eb105b98c"
+    },
+    {
+      "file": "09-editor.png",
+      "source": "r5-master",
+      "sha256": "a070d4a629dc6ce6483f5dc4ba93c4ea1c1054249790b7102b529ea6bdc1ba38"
+    },
+    {
+      "file": "10-games.png",
+      "source": "r5-master",
+      "sha256": "87c900b527c32a6f35028d7adb864abea2d87bd0eb5295a16b2892b39393e727"
+    }
+  ],
+  "en-GB": [
+    {
+      "file": "01-swipe.png",
+      "source": "r5-master",
+      "sha256": "900922828f0ebd520c738e0d1011b49465f8e9bf1000801ee793e42f1703b9e0"
+    },
+    {
+      "file": "02-duplicates-large-files.png",
+      "source": "r5-master",
+      "sha256": "682541da01aeb020f04c65b9ec039295bb368e195465bcd2abf7b485426d0b18"
+    },
+    {
+      "file": "03-confirm-delete.png",
+      "source": "r5-master",
+      "sha256": "1d4ae5bf368d8126d951ec5bcf69bf24a037e5ece024443ca2b4a6666ac14144"
+    },
+    {
+      "file": "04-vault.png",
+      "source": "r5-master",
+      "sha256": "034086976e33b33314c973f86fc485b229079b989a8038591d81754c53960a1a"
+    },
+    {
+      "file": "05-later.png",
+      "source": "r5-master",
+      "sha256": "50df852e936e7a474941c707dcb8ab974ae6c5f23734eba6184fea3ce0113c96"
+    },
+    {
+      "file": "06-months.png",
+      "source": "r5-master",
+      "sha256": "6700add46b5dab4a19860a974c53ba0180ad76ce95997443d97e9f76269dc3b9"
+    },
+    {
+      "file": "07-analysis.png",
+      "source": "r5-master",
+      "sha256": "bd47ed099f47a0b59d2233bdeb6209b3c8136da23e1b1126afe3c255327a1d57"
+    },
+    {
+      "file": "08-collage.png",
+      "source": "r5-master",
+      "sha256": "bf6465db9764167bac5517e47a26913d5f0bfbfc412704a713fc076eb105b98c"
+    },
+    {
+      "file": "09-editor.png",
+      "source": "r5-master",
+      "sha256": "a070d4a629dc6ce6483f5dc4ba93c4ea1c1054249790b7102b529ea6bdc1ba38"
+    },
+    {
+      "file": "10-games.png",
+      "source": "r5-master",
+      "sha256": "87c900b527c32a6f35028d7adb864abea2d87bd0eb5295a16b2892b39393e727"
+    }
+  ],
+  "en-US": [
+    {
+      "file": "01-swipe.png",
+      "source": "r5-master",
+      "sha256": "900922828f0ebd520c738e0d1011b49465f8e9bf1000801ee793e42f1703b9e0"
+    },
+    {
+      "file": "02-duplicates-large-files.png",
+      "source": "r5-master",
+      "sha256": "682541da01aeb020f04c65b9ec039295bb368e195465bcd2abf7b485426d0b18"
+    },
+    {
+      "file": "03-confirm-delete.png",
+      "source": "r5-master",
+      "sha256": "1d4ae5bf368d8126d951ec5bcf69bf24a037e5ece024443ca2b4a6666ac14144"
+    },
+    {
+      "file": "04-vault.png",
+      "source": "r5-master",
+      "sha256": "034086976e33b33314c973f86fc485b229079b989a8038591d81754c53960a1a"
+    },
+    {
+      "file": "05-later.png",
+      "source": "r5-master",
+      "sha256": "50df852e936e7a474941c707dcb8ab974ae6c5f23734eba6184fea3ce0113c96"
+    },
+    {
+      "file": "06-months.png",
+      "source": "r5-master",
+      "sha256": "6700add46b5dab4a19860a974c53ba0180ad76ce95997443d97e9f76269dc3b9"
+    },
+    {
+      "file": "07-analysis.png",
+      "source": "r5-master",
+      "sha256": "bd47ed099f47a0b59d2233bdeb6209b3c8136da23e1b1126afe3c255327a1d57"
+    },
+    {
+      "file": "08-collage.png",
+      "source": "r5-master",
+      "sha256": "bf6465db9764167bac5517e47a26913d5f0bfbfc412704a713fc076eb105b98c"
+    },
+    {
+      "file": "09-editor.png",
+      "source": "r5-master",
+      "sha256": "a070d4a629dc6ce6483f5dc4ba93c4ea1c1054249790b7102b529ea6bdc1ba38"
+    },
+    {
+      "file": "10-games.png",
+      "source": "r5-master",
+      "sha256": "87c900b527c32a6f35028d7adb864abea2d87bd0eb5295a16b2892b39393e727"
+    }
+  ],
+  "ja": [
+    {
+      "file": "01-swipe.png",
+      "source": "concept-a-swipe.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "スワイプで整理。",
+            "大切な写真は残そう。"
+          ],
+          "size": 89,
+          "font": "NotoSansCJK-Bold.ttc"
+        },
+        "subtitle": {
+          "lines": [
+            "残す、ゴミ箱へ、あとで決める。"
+          ],
+          "size": 49,
+          "font": "NotoSansCJK-Regular.ttc"
+        }
+      },
+      "sha256": "3e6f62f80a6d7b888656ca1992c74de18cef8f83498e5944a617d307ebd6ec80"
+    },
+    {
+      "file": "02-duplicates-large-files.png",
+      "source": "concept-a-large-files.png",
+      "details": [
+        {
+          "source": "concept-a-large-files.png",
+          "crop": [
+            48,
+            850,
+            1158,
+            1662
+          ],
+          "box": [
+            120,
+            1110,
+            1200,
+            1900
+          ]
+        },
+        {
+          "source": "concept-a-duplicates.png",
+          "crop": [
+            48,
+            1616,
+            1158,
+            2085
+          ],
+          "box": [
+            120,
+            1900,
+            1200,
+            2356
+          ]
+        }
+      ],
+      "layout": {
+        "headline": {
+          "lines": [
+            "大きなファイルを見つける。",
+            "重複ファイルを探す。"
+          ],
+          "size": 89,
+          "font": "NotoSansCJK-Bold.ttc"
+        },
+        "subtitle": {
+          "lines": [
+            "決める前にコピーを確認。"
+          ],
+          "size": 49,
+          "font": "NotoSansCJK-Regular.ttc"
+        }
+      },
+      "sha256": "2cb9bdcb708327535d75585c946cc5a653aed04d0a7cb5762d1745bd01008b1f"
+    },
+    {
+      "file": "03-confirm-delete.png",
+      "source": "concept-a-trash.png",
+      "details": [
+        {
+          "source": "concept-a-trash.png",
+          "crop": [
+            0,
+            330,
+            1206,
+            755
+          ],
+          "box": [
+            120,
+            925,
+            1200,
+            1306
+          ]
+        },
+        {
+          "source": "concept-a-trash.png",
+          "crop": [
+            38,
+            1588,
+            1168,
+            2520
+          ],
+          "box": [
+            120,
+            1856,
+            1200,
+            2747
+          ]
+        }
+      ],
+      "layout": {
+        "headline": {
+          "lines": [
+            "あなたの確認なしに",
+            "削除されません。"
+          ],
+          "size": 89,
+          "font": "NotoSansCJK-Bold.ttc"
+        },
+        "subtitle": {
+          "lines": [
+            "ゴミ箱を確認。iOSがあなたに確認を求めます。"
+          ],
+          "size": 49,
+          "font": "NotoSansCJK-Regular.ttc"
+        }
+      },
+      "sha256": "90355f3700ea263333b3928a396dac9e4d9bd1a7e62bc1d1ce81dd051adc5e74"
+    },
+    {
+      "file": "04-vault.png",
+      "source": "vault-media.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "プライベートな写真を",
+            "鍵のかかる保管庫へ。"
+          ],
+          "size": 89,
+          "font": "NotoSansCJK-Bold.ttc"
+        },
+        "subtitle": {
+          "lines": [
+            "デバイス上の暗号化された保管庫。"
+          ],
+          "size": 49,
+          "font": "NotoSansCJK-Regular.ttc"
+        }
+      },
+      "sha256": "a9908678517f6f0e5c62e48a3a453e98d308b9f26434761931f8d7ad3606deaf"
+    },
+    {
+      "file": "05-later.png",
+      "source": "concept-a-later.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "まだ迷っているなら、",
+            "あとで決めよう。"
+          ],
+          "size": 89,
+          "font": "NotoSansCJK-Bold.ttc"
+        },
+        "subtitle": {
+          "lines": [
+            "準備ができたら、また確認。"
+          ],
+          "size": 49,
+          "font": "NotoSansCJK-Regular.ttc"
+        }
+      },
+      "sha256": "a8813a611560001b2771e4d477f1e921bd391d7068a4f755124190e6b1ce091d"
+    },
+    {
+      "file": "06-months.png",
+      "source": "concept-a-months.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "写真を",
+            "月ごとに整理。"
+          ],
+          "size": 89,
+          "font": "NotoSansCJK-Bold.ttc"
+        },
+        "subtitle": {
+          "lines": [
+            "月を選んで、進み具合を確認。"
+          ],
+          "size": 49,
+          "font": "NotoSansCJK-Regular.ttc"
+        }
+      },
+      "sha256": "225695693898b99fe2cae67bbb21c7a4f5fb03a75a2d25745b24de321c96bd66"
+    },
+    {
+      "file": "07-analysis.png",
+      "source": "concept-a-similar.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "似ている写真を探す。",
+            "残すかどうかは自分で。"
+          ],
+          "size": 89,
+          "font": "NotoSansCJK-Bold.ttc"
+        },
+        "subtitle": {
+          "lines": [
+            "提案されたグループを見て、残す写真を選ぼう。"
+          ],
+          "size": 49,
+          "font": "NotoSansCJK-Regular.ttc"
+        }
+      },
+      "sha256": "5885f433fd866cea5777cb060f9a004891b0f169516f19a344cb82aff96cd110"
+    },
+    {
+      "file": "08-collage.png",
+      "source": "concept-a-collage.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "自分の写真で",
+            "コラージュを作ろう。"
+          ],
+          "size": 89,
+          "font": "NotoSansCJK-Bold.ttc"
+        },
+        "subtitle": {
+          "lines": [
+            "レイアウトとスタイルを選ぼう。"
+          ],
+          "size": 49,
+          "font": "NotoSansCJK-Regular.ttc"
+        }
+      },
+      "sha256": "03955d298afc32b66d701f262ab3627d75ca879bb8cde67c42af066923928e28"
+    },
+    {
+      "file": "09-editor.png",
+      "source": "concept-a-editor.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "写真の印象を変える。",
+            "元の写真はそのまま。"
+          ],
+          "size": 89,
+          "font": "NotoSansCJK-Bold.ttc"
+        },
+        "subtitle": {
+          "lines": [
+            "仕上がりを確認して、別のコピーとして保存。"
+          ],
+          "size": 49,
+          "font": "NotoSansCJK-Regular.ttc"
+        }
+      },
+      "sha256": "42d99185dc3c4bc8da1388f08ba42db755607e432a75dd37f2d4e46d8186ee6e"
+    },
+    {
+      "file": "10-games.png",
+      "source": "concept-a-games.png",
+      "details": [],
+      "layout": {
+        "headline": {
+          "lines": [
+            "ひと休みして、",
+            "少し遊ぼう。"
+          ],
+          "size": 89,
+          "font": "NotoSansCJK-Bold.ttc"
+        },
+        "subtitle": {
+          "lines": [
+            "広告あり。GaleriQ Pro：買い切り、定期購入なし。"
+          ],
+          "size": 49,
+          "font": "NotoSansCJK-Regular.ttc"
+        }
+      },
+      "sha256": "d688bcb0408f39c59753e83c3b4493344a8fb08aa1cfe787de3c8c999b5d8199"
+    }
+  ]
+}
