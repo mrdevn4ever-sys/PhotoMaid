@@ -1,0 +1,49 @@
+# Standalone disposable simulator diagnostic, never a GaleriQ product target.
+name: CalendarDiagnostics
+options:
+  bundleIdPrefix: com.mrdevn4ever.galeriq.qacalendar
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGNING_ALLOWED: YES
+    CODE_SIGN_IDENTITY: "-"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  CalendarProbeHost:
+    type: application
+    platform: iOS
+    sources:
+      - CalendarProbeHost.swift
+      - ProductCalendarSources.swift
+      - path: source-binding.json
+        buildPhase: resources
+    info:
+      path: CalendarProbeInfo.plist
+      properties:
+        CFBundleLocalizations: [ar, en]
+        CFBundleDisplayName: Calendar QA
+        UILaunchScreen: {}
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.mrdevn4ever.galeriq.qacalendar.host
+  CalendarProbeUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [CalendarProbeUITests.swift]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: CalendarProbeHost
+schemes:
+  CalendarProbeUITests:
+    build:
+      targets:
+        CalendarProbeHost: all
+        CalendarProbeUITests: all
+    test:
+      config: Debug
+      targets: [CalendarProbeUITests]

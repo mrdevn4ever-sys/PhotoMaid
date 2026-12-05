@@ -187,6 +187,50 @@ jobs:
           path: ${{ runner.temp }}/permission-resources
           if-no-files-found: warn
           retention-days: 7
+  calendar-probe-guard:
+    if: inputs.locales == 'calendar-probe'
+    runs-on: ubuntu-24.04
+    env:
+      REQUESTED_LOCALES: ${{ inputs.locales }}
+      REQUESTED_DEVICES: ${{ inputs.devices }}
+    steps:
+      - name: Restrict standalone user-calendar observation to manual QA
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_EVENT_NAME" == workflow_dispatch &&
+             "$GITHUB_REF" == refs/heads/hermes/store-concept-a-en &&
+             "$GITHUB_WORKFLOW" == 'GaleriQ Concept A - localized native sources' &&
+             "$REQUESTED_LOCALES" == calendar-probe && "$REQUESTED_DEVICES" == iphone-medium ]]
+  calendar-probe:
+    if: inputs.locales == 'calendar-probe'
+    needs: calendar-probe-guard
+    name: Standalone Arabic user-calendar diagnosis (no GaleriQ build or capture)
+    runs-on: macos-26
+    timeout-minutes: 85
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Observe actual iOS Foundation and no-override Settings for three fresh calendar cases
+        env:
+          REQUESTED_LOCALES: ${{ inputs.locales }}
+          REQUESTED_DEVICES: ${{ inputs.devices }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          scripts/ci/select_xcode.sh
+          command -v xcodegen >/dev/null || brew install xcodegen
+          python3 scripts/store/diagnostics/run_calendar_probe.py
+      - name: Preserve raw calendar hypotheses and failures without source approval
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: concept-a-calendar-probe-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/calendar-probe
+          if-no-files-found: warn
+          retention-days: 7
   call-guard:
     if: inputs.locales == 'en'
     runs-on: ubuntu-24.04
@@ -342,7 +386,7 @@ jobs:
           xcrun simctl shutdown "$UDID" || true
           xcrun simctl delete "$UDID"
   plan:
-    if: inputs.locales != 'en' && inputs.locales != 'diagnostic' && inputs.locales != 'diagnostic-27' && inputs.locales != 'permission-resources'
+    if: inputs.locales != 'en' && inputs.locales != 'diagnostic' && inputs.locales != 'diagnostic-27' && inputs.locales != 'permission-resources' && inputs.locales != 'calendar-probe'
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.locales.outputs.matrix }}
