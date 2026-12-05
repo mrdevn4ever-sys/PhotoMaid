@@ -57,6 +57,8 @@ if [ "$status" != 0 ]; then
   awk '/KONZEPT-A-DIAGNOSE/{f=1} f{print; if (++n>80) exit}' "$out/tests.log"
   echo "--- Diagnose $lang: App-Log (Fehler/Concept A)"
   grep -i -E "concept|store-capture|error|fault" "$out/app.log" | tail -30
+  echo "--- Diagnose $lang: Aufnahme-Controller"
+  tail -15 "$out/recorder.log" 2>/dev/null; kill -0 "$recorder" 2>/dev/null && echo "Controller läuft" || echo "Controller beendet"
   ls "$out/screenshots" 2>/dev/null | tr '\n' ' '; echo
 fi
 rm -rf "$out/capture.xcresult"

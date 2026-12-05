@@ -222,7 +222,8 @@ final class AppStoreCaptureTests: XCTestCase {
         let request: [String: Any] = ["operation": "still", "name": name, "token": token, "delay": delay, "warmup": warmup]
         try JSONSerialization.data(withJSONObject: request).write(to: directory.appendingPathComponent("request-\(token).json"), options: .atomic)
         let ack = directory.appendingPathComponent("ack-\(token).json")
-        for _ in 0..<50 {
+        // Der Aufnahme-Controller fragt das Verzeichnis zyklisch ab; unter CI-Last braucht er mehr als 1 s.
+        for _ in 0..<750 {
             if FileManager.default.fileExists(atPath: ack.path) {
                 let value = try JSONSerialization.jsonObject(with: Data(contentsOf: ack)) as? [String: Any]
                 XCTAssertEqual(value?["status"] as? String, "ok", value?["error"] as? String ?? "Still request failed")

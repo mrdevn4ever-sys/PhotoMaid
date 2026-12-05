@@ -621,7 +621,11 @@ jobs:
           failed=""
           for lang in ${BATCH//,/ }; do
             echo "::group::$lang"
-            bash scripts/store/capture_concept_a_l10n.sh "$lang" "$RUNNER_TEMP/dd" "$RUNNER_TEMP/fixture" "$RUNNER_TEMP/raw/$lang" || failed="$failed $lang"
+            if ! bash scripts/store/capture_concept_a_l10n.sh "$lang" "$RUNNER_TEMP/dd" "$RUNNER_TEMP/fixture" "$RUNNER_TEMP/raw/$lang"; then
+              echo "Wiederholung $lang (frischer Simulator)"
+              rm -rf "$RUNNER_TEMP/raw/$lang"
+              bash scripts/store/capture_concept_a_l10n.sh "$lang" "$RUNNER_TEMP/dd" "$RUNNER_TEMP/fixture" "$RUNNER_TEMP/raw/$lang" || failed="$failed $lang"
+            fi
             echo "::endgroup::"
           done
           echo "Fehlgeschlagen:${failed:- keine}"
@@ -650,13 +654,37 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-core fonts-noto-cjk fonts-noto-ui-core libraqm0 > /dev/null
           python3 -m venv "$RUNNER_TEMP/py" && "$RUNNER_TEMP/py/bin/pip" -q install pillow fonttools
+      # Erst ein früherer Lauf (concept_a_render_from), dann dieser Lauf: nachgeholte Sprachen ersetzen ältere Aufnahmen.
       - uses: actions/download-artifact@v4
+        if: inputs.concept_a_render_from != ''
         with:
           pattern: concept-a-raw-*
-          path: ${{ runner.temp }}/raw
+          path: ${{ runner.temp }}/raw-earlier
           merge-multiple: true
-          run-id: ${{ inputs.concept_a_render_from || github.run_id }}
+          run-id: ${{ inputs.concept_a_render_from }}
           github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        if: inputs.concept_a_l10n != ''
+        with:
+          pattern: concept-a-raw-*
+          path: ${{ runner.temp }}/raw-now
+          merge-multiple: true
+      - name: Aufnahmen zusammenführen (nur vollständige Sprachen)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/raw"
+          for src in "$RUNNER_TEMP/raw-earlier" "$RUNNER_TEMP/raw-now"; do
+            [ -d "$src" ] || continue
+            for dir in "$src"/*/; do
+              lang=$(basename "$dir")
+              if [ "$(cat "$dir/exit" 2>/dev/null)" = 0 ]; then
+                rm -rf "$RUNNER_TEMP/raw/$lang" && cp -R "$dir" "$RUNNER_TEMP/raw/$lang"
+              elif [ ! -d "$RUNNER_TEMP/raw/$lang" ]; then
+                cp -R "$dir" "$RUNNER_TEMP/raw/$lang"
+              fi
+            done
+          done
+          for d in "$RUNNER_TEMP"/raw/*/; do echo "$(basename "$d"): exit $(cat "$d/exit" 2>/dev/null || echo ?)"; done
       - name: Store-Bilder rendern und prüfen
         run: |
           set -euo pipefail
