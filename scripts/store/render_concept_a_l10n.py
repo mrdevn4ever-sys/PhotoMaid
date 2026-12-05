@@ -427,9 +427,17 @@ def _ink_top(im: Image.Image, start: int, test, reach: int, gap: int) -> int:
     return top
 
 
-def _margin_above(im: Image.Image, top: int, want: int) -> int:
-    """Bis zu `want` leere (einfarbige) Zeilen über `top` – nie in fremde Bedienelemente hinein."""
-    y = top
+def _margin_above(im: Image.Image, top: int, want: int, smooth: int = 3) -> int:
+    """Bis zu `want` leere (einfarbige) Zeilen über `top` – nie in fremde Bedienelemente hinein.
+
+    Die blasse Kantenglättung über der obersten Tintenzeile (bis `smooth` Zeilen) gehört zur Schrift; ohne diesen
+    Schritt endete der Rand dort, und Titel klebten am Rahmen. Folgt darüber kein leerer Grund, ist es ein
+    fremdes Element: dann bleibt es beim knappen Rand."""
+    y, k = top, 0
+    while k < smooth and y > 0 and not _row_uniform(im, y - 1):
+        y, k = y - 1, k + 1
+    if k and (y == 0 or not _row_uniform(im, y - 1)):
+        y = top
     while y > max(0, top - want) and _row_uniform(im, y - 1):
         y -= 1
     return max(0, min(y, top - 2))
@@ -491,7 +499,7 @@ def trash_header(im: Image.Image) -> tuple[int, int, int, int]:
     # Unterlängen der letzten Beschreibungszeile (Nastaliq, Indisch) nicht kappen – aber nie in die nächste Karte
     while end < min(SCREEN[1], limit * 3) and end < last * 3 + 60 and _row_has(im, end - 1, _text_ink):
         end += 1
-    crop = (0, _margin_above(im, ink, 24), SCREEN[0], end)
+    crop = (0, _margin_above(im, ink, 40), SCREEN[0], end)
     if _row_has(im, crop[1], _orange_ink):
         fail(f"Papierkorb-Kopf {crop}: Titel oben angeschnitten – {_ink_span(im, crop[1])}")
     return crop
