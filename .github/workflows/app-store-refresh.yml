@@ -256,7 +256,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Observe actual iOS Foundation and no-override Settings for three fresh calendar cases
+      - name: Select the observed Gregorian user setting once and inspect before/after reboot
         env:
           REQUESTED_LOCALES: ${{ inputs.locales }}
           REQUESTED_DEVICES: ${{ inputs.devices }}
@@ -265,8 +265,8 @@ jobs:
           set -euo pipefail
           scripts/ci/select_xcode.sh
           command -v xcodegen >/dev/null || brew install xcodegen
-          python3 scripts/store/diagnostics/run_calendar_probe.py
-      - name: Preserve raw calendar hypotheses and failures without source approval
+          python3 scripts/store/diagnostics/run_calendar_user_selection_probe.py
+      - name: Preserve exact user-setting observations and failures without source approval
         if: always()
         uses: actions/upload-artifact@v4
         with:

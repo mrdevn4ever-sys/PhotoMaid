@@ -147,11 +147,16 @@ def read_globals(udid, folder, name):
     return values
 
 
-def build(output, temp):
+def build(output, temp, *, ui_source=None):
     work = temp / 'calendar-probe-work'
     work.mkdir(exist_ok=False)
     for name in ('CalendarProbeHost.swift', 'CalendarProbeUITests.swift'):
         shutil.copyfile(HERE / name, work / name)
+    if ui_source is not None:
+        # Standalone observed-user-setting diagnosis only, never product code.
+        if Path(ui_source) != HERE / 'CalendarUserSelectionUITests.swift':
+            raise ValueError('Only the project-owned standalone user-calendar test is supported')
+        shutil.copyfile(ui_source, work / 'CalendarProbeUITests.swift')
     shutil.copyfile(HERE / 'calendar-project.yml', work / 'project.yml')
     source, binding = product_sources(ROOT)
     (work / 'ProductCalendarSources.swift').write_text(source, encoding='utf-8')
