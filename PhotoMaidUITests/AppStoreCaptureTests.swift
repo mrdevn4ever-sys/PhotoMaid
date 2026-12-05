@@ -68,7 +68,8 @@ final class AppStoreCaptureTests: XCTestCase {
             do {
                 try JSONSerialization.data(withJSONObject:command).write(to:navigation.appendingPathComponent("request.json"),options:.atomic)
                 let ack = navigation.appendingPathComponent("ack-" + token + ".json")
-                for _ in 0..<400 {
+                for step in 0..<400 {
+                    if conceptA, step % 25 == 24 { allowPhotoAccessIfAsked() }
                     if FileManager.default.fileExists(atPath:ack.path) {
                         let result = try JSONSerialization.jsonObject(with:Data(contentsOf:ack)) as? [String:String]
                         XCTAssertEqual(result?["page"],page)
@@ -168,6 +169,28 @@ final class AppStoreCaptureTests: XCTestCase {
     private func awaitStage() {
         XCTAssertTrue(e("feed.stage").waitForExistence(timeout: 20))
         pause(1)
+    }
+    /// iOS zeigt die Fotoabfrage trotz `simctl privacy grant` gelegentlich erst später; dann ist die App
+    /// inaktiv, quittiert keine Navigation und lädt keine Mediathek. Bestätigt sie, wenn sie sichtbar ist.
+    @discardableResult private func allowPhotoAccessIfAsked() -> Bool {
+        let labels = ["Allow Full Access", "Allow Access to All Photos"] as NSArray
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let prompt = springboard.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", labels))
+        guard let allow = prompt.allElementsBoundByIndex.first(where: \.isHittable) else { return false }
+        print("KONZEPT-A-DIAGNOSE Fotoabfrage bestätigt")
+        allow.tap(); pause(1)
+        return true
+    }
+    /// Wartet, bis die Mediathek echte Medien zeigt (Erstladen von PhotoKit), und bestätigt dabei die Fotoabfrage.
+    private func awaitLibrary(timeout: TimeInterval) {
+        let media = app.descendants(matching: .any).matching(identifier: "media.cell").firstMatch
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if allowPhotoAccessIfAsked() { continue }
+            if media.exists { return }
+            pause(0.5)
+        }
+        print("KONZEPT-A-DIAGNOSE Mediathek ohne media.cell nach \(Int(timeout)) s")
     }
     private func feedPosition() -> Int {
         let label = e("feed.position").label
@@ -411,7 +434,13 @@ final class AppStoreCaptureTests: XCTestCase {
             }
             // Never publish a recovery key in marketing assets. Skip this optional simulator key.
             tap(button("vault_recovery_skip"))
-            tap(app.alerts.buttons[t("vault_recovery_skip")])
+            // Ein Tipp während des Seitenwechsels kann verpuffen: Rückfrage abwarten, sonst erneut tippen.
+            let confirmSkip = app.alerts.buttons[t("vault_recovery_skip")]
+            for _ in 0..<3 where !confirmSkip.waitForExistence(timeout: 5) {
+                let skip = button("vault_recovery_skip")
+                if skip.exists, skip.isHittable { skip.tap(); pause(0.7) }
+            }
+            tap(confirmSkip)
             let hidden = app.switches[t("vault_hide_entry")]
             if hidden.value as? String == "1" { hidden.coordinate(withNormalizedOffset:CGVector(dx:0.92,dy:0.5)).tap() }
             snap("vault-setup-entry"); tap(button("vault_setup_finish"))
@@ -483,18 +512,20 @@ final class AppStoreCaptureTests: XCTestCase {
         conceptA = true
         // Aufwärmen: Erststart lädt PhotoKit (35 Fotos + 2 große Videos), ordnet die Testdaten und exportiert das Logo.
         launch("concept-a-library", timeout: 180)
-        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        for label in ["Allow Full Access", "Allow Access to All Photos"] where springboard.buttons[label].waitForExistence(timeout: 3) {
-            springboard.buttons[label].tap(); pause(1)
-        }
-        let anyMedia = app.descendants(matching: .any).matching(identifier: "media.cell").firstMatch
-        _ = anyMedia.waitForExistence(timeout: 60)
+        awaitLibrary(timeout: 90)
         pause(4)
         // 1 + 5: echte Entscheidungen im Feed (2 × Papierkorb, 1 × Später, 1 × Behalten) – Grundlage für Papierkorb und Monate.
         launch("concept-a-feed", timeout: 120)
-        if !e("feed.stage").waitForExistence(timeout: 60) {
-            print("KONZEPT-A-DIAGNOSE feed.stage fehlt\n" + app.debugDescription.prefix(6000))
+        var feedReady = e("feed.stage").waitForExistence(timeout: 60)
+        for attempt in 1...2 where !feedReady {
+            // Feed ohne Medien (Mediathek noch nicht geladen): nichts entschieden – Mediathek abwarten, Feed neu öffnen.
+            print("KONZEPT-A-DIAGNOSE feed.stage fehlt (Versuch \(attempt))\n" + app.debugDescription.prefix(6000))
             try? XCUIScreen.main.screenshot().pngRepresentation.write(to: output.appendingPathComponent("screenshots/debug-feed.png"))
+            launch("concept-a-library", timeout: 180)
+            awaitLibrary(timeout: 90)
+            pause(4)
+            launch("concept-a-feed", timeout: 120)
+            feedReady = e("feed.stage").waitForExistence(timeout: 60)
         }
         awaitStage()
         try requestStill("warmup", delay: 0, warmup: true); try awaitStill("warmup")
