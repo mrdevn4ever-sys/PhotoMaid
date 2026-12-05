@@ -3,9 +3,9 @@
   "status": "PASS",
   "auditor_result": "LOCALIZED_TECHNICAL_PASS 50 Store locales, 45 UI languages, 500 PNG native-pixel/ICC/hash-bound checks; VISUAL_NOT_RUN",
   "auditor": "scripts/store/release_concept_a_l10n.py",
-  "auditor_commit": "1fa6aac91f87d651c7ff16e59228630b6ce388e3",
+  "auditor_commit": "476aad03e0fc0bdfa2355429c5672eba5b85621d",
   "auditor_sha256": "53ab4152d7914cdd3537cec8823cf7757afd9abcfa4a91e0f6d2d69fd236a242",
-  "source_index_sha256": "09a9bb68ab41c05d7b7699b10d8bdacfc3701b4a6cd1e2d8b4f2abb82d350273",
+  "source_index_sha256": "ae5165b217eded20ffebe07f22fb46953dac81ff537c4668488ee8a76f57f669",
   "store_locale_count": 50,
   "ui_language_count": 45,
   "png_count": 500,
@@ -2498,7 +2498,7 @@
       "file": "01.png",
       "status": "PASS",
       "screen_mean_diff": 0.0,
-      "text_band_ink": 3601,
+      "text_band_ink": 3650,
       "problems": []
     },
     {
@@ -2506,7 +2506,7 @@
       "file": "02.png",
       "status": "PASS",
       "screen_mean_diff": 0.0,
-      "text_band_ink": 3102,
+      "text_band_ink": 3129,
       "problems": []
     },
     {
@@ -2514,7 +2514,7 @@
       "file": "03.png",
       "status": "PASS",
       "screen_mean_diff": 0.0,
-      "text_band_ink": 2654,
+      "text_band_ink": 2775,
       "problems": []
     },
     {
@@ -2522,7 +2522,7 @@
       "file": "04.png",
       "status": "PASS",
       "screen_mean_diff": 0.0,
-      "text_band_ink": 2644,
+      "text_band_ink": 2792,
       "problems": []
     },
     {
@@ -2530,7 +2530,7 @@
       "file": "05.png",
       "status": "PASS",
       "screen_mean_diff": 0.0,
-      "text_band_ink": 2931,
+      "text_band_ink": 2943,
       "problems": []
     },
     {
@@ -2538,7 +2538,7 @@
       "file": "06.png",
       "status": "PASS",
       "screen_mean_diff": 0.0,
-      "text_band_ink": 2460,
+      "text_band_ink": 2505,
       "problems": []
     },
     {
@@ -2546,7 +2546,7 @@
       "file": "07.png",
       "status": "PASS",
       "screen_mean_diff": 0.0,
-      "text_band_ink": 3269,
+      "text_band_ink": 3263,
       "problems": []
     },
     {
@@ -2554,7 +2554,7 @@
       "file": "08.png",
       "status": "PASS",
       "screen_mean_diff": 0.0,
-      "text_band_ink": 2925,
+      "text_band_ink": 3025,
       "problems": []
     },
     {
@@ -2562,7 +2562,7 @@
       "file": "09.png",
       "status": "PASS",
       "screen_mean_diff": 0.0,
-      "text_band_ink": 3700,
+      "text_band_ink": 3759,
       "problems": []
     },
     {
@@ -2570,7 +2570,7 @@
       "file": "10.png",
       "status": "PASS",
       "screen_mean_diff": 0.0,
-      "text_band_ink": 2954,
+      "text_band_ink": 3079,
       "problems": []
     },
     {
