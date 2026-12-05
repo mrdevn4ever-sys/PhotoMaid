@@ -187,6 +187,49 @@ jobs:
           path: ${{ runner.temp }}/permission-resources
           if-no-files-found: warn
           retention-days: 7
+  permission-tcc-family-guard:
+    if: inputs.locales == 'permission-tcc-family'
+    runs-on: ubuntu-24.04
+    env:
+      REQUESTED_LOCALES: ${{ inputs.locales }}
+      REQUESTED_DEVICES: ${{ inputs.devices }}
+    steps:
+      - name: Restrict exact Photos resource-family inventory to manual QA
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_EVENT_NAME" == workflow_dispatch &&
+             "$GITHUB_REF" == refs/heads/hermes/store-concept-a-en &&
+             "$GITHUB_WORKFLOW" == 'GaleriQ Concept A - localized native sources' &&
+             "$REQUESTED_LOCALES" == permission-tcc-family && "$REQUESTED_DEVICES" == iphone-medium ]]
+  permission-tcc-family:
+    if: inputs.locales == 'permission-tcc-family'
+    needs: permission-tcc-family-guard
+    name: Exact initial-Photos TCC family (no app or simulator input)
+    runs-on: macos-26
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inventory the exact installed family without approving a permission map
+        env:
+          REQUESTED_LOCALES: ${{ inputs.locales }}
+          REQUESTED_DEVICES: ${{ inputs.devices }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          scripts/ci/select_xcode.sh
+          python3 scripts/store/diagnostics/run_tcc_family_probe.py
+      - name: Retain exact family and raw failures without global or native approval
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: concept-a-permission-tcc-family-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/permission-tcc-family
+          if-no-files-found: warn
+          retention-days: 7
   calendar-probe-guard:
     if: inputs.locales == 'calendar-probe'
     runs-on: ubuntu-24.04
@@ -386,7 +429,7 @@ jobs:
           xcrun simctl shutdown "$UDID" || true
           xcrun simctl delete "$UDID"
   plan:
-    if: inputs.locales != 'en' && inputs.locales != 'diagnostic' && inputs.locales != 'diagnostic-27' && inputs.locales != 'permission-resources' && inputs.locales != 'calendar-probe'
+    if: inputs.locales != 'en' && inputs.locales != 'diagnostic' && inputs.locales != 'diagnostic-27' && inputs.locales != 'permission-resources' && inputs.locales != 'calendar-probe' && inputs.locales != 'permission-tcc-family'
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.locales.outputs.matrix }}
