@@ -440,9 +440,16 @@ def contact_sheets(out: Path, locales: list[str], sheet_dir: Path, per_sheet: in
     return paths
 
 
-def qa_previews(out: Path, locales: list[str], dest: Path) -> None:
+def qa_previews(out: Path, locales: list[str], dest: Path, raw: Path | None = None, copy: dict | None = None) -> None:
     dest.mkdir(parents=True, exist_ok=True)
     for loc in locales:
+        if raw is not None and copy is not None and copy[loc]["language"] != "en":
+            folder = screens_dir(raw, copy[loc]["language"])
+            for name in (RAW[2], DUPLICATES, RAW[3]):
+                if (folder / name).exists():
+                    with Image.open(folder / name) as im:
+                        im.convert("RGB").resize((603, 1311), Image.Resampling.LANCZOS).save(
+                            dest / f"raw-{loc}-{Path(name).stem}.jpg", quality=84)
         for png in sorted((out / loc).glob("[01]*.png")):
             with Image.open(png) as im:
                 im.convert("RGB").resize((660, 1434), Image.Resampling.LANCZOS).save(dest / f"{loc}-{png.stem}.jpg", quality=84)
@@ -482,7 +489,7 @@ def main() -> int:
             print("Kontaktbogen", path)
         qa = [l.strip() for l in args.qa.split(",") if l.strip() in wanted]
         if qa:
-            qa_previews(args.out, qa, args.sheets / "qa")
+            qa_previews(args.out, qa, args.sheets / "qa", args.raw, copy)
     print(f"RENDER_PASS {len(wanted)} Locales, {sum(len(v) for v in report.values())} Bilder")
     return 0
 
