@@ -52,6 +52,16 @@ class ResolutionTests(unittest.TestCase):
         self.assertEqual({r['store_locale'] for r in request['targets']},set(probe.locales.LOCALES))
         self.assertFalse(request['capture_use_authorized'])
 
+    def test_standalone_build_has_no_testing_only_coverage_flag(self):
+        work=Path('UNIT_ONLY');derived=work/'derived'
+        args=probe.standalone_build_arguments(work,derived)
+        self.assertEqual(args,('xcodebuild','-project',work/'PermissionResourceResolution.xcodeproj',
+            '-scheme','PermissionResolutionHost','-configuration','Debug','-destination',
+            'generic/platform=iOS Simulator','-derivedDataPath',derived,'CODE_SIGNING_ALLOWED=YES',
+            'CODE_SIGN_IDENTITY=-','CODE_SIGNING_REQUIRED=YES','build'))
+        for forbidden in ('-enableCodeCoverage','test','test-without-building','archive','-allowProvisioningUpdates'):
+            self.assertNotIn(forbidden,args)
+
     def test_noncanonical_or_other_task_scope_rejected(self):
         for key,bad in (('REQUESTED_LOCALES','de-DE'),('GITHUB_EVENT_NAME','workflow_call'),
             ('GITHUB_REF','refs/heads/main'),('GITHUB_RUN_ID','01'),('GITHUB_RUN_ATTEMPT',True),
@@ -148,6 +158,8 @@ class ResolutionTests(unittest.TestCase):
                     args=list(map(str,args))
                     if args[:4]==['xcrun','simctl','list','runtimes']:text='{"runtimes":[]}'
                     elif args[0]=='xcodebuild':
+                        self.assertNotIn('-enableCodeCoverage',args)
+                        self.assertEqual(args[-1],'build')
                         derived=Path(args[args.index('-derivedDataPath')+1])
                         (derived/'Build/Products/Debug-iphonesimulator/PermissionResolutionHost.app').mkdir(parents=True)
                         text='SYNTHETIC build control'

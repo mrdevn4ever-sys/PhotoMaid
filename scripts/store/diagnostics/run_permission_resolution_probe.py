@@ -59,6 +59,15 @@ def request(scope):
             'commit': scope['GITHUB_SHA'], 'targets': list(locales.LOCALES.values()),
             'modes': list(MODES), 'native_permission_route': 'NOT RUN', 'capture_use_authorized': False}
 
+def standalone_build_arguments(work, derived):
+    # This lane builds a standalone observer, not an XCTest bundle. The real
+    # Xcode 26.6 diagnostic rejected -enableCodeCoverage even with value NO:
+    # that command-line flag is legal only for testing actions.
+    return ('xcodebuild', '-project', work/'PermissionResourceResolution.xcodeproj',
+            '-scheme', 'PermissionResolutionHost', '-configuration', 'Debug',
+            '-destination', 'generic/platform=iOS Simulator', '-derivedDataPath', derived,
+            'CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-', 'CODE_SIGNING_REQUIRED=YES', 'build')
+
 def inspect_native(value, expected, input_sha, inventory, tables, runtime_version, launched_at):
     """Fail-closed actual native wire validation, never permission UI approval."""
     require(type(value) is dict and type(value.get('schema')) is int and value['schema'] == 1,
@@ -189,10 +198,8 @@ def main():
         shutil.copyfile(work/'resolution-input.json',output/'resolution-input.json')
         command_base.command('xcodegen','generate',cwd=work,log=output/'xcodegen.log')
         derived = work/'derived'
-        command_base.command('xcodebuild','-project',work/'PermissionResourceResolution.xcodeproj',
-            '-scheme','PermissionResolutionHost','-configuration','Debug','-destination','generic/platform=iOS Simulator',
-            '-derivedDataPath',derived,'-enableCodeCoverage','NO','CODE_SIGNING_ALLOWED=YES','CODE_SIGN_IDENTITY=-',
-            'CODE_SIGNING_REQUIRED=YES','build',cwd=work,log=output/'build.log',timeout=1200)
+        command_base.command(*standalone_build_arguments(work,derived),
+            cwd=work,log=output/'build.log',timeout=1200)
         app = derived/'Build/Products/Debug-iphonesimulator/PermissionResolutionHost.app'
         require(app.is_dir(), 'Actual standalone native product missing')
         created = command_base.command('xcrun','simctl','create','GaleriQ Resource Resolution QA',
