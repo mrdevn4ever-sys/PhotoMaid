@@ -577,7 +577,7 @@ jobs:
           req = os.environ["REQUESTED"].strip()
           langs = available if req == "all" else [x.strip() for x in req.split(",") if x.strip()]
           assert langs and all(l in available for l in langs), langs
-          size = 4
+          size = 5
           batches = [",".join(langs[i:i + size]) for i in range(0, len(langs), size)]
           print("Sprachen:", len(langs), "Batches:", batches)
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
