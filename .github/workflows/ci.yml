@@ -654,37 +654,33 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-core fonts-noto-cjk fonts-noto-ui-core libraqm0 > /dev/null
           python3 -m venv "$RUNNER_TEMP/py" && "$RUNNER_TEMP/py/bin/pip" -q install pillow fonttools
-      # Erst ein früherer Lauf (concept_a_render_from), dann dieser Lauf: nachgeholte Sprachen ersetzen ältere Aufnahmen.
-      - uses: actions/download-artifact@v4
-        if: inputs.concept_a_render_from != ''
-        with:
-          pattern: concept-a-raw-*
-          path: ${{ runner.temp }}/raw-earlier
-          merge-multiple: true
-          run-id: ${{ inputs.concept_a_render_from }}
-          github-token: ${{ github.token }}
-      - uses: actions/download-artifact@v4
-        if: inputs.concept_a_l10n != ''
-        with:
-          pattern: concept-a-raw-*
-          path: ${{ runner.temp }}/raw-now
-          merge-multiple: true
-      - name: Aufnahmen zusammenführen (nur vollständige Sprachen)
+      # Aufnahmen früherer Läufe (concept_a_render_from, Kommaliste in Reihenfolge), danach dieser Lauf.
+      # Vollständige Aufnahmen (exit 0) späterer Läufe ersetzen ältere; unvollständige füllen nur Lücken.
+      - name: Aufnahmen laden und zusammenführen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS: ${{ inputs.concept_a_render_from }}
+          CAPTURED_NOW: ${{ inputs.concept_a_l10n != '' }}
         run: |
           set -euo pipefail
+          ids="${RUNS//,/ }"
+          [ "$CAPTURED_NOW" != true ] || ids="$ids ${{ github.run_id }}"
           mkdir -p "$RUNNER_TEMP/raw"
-          for src in "$RUNNER_TEMP/raw-earlier" "$RUNNER_TEMP/raw-now"; do
-            [ -d "$src" ] || continue
-            for dir in "$src"/*/; do
+          i=0
+          for id in $ids; do
+            [[ "$id" =~ ^[0-9]+$ ]] || { echo "::error::Ungültige Lauf-ID $id"; exit 1; }
+            i=$((i+1)); src="$RUNNER_TEMP/download-$i"
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -p 'concept-a-raw-*' -D "$src" || { echo "Lauf $id: keine Aufnahmen"; continue; }
+            for dir in "$src"/*/*/; do
               lang=$(basename "$dir")
               if [ "$(cat "$dir/exit" 2>/dev/null)" = 0 ]; then
                 rm -rf "$RUNNER_TEMP/raw/$lang" && cp -R "$dir" "$RUNNER_TEMP/raw/$lang"
               elif [ ! -d "$RUNNER_TEMP/raw/$lang" ]; then
                 cp -R "$dir" "$RUNNER_TEMP/raw/$lang"
               fi
+              echo "Lauf $id: $lang exit $(cat "$dir/exit" 2>/dev/null || echo ?)"
             done
           done
-          for d in "$RUNNER_TEMP"/raw/*/; do echo "$(basename "$d"): exit $(cat "$d/exit" 2>/dev/null || echo ?)"; done
       - name: Store-Bilder rendern und prüfen
         run: |
           set -euo pipefail
