@@ -506,7 +506,7 @@ def render_locale(locale: str, spec: dict, raw: Path, master: Path, out: Path, l
                     fail(f"Bild 2 ({language}): Ausschnitte zu hoch ({box[3]})")
                 paste_rounded(canvas, shot.crop(crop), box, 26, border=5)
                 details.append({"source": name, "crop": crop, "box": box})
-                y = box[3] + 24
+                y = box[3] + 10  # Karten liegen wie in r5 direkt aneinander (Rahmen trennt)
         if index == 3:
             trash = load_screen(folder / RAW[3])
             crop = trash_header(trash)
