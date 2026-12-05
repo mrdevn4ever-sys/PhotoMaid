@@ -281,7 +281,7 @@ def with_island(screen: Image.Image) -> Image.Image:
 def paste_rounded(canvas: Image.Image, src: Image.Image, box, radius: int, border: int = 0, shadow: bool = True) -> None:
     x0, y0, x1, y1 = box
     w, h = x1 - x0, y1 - y0
-    if abs(src.width / src.height - w / h) > 0.004:
+    if abs(src.width / src.height - w / h) / (src.width / src.height) > 0.004:  # relativ: < 0,4 % (Rundung)
         fail(f"Verzerrung: Quelle {src.size} → Ziel {(w, h)}")
     if w > src.width or h > src.height:
         fail(f"Hochskalierung verboten: Quelle {src.size} → Ziel {(w, h)}")
@@ -394,8 +394,14 @@ def render_locale(locale: str, spec: dict, raw: Path, master: Path, out: Path, l
             details.append({"source": RAW[3], "crop": crop, "box": box})
             button = remove_button(trash)
             bw, bh = button[2] - button[0], button[3] - button[1]
-            bx = (SIZE[0] - bw) // 2
-            bbox = (bx, 1560, bx + bw, 1560 + bh)
+            # Lupe direkt über dem echten Knopf (keine zweite Kopie an anderer Stelle): gleiche Mitte wie im iPhone.
+            scale = (PHONE_BOX[2] - PHONE_BOX[0]) / SCREEN[0]
+            cx = PHONE_BOX[0] + (button[0] + button[2]) / 2 * scale
+            cy = PHONE_BOX[1] + (button[1] + button[3]) / 2 * scale
+            w = min(bw, 1080); h = round(bh * w / bw)
+            bx = max(120, min(SIZE[0] - 120 - w, round(cx - w / 2)))
+            by = min(PHONE_BOX[3] - h - 40, round(cy - h / 2))
+            bbox = (bx, by, bx + w, by + h)
             paste_rounded(canvas, trash.crop(button), bbox, 30, border=5)
             details.append({"source": RAW[3], "crop": button, "box": bbox})
         rows.append({"file": slot["file"], "source": RAW[index], "details": details, "layout": layout,
@@ -434,6 +440,14 @@ def contact_sheets(out: Path, locales: list[str], sheet_dir: Path, per_sheet: in
     return paths
 
 
+def qa_previews(out: Path, locales: list[str], dest: Path) -> None:
+    dest.mkdir(parents=True, exist_ok=True)
+    for loc in locales:
+        for png in sorted((out / loc).glob("[01]*.png")):
+            with Image.open(png) as im:
+                im.convert("RGB").resize((660, 1434), Image.Resampling.LANCZOS).save(dest / f"{loc}-{png.stem}.jpg", quality=84)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--raw", type=Path, required=True)
@@ -442,6 +456,7 @@ def main() -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--locales", default="all", help="all, auto oder Kommaliste von Store-Locales")
     parser.add_argument("--sheets", type=Path)
+    parser.add_argument("--qa", default="", help="Kommaliste von Locales, deren Bilder halbaufgelöst in <sheets>/qa landen")
     args = parser.parse_args()
     if not features.check("raqm"):
         fail("Pillow ohne RAQM – Textformung für Arabisch/Indisch fehlt")
@@ -465,6 +480,9 @@ def main() -> int:
     if args.sheets:
         for path in contact_sheets(args.out, wanted, args.sheets):
             print("Kontaktbogen", path)
+        qa = [l.strip() for l in args.qa.split(",") if l.strip() in wanted]
+        if qa:
+            qa_previews(args.out, qa, args.sheets / "qa")
     print(f"RENDER_PASS {len(wanted)} Locales, {sum(len(v) for v in report.values())} Bilder")
     return 0
 

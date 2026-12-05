@@ -90,6 +90,10 @@ on:
         description: "Konzept A lokalisiert: App-Sprachen (all oder Komma, z. B. de,ar,ja) – Aufnahmen + 50 Store-Bildsätze"
         type: string
         default: ""
+      concept_a_render_from:
+        description: "Konzept A: nur neu rendern aus den Rohaufnahmen dieses Laufs (Run-ID), ohne neue Aufnahmen"
+        type: string
+        default: ""
       review_check:
         description: "Nur App-Review-Ablauf (Einführung, Foto-/Tracking-Abfrage, ohne Zugriff) auf iPad Air 11\" M3 und iPhone 17, mit Video"
         type: boolean
@@ -97,7 +101,7 @@ on:
 
 concurrency:
   # Keep evidence from the previous commit while validating a fix on the same branch.
-  group: ci-${{ github.ref }}-${{ github.sha }}-${{ inputs.store_locales }}-${{ inputs.store_devices }}-${{ inputs.concept_a_l10n != '' && 'concept-a' || inputs.review_check && 'review' || inputs.native_capture && 'native' || inputs.collect_run || inputs.ui_phase || 'all' }}-${{ inputs.ui_case || 'all' }}-${{ inputs.sim_runtime || 'latest' }}-${{ inputs.qa_case || 'all' }}
+  group: ci-${{ github.ref }}-${{ github.sha }}-${{ inputs.store_locales }}-${{ inputs.store_devices }}-${{ (inputs.concept_a_l10n != '' || inputs.concept_a_render_from != '') && 'concept-a' || inputs.review_check && 'review' || inputs.native_capture && 'native' || inputs.collect_run || inputs.ui_phase || 'all' }}-${{ inputs.ui_case || 'all' }}-${{ inputs.sim_runtime || 'latest' }}-${{ inputs.qa_case || 'all' }}
   cancel-in-progress: true
 
 permissions:
@@ -156,7 +160,7 @@ jobs:
     with:
       sim_runtime: ${{ inputs.sim_runtime }}
   core:
-    if: inputs.collect_run == '' && !inputs.native_capture && !inputs.duo_probe && inputs.store_locales == '' && !inputs.review_check && inputs.concept_a_l10n == ''
+    if: inputs.collect_run == '' && !inputs.native_capture && !inputs.duo_probe && inputs.store_locales == '' && !inputs.review_check && inputs.concept_a_l10n == '' && inputs.concept_a_render_from == ''
     name: PhotoMaidCore (Linux, swift test)
     runs-on: ubuntu-24.04
     container: swift:6.4-noble
@@ -176,7 +180,7 @@ jobs:
           path: core-test.log
 
   ios:
-    if: inputs.collect_run == '' && !inputs.native_capture && !inputs.duo_probe && inputs.store_locales == '' && !inputs.review_check && inputs.concept_a_l10n == ''
+    if: inputs.collect_run == '' && !inputs.native_capture && !inputs.duo_probe && inputs.store_locales == '' && !inputs.review_check && inputs.concept_a_l10n == '' && inputs.concept_a_render_from == ''
     name: iOS App (xcodebuild build + test)
     runs-on: macos-26
     timeout-minutes: 160   # 31.10.2026: volle UI-Prüfung brauchte auf langsamen Runnern über 120 min (Lauf 255)
@@ -633,7 +637,7 @@ jobs:
 
   concept-a-render:
     needs: concept-a-capture
-    if: always() && inputs.concept_a_l10n != ''
+    if: always() && (inputs.concept_a_l10n != '' || inputs.concept_a_render_from != '')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -651,12 +655,14 @@ jobs:
           pattern: concept-a-raw-*
           path: ${{ runner.temp }}/raw
           merge-multiple: true
+          run-id: ${{ inputs.concept_a_render_from || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Store-Bilder rendern und prüfen
         run: |
           set -euo pipefail
           ls "$RUNNER_TEMP/raw"
           "$RUNNER_TEMP/py/bin/python" scripts/store/render_concept_a_l10n.py --raw "$RUNNER_TEMP/raw" \
-            --out "$RUNNER_TEMP/store" --locales auto --sheets "$RUNNER_TEMP/sheets"
+            --out "$RUNNER_TEMP/store" --locales auto --sheets "$RUNNER_TEMP/sheets" --qa "de-DE,ar-SA,ja,he,hi,th"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -670,6 +676,7 @@ jobs:
           [ -d "$RUNNER_TEMP/sheets" ] || exit 0
           dest="docs/store-preview/concept-a-run-${{ github.run_id }}"
           mkdir -p "$dest" && cp "$RUNNER_TEMP"/sheets/*.jpg "$dest"/
+          [ ! -d "$RUNNER_TEMP/sheets/qa" ] || cp -r "$RUNNER_TEMP/sheets/qa" "$dest"/
           cp "$RUNNER_TEMP/store/render-report.json" "$dest"/ 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
