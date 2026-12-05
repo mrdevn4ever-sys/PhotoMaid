@@ -8,6 +8,7 @@ Technical PASS is NOT native-dialog visual approval or Store publication approva
 from __future__ import annotations
 
 import argparse
+import datetime
 import hashlib
 import io
 import json
@@ -47,7 +48,17 @@ def sha(path: Path) -> str:
 
 
 def load(path: Path) -> dict:
-    value = json.loads(path.read_text(encoding='utf-8'))
+    def checked_pairs(items):
+        keys = [key for key, _ in items]
+        if len(keys) != len(set(keys)):
+            raise ValueError('Auditor rejects duplicate JSON keys: ' + str(path))
+        return dict(items)
+
+    def invalid_number(value):
+        raise ValueError('Auditor rejects non-JSON number: ' + value)
+
+    value = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=checked_pairs,
+                       parse_constant=invalid_number)
     need(type(value) is dict, 'JSON object required: ' + str(path))
     return value
 
@@ -635,24 +646,71 @@ def independent_run_review(root: Path, provenance: dict, natives: dict) -> dict:
          response.get('event') == 'workflow_dispatch' and response.get('path') == '.github/workflows/app-store-refresh.yml',
          'Auditor requires the exact successful native run attempt, never another attempt')
     entries = jobs.get('jobs')
-    need(type(entries) is list and entries and type(jobs.get('total_count')) is int and jobs['total_count'] == len(entries) and
-         all(j.get('status') == 'completed' and j.get('conclusion') in ('success', 'skipped') and
-             str(j.get('run_id')) == run['run_id'] and j.get('head_sha') == run['commit'] and
-             j.get('run_attempt') == int(run['run_attempt']) for j in entries),
-         'Auditor requires the complete exact-attempt job inventory')
-    captured = [j for j in entries if j.get('name', '').startswith('Native shard ')]
-    need(captured and all(j['conclusion'] == 'success' and j.get('runner_name') and
-         any(s.get('name') == 'Select stable Xcode; build once, then sequentially reboot and capture each language' and
-             s.get('conclusion') == 'success' for s in j.get('steps', [])) for j in captured),
-         'Auditor cannot accept unacquired runner or unexecuted native capture')
+    need(type(entries) is list and bool(entries) and type(jobs.get('total_count')) is int and
+         jobs['total_count'] == len(entries), 'Auditor requires the complete exact-attempt job inventory')
+    identities = []
+    for entry in entries:
+        need(isinstance(entry, dict) and type(entry.get('id')) is int and entry['id'] > 0,
+             'Auditor requires positive integer API job identities')
+        identities.append(entry['id'])
+        need(type(entry.get('run_id')) is int and str(entry['run_id']) == run['run_id'] and
+             type(entry.get('run_attempt')) is int and entry['run_attempt'] > 0 and
+             str(entry['run_attempt']) == run['run_attempt'] and entry.get('head_sha') == run['commit'] and
+             entry.get('status') == 'completed' and entry.get('conclusion') in ('success', 'skipped') and
+             isinstance(entry.get('name'), str), 'Auditor rejects wrong job identity/attempt/result')
+    need(len(set(identities)) == len(entries), 'Auditor rejects duplicated job IDs as inventory completeness')
+    captured = [entry for entry in entries if entry['name'].startswith('Native shard ')]
+    need(bool(captured), 'Auditor requires actual native capture jobs')
+    for entry in captured:
+        steps = entry.get('steps')
+        need(entry['conclusion'] == 'success' and isinstance(entry.get('runner_name'), str) and
+             bool(entry['runner_name'].strip()) and isinstance(steps, list) and bool(steps) and
+             all(isinstance(step, dict) and step.get('status') == 'completed' for step in steps),
+             'Auditor cannot accept unacquired runner or unexecuted native capture')
+        matches = [step for step in steps if step.get('name') ==
+                   'Select stable Xcode; build once, then sequentially reboot and capture each language']
+        need(len(matches) == 1 and matches[0].get('conclusion') == 'success',
+             'Auditor requires one completed successful native capture/build step')
     review = load(root / 'source-visual-review.json')
-    need(review.get('schema') == 1 and review.get('status') == 'PASS' and
+    need(type(review.get('schema')) is int and review['schema'] == 2 and review.get('status') == 'PASS' and
          all(review.get(k) == run[k] for k in ('run_id', 'run_attempt', 'commit')) and
          review.get('image3_variant') == provenance.get('image3_variant') and
          review.get('method') == 'actual native pixels and saved AX reviewed; no generated UI' and
-         review.get('source_sha256') == {k: v for k, v in natives.items() if k.startswith('screenshots/')} and
-         type(review.get('findings')) is list and len(review['findings']) >= 12,
+         review.get('source_sha256') == {k: v for k, v in natives.items() if k.startswith('screenshots/')},
          'Auditor requires actual source pixel/AX approval bound to these twelve files')
+    # Independent consumer: do not import or trust the renderer's review parser.
+    expected = {k: v for k, v in natives.items() if k.startswith('screenshots/')}
+    need(type(review.get('ui_language')) is str and review['ui_language'] == run['language'],
+         'Auditor review UI-language binding differs from native run')
+    need(isinstance(review.get('reviewer'), str) and bool(review['reviewer'].strip()) and
+         isinstance(review.get('reviewed_at'), str), 'Auditor requires named, timestamped source inspection')
+    when = datetime.datetime.fromisoformat(review['reviewed_at'])
+    need(when.utcoffset() is not None, 'Auditor rejects timezone-free review timestamps')
+    rows = review.get('findings')
+    need(isinstance(rows, list) and len(rows) == 12 and len(expected) == 12,
+         'Auditor requires exactly twelve structured per-role reviews')
+    coverage = []
+    for row in rows:
+        need(isinstance(row, dict), 'Auditor rejects null, scalar or list review findings')
+        file = row.get('file')
+        need(isinstance(file, str) and file in expected and file not in coverage,
+             'Auditor rejects duplicated, substituted or unknown review roles')
+        coverage.append(file)
+        native = root / file
+        need(native.is_file() and not native.is_symlink() and native.resolve().is_relative_to(root.resolve()) and
+             row.get('source_sha256') == expected[file] and sha(native) == expected[file],
+             'Auditor reviewed PNG must be the actual hash-bound source file')
+        ax_relative = Path(file).with_suffix('.txt').as_posix()
+        ax_path = root / ax_relative
+        need(row.get('ax_file') == ax_relative and ax_path.is_file() and not ax_path.is_symlink() and
+             ax_path.resolve().is_relative_to(root.resolve()) and isinstance(row.get('ax_sha256'), str) and
+             sha(ax_path) == row['ax_sha256'], 'Auditor requires matching per-role native AX path/hash')
+        for criterion in ('full_size', 'search_size', 'native_language', 'layout', 'nested_media', 'visible_copy'):
+            need(row.get(criterion) == 'PASS', 'Auditor missing actual per-role review PASS: ' + criterion)
+        for detail in ('full_size_notes', 'search_size_notes'):
+            need(isinstance(row.get(detail), str) and len(row[detail].strip()) >= 20,
+                 'Auditor requires substantive individual full/search inspection notes')
+    need(set(coverage) == set(expected), 'Auditor source-role review coverage is incomplete')
     return {name: sha(root / name) for name in
             ('native-run-attempt.json', 'native-run-jobs.json', 'source-visual-review.json')}
 

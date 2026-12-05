@@ -21,6 +21,7 @@ renderer never substitutes en-US native UI for a translation or flips gestures.
 from __future__ import annotations
 
 import argparse
+import datetime
 import hashlib
 import io
 import json
@@ -97,7 +98,18 @@ def bound_file(root: Path, relative: str) -> Path:
 
 
 def checked_json(path: Path) -> dict:
-    value = json.loads(path.read_text(encoding='utf-8'))
+    def unique_object(pairs):
+        result = {}
+        for key, item in pairs:
+            need(key not in result, 'Duplicate JSON object key: ' + key)
+            result[key] = item
+        return result
+
+    def reject_constant(token):
+        raise ValueError('Non-JSON numeric constant: ' + token)
+
+    value = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique_object,
+                       parse_constant=reject_constant)
     need(type(value) is dict, 'Expected JSON object: ' + str(path))
     return value
 
@@ -301,24 +313,69 @@ def checked_source_review(root: Path, pins: dict, verified: dict) -> dict:
          attempt.get('conclusion') == 'success' and attempt.get('path') == '.github/workflows/app-store-refresh.yml',
          'Exact successful native run/attempt API response required; later reruns cannot certify these sources')
     rows = jobs.get('jobs')
-    need(type(rows) is list and type(jobs.get('total_count')) is int and jobs['total_count'] == len(rows) and rows and
-         all(j.get('status') == 'completed' and j.get('conclusion') in ('success', 'skipped')
-             and str(j.get('run_id')) == pins['run_id'] and j.get('head_sha') == pins['commit']
-             and j.get('run_attempt') == int(pins['run_attempt']) for j in rows),
-         'Complete exact-attempt native job inventory required')
-    capture = [j for j in rows if j.get('name', '').startswith('Native shard ')]
-    need(capture and all(j['conclusion'] == 'success' and j.get('runner_name') and
-         any(s.get('name') == 'Select stable Xcode; build once, then sequentially reboot and capture each language'
-             and s.get('conclusion') == 'success' for s in j.get('steps', [])) for j in capture),
-         'Native capture/build execution is not proved by runner acquisition or a workflow badge')
+    need(type(rows) is list and rows and type(jobs.get('total_count')) is int and
+         jobs['total_count'] == len(rows), 'Complete exact-attempt native job inventory required')
+    job_ids = set()
+    for job in rows:
+        need(type(job) is dict and type(job.get('id')) is int and job['id'] > 0 and job['id'] not in job_ids,
+             'Every native job needs a unique positive API integer ID')
+        job_ids.add(job['id'])
+        need(type(job.get('run_id')) is int and str(job['run_id']) == pins['run_id'] and
+             type(job.get('run_attempt')) is int and job['run_attempt'] > 0 and
+             str(job['run_attempt']) == pins['run_attempt'] and job.get('head_sha') == pins['commit'] and
+             job.get('status') == 'completed' and job.get('conclusion') in ('success', 'skipped') and
+             type(job.get('name')) is str, 'Native job identity, attempt or terminal result differs')
+    capture = [j for j in rows if j['name'].startswith('Native shard ')]
+    need(bool(capture), 'Native capture job is absent')
+    for job in capture:
+        steps = job.get('steps')
+        need(job['conclusion'] == 'success' and type(job.get('runner_name')) is str and
+             bool(job['runner_name'].strip()) and type(steps) is list and steps and
+             all(type(step) is dict and step.get('status') == 'completed' for step in steps),
+             'Native capture/build execution is not proved by runner acquisition or a workflow badge')
+        executed = [step for step in steps if step.get('name') ==
+                    'Select stable Xcode; build once, then sequentially reboot and capture each language']
+        need(len(executed) == 1 and executed[0].get('conclusion') == 'success',
+             'Exactly one successfully executed native capture/build step required')
     review = checked_json(bound_file(root, 'source-visual-review.json'))
-    need(review.get('schema') == 1 and review.get('status') == 'PASS' and
+    need(type(review.get('schema')) is int and review['schema'] == 2 and review.get('status') == 'PASS' and
          all(review.get(key) == pins[key] for key in ('run_id', 'run_attempt', 'commit')) and
          review.get('image3_variant') == three_b.variant(pins['language']) and
          review.get('source_sha256') == {key: row['sha256'] for key, row in verified.items()} and
-         review.get('method') == 'actual native pixels and saved AX reviewed; no generated UI' and
-         type(review.get('findings')) is list and len(review['findings']) >= 12,
+         review.get('method') == 'actual native pixels and saved AX reviewed; no generated UI',
          'Every native source needs hash-bound actual pixel/AX review before Store rendering')
+    # Twelve individually reviewed source ROLES, not twelve arbitrary values.
+    need(review.get('ui_language') == pins.get('language') and
+         type(review.get('reviewer')) is str and bool(review['reviewer'].strip()) and
+         type(review.get('reviewed_at')) is str,
+         'Source review must identify the actual UI language, reviewer and time')
+    reviewed_at = datetime.datetime.fromisoformat(review['reviewed_at'])
+    need(reviewed_at.tzinfo is not None, 'Source review time must include its timezone')
+    findings = review.get('findings')
+    need(type(findings) is list and len(findings) == len(verified) == 12,
+         'Exactly twelve typed source-role review records required')
+    seen = set()
+    for finding in findings:
+        need(type(finding) is dict, 'Every native review finding must be a typed object')
+        name = finding.get('file')
+        need(type(name) is str and name in verified and name not in seen,
+             'Native review role must be known, unique and exactly covered')
+        seen.add(name)
+        need(finding.get('source_sha256') == verified[name]['sha256'] and
+             sha(bound_file(root, name)) == finding['source_sha256'],
+             'Reviewed native PNG hash differs from this actual source')
+        ax_name = str(Path(name).with_suffix('.txt')).replace('\\', '/')
+        need(finding.get('ax_file') == ax_name and
+             type(finding.get('ax_sha256')) is str and
+             sha(bound_file(root, ax_name)) == finding['ax_sha256'],
+             'Review must bind the exact same-role saved native AX bytes')
+        need(all(finding.get(gate) == 'PASS' for gate in (
+             'full_size', 'search_size', 'native_language', 'layout', 'nested_media', 'visible_copy')),
+             'Each native role needs actual full/search, language, layout, media and copy PASS')
+        need(all(type(finding.get(note)) is str and len(finding[note].strip()) >= 20
+                 for note in ('full_size_notes', 'search_size_notes')),
+             'Full and search size inspections require individual substantive notes')
+    need(seen == set(verified), 'Native review does not cover the exact twelve-role inventory')
     return {name: sha(root / name) for name in
             ('native-run-attempt.json', 'native-run-jobs.json', 'source-visual-review.json')}
 
