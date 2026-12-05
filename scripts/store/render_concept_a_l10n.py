@@ -435,12 +435,25 @@ def _margin_above(im: Image.Image, top: int, want: int) -> int:
     return max(0, min(y, top - 2))
 
 
-def _margin_below(im: Image.Image, bottom: int, want: int) -> int:
-    """Unterkante (exklusiv): bis zu `want` Zeilen unter `bottom`, aber vor der nächsten Textzeile."""
+def _margin_below(im: Image.Image, bottom: int, want: int, back: int = 12) -> int:
+    """Unterkante (exklusiv): bis zu `want` Zeilen unter `bottom`, aber vor der nächsten Textzeile.
+
+    Reicht fremde Tinte bis an die Karte heran (Nastaliq-Oberlängen der Folgezeile), endet der Ausschnitt
+    bis zu `back` Zeilen früher in der leeren Kartenunterkante."""
     y = bottom
+    while y > bottom - back and _row_has(im, y - 1, _text_ink):
+        y -= 1
+    if y < bottom:
+        return y
     while y < min(im.height, bottom + want) and not _row_has(im, y, _text_ink):
         y += 1
     return y
+
+
+def _ink_span(im: Image.Image, y: int) -> str:
+    px = im.load()
+    xs = [x for x in range(24, im.width - 24) if _text_ink(px[x, y])]
+    return f"Zeile {y}: Tinte x {xs[0]}..{xs[-1]} ({len(xs)} px)" if xs else f"Zeile {y}: leer"
 
 
 def card_crop(im: Image.Image, want_photos: bool, start_y: int = 240) -> tuple[int, int, int, int]:
@@ -451,10 +464,13 @@ def card_crop(im: Image.Image, want_photos: bool, start_y: int = 240) -> tuple[i
         if want_photos and not _photo_rows(colorful, top, bottom):
             continue
         head = _text_above(bright, top)
-        ink = _ink_top(im, head * 3, _text_ink, reach=36, gap=12) if head != top else head * 3
+        ink = _ink_top(im, head * 3, _text_ink, reach=90, gap=12) if head != top else head * 3
         crop = (24, _margin_above(im, ink, 18), SCREEN[0] - 24, _margin_below(im, bottom * 3 + 3, 9))
-        if _row_has(im, crop[1], _text_ink) or _row_has(im, crop[3] - 1, _text_ink):
-            fail(f"Karten-Ausschnitt {crop} schneidet Text an")
+        if _row_has(im, crop[1], _text_ink):
+            fail(f"Karten-Ausschnitt {crop} schneidet oben Text an – {_ink_span(im, crop[1])}")
+        if _row_has(im, crop[3] - 1, _text_ink):
+            fail(f"Karten-Ausschnitt {crop} schneidet unten Text an – {_ink_span(im, crop[3] - 1)}, "
+                 f"Kartenende {bottom * 3}")
         return crop
     fail("Keine passende Karte im Screenshot gefunden")
 
@@ -471,9 +487,13 @@ def trash_header(im: Image.Image) -> tuple[int, int, int, int]:
     text = [y for y in range(title_end, limit) if bright[y] > 2]
     last = text[-1] if text else title_end
     ink = _ink_top(im, top * 3, _orange_ink, reach=90, gap=24)
-    crop = (0, _margin_above(im, ink, 24), SCREEN[0], min(SCREEN[1], last * 3 + 27))
+    end = min(SCREEN[1], last * 3 + 27)
+    # Unterlängen der letzten Beschreibungszeile (Nastaliq, Indisch) nicht kappen – aber nie in die nächste Karte
+    while end < min(SCREEN[1], limit * 3) and end < last * 3 + 60 and _row_has(im, end - 1, _text_ink):
+        end += 1
+    crop = (0, _margin_above(im, ink, 24), SCREEN[0], end)
     if _row_has(im, crop[1], _orange_ink):
-        fail(f"Papierkorb-Kopf {crop}: Titel oben angeschnitten")
+        fail(f"Papierkorb-Kopf {crop}: Titel oben angeschnitten – {_ink_span(im, crop[1])}")
     return crop
 
 
