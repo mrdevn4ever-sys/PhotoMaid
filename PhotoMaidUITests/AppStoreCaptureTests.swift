@@ -522,19 +522,7 @@ final class AppStoreCaptureTests: XCTestCase {
         XCTAssertFalse(e("duplicates.complete").exists, "Die Testdaten enthalten Duplikate – leeres Ergebnis wäre falsch")
         pause(2); snap("concept-a-duplicates")
         launch("concept-a-trash"); pause(2); snap("concept-a-trash")
-        // 6: Monate (mit den echten Entscheidungen oben)
-        launch("concept-a-months")
-        let monthsDone = button("tour_done")
-        if monthsDone.waitForExistence(timeout: 5) { tap(monthsDone) }
-        pause(1.5); snap("concept-a-months")
-        // 7: ähnliche Aufnahmen – echte Analyse auf dem Gerät (Apple Vision), bis sie fertig ist
-        launch("similar")
-        let begin = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@ OR label BEGINSWITH %@",
-                                                     t("ana2_start"), t("ana2_resume"))).firstMatch
-        if begin.waitForExistence(timeout: 20) { tap(begin) }
-        XCTAssertTrue(e("analysis.swipe").waitForExistence(timeout: 420), "Die Analyse muss ein Ergebnis zeigen")
-        pause(2); snap("concept-a-similar")
-        // 8 + 9: Studio
+        // 8 + 9: Studio (vor dem Tresor – die Collage nutzt Fotos, die danach in den Tresor wandern)
         launch("concept-a-collage"); pause(3); snap("concept-a-collage")
         launch("concept-a-editor")
         XCTAssertTrue(e("editor.stage").waitForExistence(timeout: 30))
@@ -543,8 +531,24 @@ final class AppStoreCaptureTests: XCTestCase {
         tap(warm)
         waitForEditorPreview()
         snap("concept-a-editor")
-        // 4: Tresor über die echte Oberfläche (Originale bleiben; Systemdialog wird abgelehnt)
-        try captureVault(deleteOriginals: false)
+        // 4: Tresor wie r5 – fünf ausgewählte Fotos über die echte Oberfläche, Originale per iOS-Dialog entfernt
+        try captureConceptAVault()
+        // 6: Monate wie r5 – echte Entscheidungen: Oktober ganz behalten, im November eines
+        try keepInMonth("2026-10", all: true)
+        try keepInMonth("2026-11", all: false)
+        launch("concept-a-months")
+        let monthsDone = button("tour_done")
+        if monthsDone.waitForExistence(timeout: 3) { tap(monthsDone) }
+        pause(1.5); snap("concept-a-months")
+        // 7: ähnliche Aufnahmen – echte Analyse auf dem Gerät (Apple Vision), bis sie abgeschlossen ist
+        launch("similar")
+        let begin = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@ OR label BEGINSWITH %@",
+                                                     t("ana2_start"), t("ana2_resume"))).firstMatch
+        if begin.waitForExistence(timeout: 20) { tap(begin) }
+        XCTAssertTrue(e("analysis.swipe").waitForExistence(timeout: 420), "Die Analyse muss ein Ergebnis zeigen")
+        let finished = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", t("ana2_stage_finished"))).firstMatch
+        XCTAssertTrue(finished.waitForExistence(timeout: 420), "Die Analyse muss abgeschlossen sein (wie r5)")
+        pause(2); snap("concept-a-similar")
         // 10: Paare mit echten Fotos
         try prepareMemoryForStore()
         snap("concept-a-games")
@@ -673,6 +677,94 @@ final class AppStoreCaptureTests: XCTestCase {
         return value.split(whereSeparator: { !$0.isNumber }).last?.compactMap(\.wholeNumberValue).map(String.init).joined() ?? ""
     }
 
+    /// Nur lesend: Zustand der App über die Navigationsbrücke (Bestand, Monate, Tresor) – nichts wird verändert.
+    private func conceptAObserve() throws -> [String: Any] {
+        let navigation = output.appendingPathComponent("navigation")
+        let token = UUID().uuidString
+        try JSONSerialization.data(withJSONObject: ["page": "concept-a-evidence", "token": token])
+            .write(to: navigation.appendingPathComponent("request.json"), options: .atomic)
+        let ack = navigation.appendingPathComponent("ack-" + token + ".json")
+        for _ in 0..<300 {
+            if FileManager.default.fileExists(atPath: ack.path) {
+                let result = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: ack)) as? [String: Any])
+                XCTAssertEqual(result["status"] as? String, "ready", result["error"] as? String ?? "Beobachtung fehlgeschlagen")
+                return result["evidence"] as? [String: Any] ?? [:]
+            }
+            pause(0.1)
+        }
+        XCTFail("Keine Antwort der App auf die Zustandsabfrage")
+        return [:]
+    }
+    private func conceptAMonth(_ key: String) throws -> [String: Any] {
+        let months = try conceptAObserve()["months"] as? [[String: Any]] ?? []
+        return try XCTUnwrap(months.first { $0["month"] as? String == key }, "Monat \(key) fehlt")
+    }
+    /// Öffnet den Monat über seine echte Zeile und behält per Wisch nach oben (alle oder ein Element).
+    private func keepInMonth(_ key: String, all: Bool) throws {
+        launch("concept-a-months")
+        let tour = button("tour_done")
+        if tour.waitForExistence(timeout: 5) { tap(tour) }
+        let row = try conceptAMonth(key)
+        let title = try XCTUnwrap(row["title"] as? String)
+        let total = try XCTUnwrap(row["total"] as? Int)
+        let start = row["reviewed"] as? Int ?? 0
+        let menu = String(format: t("month_actions"), title)
+        let rowButton = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@ AND label != %@", title, menu)).firstMatch
+        XCTAssertTrue(rowButton.waitForExistence(timeout: 15), "Monatszeile \(title)")
+        tap(rowButton)
+        awaitStage()
+        let target = all ? total : start + 1
+        var reviewed = start
+        while reviewed < target {
+            e("feed.stage").swipeUp()
+            let deadline = Date().addingTimeInterval(20)
+            let before = reviewed
+            repeat { pause(0.5); reviewed = (try conceptAMonth(key))["reviewed"] as? Int ?? before } while reviewed == before && Date() < deadline
+            XCTAssertGreaterThan(reviewed, before, "Behalten in \(key) muss gespeichert werden")
+            if reviewed == before { break }
+            if reviewed < target { awaitStage() }
+        }
+        pause(1) // der nächste launch() schließt den Monats-Feed über die Navigationsbrücke
+    }
+    /// Tresor wie r5: die fünf Fotos CA_30_pretty_01–05 über die echte Auswahl importieren und die Originale über
+    /// den echten iOS-Dialog aus der Fotos-App entfernen (nur dieser Wegwerf-Simulator).
+    private func captureConceptAVault() throws {
+        let inventory = try conceptAObserve()["inventory"] as? [[String: Any]] ?? []
+        let filenames = (1...5).map { String(format: "CA_30_pretty_%02d.jpg", $0) }
+        let labels = try filenames.map { name in
+            try XCTUnwrap(inventory.first { $0["filename"] as? String == name }?["accessibilityValue"] as? String, "Fehlt: \(name)")
+        }
+        openVault()
+        XCTAssertEqual(vaultItems().count, 0, "Frischer Tresor erwartet")
+        tap(button("vault_add"))
+        XCTAssertTrue(app.buttons.matching(identifier: "picker.media").firstMatch.waitForExistence(timeout: 15))
+        for label in labels {
+            let cell = app.buttons.matching(NSPredicate(format: "identifier == 'picker.media' AND label == %@", label)).firstMatch
+            if !cell.waitForExistence(timeout: 5) {
+                for _ in 0..<10 where !cell.exists { app.swipeUp() }
+                for _ in 0..<10 where !cell.exists { app.swipeDown() }
+            }
+            tap(cell)
+        }
+        tap(button("done")); tap(app.alerts.buttons[t("vault_import_action")].firstMatch)
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let alert = springboard.alerts.firstMatch
+        XCTAssertTrue(alert.waitForExistence(timeout: 60), "Echter iOS-Löschdialog")
+        let delete = try XCTUnwrap(alert.buttons.allElementsBoundByIndex.first { element in
+            let label = element.label.lowercased()
+            return label.hasPrefix("delete") || label == "allow"
+        }, "Löschen im iOS-Dialog")
+        pause(0.5); delete.tap()
+        XCTAssertTrue(alert.waitForNonExistence(timeout: 30))
+        let notice = app.alerts.buttons[t("ok")].firstMatch
+        if notice.waitForExistence(timeout: 120) { tap(notice) }
+        XCTAssertTrue(vaultItems().element(boundBy: 4).waitForExistence(timeout: 60))
+        XCTAssertEqual(vaultItems().count, 5)
+        XCTAssertTrue(button("vault_still_in_photos_action").waitForNonExistence(timeout: 30),
+                      "Originale müssen aus Fotos entfernt sein (kein Hinweis „noch in Fotos“)")
+        pause(3) // Vorschaubilder fertig laden
+        snap("vault-media")
+    }
     private func prepareMemoryForStore() throws {
         openStoreGame("memory")
         snap("memory-setup")
