@@ -17,14 +17,16 @@ class ResolutionTests(unittest.TestCase):
         self.scope = {'GITHUB_EVENT_NAME':'workflow_dispatch','GITHUB_REF':'refs/heads/hermes/store-concept-a-en',
             'GITHUB_WORKFLOW':'GaleriQ Concept A - localized native sources','REQUESTED_LOCALES':probe.TASK,
             'REQUESTED_DEVICES':'iphone-medium','GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'1','GITHUB_SHA':'a'*40}
-        self.request = probe.request(self.scope)
+        self.resource_root = '/UNIT_ONLY/RuntimeRoot'
+        self.request = probe.request(self.scope,self.resource_root)
         # Deliberately bounded synthetic consumer control, not a captured map.
         self.request['targets'] = [probe.locales.resolve('ar-SA'),probe.locales.resolve('es-MX')]
         self.tables = {}
         resources = []
-        self.value = {'schema':1,'status':'RESOURCE_RESOLUTION_OBSERVED','errors':[],
+        self.value = {'schema':2,'status':'RESOURCE_RESOLUTION_OBSERVED','errors':[],
             'input':deepcopy(self.request),'inputSHA256':'1'*64,'arguments':['/UNIT/PermissionResolutionHost'],
-            'systemVersion':'UNIT-ONLY','bundlePath':'/'+probe.family.FAMILY.as_posix(),
+            'systemVersion':'UNIT-ONLY','simulatorRoot':self.resource_root,
+            'bundlePath':self.resource_root+'/'+probe.family.FAMILY.as_posix(),
             'captureUseAuthorized':False,'appleAccountAccess':False,'nativePermissionRoute':'NOT RUN',
             'effectiveFullPhotosAccess':'NOT RUN','observedAt':100.0,'processLocale':'UNIT',
             'processPreferredLanguages':['UNIT'],'availableLocalizations':['ar','es_US'],'rows':[]}
@@ -36,7 +38,7 @@ class ResolutionTests(unittest.TestCase):
                 self.value['rows'].append({'target':deepcopy(target),'mode':mode,
                     'preferences':[target['language'] if mode=='language-only' else 'UNIT-REGIONAL-PREFERENCE'],
                     'preferredLocalizations':[resource_locale],'selectedLocalization':resource_locale,
-                    'resourcePath':'/'+path,'resourceSHA256':'2'*64,'values':dict(self.tables[path])})
+                    'resourcePath':self.resource_root+'/'+path,'resourceSHA256':'2'*64,'values':dict(self.tables[path])})
         self.inventory = {'exact_family_semantically_bound':True,'scoped_scan_complete':True,'resource_files':resources}
 
     def inspect(self,value=None,expected=None,inventory=None,tables=None):
@@ -46,7 +48,7 @@ class ResolutionTests(unittest.TestCase):
 
     def test_exact_scope_and_actual_50_store_request(self):
         self.assertEqual(probe.require_scope(self.scope),self.scope)
-        request = probe.request(self.scope)
+        request = probe.request(self.scope,self.resource_root)
         self.assertEqual(len(request['targets']),50)
         self.assertEqual(len({r['language'] for r in request['targets']}),45)
         self.assertEqual({r['store_locale'] for r in request['targets']},set(probe.locales.LOCALES))
@@ -61,6 +63,17 @@ class ResolutionTests(unittest.TestCase):
             'CODE_SIGN_IDENTITY=-','CODE_SIGNING_REQUIRED=YES','build'))
         for forbidden in ('-enableCodeCoverage','test','test-without-building','archive','-allowProvisioningUpdates'):
             self.assertNotIn(forbidden,args)
+
+    def test_simulator_root_binding_rejects_host_and_changed_runtime(self):
+        for key,bad in (('schema',1),('simulatorRoot','/System'),('simulatorRoot','/OTHER/RuntimeRoot'),
+                        ('bundlePath','/'+probe.family.FAMILY.as_posix())):
+            value=deepcopy(self.value);value[key]=bad
+            with self.subTest(key=key),self.assertRaises(ValueError):self.inspect(value)
+        value=deepcopy(self.value)
+        value['rows'][0]['resourcePath']='/'+probe.family.FAMILY.as_posix()+'/ar.lproj/Localizable.strings'
+        with self.assertRaisesRegex(ValueError,'bound runtime'):self.inspect(value)
+        for bad in ('/System','relative/RuntimeRoot','/Users/../RuntimeRoot',True):
+            with self.subTest(root=bad),self.assertRaises(ValueError):probe.request(self.scope,bad)
 
     def test_noncanonical_or_other_task_scope_rejected(self):
         for key,bad in (('REQUESTED_LOCALES','de-DE'),('GITHUB_EVENT_NAME','workflow_call'),
@@ -184,7 +197,7 @@ class ResolutionTests(unittest.TestCase):
                 def git_output(args,**kwargs):return self.scope['GITHUB_SHA']+'\n' if args[1]=='rev-parse' else ''
                 with mock.patch.dict(os.environ,{**self.scope,'RUNNER_TEMP':str(temp)},clear=False), \
                     mock.patch.object(probe.command_base,'command',side_effect=command), \
-                    mock.patch.object(probe.family.broad,'select_runtime',return_value={'bundlePath':str(temp/'runtime'),'version':'UNIT-ONLY'}), \
+                    mock.patch.object(probe.family.broad,'select_runtime',return_value={'bundlePath':'/UNIT_ONLY/runtime','version':'UNIT-ONLY'}), \
                     mock.patch.object(probe.family.broad,'validate_label_provenance',return_value=None), \
                     mock.patch.object(probe.family,'inventory',return_value={'exact_family_semantically_bound':True,'resource_files':[],'parse_errors':[]}), \
                     mock.patch.object(probe.family.scanner,'retain_resources',return_value={'status':'COMPLETE'}), \
@@ -210,11 +223,38 @@ class ResolutionTests(unittest.TestCase):
             self.assertEqual(result['errors'][0]['stage'],'raw-container')
             self.assertFalse(result['capture_use_authorized'])
 
+    def test_cleanup_attempts_delete_after_shutdown_timeout(self):
+        root=Path(os.environ.get('GALERIQ_RESOURCE_TEST_SCRATCH',tempfile.gettempdir()))
+        with tempfile.TemporaryDirectory(prefix='resolution-cleanup-',dir=root) as folder:
+            calls=[]
+            def command(*args,**kwargs):
+                calls.append(args[2])
+                if args[2]=='shutdown':raise subprocess.TimeoutExpired(args,180)
+                return subprocess.CompletedProcess(args,0,'','')
+            with mock.patch.object(probe.command_base,'command',side_effect=command):
+                result=probe.cleanup_disposable('UNIT',Path(folder))
+            self.assertEqual(calls,['shutdown','delete'])
+            self.assertEqual(result['status'],'FAIL')
+            self.assertEqual(result['errors'][0]['error_type'],'TimeoutExpired')
+            self.assertEqual(result['steps'],[{'action':'delete','returncode':0}])
+            self.assertEqual(probe.load(Path(folder)/'cleanup-result.json'),result)
+
+    def test_cleanup_nonzero_exits_are_not_silently_successful(self):
+        root=Path(os.environ.get('GALERIQ_RESOURCE_TEST_SCRATCH',tempfile.gettempdir()))
+        with tempfile.TemporaryDirectory(prefix='resolution-cleanup-exit-',dir=root) as folder:
+            with mock.patch.object(probe.command_base,'command',return_value=subprocess.CompletedProcess([],7,'','')):
+                result=probe.cleanup_disposable('UNIT',Path(folder))
+            self.assertEqual(result['status'],'FAIL')
+            self.assertEqual(result['errors'],[{'action':'shutdown','returncode':7},{'action':'delete','returncode':7}])
+
     def test_standalone_host_is_guarded_and_never_requests_photos(self):
         source=(probe.HERE/'PermissionResolutionHost.swift').read_text(encoding='utf-8')
         self.assertTrue(source.startswith('#if QA_FIXTURES && targetEnvironment(simulator)'))
         self.assertIn('Bundle.preferredLocalizations(from: available, forPreferences:',source)
         self.assertIn('Locale.canonicalLanguageIdentifier(from: appleLocale)',source)
+        self.assertIn('ProcessInfo.processInfo.environment["SIMULATOR_ROOT"]',source)
+        self.assertIn('simulatorRoot == expectedRoot',source)
+        self.assertIn('"simulatorRoot": simulatorRoot',source)
         for forbidden in ('import Photos','requestAuthorization','loadAndReturnError','-AppleLanguages','-AppleLocale'):
             self.assertNotIn(forbidden,source)
         project=yaml.load((probe.HERE/'permission-resolution-project.yml').read_text(encoding='utf-8'),Loader=yaml.BaseLoader)

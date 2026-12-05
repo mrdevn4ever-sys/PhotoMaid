@@ -53,10 +53,14 @@ def require_scope(env):
     scope = family.require_scope({**env, 'REQUESTED_LOCALES': family.TASK})
     return {**scope, 'REQUESTED_LOCALES': TASK}
 
-def request(scope):
+def request(scope, runtime_resource_root):
     locales.validate()
-    return {'schema': 1, 'task': TASK, 'run': scope['GITHUB_RUN_ID'], 'attempt': scope['GITHUB_RUN_ATTEMPT'],
+    require(type(runtime_resource_root) is str and runtime_resource_root.startswith('/') and
+            runtime_resource_root.endswith('/RuntimeRoot') and '..' not in PurePosixPath(runtime_resource_root).parts,
+            'Exact absolute installed simulator runtime root required; never host /System')
+    return {'schema': 2, 'task': TASK, 'run': scope['GITHUB_RUN_ID'], 'attempt': scope['GITHUB_RUN_ATTEMPT'],
             'commit': scope['GITHUB_SHA'], 'targets': list(locales.LOCALES.values()),
+            'runtime_resource_root': runtime_resource_root,
             'modes': list(MODES), 'native_permission_route': 'NOT RUN', 'capture_use_authorized': False}
 
 def standalone_build_arguments(work, derived):
@@ -70,7 +74,7 @@ def standalone_build_arguments(work, derived):
 
 def inspect_native(value, expected, input_sha, inventory, tables, runtime_version, launched_at):
     """Fail-closed actual native wire validation, never permission UI approval."""
-    require(type(value) is dict and type(value.get('schema')) is int and value['schema'] == 1,
+    require(type(value) is dict and type(value.get('schema')) is int and value['schema'] == 2,
             'Actual native schema')
     require(value.get('status') == 'RESOURCE_RESOLUTION_OBSERVED' and value.get('errors') == [],
             'Native resource resolution partial/failed; preserve errors')
@@ -80,7 +84,10 @@ def inspect_native(value, expected, input_sha, inventory, tables, runtime_versio
             type(value['arguments'][0]) is str and value['arguments'][0].endswith('/PermissionResolutionHost'),
             'Standalone native host must have no language overrides or other arguments')
     require(value.get('systemVersion') == runtime_version, 'Actual native runtime version')
-    require(value.get('bundlePath') == '/' + family.FAMILY.as_posix(), 'Actual resource bundle path')
+    resource_root = expected['runtime_resource_root']
+    require(value.get('simulatorRoot') == resource_root, 'Actual simulator process root differs from installed runtime')
+    require(value.get('bundlePath') == resource_root + '/' + family.FAMILY.as_posix(),
+            'Actual resource bundle must be inside the bound simulator runtime, not host /System')
     for key in ('captureUseAuthorized', 'appleAccountAccess'):
         require(value.get(key) is False, 'Diagnostic cannot authorize captures or Apple access')
     for key in ('nativePermissionRoute', 'effectiveFullPhotosAccess'):
@@ -119,8 +126,9 @@ def inspect_native(value, expected, input_sha, inventory, tables, runtime_versio
             require(preferences == [targets[store]['language']], 'Language-only preference was normalized or replaced')
         require(row.get('selectedLocalization') == preferred[0], 'Actual preferred resource selection')
         path = row.get('resourcePath')
-        require(type(path) is str and path.startswith('/'), 'Actual absolute native resource path')
-        relative = path[1:]; parts = PurePosixPath(relative).parts
+        require(type(path) is str and path.startswith(resource_root + '/'),
+                'Actual native resource must be inside the bound runtime, not host /System')
+        relative = path[len(resource_root)+1:]; parts = PurePosixPath(relative).parts
         require(relative in resources and len(parts) == 6 and tuple(parts[:4]) == family.FAMILY.parts and
                 parts[4].endswith('.lproj') and parts[5] == 'Localizable.strings' and '..' not in parts,
                 'Actual selected resource not in independently inventoried literal family')
@@ -169,6 +177,25 @@ def harvest_native(udid, output):
     save(output/'raw-native-harvest.json',result)
     return result
 
+def cleanup_disposable(udid, output):
+    result = {'status':'PASS', 'steps':[], 'errors':[]}
+    for action in ('shutdown','delete'):
+        try:
+            command = command_base.command('xcrun','simctl',action,udid,
+                log=output/('cleanup-'+action+'.log'),timeout=180,check=False)
+            result['steps'].append({'action':action,'returncode':command.returncode})
+            if command.returncode != 0:
+                result['errors'].append({'action':action,'returncode':command.returncode})
+        except Exception as error:
+            result['errors'].append({'action':action,'error_type':type(error).__name__,'error':str(error)})
+    if result['errors']: result['status'] = 'FAIL'
+    try:
+        save(output/'cleanup-result.json',result)
+    except Exception as error:
+        result['status'] = 'FAIL'
+        result['errors'].append({'action':'save-cleanup-receipt','error_type':type(error).__name__})
+    return result
+
 def main():
     scope = require_scope(os.environ)
     output = Path(os.environ['RUNNER_TEMP']) / TASK; output.mkdir(exist_ok=False)
@@ -194,7 +221,7 @@ def main():
         work = Path(os.environ['RUNNER_TEMP'])/'permission-resolution-work'; work.mkdir(exist_ok=False)
         shutil.copyfile(HERE/'PermissionResolutionHost.swift',work/'PermissionResolutionHost.swift')
         shutil.copyfile(HERE/'permission-resolution-project.yml',work/'project.yml')
-        expected = request(scope); save(work/'resolution-input.json',expected)
+        expected = request(scope, mounted.as_posix()); save(work/'resolution-input.json',expected)
         shutil.copyfile(work/'resolution-input.json',output/'resolution-input.json')
         command_base.command('xcodegen','generate',cwd=work,log=output/'xcodegen.log')
         derived = work/'derived'
@@ -240,7 +267,10 @@ def main():
             try:
                 harvest_native(udid,output)
             finally:
-                command_base.command('xcrun','simctl','shutdown',udid,log=output/'cleanup-shutdown.log',timeout=180,check=False)
-                command_base.command('xcrun','simctl','delete',udid,log=output/'cleanup-delete.log',timeout=180,check=False)
+                cleanup = cleanup_disposable(udid,output)
+                # Retain an existing diagnostic/harvest exception. A cleanup
+                # failure on an otherwise successful run still fails the lane.
+                if sys.exc_info()[0] is None:
+                    require(cleanup['status'] == 'PASS', 'Disposable cleanup failed; inspect retained cleanup result')
 
 if __name__ == '__main__': raise SystemExit(main())
