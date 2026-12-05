@@ -199,6 +199,7 @@ jobs:
             scripts
             fastlane
             app-store
+            docs/review
       - name: Xcode wählen (neuestes stabiles)
         run: scripts/ci/select_xcode.sh
       - name: XcodeGen
