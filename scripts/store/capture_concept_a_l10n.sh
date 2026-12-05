@@ -51,6 +51,13 @@ grep -E "error:|Test Case .*(passed|failed)|\*\* TEST" "$out/tests.log" | tail -
 if [ "$status" != 0 ]; then
   xcrun xcresulttool export attachments --path "$out/capture.xcresult" --output-path "$out/diagnostics" >/dev/null 2>&1 || true
   xcrun simctl spawn "$udid" log show --last 60m --style compact --predicate 'process == "PhotoMaid"' > "$out/app.log" 2>/dev/null || true
+  # Diagnose direkt ins Job-Log (Artefakte sind nicht überall abrufbar)
+  echo "--- Diagnose $lang: Test-Log (Auszug)"
+  grep -n -E "KONZEPT-A-DIAGNOSE|error:|Assertion|t = .*(Tap|Find|Wait)" "$out/tests.log" | tail -40
+  awk '/KONZEPT-A-DIAGNOSE/{f=1} f{print; if (++n>80) exit}' "$out/tests.log"
+  echo "--- Diagnose $lang: App-Log (Fehler/Concept A)"
+  grep -i -E "concept|store-capture|error|fault" "$out/app.log" | tail -30
+  ls "$out/screenshots" 2>/dev/null | tr '\n' ' '; echo
 fi
 rm -rf "$out/capture.xcresult"
 echo "$status" > "$out/exit"

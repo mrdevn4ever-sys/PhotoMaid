@@ -59,7 +59,7 @@ final class AppStoreCaptureTests: XCTestCase {
         let matches = buttons.allElementsBoundByIndex + popups.allElementsBoundByIndex
         return matches.first(where: \.isHittable) ?? matches.first ?? buttons.firstMatch
     }
-    private func launch(_ page: String) {
+    private func launch(_ page: String, timeout: TimeInterval = 40) {
         let navigation = output.appendingPathComponent("navigation")
         if let app, app.state == .runningForeground,
            FileManager.default.fileExists(atPath:navigation.appendingPathComponent("hello").path) {
@@ -97,7 +97,7 @@ final class AppStoreCaptureTests: XCTestCase {
         if page == "introduction" {
             XCTAssertTrue(e("onboarding.next").waitForExistence(timeout: 40), "Actual introduction must be ready")
         } else {
-            XCTAssertTrue(app.windows["store.capture." + page].waitForExistence(timeout: 40), "Requested page must finish opening: \(page)")
+            XCTAssertTrue(app.windows["store.capture." + page].waitForExistence(timeout: timeout), "Requested page must finish opening: \(page)")
         }
         if page != "introduction" {
             XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30), "App did not open capture page \(page)")
@@ -480,8 +480,22 @@ final class AppStoreCaptureTests: XCTestCase {
     /// kein lokalisiertes Bild zeigt einen iOS-Systemdialog (Bild 3 ist außerhalb von Englisch Variante 3b).
     func test07ConceptALocalized() throws {
         conceptA = true
+        // Aufwärmen: Erststart lädt PhotoKit (35 Fotos + 2 große Videos), ordnet die Testdaten und exportiert das Logo.
+        launch("concept-a-library", timeout: 180)
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for label in ["Allow Full Access", "Allow Access to All Photos"] where springboard.buttons[label].waitForExistence(timeout: 3) {
+            springboard.buttons[label].tap(); pause(1)
+        }
+        let anyMedia = app.descendants(matching: .any).matching(identifier: "media.cell").firstMatch
+        _ = anyMedia.waitForExistence(timeout: 60)
+        pause(4)
         // 1 + 5: echte Entscheidungen im Feed (2 × Papierkorb, 1 × Später, 1 × Behalten) – Grundlage für Papierkorb und Monate.
-        launch("concept-a-feed"); awaitStage()
+        launch("concept-a-feed", timeout: 120)
+        if !e("feed.stage").waitForExistence(timeout: 60) {
+            print("KONZEPT-A-DIAGNOSE feed.stage fehlt\n" + app.debugDescription.prefix(6000))
+            try? XCUIScreen.main.screenshot().pngRepresentation.write(to: output.appendingPathComponent("screenshots/debug-feed.png"))
+        }
+        awaitStage()
         try requestStill("warmup", delay: 0, warmup: true); try awaitStill("warmup")
         try holdSwipe("left", still: "concept-a-swipe")
         swipeFeed("left")
