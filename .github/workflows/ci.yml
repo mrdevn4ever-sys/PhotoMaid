@@ -101,7 +101,7 @@ on:
 
 concurrency:
   # Keep evidence from the previous commit while validating a fix on the same branch.
-  group: ci-${{ github.ref }}-${{ github.sha }}-${{ inputs.store_locales }}-${{ inputs.store_devices }}-${{ (inputs.concept_a_l10n != '' || inputs.concept_a_render_from != '') && 'concept-a' || inputs.review_check && 'review' || inputs.native_capture && 'native' || inputs.collect_run || inputs.ui_phase || 'all' }}-${{ inputs.ui_case || 'all' }}-${{ inputs.sim_runtime || 'latest' }}-${{ inputs.qa_case || 'all' }}
+  group: ci-${{ github.ref }}-${{ github.sha }}-${{ inputs.store_locales }}-${{ inputs.store_devices }}-${{ (inputs.concept_a_l10n != '' || inputs.concept_a_render_from != '') && 'concept-a' || inputs.review_check && 'review' || inputs.native_capture && 'native' || inputs.collect_run || inputs.ui_phase || 'all' }}-${{ inputs.ui_case || 'all' }}-${{ inputs.sim_runtime || 'latest' }}-${{ inputs.concept_a_l10n }}-${{ inputs.concept_a_render_from }}-${{ inputs.qa_case || 'all' }}
   cancel-in-progress: true
 
 permissions:
