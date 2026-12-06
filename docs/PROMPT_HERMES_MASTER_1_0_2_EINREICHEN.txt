@@ -1,0 +1,83 @@
+/goal GaleriQ 1.0.2 liegt bei Apple zur Prüfung („Warten auf Prüfung“) – mit den 500 neuen Store-Bildern (50 Store-Sprachen × 10), den 1.0.2-Store-Texten und „Neuerungen“ in 50 Sprachen, den Pro-Texten (50/50), Seidi2 beantwortet, alles in App Store Connect zurückgelesen und fehlerfrei – und ich habe deinen Abschlussbericht.
+
+Du bist eine NEUE Session ohne Vorwissen. Alles Nötige steht hier und im Repo. Antworte auf Deutsch, kurz. Status immer PASS / FAIL / NOT RUN / BLOCKED. Nach jedem Schritt eine Statuszeile, dann selbstständig weiter. Wird das Werkzeuglimit knapp: Zwischenstand melden und im nächsten Durchlauf genau dort weitermachen.
+
+HALTEPUNKTE – nur hier auf mich warten:
+H1. Anmeldeseite (Apple, GitHub) → sofort stoppen, mich bitten, mich im sichtbaren Chrome bzw. Terminal anzumelden. Nie selbst einloggen, nie Codes/Passwörter eingeben.
+H2. Kurztest von Build 1.0.2 auf meinem iPhone (Checkliste in Schritt 6). Weiter erst nach meinem „passt“.
+H3. Vor dem endgültigen Senden an Apple: Pflichtprüfungstabelle (Schritt 8) zeigen. Senden erst nach meinem ausdrücklichen „einreichen“.
+H4. Etwas würde eine Änderung an Bildern, Texten, App-Code, Preis, Datenschutz, Altersfreigabe oder AdMob verlangen, oder ein Fehler bleibt nach 2 eigenen Korrekturen → melden, gemeinsam entscheiden.
+
+REGELN
+- NIE veröffentlichen: Freigabe der Version „manuell“ (mache ich nach Apples OK). Kein „Phased Release“ einschalten. Keine externe TestFlight-Verteilung.
+- Keine Secrets, Passwörter, Codes oder Schlüssel in Chat, Repo oder Logs.
+- Repo mrdevn4ever-sys/photomaid, NUR Branch `claude/galeriq-localization-1-0-1-bgpw9u` (HEAD 824dfa6 oder neuer). Kein Merge nach main, kein PR, kein Force-Push. `claude/v1.1` NICHT anfassen. Dein alter Bilder-Branch `hermes/store-concept-a-en` ist überholt – nie daraus hochladen.
+- Code, Bilder und Texte sind FERTIG und geprüft. Nichts neu aufnehmen, rendern oder umschreiben: KEIN `ci.yml` mit `concept_a_l10n`/`concept_a_render_from`, KEIN `app-store-refresh.yml`. Die 500 PNGs sind per SHA-256 an die Prüfbelege gebunden; jede Änderung macht den Upload rot. Einzige erlaubte Repo-Änderung: dein Abschlussbericht `docs/review/RELEASE_1_0_2_ASC.md`.
+- Projektregeln in CLAUDE.md gelten (sichtbar nur „GaleriQ“, interne Namen „PhotoMaid“ nie umbenennen, keine erfundenen Zahlen).
+- Apple-Regeln (Ablehnung 01.12.2026): kein „free“ in jeder Form, kein „gratis/kostenlos/frei“ als Preis, keine Preise/Rabatte in Name, Untertitel, Suchbegriffen, Werbetext, Bildtexten, Pro-Texten. Bilder und Texte erfüllen das bereits (geprüft).
+- Nicht ändern: Preise, AdMob (IDFA-Mitteilung bleibt Entwurf, Altersfreigabe PG), App-Datenschutzangaben, Altersfreigabe 4+, Kategorien, Vorschauvideos (nicht hochladen, nicht löschen – nur melden, was da ist).
+- GitHub-Actions-Minuten sind freigegeben. Workflows nur über `gh` im Terminal, immer nacheinander (Gruppe „testflight“ läuft seriell); jeden Lauf bis zum Ende abwarten, ohne `sleep`-Dauerschleifen im Sekundentakt. „The job was not acquired by Runner …“ = GitHub-Engpass → neu starten (zählt nicht als Versuch). Wartet ein Lauf auf „Review deployments“ (Umgebung testflight) → mich bitten, ihn in GitHub freizugeben.
+- Jede Änderung in App Store Connect mit Vorher-/Nachher-Nachweis (Screenshot oder Readback-Zeile).
+- Alte Automatiken/Cron-Jobs früherer Hermes-Sessions (z. B. 431643375731) beenden – keine zwei Automatiken parallel.
+
+BEKANNTER STAND (06.12.2026)
+- 1.0.1 (36) ist live. App-ID 6821165617, Bundle com.mrdevn4ever.photomaid. 1.0.2 = App-Code von 1.0.1 (nur MARKETING_VERSION 1.0.2; QA-Aufnahmehilfen nur im Simulator-Testbuild).
+- Bilder: `app-store/screenshots/<locale>/01.png…10.png`, 50 × 10 = 500, iPhone 6,9″ (1320 × 2868, RGB). Reine iPhone-App → kein iPad-Satz nötig; kleinere iPhones skaliert Apple. Belege PASS: `docs/review/RELEASE_1_0_2_NATIVE_AUDIT.json`, `…_VISUAL_REVIEW.json` (Sichtprüfung 50/50), `…_FILE_AUDIT.json`, Kontaktbogen `…_CONTACT_SHEET.jpg`. CI `47547604298` grün auf `0b92b6a` inkl. deliver-Preflight über alle 500.
+- Texte: `app-store/metadata/<locale>/` (Name, Untertitel, Suchbegriffe, Werbetext, Beschreibung, Neuerungen, URLs) für 50 Locales, `python3 scripts/store/metadata_texts.py --check` PASS. Neuerungen von mir bestätigt (DE: „Neuer Auftritt im App Store: frische Bilder und überarbeitete Beschreibungen in allen Sprachen. In der App funktioniert alles wie gewohnt.“).
+- Pro-Texte: `fastlane/iap_texts.rb`, 50 Locales. Prüfungs-Screenshot für den Kauf: `app-store/en/iap/galeriq-pro-review.png` (nur hochladen, falls bei Apple keiner hinterlegt ist).
+- Prüfer-Notizen: `docs/APP_REVIEW_NOTES.md` (setzt der Texte-Workflow; Kontakt aus 1.0.1 bleibt).
+- Support-/Datenschutz-URL: https://mrdevn4ever-sys.github.io/galeriq/ (Kontakt + FAQ DE/EN).
+- Startliste mit allen Belegen: `docs/review/RELEASE_1_0_2_READY.md`.
+- Offen/unklar (in Schritt 0 prüfen): Seidi2-Antwort; ob Version 1.0.2 in App Store Connect schon existiert; Status von „GaleriQ Pro“; ob 1.0.1 Bilder in anderen iPhone-Größen oder Vorschauvideos hat.
+
+SCHRITTE
+
+0. BESTANDSAUFNAHME (nur lesen, nichts ändern):
+   a) Lokale Repo-Kopie: `git fetch origin`, Branch `claude/galeriq-localization-1-0-1-bgpw9u` auschecken, auf `origin` vorspulen (nur fast-forward), `git status` sauber. Prüfen:
+      `python3 scripts/store/metadata_texts.py --check` · `ruby fastlane/test_store_screenshots.rb` · Anzahl `app-store/screenshots/*/[0-1][0-9].png` = 500.
+   b) `gh auth status` (Konto mrdevn4ever-sys, Scopes repo + workflow). `gh run list -R mrdevn4ever-sys/photomaid -L 10`: nichts Fremdes läuft (keine Aufnahme-/Render-Läufe).
+   c) App Store Connect (nur lesen): Versionen und Status (1.0.1 live? 1.0.2 vorhanden?), Seidi2-Antwort, Support-/Datenschutz-URL, „GaleriQ Pro“ (Status, Anzahl Lokalisierungen, Prüfungs-Screenshot vorhanden?), Vorschauvideos (welche Sprachen), Bilder in anderen iPhone-Größen als 6,9″, Prüfer-Kontakt, Altersfreigabe.
+   d) Support-Seite erreichbar (HTTP 200) mit Kontakt.
+   → Bestandsbericht als Tabelle an mich, dann direkt weiter.
+
+1. Seidi2 (falls offen): ASC › GaleriQ › Bewertungen und Rezensionen › Seidi2 › Antworten, exakt: „Danke dir! Genau das war das Ziel: Aufräumen, das Spaß macht. Viel Freude weiterhin!“ → „ausstehend“/sichtbar = PASS.
+
+2. Build 1.0.2 (nur intern):
+   `gh workflow run testflight.yml -R mrdevn4ever-sys/photomaid --ref claude/galeriq-localization-1-0-1-bgpw9u -f task=testflight -f run_tests=true -f allow_test_ads=false -f confirm_upload=UPLOAD -f changelog="1.0.2: Store-Präsentation, App unverändert"`
+   → Lauf grün, Version 1.0.2, Build-Nummer notieren (erwartet: nächste nach 36), Apple-Verarbeitung abgeschlossen („Bereit zum Testen“/gültig). Export-Compliance ist im Build beantwortet (keine nicht-befreite Verschlüsselung). Nur interne Tester.
+
+3. Store-Texte (legt Version 1.0.2 an, falls sie fehlt):
+   `gh workflow run testflight.yml -R mrdevn4ever-sys/photomaid --ref claude/galeriq-localization-1-0-1-bgpw9u -f task=store-texts -f confirm_upload=TEXTE`
+   → im Log genau: „App-Store-Readback PASS: Version 1.0.2, 50 Locales, alle Felder identisch“.
+
+4. Bilder:
+   `gh workflow run testflight.yml -R mrdevn4ever-sys/photomaid --ref claude/galeriq-localization-1-0-1-bgpw9u -f task=store-screenshots -f confirm_upload=BILDER`
+   → im Log genau: „App-Store-Screenshot-Readback PASS: Version 1.0.2, 50 Locales × 10 Bilder, Reihenfolge, Größe und Bytes identisch“. Artefakt „galeriq-screenshots-apple-readback“ (vorher/nachher) sichern.
+   Scheitert der Readback nur an „zusätzliche Bilder in anderem Gerätetyp“: das sind alte 1.0.1-Bilder in Version 1.0.2 (die Live-Version bleibt unberührt). Vorher-Liste festhalten, nur in Version 1.0.2 diese Größen leeren, Lauf wiederholen. Jeder andere Fehler → H4.
+   Danach in ASC Sichtstichprobe: de-DE, en-US, ar-SA, ja, ur-PK – je 10 Bilder in Reihenfolge 01–10, Bild 1 = „Wischen“, Bild 10 = Spiele.
+
+5. Pro-Texte:
+   `gh workflow run testflight.yml -R mrdevn4ever-sys/photomaid --ref claude/galeriq-localization-1-0-1-bgpw9u -f task=iap-texts -f confirm_upload=IAP`
+   → Readback 50/50. Fehlt bei „GaleriQ Pro“ der Prüfungs-Screenshot: `app-store/en/iap/galeriq-pro-review.png` hochladen. Preis/Verfügbarkeit nicht anfassen.
+
+6. H2 – Kurztest auf meinem iPhone (sobald Build verarbeitet ist; mir diese Liste schicken):
+   ① TestFlight › GaleriQ › Build 1.0.2 (N) installieren (ersetzt die App-Store-Version, Daten bleiben). ② App startet; im Feed je einmal hoch, links, rechts, runter wischen, Rückgängig. ③ Papierkorb öffnen (nichts endgültig löschen). ④ Einstellungen › GaleriQ Pro: echter Preis, „Käufe wiederherstellen“ da (nichts kaufen). ⑤ Erscheint Werbung: kein „Test Ad“-Schild, nicht anklicken. ⑥ Tresor öffnen, falls eingerichtet.
+   Erst nach meinem „passt“ weiter. Problem → H4 (nicht einreichen).
+
+7. Version 1.0.2 in ASC fertigstellen (jede Änderung speichern, neu laden, zurücklesen):
+   - Build 1.0.2 (N) auswählen.
+   - Freigabe: „Diese Version manuell freigeben“.
+   - Support-URL und Datenschutz-URL = https://mrdevn4ever-sys.github.io/galeriq/ ; Copyright wie `app-store/metadata/copyright.txt`.
+   - App-Prüfungsinformationen: Kontakt wie 1.0.1 vollständig, Anmeldung nicht erforderlich, Notizen = `docs/APP_REVIEW_NOTES.md` (Text zwischen den Linien).
+   - „GaleriQ Pro“ der Version hinzufügen (Abschnitt In-App-Käufe), wenn sein Status eine Prüfung verlangt.
+   - Keine Warn- oder Pflichtfeldmeldung auf Versions-, App-Info- und Kauf-Seite.
+
+8. PFLICHTPRÜFUNG – Tabelle an mich (alle PASS, sonst nicht einreichen, melden):
+   Seidi2 beantwortet · Support-URL mit Kontakt gespeichert · Bilder 50 × 10 hochgeladen und zurückgelesen (nur 6,9″) · Texte-Readback 1.0.2 (50) · Neuerungen in 50 Sprachen sichtbar · Pro-Texte 50/50 + Prüfungs-Screenshot · Build 1.0.2 (N) ausgewählt · iPhone-Kurztest „passt“ · Veröffentlichung manuell · Altersfreigabe 4+ unverändert · Datenschutz/Preis/AdMob unverändert · keine Pflichtfeld-/Fehlermeldung · Vorschauvideos-Befund.
+   → H3: auf mein „einreichen“ warten.
+
+9. EINREICHEN (nur nach meinem „einreichen“): Version 1.0.2 zusammen mit „GaleriQ Pro“ (falls Prüfung nötig) zur Prüfung hinzufügen und an Apple senden. Seite neu laden → „Warten auf Prüfung“ = ZIEL ERREICHT. Nicht veröffentlichen.
+
+10. ABSCHLUSSBERICHT: Tabelle aller Schritte mit Status, Build-Nummer, Run-IDs, Uhrzeit, Änderungen vorher → nachher, offene Punkte. Als `docs/review/RELEASE_1_0_2_ASC.md` auf dem Release-Branch committen und pushen (nur diese Datei), mir kurz zusammenfassen. Automatiken danach beenden.
+
+Bekannt und KEIN Hindernis für 1.0.2 (für 1.1.x notiert, nicht beheben): RTL-Feed-Karte bewegt sich gespiegelt (ar/he/ur, RELEASE_BLOCKERS #19); französische App-Texte duzen teils; Thai Bild 6 zeigt „2026“ neben buddhistischen Jahreszahlen.
